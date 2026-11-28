@@ -3502,6 +3502,34 @@ body.is-playing .np-play .icon-pause { display: block; }
   font-size: 12px;
   color: var(--ink-3);
 }
+/* "Already sent": what this device's open report holds so far. */
+/* The card scrolls when the sheet is taller than the viewport; without
+   this the clipped rows (station name) are squashed to nothing instead. */
+.np-report__card > * { flex-shrink: 0; }
+.np-report__sent { min-width: 0; }
+.np-report__sent .np-report__legend { margin: 0; font-weight: 400; }
+.np-report__sent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  max-height: 96px;
+  overflow-y: auto;
+}
+.np-report__sent-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.np-report__sent-line { font-size: 13px; color: var(--ink-2); }
+.np-report__sent-comment {
+  font-size: 12px;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
 .np-report__list {
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -3545,11 +3573,17 @@ body.is-playing .np-play .icon-pause { display: block; }
 }
 .np-report__comment:focus { outline: none; border-color: var(--line-2); }
 .np-report__comment::placeholder { color: var(--ink-4); }
+/* Sticks to the bottom of the card so Close and Send stay reachable when
+   the sheet scrolls (short viewport, or a long "Already sent" list). */
 .np-report__foot {
   display: flex;
   justify-content: center;
   gap: 20px;
-  padding-top: 4px;
+  position: sticky;
+  bottom: -18px;
+  margin-bottom: -18px;
+  padding: 10px 0 18px;
+  background: var(--bg-2);
 }
 .np-report__close {
   width: 44px;

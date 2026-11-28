@@ -7,11 +7,16 @@ import {
   loadReceipts,
   MAX_RECEIPT_AGE_MS,
   normalizeComment,
+  openReceipt,
   pruneReceipts,
+  receiptCategories,
+  receiptEntries,
   receiptForStation,
   receiptStatusText,
+  recordReport,
   RESOLVED_LINGER_MS,
   saveReceipts,
+  sentLine,
   type ReportReceipt,
 } from './brokenReports';
 import { buildReportBody, fetchReportStatuses, reportBrokenStation } from './reportBroken';
@@ -69,6 +74,20 @@ describe('receipt store', () => {
     expect(loadReceipts()).toEqual([receipt()]);
     localStorage.setItem('rrradio.brokenReports.receipts.v1', '{not json');
     expect(loadReceipts()).toEqual([]);
+  });
+
+  it('receipts stored before follow-ups still load; damaged additions are dropped', () => {
+    saveReceipts([
+      receipt({ id: 'legacy' }),
+      {
+        ...receipt({ id: 'grown' }),
+        followUps: [{ category: 'wrong-info', sentAt: NOW }, { category: 'bogus', sentAt: NOW }],
+      } as unknown as ReportReceipt,
+    ]);
+    const loaded = loadReceipts();
+    expect(loaded.map((r) => r.id)).toEqual(['legacy', 'grown']);
+    expect(loaded[0]).not.toHaveProperty('followUps');
+    expect(loaded[1].followUps).toEqual([{ category: 'wrong-info', sentAt: NOW }]);
   });
 
   it('addReceipt replaces by id; receiptForStation picks the latest', () => {
@@ -159,8 +178,85 @@ describe('receiptStatusText', () => {
   });
 });
 
+describe('follow-ups (one open report per station)', () => {
+  const sent = { stationId: 'builtin-fm4', stationName: 'FM4', now: NOW };
+
+  it('the open report is the latest unresolved receipt for the station', () => {
+    const list = [
+      receipt({ id: 'old', sentAt: NOW - 3 * DAY }),
+      receipt({ id: 'done', sentAt: NOW - DAY, status: 'resolved' }),
+      receipt({ id: 'new', sentAt: NOW - 2 * DAY, status: 'confirmed' }),
+      receipt({ id: 'other', stationId: 'builtin-oe1', sentAt: NOW }),
+    ];
+    expect(openReceipt(list, 'builtin-fm4')?.id).toBe('new');
+    expect(openReceipt([receipt({ status: 'resolved' })], 'builtin-fm4')).toBeUndefined();
+  });
+
+  it('an addition needs a new category or a comment', () => {
+    const open = receipt({ category: 'no-audio' });
+    expect(canSendReport('no-audio', '', open)).toBe(false);
+    expect(canSendReport('no-audio', 'still silent', open)).toBe(true);
+    expect(canSendReport('wrong-logo', '', open)).toBe(true);
+    expect(canSendReport('other', ' ', open)).toBe(false);
+    expect(canSendReport(null, 'words', open)).toBe(false);
+    const grown = { ...open, followUps: [{ category: 'wrong-logo' as const, sentAt: NOW }] };
+    expect(canSendReport('wrong-logo', '', grown)).toBe(false);
+  });
+
+  it('the same id back adds to the receipt: one row, nothing replaced', () => {
+    const open = receipt({ id: 'r1', comment: 'silent' });
+    const list = recordReport([open], {
+      ...sent,
+      reportId: 'R1',
+      category: 'wrong-logo',
+      comment: ' old logo ',
+      addedTo: open,
+    });
+    expect(list).toHaveLength(1);
+    expect(list[0].followUps).toEqual([{ category: 'wrong-logo', comment: 'old logo', sentAt: NOW }]);
+    expect(receiptEntries(list[0]).map((e) => e.comment)).toEqual(['silent', 'old logo']);
+    expect(receiptCategories(list[0])).toEqual(['no-audio', 'wrong-logo']);
+    expect(open.followUps).toBeUndefined();
+  });
+
+  it('a different id back is a new receipt', () => {
+    const open = receipt({ id: 'r1' });
+    const list = recordReport([open], {
+      ...sent,
+      reportId: 'r2',
+      category: 'interruptions',
+      comment: '',
+      addedTo: open,
+    });
+    expect(list.map((r) => r.id)).toEqual(['r1', 'r2']);
+    expect(list[1]).toMatchObject({ category: 'interruptions', status: 'received', seen: false });
+    expect(list[1]).not.toHaveProperty('comment');
+    expect(list[0].followUps).toBeUndefined();
+  });
+
+  it('formats a sent line with category and day', () => {
+    expect(sentLine({ category: 'interruptions', sentAt: NOW }, 'en-GB')).toBe(
+      'Buffering or dropouts · 3 Oct',
+    );
+  });
+});
+
 describe('reportBroken client', () => {
   afterEach(() => vi.unstubAllGlobals());
+
+  it('sends the open report id only for an addition', async () => {
+    expect(buildReportBody(fm4, 'no-audio', '')).not.toHaveProperty('reportId');
+    expect(buildReportBody(fm4, 'no-audio', '', undefined, 'r1').reportId).toBe('r1');
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        new Response(JSON.stringify({ ok: true, reportId: 'r1', followUp: true }), { status: 202 }),
+      );
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(reportBrokenStation(fm4, 'wrong-logo', '', undefined, 'r1')).resolves.toBe('r1');
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string) as Record<string, string>;
+    expect(body.reportId).toBe('r1');
+  });
 
   it('sends category and a trimmed comment; omits an empty comment', () => {
     const body = buildReportBody(fm4, 'interruptions', '  drops every minute ', 'stalled');

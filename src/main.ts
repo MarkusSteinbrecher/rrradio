@@ -117,18 +117,22 @@ import {
   truncateErrorMessage,
 } from './errors';
 import {
-  addReceipt,
   applyStatuses,
   canSendReport,
   idsToPoll,
   loadReceipts,
+  openReceipt,
   pruneReceipts,
+  receiptEntries,
   receiptForStation,
   receiptStatusText,
+  recordReport,
   REPORT_CATEGORIES,
   resolvedToastText,
   saveReceipts,
+  sentLine,
   type ReportCategory,
+  type ReportReceipt,
 } from './brokenReports';
 import { fetchReportStatuses, reportBrokenStation } from './reportBroken';
 import { SHORTCUTS, shortcutFor, type ShortcutAction } from './shortcuts';
@@ -378,6 +382,10 @@ const $npReport = document.getElementById('np-report') as HTMLElement;
 const $npReportScrim = document.getElementById('np-report-scrim') as HTMLElement;
 const $npReportForm = document.getElementById('np-report-form') as HTMLFormElement;
 const $npReportStation = document.getElementById('np-report-station') as HTMLElement;
+const $npReportTitleText = document.getElementById('np-report-title-text') as HTMLElement;
+const $npReportSent = document.getElementById('np-report-sent') as HTMLElement;
+const $npReportSentList = document.getElementById('np-report-sent-list') as HTMLElement;
+const $npReportLegend = document.getElementById('np-report-legend') as HTMLElement;
 const $npReportComment = document.getElementById('np-report-comment') as HTMLTextAreaElement;
 const $npReportSend = document.getElementById('np-report-send') as HTMLButtonElement;
 const $npReportClose = document.getElementById('np-report-close') as HTMLButtonElement;
@@ -5543,11 +5551,42 @@ function reportCategory(): ReportCategory | null {
   return v && (REPORT_CATEGORIES as readonly string[]).includes(v) ? (v as ReportCategory) : null;
 }
 
+/** The open report the sheet adds to; undefined for a new report. Fixed
+ *  while the sheet is open so a poll cannot change what Send does. */
+let sheetOpenReport: ReportReceipt | undefined;
+
 function syncReportSheet(): void {
   const category = reportCategory();
   $npReportComment.placeholder =
     category === 'other' ? 'Describe the problem' : 'Comment (optional)';
-  $npReportSend.disabled = !canSendReport(category, $npReportComment.value);
+  $npReportSend.disabled = !canSendReport(category, $npReportComment.value, sheetOpenReport);
+}
+
+/** New report, or an addition to the open one: title, the "Already sent"
+ *  list, the question and the Send label. */
+function renderReportSheetMode(): void {
+  const open = sheetOpenReport;
+  $npReportTitleText.textContent = open ? 'Add to your report' : 'Report broken station';
+  $npReportLegend.textContent = open ? 'What else is wrong?' : 'What is broken?';
+  $npReportSend.textContent = open ? 'Send addition' : 'Send report';
+  $npReportSent.hidden = !open;
+  const rows: HTMLElement[] = [];
+  for (const entry of open ? receiptEntries(open) : []) {
+    const li = document.createElement('li');
+    li.className = 'np-report__sent-item';
+    const line = document.createElement('span');
+    line.className = 'np-report__sent-line';
+    line.textContent = sentLine(entry);
+    li.append(line);
+    if (entry.comment) {
+      const comment = document.createElement('span');
+      comment.className = 'np-report__sent-comment';
+      comment.textContent = entry.comment;
+      li.append(comment);
+    }
+    rows.push(li);
+  }
+  $npReportSentList.replaceChildren(...rows);
 }
 
 function openReportSheet(): void {
@@ -5555,6 +5594,8 @@ function openReportSheet(): void {
   if (!station.id) return;
   $npReportForm.reset();
   $npReportStation.textContent = station.name;
+  sheetOpenReport = openReceipt(reportReceipts, station.id);
+  renderReportSheetMode();
   syncReportSheet();
   closeStationInfo();
   $npReport.hidden = false;
@@ -5569,21 +5610,28 @@ async function sendReport(): Promise<void> {
   const station = currentNP.station;
   const category = reportCategory();
   const comment = $npReportComment.value;
-  if (!station.id || !canSendReport(category, comment) || !category) return;
+  const addedTo = sheetOpenReport;
+  if (!station.id || !canSendReport(category, comment, addedTo) || !category) return;
   closeReportSheet();
   openStationInfo();
   setReportBrokenState('sending');
   try {
-    const reportId = await reportBrokenStation(station, category, comment, currentNP.errorMessage);
+    const reportId = await reportBrokenStation(
+      station,
+      category,
+      comment,
+      currentNP.errorMessage,
+      addedTo?.id,
+    );
     if (reportId) {
-      reportReceipts = addReceipt(reportReceipts, {
-        id: reportId,
+      reportReceipts = recordReport(reportReceipts, {
+        reportId,
         stationId: station.id,
         stationName: station.name,
         category,
-        sentAt: Date.now(),
-        status: 'received',
-        seen: false,
+        comment,
+        addedTo,
+        now: Date.now(),
       });
       saveReceipts(reportReceipts);
     }
