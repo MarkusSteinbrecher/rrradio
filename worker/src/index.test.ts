@@ -131,6 +131,13 @@ describe('CORS', () => {
     expect(res.status).toBe(405);
   });
 
+  it('serves a Disallow-all robots.txt without requiring admin auth', async () => {
+    const res = await call('/robots.txt');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Content-Type')).toContain('text/plain');
+    expect(await res.text()).toBe('User-agent: *\nDisallow: /\n');
+  });
+
   it('allows public broken-station report preflight for POST', async () => {
     const res = await call('/api/public/report-broken', {
       method: 'OPTIONS',

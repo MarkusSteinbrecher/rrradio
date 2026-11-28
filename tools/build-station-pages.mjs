@@ -32,11 +32,26 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import {
   GENRES,
+  GENRE_PAGE_LIMIT,
   genreForTag,
   genreStations,
   renderGenreIndex,
   renderGenrePage,
+  withCsp,
 } from './lib/genre-pages.mjs';
+import {
+  buildCountryEntries,
+  renderCountryIndex,
+  renderCountryPage,
+} from './lib/country-pages.mjs';
+import {
+  buildStationBreadcrumbJsonLd,
+  buildStationDescription,
+  buildStationTitle,
+  renderSitemapIndex,
+  renderUrlset,
+  selectIndexableStations,
+} from './lib/seo-tiering.mjs';
 import { logoUrl, stationFacts } from './lib/station-page-facts.mjs';
 
 const DIST = 'dist';
@@ -82,6 +97,28 @@ try {
 } catch {
   console.warn('build-station-pages: station-capabilities.json not found — skipping now-playing/schedule facts');
 }
+
+// Human-authored editorial profiles (data/station-profiles/*.yaml compiled to
+// station-profiles.json). Enriches meta descriptions & station prose when present.
+const profilesById = new Map();
+try {
+  const profiles = JSON.parse(readFileSync(`${DIST}/station-profiles.json`, 'utf8'));
+  for (const row of profiles?.profiles ?? []) {
+    if (row.id) profilesById.set(row.id, row);
+  }
+} catch {
+  // Non-fatal: fresh checkout without station-profiles.json skips editorial copy.
+}
+
+// Station health record: stream-bad stations are excluded from hub pages,
+// related-station links, and the indexed sitemap tier.
+let healthStations = {};
+try {
+  healthStations = JSON.parse(readFileSync(`${DIST}/station-health.json`, 'utf8')).stations ?? {};
+} catch {
+  // Non-fatal: missing record keeps all stations eligible.
+}
+const isStreamBad = (id) => healthStations[id]?.stream?.v === 'bad';
 
 // ─── 2. Helpers ─────────────────────────────────────────────────────
 const escapeHtml = (s) =>
@@ -152,16 +189,60 @@ function pickTags(s) {
   return tags.slice(0, 3);
 }
 
-// ─── 2b. Cross-link indexes ────────────────────────────────────────
-// Each station page gets a "More from {country}" + "More {genre}
-// stations" block in its SEO prose so crawlers see a dense internal
-// link graph (~16 outbound links per page) rather than 703 islands
-// each linking only to /. Order is catalog order (deterministic,
-// reflects curator intent — featured stations naturally rise first).
+// ─── 2b. Hubs, tiering & cross-link indexes ────────────────────────
+// Compute genre + country hubs first so station pages know:
+//   - which countries have a /country/<cc>/ hub page (for links + breadcrumbs)
+//   - which stations belong in the indexed sitemap tier (`indexableIds`)
+//   - which canonical URL duplicate station variants point to (`canonicalById`)
+const genreHubs = [];
+for (const genre of GENRES) {
+  const items = genreStations(stations, genre, isStreamBad);
+  if (items.length === 0) continue;
+  genreHubs.push({ genre, total: items.length, items });
+}
+genreHubs.sort((a, b) => b.total - a.total || a.genre.id.localeCompare(b.genre.id));
+
+const countryEntries = buildCountryEntries(stations, { countryName, isStreamBad });
+const countryHubCodes = new Set(countryEntries.map((e) => e.code));
+
+// Recently added (sorted by reviewedAt desc from station-curation.json).
+const recentlyAdded = stations
+  .filter((s) => !isStreamBad(s.id))
+  .map((s) => ({ ...s, _reviewedAt: reviewedAtById.get(s.id) }))
+  .filter((s) => s._reviewedAt)
+  .sort((a, b) => String(b._reviewedAt).localeCompare(String(a._reviewedAt)));
+const RECENT_HOME_LIMIT = 12;
+const RECENT_PAGE_LIMIT = 30;
+
+// Stations highlighted on /genre/<id>/ (top 60) or /country/<cc>/ (top 20)
+// earn indexable status alongside all curated / profiled / recently-added
+// stations, keeping the indexed footprint tight and 100% hub-linked.
+const COUNTRY_INDEX_TOP_N = 20;
+const hubStationIds = new Set();
+for (const { items } of genreHubs) {
+  for (const s of items.slice(0, GENRE_PAGE_LIMIT)) hubStationIds.add(s.id);
+}
+for (const entry of countryEntries) {
+  for (const s of entry.items.slice(0, COUNTRY_INDEX_TOP_N)) hubStationIds.add(s.id);
+}
+
+const { indexableIds, canonicalById } = selectIndexableStations(stations, {
+  isStreamBad,
+  profileIds: new Set(profilesById.keys()),
+  hubStationIds,
+  recentlyAddedIds: new Set(recentlyAdded.slice(0, RECENT_PAGE_LIMIT).map((s) => s.id)),
+});
+
+// Cross-link indexes: prefer healthy, indexable stations so related links
+// reinforce indexed pages instead of linking to stream-bad or duplicate stubs.
 const RELATED_MAX = 8;
 const byCountry = new Map();
 const byTag = new Map();
-for (const s of stations) {
+const relatedPool = [
+  ...stations.filter((s) => indexableIds.has(s.id)),
+  ...stations.filter((s) => !indexableIds.has(s.id) && !isStreamBad(s.id) && canonicalById.get(s.id) === s.id),
+];
+for (const s of relatedPool) {
   if (s.country) {
     const c = String(s.country).toUpperCase();
     if (!byCountry.has(c)) byCountry.set(c, []);
@@ -239,19 +320,6 @@ ${rows}
       </section>`;
 }
 
-// ─── 2b. Recently added ────────────────────────────────────────────
-// Sorted by `reviewedAt` desc (read from station-curation.json — see
-// the top of the file for the join). It's not strictly "added";
-// "Recently reviewed" would be more honest, but for Google's
-// purposes a fresh timestamp is the signal that matters and
-// "Recently added" reads better to anyone landing on it from search.
-const recentlyAdded = stations
-  .map((s) => ({ ...s, _reviewedAt: reviewedAtById.get(s.id) }))
-  .filter((s) => s._reviewedAt)
-  .sort((a, b) => String(b._reviewedAt).localeCompare(String(a._reviewedAt)));
-const RECENT_HOME_LIMIT = 12;
-const RECENT_PAGE_LIMIT = 30;
-
 function renderRecentlyAddedNav(items) {
   if (!items.length) return '';
   const lis = items
@@ -266,6 +334,7 @@ function renderRecentlyAddedNav(items) {
 ${lis}
           <li><a href="/recently-added/">See all recently added →</a></li>
           <li><a href="/genre/">Browse radio by genre →</a></li>
+          <li><a href="/country/">Browse radio by country →</a></li>
         </ul>
       </nav>`;
 }
@@ -293,31 +362,42 @@ function renderRecentlyAddedPage(items) {
     name: 'Recently added stations',
     url: `${SITE}/recently-added/`,
     description:
-      'The newest internet radio stations curated on rrradio.org — fresh additions to a free, ad-free, signup-free browser radio player.',
+      'The newest live internet radio stations added to rrradio.org — stream free in your browser or iPhone app with no ads or signup.',
     isPartOf: { '@type': 'WebSite', name: 'rrradio', url: `${SITE}/` },
     dateModified: today,
   };
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'rrradio', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Recently added stations', item: `${SITE}/recently-added/` },
+    ],
+  };
 
-  return `<!DOCTYPE html>
+  return withCsp(`<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recently added stations · rrradio.org</title>
-    <meta name="description" content="The newest internet radio stations curated on rrradio.org — fresh additions to a free, ad-free, signup-free browser radio player." />
+    <!--CSP-->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Recently Added Internet Radio Stations — Listen Live Free | rrradio</title>
+    <meta name="description" content="The newest live internet radio stations added to rrradio.org — stream free in your browser or iPhone app with no ads, no signup, and no tracking." />
     <link rel="canonical" href="${SITE}/recently-added/" />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="rrradio" />
-    <meta property="og:title" content="Recently added stations · rrradio.org" />
-    <meta property="og:description" content="The newest internet radio stations curated on rrradio.org." />
+    <meta property="og:title" content="Recently Added Internet Radio Stations — Listen Live Free | rrradio" />
+    <meta property="og:description" content="The newest live internet radio stations added to rrradio.org." />
     <meta property="og:url" content="${SITE}/recently-added/" />
     <meta property="og:image" content="${SITE}/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Recently added stations · rrradio.org" />
+    <meta name="twitter:title" content="Recently Added Internet Radio Stations — Listen Live Free | rrradio" />
     <meta name="twitter:image" content="${SITE}/og-image.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
+    <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
+    <script type="application/ld+json">${JSON.stringify(breadcrumb).replace(/</g, '\\u003c')}</script>
     <style>
       :root { color-scheme: dark; }
       body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 2.5rem auto; padding: 0 1.25rem; background: #1a1a1a; color: #eee; line-height: 1.5; }
@@ -334,27 +414,29 @@ function renderRecentlyAddedPage(items) {
   </head>
   <body>
     <h1>Recently added stations</h1>
-    <p>The newest internet radio stations on <a href="/">rrradio.org</a> — a free, ad-free, signup-free browser radio player.</p>
+    <p>The newest live internet radio stations on <a href="/">rrradio.org</a> — free, ad-free, and signup-free in your browser or <a href="/ios/">iPhone app</a>.</p>
     <ul>
 ${liHtml}
     </ul>
-    <nav><a href="/">← Back to all stations</a></nav>
+    <nav><a href="/genre/">Radio by genre</a> · <a href="/country/">Radio by country</a> · <a href="/">← Back to all stations</a></nav>
   </body>
 </html>
-`;
+`);
 }
 
 // ─── 3. Per-station templates ──────────────────────────────────────
 function renderStationPage(s) {
+  const canonicalId = canonicalById.get(s.id) ?? s.id;
+  const canonicalUrl = `${SITE}/station/${canonicalId}/`;
   const url = `${SITE}/station/${s.id}/`;
+  const isIndexed = indexableIds.has(s.id);
   const tags = pickTags(s);
-  const country = countryName(s.country);
-  const tagPhrase = tags.length ? tags.join(', ') : 'live radio';
-  const countryPhrase = country ? ` from ${country}` : '';
-  const title = `${s.name} · listen live online · rrradio.org`;
-  const description = clip(
-    `Listen to ${s.name} live online — ${tagPhrase} radio${countryPhrase}. Free in any browser, no signup, no app, no tracking.`,
-  );
+  const countryCode = s.country ? String(s.country).trim().toUpperCase() : '';
+  const country = countryName(countryCode);
+  const hasCountryHub = Boolean(countryCode && countryHubCodes.has(countryCode));
+  const profile = profilesById.get(s.id);
+  const title = buildStationTitle(s, { country, tags });
+  const description = buildStationDescription(s, { country, tags, profile });
 
   const ogImage = `${SITE}/og-image.png`;
 
@@ -362,7 +444,7 @@ function renderStationPage(s) {
     '@context': 'https://schema.org',
     '@type': 'RadioStation',
     name: s.name,
-    url,
+    url: canonicalUrl,
     description,
     image: ogImage,
     isAccessibleForFree: true,
@@ -376,6 +458,15 @@ function renderStationPage(s) {
   const logo = logoUrl(s, SITE);
   if (logo) jsonld.logo = logo;
 
+  const primaryGenre = tags.map((t) => genreForTag(t)).find(Boolean) ?? null;
+  const breadcrumbLd = buildStationBreadcrumbJsonLd(s, {
+    site: SITE,
+    country,
+    countryCode,
+    hasCountryHub,
+    primaryGenre,
+  });
+
   // Tags that map onto the genre taxonomy link to their /genre/<id>/ page.
   const proseTags = tags.length
     ? `Genres: ${tags
@@ -385,7 +476,20 @@ function renderStationPage(s) {
         })
         .join(', ')}.`
     : '';
-  const proseCountry = country ? `${country} — ` : '';
+  const proseCountryLink =
+    hasCountryHub && country
+      ? `<a href="/country/${escapeAttr(countryCode.toLowerCase())}/">${escapeHtml(country)}</a>`
+      : country
+        ? escapeHtml(country)
+        : '';
+  const editorialDesc =
+    typeof profile?.profile?.description === 'string' ? profile.profile.description.trim() : '';
+  const editorialDistinctive =
+    typeof profile?.profile?.distinctive === 'string' ? profile.profile.distinctive.trim() : '';
+  const editorialBlock = [editorialDesc, editorialDistinctive]
+    .filter(Boolean)
+    .map((p) => `      <p>${escapeHtml(p)}</p>`)
+    .join('\n');
 
   const countryRelated = relatedByCountry(s);
   const { tag: relatedTag, items: tagRelated } = relatedByTag(
@@ -403,12 +507,13 @@ function renderStationPage(s) {
 
   const prose = `<aside class="seo-prose" aria-hidden="true">
       <h1>${escapeHtml(s.name)} — listen live online</h1>
-      <p>${escapeHtml(proseCountry)}${escapeHtml(s.name)} live stream${tags.length ? ` (${escapeHtml(tags.join(', '))})` : ''}. Listen in any browser at rrradio.org — no signup, no app install, no tracking.</p>
+      <p>${proseCountryLink ? `${proseCountryLink} — ` : ''}${escapeHtml(s.name)} live stream${tags.length ? ` (${escapeHtml(tags.join(', '))})` : ''}. Listen free in any browser or the <a href="/ios/">rrradio iPhone app</a> — no ads, no signup, no tracking.</p>
+${editorialBlock}
       ${proseTags ? `<p>${proseTags}</p>` : ''}
 ${renderFacts(facts)}
 ${countryNav}
 ${tagNav}
-      <p><a href="/">Browse all stations</a> · <a href="/genre/">Radio by genre</a></p>
+      <p><a href="/">Browse all stations</a> · <a href="/genre/">Radio by genre</a> · <a href="/country/">Radio by country</a> · <a href="/ios/">iPhone app</a></p>
     </aside>`;
 
   let html = template;
@@ -418,7 +523,12 @@ ${tagNav}
     'description',
     `    <meta name="description" content="${escapeAttr(description)}" />`,
   );
-  html = replaceBlock(html, 'canonical', `    <link rel="canonical" href="${url}" />`);
+  html = replaceBlock(html, 'canonical', `    <link rel="canonical" href="${canonicalUrl}" />`);
+  html = replaceBlock(
+    html,
+    'robots',
+    `    <meta name="robots" content="${isIndexed ? 'index, follow' : 'noindex, follow'}" />`,
+  );
   // Smart App Banner: `app-argument` is handed to the installed app when
   // the banner's "Open" is tapped. It is the same `/?play=<id>` link the
   // app already opens as a Universal Link, so the banner opens this station.
@@ -458,7 +568,10 @@ ${tagNav}
   html = replaceBlock(
     html,
     'jsonld',
-    `    <script type="application/ld+json">${JSON.stringify(jsonld)}</script>`,
+    [
+      `    <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>`,
+      `    <script type="application/ld+json">${JSON.stringify(breadcrumbLd).replace(/</g, '\\u003c')}</script>`,
+    ].join('\n'),
   );
   html = replaceBlock(
     html,
@@ -569,57 +682,69 @@ writeFileSync(
 );
 
 // ─── 4b. Genre landing pages (#61) ──────────────────────────────────
-// Standalone /genre/<id>/ pages + a /genre/ index (tools/lib/genre-pages.mjs).
-// The station health record demotes nothing here — stream-bad stations are
-// simply left off the lists. Missing record (fresh checkout) ⇒ keep all.
-let healthStations = {};
-try {
-  healthStations = JSON.parse(readFileSync(`${DIST}/station-health.json`, 'utf8')).stations ?? {};
-} catch {
-  // Non-fatal — see above.
-}
-const isStreamBad = (id) => healthStations[id]?.stream?.v === 'bad';
-const genreEntries = [];
-for (const genre of GENRES) {
-  const items = genreStations(stations, genre, isStreamBad);
-  if (items.length === 0) continue;
-  genreEntries.push({ genre, total: items.length });
+for (const { genre, items, total } of genreHubs) {
   const dir = join(DIST, 'genre', genre.id);
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     join(dir, 'index.html'),
-    renderGenrePage(genre, items, { site: SITE, countryName, total: items.length }),
+    renderGenrePage(genre, items, { site: SITE, countryName, total }),
     'utf8',
   );
 }
-genreEntries.sort((a, b) => b.total - a.total || a.genre.id.localeCompare(b.genre.id));
 mkdirSync(join(DIST, 'genre'), { recursive: true });
-writeFileSync(join(DIST, 'genre', 'index.html'), renderGenreIndex(genreEntries, { site: SITE }), 'utf8');
+writeFileSync(join(DIST, 'genre', 'index.html'), renderGenreIndex(genreHubs, { site: SITE }), 'utf8');
 
-// ─── 5. Sitemap ─────────────────────────────────────────────────────
+// ─── 4c. Country landing pages (rrradio-ios#167) ────────────────────
+for (const entry of countryEntries) {
+  const dir = join(DIST, 'country', entry.slug);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), renderCountryPage(entry, { site: SITE }), 'utf8');
+}
+mkdirSync(join(DIST, 'country'), { recursive: true });
+writeFileSync(join(DIST, 'country', 'index.html'), renderCountryIndex(countryEntries, { site: SITE }), 'utf8');
+
+// ─── 5. Tiered Sitemaps (sitemapindex + core + stations) ────────────
 const today = new Date().toISOString().slice(0, 10);
-const sitemapEntries = [
-  `  <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`,
-  `  <url><loc>${SITE}/recently-added/</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>`,
-  `  <url><loc>${SITE}/ios/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>`,
-  `  <url><loc>${SITE}/catalog-health</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>`,
-  `  <url><loc>${SITE}/genre/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
-  ...genreEntries.map(
-    ({ genre }) =>
-      `  <url><loc>${SITE}/genre/${genre.id}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
-  ),
-  ...stations.map(
-    (s) =>
-      `  <url><loc>${SITE}/station/${s.id}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
-  ),
+const coreEntries = [
+  { loc: `${SITE}/`, lastmod: today, changefreq: 'weekly', priority: '1.0' },
+  { loc: `${SITE}/ios/`, lastmod: today, changefreq: 'monthly', priority: '0.9' },
+  { loc: `${SITE}/genre/`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+  ...genreHubs.map(({ genre }) => ({
+    loc: `${SITE}/genre/${genre.id}/`,
+    lastmod: today,
+    changefreq: 'weekly',
+    priority: '0.8',
+  })),
+  { loc: `${SITE}/country/`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+  ...countryEntries.map((entry) => ({
+    loc: `${SITE}/country/${entry.slug}/`,
+    lastmod: today,
+    changefreq: 'weekly',
+    priority: '0.8',
+  })),
+  { loc: `${SITE}/recently-added/`, lastmod: today, changefreq: 'daily', priority: '0.7' },
+  { loc: `${SITE}/catalog-health`, lastmod: today, changefreq: 'daily', priority: '0.6' },
 ];
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapEntries.join('\n')}
-</urlset>
-`;
-writeFileSync(join(DIST, 'sitemap.xml'), sitemap, 'utf8');
+const stationSitemapEntries = stations
+  .filter((s) => indexableIds.has(s.id))
+  .map((s) => ({
+    loc: `${SITE}/station/${s.id}/`,
+    lastmod: today,
+    changefreq: 'weekly',
+    priority: '0.7',
+  }));
+
+writeFileSync(join(DIST, 'sitemap-core.xml'), renderUrlset(coreEntries), 'utf8');
+writeFileSync(join(DIST, 'sitemap-stations.xml'), renderUrlset(stationSitemapEntries), 'utf8');
+writeFileSync(
+  join(DIST, 'sitemap.xml'),
+  renderSitemapIndex([
+    { loc: `${SITE}/sitemap-core.xml`, lastmod: today },
+    { loc: `${SITE}/sitemap-stations.xml`, lastmod: today },
+  ]),
+  'utf8',
+);
 
 console.log(
-  `build-station-pages: wrote ${written} station page(s), ${genreEntries.length} genre page(s) + sitemap with ${sitemapEntries.length} entries`,
+  `build-station-pages: wrote ${written} station page(s) (${indexableIds.size} indexed), ${genreHubs.length} genre page(s), ${countryEntries.length} country page(s) + sitemap index (core=${coreEntries.length}, stations=${stationSitemapEntries.length})`,
 );

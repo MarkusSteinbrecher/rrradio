@@ -5884,20 +5884,27 @@ syncMusicServiceLinks();
 // Landing-page preference: open Favorites / Recents on launch when the
 // user picked one (and there's no inbound ?q search / station deep-link
 // taking precedence — those still win via runQuery / autoLoadStationFromUrl).
-// Inbound `?genre=<id>` (the "Open in player" link on the static
-// /genre/<id>/ landing pages, #61) opens Browse with that genre filter
-// applied — the same state a discovery genre chip produces. Unknown ids are
-// ignored. Applied before the first runQuery below.
-const inboundGenre = findGenre(new URLSearchParams(window.location.search).get('genre'));
+// Inbound `?genre=<id>` (from /genre/<id>/) or `?country=<CC>` (from
+// /country/<cc>/) opens Browse with that filter applied — the same state
+// a discovery chip produces. Unknown values are ignored.
+const inboundParams = new URLSearchParams(window.location.search);
+const inboundGenre = findGenre(inboundParams.get('genre'));
 if (inboundGenre) {
   filterGenres.add(inboundGenre.id);
   syncFilterDot();
   track(`deeplink/genre/${inboundGenre.id}`);
 }
+const rawInboundCountry = inboundParams.get('country')?.trim().toUpperCase() ?? '';
+const inboundCountry = /^[A-Z]{2}$/.test(rawInboundCountry) ? rawInboundCountry : null;
+if (inboundCountry) {
+  filterCountries.add(inboundCountry);
+  syncFilterDot();
+  track(`deeplink/country/${inboundCountry}`);
+}
 {
   const landing = getString(LANDING_KEY);
-  const hasQuery = !!new URLSearchParams(window.location.search).get('q');
-  if (!hasQuery && !inboundGenre && (landing === 'fav' || landing === 'recent')) setTab(landing);
+  const hasQuery = !!inboundParams.get('q');
+  if (!hasQuery && !inboundGenre && !inboundCountry && (landing === 'fav' || landing === 'recent')) setTab(landing);
 }
 // Paint the discovery landing from the few-KB summary first (genre/country
 // chips + the "Browse all N" count) so Browse is usable immediately instead
