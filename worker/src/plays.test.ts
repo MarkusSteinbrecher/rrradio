@@ -14,6 +14,7 @@ interface GcHit {
   title: string;
   event: boolean;
   session: string;
+  location?: string;
 }
 interface GcCall {
   url: URL;
@@ -114,6 +115,26 @@ describe('POST /api/public/play', () => {
     expect(b.hits[0].session).not.toBe(a.hits[0].session);
     // Random, not derived from the listener.
     expect(JSON.stringify(gcCalls.map((c) => c.hits))).not.toContain('203.0.113.7');
+  });
+
+  // Without a location GoatCounter cannot place a hit that arrives from
+  // the Worker, so native plays were missing from listener locations.
+  it('sends the country Cloudflare read at the edge, and nothing finer', async () => {
+    await play(
+      { stationName: 'FM4', platform: 'ios' },
+      { 'CF-IPCountry': 'ch', 'CF-Connecting-IP': '203.0.113.7' },
+    );
+    expect(hits().map((h) => h.location)).toEqual(['CH', 'CH']);
+    expect(JSON.stringify(gcCalls.map((c) => c.hits))).not.toContain('203.0.113.7');
+  });
+
+  it('sends no location when the country is unknown', async () => {
+    await play({ stationName: 'FM4' });
+    await play({ stationName: 'FM4' }, { 'CF-IPCountry': 'XX' });
+    await play({ stationName: 'FM4' }, { 'CF-IPCountry': 'T1' });
+    await play({ stationName: 'FM4' }, { 'CF-IPCountry': 'Switzerland' });
+    expect(hits()).toHaveLength(4);
+    for (const hit of hits()) expect(hit).not.toHaveProperty('location');
   });
 
   // A URL in the User-Agent made GoatCounter file every hit as a bot,
