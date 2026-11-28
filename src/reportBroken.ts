@@ -9,12 +9,14 @@ const BUILD: string =
   typeof __BUILD_VERSION__ !== 'undefined' ? __BUILD_VERSION__ : 'dev';
 
 /** Payload for POST /api/public/report-broken (broken-reports contract).
- *  The comment is omitted when empty. */
+ *  The comment is omitted when empty. `reportId` is the receipt id of the
+ *  open report this one is added to (a follow-up). */
 export function buildReportBody(
   station: Station,
   category: ReportCategory,
   comment: string,
   reason?: string,
+  reportId?: string,
 ): Record<string, string> {
   const body: Record<string, string> = {
     stationId: station.id,
@@ -28,21 +30,25 @@ export function buildReportBody(
   };
   const c = normalizeComment(comment);
   if (c) body.comment = c;
+  if (reportId) body.reportId = reportId;
   return body;
 }
 
-/** POST the report. Resolves to the server-minted receipt id, or null in
- *  degraded mode (report recorded, no receipt). Throws on non-2xx. */
+/** POST the report. Resolves to the receipt id the Worker answered with
+ *  (the open report's own id when the report was added to it, a new one
+ *  otherwise), or null in degraded mode (report recorded, no receipt).
+ *  Throws on non-2xx, including 409 (report full) and 502. */
 export async function reportBrokenStation(
   station: Station,
   category: ReportCategory,
   comment: string,
   reason?: string,
+  reportId?: string,
 ): Promise<string | null> {
   const res = await fetch(`${STATS_WORKER_BASE}/api/public/report-broken`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(buildReportBody(station, category, comment, reason)),
+    body: JSON.stringify(buildReportBody(station, category, comment, reason, reportId)),
   });
   if (!res.ok) {
     throw new Error(`report failed: ${res.status}`);

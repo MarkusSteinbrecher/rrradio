@@ -196,8 +196,9 @@ own chrome.
   until there is something new: a category not sent before, or a comment. Once
   the report is closed (resolved or expired) the sheet is a new report again.
 - **Receipt:** when the response carries a `reportId`, the device stores a local
-  receipt — `{ id, stationId, stationName, category, sentAt, status, resolution?,
-  resolvedAt?, seen }` — initial `status = received`. A response without
+  receipt — `{ id, stationId, stationName, category, comment?, followUps?,
+  sentAt, status, resolution?, resolvedAt?, seen }` (`followUps` holds what was
+  added later: `{ category, comment?, sentAt }` each) — initial `status = received`. A response without
   `reportId` is fire-and-forget: no receipt, no follow-up (degraded mode).
 - **Status line:** the now-playing details show the latest receipt for that
   station and its current state — `received` ("we'll look into it"), `confirmed`
@@ -231,7 +232,7 @@ own chrome.
 | `resolvedAt` | ISO 8601 UTC | only when resolved | resolution timestamp | — |
 | `github_issue` | int (server-side) | yes | linked triage issue | unset |
 | Report threshold | int (server-side env) | no | independent reports to confirm a non-probe-failed category | 1 (`REPORT_THRESHOLD`) |
-| Receipt store (client) | local list of `{ id, stationId, stationName, category, sentAt, status, resolution?, resolvedAt?, seen }` | yes | what the device polls with + renders the status line/toast from | empty |
+| Receipt store (client) | local list of `{ id, stationId, stationName, category, comment?, followUps?, sentAt, status, resolution?, resolvedAt?, seen }` | yes | what the device polls with + renders the status line/toast from | empty |
 | Receipt age-out (client) | 90 days after `sentAt` | no | unconditional prune window | 90d |
 | Resolved-receipt linger (client) | 7 days past `resolvedAt`, once seen | no | keeps the outcome visible briefly, then prunes | 7d |
 | Ingest rate limit | 20 reports / IP / UTC day | no | enforced via daily-salted IP hash, purged next day | — |
@@ -355,7 +356,7 @@ backup.
 | Category single-select in the report sheet | Supported | Reference | Supported |
 | Optional comment (`other` requires it) | Supported | Reference | Supported |
 | Store the `reportId` receipt locally | Supported (localStorage) | Reference | Supported (DataStore) |
-| Add to an open report instead of sending a second one (follow-ups) | Planned | Reference | Planned |
+| Add to an open report instead of sending a second one (follow-ups) | Supported (report popup; no sent-reports list, the status line covers the report) | Reference | Planned |
 | Poll `report-status` on foreground | Supported (page load + tab visible) | Reference | Supported |
 | Per-station status line (received/confirmed/resolved) | Supported (station-info popup) | Reference | Supported |
 | Resolved notification (toast) | Supported (seen when shown) | Reference | Supported (root Snackbar; dismissal marks seen) |

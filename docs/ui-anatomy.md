@@ -89,7 +89,7 @@ Inset: 14px top and bottom, space 5 leading and trailing; gap between parts 14px
 | lyrics pane | Lyrics of the current track, with their source | `#np-lyrics-pane`, `renderLyricsPane()` |
 | controls | Volume (desktop), previous / play / next, sleep timer with its chip | `.np-controls`, `#np-play`, `#np-sleep` |
 | station info popup | Bitrate, origin, listeners, stream quality choice, stream and homepage links, "Broken station" | `#np-info` |
-| report popup | Broken-station report form | `#np-report` |
+| report popup | Broken-station report form. With an open report for the station it becomes an addition: title "Add to your report", the "Already sent" list, "Send addition" | `#np-report`, `#np-report-sent` |
 
 ## Sheets
 
