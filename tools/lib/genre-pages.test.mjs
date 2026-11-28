@@ -64,11 +64,14 @@ describe('renderGenrePage', () => {
     const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1] ?? '';
     expect(csp).not.toContain('unsafe-inline');
     const sha = (b) => `sha256-${createHash('sha256').update(b, 'utf8').digest('base64')}`;
-    const script = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+    const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    expect(scripts).toHaveLength(2);
     const style = html.match(/<style>([\s\S]*?)<\/style>/)[1];
-    expect(csp).toContain(sha(script));
+    for (const s of scripts) expect(csp).toContain(sha(s));
     expect(csp).toContain(sha(style));
-    expect(JSON.parse(script)['@type']).toBe('CollectionPage');
+    expect(JSON.parse(scripts[0])['@type']).toBe('CollectionPage');
+    expect(JSON.parse(scripts[1])['@type']).toBe('BreadcrumbList');
+    expect(html).toContain('href="/country/"');
   });
 
   it('escapes station names in HTML and JSON-LD', () => {

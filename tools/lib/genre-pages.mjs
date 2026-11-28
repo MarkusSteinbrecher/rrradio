@@ -95,8 +95,11 @@ const STYLE = `
       nav { margin-top: 1.75rem; font-size: 0.95rem; }
     `;
 
-function shell({ site, path, title, description, jsonld, body }) {
+function shell({ site, path, title, description, jsonld, breadcrumb, body }) {
   const url = `${site}${path}`;
+  const breadcrumbScript = breadcrumb
+    ? `\n    <script type="application/ld+json">${JSON.stringify(breadcrumb).replace(/</g, '\\u003c')}</script>`
+    : '';
   return withCsp(`<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -121,7 +124,7 @@ function shell({ site, path, title, description, jsonld, body }) {
     <meta name="twitter:description" content="${esc(description)}" />
     <meta name="twitter:image" content="${site}/og-image.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
+    <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>${breadcrumbScript}
     <style>${STYLE}</style>
   </head>
   <body>
@@ -143,8 +146,8 @@ function stationLi(s, countryName) {
 export function renderGenrePage(genre, items, { site, countryName, total }) {
   const path = `/genre/${genre.id}/`;
   const shown = items.slice(0, GENRE_PAGE_LIMIT);
-  const title = `${genre.label} radio stations · listen live online · rrradio.org`;
-  const description = `Listen to ${total.toLocaleString('en-US')} ${genre.label} internet radio stations live in your browser — free, no signup, no app, no tracking.`;
+  const title = `Listen to ${genre.label} Radio Stations Live Free | rrradio`;
+  const description = `Stream ${total.toLocaleString('en-US')} ${genre.label} internet radio stations live in your browser or iPhone app — free, no ads, no signup, no tracking.`;
   const jsonld = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -163,21 +166,30 @@ export function renderGenrePage(genre, items, { site, countryName, total }) {
       })),
     },
   };
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'rrradio', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Radio by genre', item: `${site}/genre/` },
+      { '@type': 'ListItem', position: 3, name: genre.label, item: `${site}${path}` },
+    ],
+  };
   const body = `    <h1>${esc(genre.label)} radio stations</h1>
-    <p>${esc(total.toLocaleString('en-US'))} ${esc(genre.label)} stations on <a href="/">rrradio.org</a>, the free, ad-free browser radio player. Curated stations with live track info come first.</p>
+    <p>${esc(total.toLocaleString('en-US'))} ${esc(genre.label)} stations on <a href="/">rrradio.org</a>, the free, ad-free browser and <a href="/ios/">iPhone radio player</a>. Curated stations with live track info come first.</p>
     <a class="open" href="/?genre=${esc(genre.id)}">Open ${esc(genre.label)} in the player →</a>
     <ul>
 ${shown.map((s) => stationLi(s, countryName)).join('\n')}
     </ul>
-    <nav><a href="/genre/">All genres</a> · <a href="/">Browse all stations</a></nav>`;
-  return shell({ site, path, title, description, jsonld, body });
+    <nav><a href="/genre/">All genres</a> · <a href="/country/">Radio by country</a> · <a href="/">Browse all stations</a> · <a href="/ios/">iPhone app</a></nav>`;
+  return shell({ site, path, title, description, jsonld, breadcrumb, body });
 }
 
 /** The /genre/ index: every genre with a station count. */
 export function renderGenreIndex(entries, { site }) {
-  const title = 'Internet radio by genre · rrradio.org';
+  const title = 'Internet Radio by Genre — Listen Live Free | rrradio';
   const description =
-    'Browse free internet radio by genre — jazz, classical, rock, news, electronic and more. Listen live in your browser, no signup, no app.';
+    'Browse free live internet radio by genre — jazz, classical, rock, news, electronic and more. Listen live in your browser or iPhone app, no ads, no signup.';
   const jsonld = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -186,6 +198,14 @@ export function renderGenreIndex(entries, { site }) {
     description,
     isPartOf: { '@type': 'WebSite', name: 'rrradio', url: `${site}/` },
   };
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'rrradio', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Radio by genre', item: `${site}/genre/` },
+    ],
+  };
   const lis = entries
     .map(
       ({ genre, total }) =>
@@ -193,12 +213,12 @@ export function renderGenreIndex(entries, { site }) {
     )
     .join('\n');
   const body = `    <h1>Internet radio by genre</h1>
-    <p>Pick a genre to see its stations on <a href="/">rrradio.org</a>, the free, ad-free browser radio player.</p>
+    <p>Pick a genre to see its stations on <a href="/">rrradio.org</a> — free, ad-free, and signup-free in your browser or <a href="/ios/">iPhone app</a>.</p>
     <ul class="chips">
 ${lis}
     </ul>
-    <nav><a href="/">← Back to all stations</a></nav>`;
-  return shell({ site, path: '/genre/', title, description, jsonld, body });
+    <nav><a href="/country/">Radio by country</a> · <a href="/">← Back to all stations</a></nav>`;
+  return shell({ site, path: '/genre/', title, description, jsonld, breadcrumb, body });
 }
 
 export { GENRES };

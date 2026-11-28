@@ -1,0 +1,126 @@
+import { describe, expect, it } from 'vitest';
+import {
+  buildStationBreadcrumbJsonLd,
+  buildStationDescription,
+  buildStationTitle,
+  isOpaqueStationId,
+  renderSitemapIndex,
+  renderUrlset,
+  selectIndexableStations,
+} from './seo-tiering.mjs';
+
+const st = (id, extra = {}) => ({
+  id,
+  name: id,
+  country: 'DE',
+  status: 'stream-only',
+  streamUrl: `https://x/${id}`,
+  ...extra,
+});
+
+describe('isOpaqueStationId', () => {
+  it('flags bare country-station and 8-hex-hash slugs', () => {
+    expect(isOpaqueStationId('eg-station')).toBe(true);
+    expect(isOpaqueStationId('cn-station-2e4e4cab')).toBe(true);
+    expect(isOpaqueStationId('de-antenne-bayern-relax-81494039')).toBe(true);
+    expect(isOpaqueStationId('eg-5e1c31e7')).toBe(true);
+  });
+
+  it('allows clean human-readable station slugs', () => {
+    expect(isOpaqueStationId('builtin-grrif')).toBe(false);
+    expect(isOpaqueStationId('de-bayern-1')).toBe(false);
+    expect(isOpaqueStationId('us-x96')).toBe(false);
+  });
+});
+
+describe('selectIndexableStations', () => {
+  it('excludes stream-bad, uncurated long-tail, opaque slugs, and duplicate variants', () => {
+    const stations = [
+      st('de-good-working', { name: 'Bayern 1', status: 'working' }),
+      st('de-bayern-1-90613b8c', { name: 'bayern 1', status: 'stream-only' }),
+      st('de-bad-working', { name: 'Dead FM', status: 'working' }),
+      st('de-hub-clean', { name: 'Rock Antenne', favicon: 'f' }),
+      st('cn-station-2e4e4cab', { name: 'CN 901', country: 'CN', favicon: 'f' }),
+      st('de-longtail', { name: 'Obscure Stream' }),
+      st('de-profiled', { name: 'Profiled Radio' }),
+    ];
+
+    const { indexableIds, canonicalById } = selectIndexableStations(stations, {
+      isStreamBad: (id) => id === 'de-bad-working',
+      profileIds: new Set(['de-profiled']),
+      hubStationIds: new Set(['de-hub-clean', 'cn-station-2e4e4cab']),
+      recentlyAddedIds: new Set(),
+    });
+
+    expect([...indexableIds].sort()).toEqual(['de-good-working', 'de-hub-clean', 'de-profiled']);
+    // Duplicate points canonical to the working primary station.
+    expect(canonicalById.get('de-bayern-1-90613b8c')).toBe('de-good-working');
+    expect(canonicalById.get('de-good-working')).toBe('de-good-working');
+  });
+});
+
+describe('station title and description', () => {
+  it('builds compact intent-driven titles', () => {
+    expect(buildStationTitle({ name: 'X96' }, { country: 'United States', tags: ['rock'] })).toBe(
+      'Listen to X96 Live Free — Rock Radio | rrradio',
+    );
+    const longTitle = buildStationTitle(
+      { name: 'Super Very Extremely Long Community Radio Station Name Worldwide' },
+      { country: 'Germany', tags: ['alternative'] },
+    );
+    expect(longTitle).toBe('Listen to Super Very Extremely Long Community Radio Station Name Worldwide Live Free | rrradio');
+  });
+
+  it('uses editorial profile description when present', () => {
+    const desc = buildStationDescription(
+      { name: 'Grrif' },
+      {
+        country: 'Switzerland',
+        tags: ['indie'],
+        profile: { profile: { description: 'Swiss independent rock and alternative station.' } },
+      },
+    );
+    expect(desc).toContain('Swiss independent rock and alternative station.');
+    expect(desc).toContain('rrradio');
+  });
+});
+
+describe('buildStationBreadcrumbJsonLd', () => {
+  it('includes Home, Country hub, primary Genre, and Station in order', () => {
+    const ld = buildStationBreadcrumbJsonLd(
+      { id: 'builtin-grrif', name: 'Grrif' },
+      {
+        site: 'https://rrradio.org',
+        country: 'Switzerland',
+        countryCode: 'CH',
+        hasCountryHub: true,
+        primaryGenre: { id: 'rock', label: 'Rock' },
+      },
+    );
+    expect(ld['@type']).toBe('BreadcrumbList');
+    expect(ld.itemListElement.map((x) => [x.position, x.name, x.item])).toEqual([
+      [1, 'rrradio', 'https://rrradio.org/'],
+      [2, 'Switzerland', 'https://rrradio.org/country/ch/'],
+      [3, 'Rock', 'https://rrradio.org/genre/rock/'],
+      [4, 'Grrif', 'https://rrradio.org/station/builtin-grrif/'],
+    ]);
+  });
+});
+
+describe('sitemap helpers', () => {
+  it('renders sitemapindex and urlset XML cleanly', () => {
+    const idx = renderSitemapIndex([
+      { loc: 'https://rrradio.org/sitemap-core.xml', lastmod: '2026-11-28' },
+      { loc: 'https://rrradio.org/sitemap-stations.xml', lastmod: '2026-11-28' },
+    ]);
+    expect(idx).toContain('<sitemapindex');
+    expect(idx).toContain('<loc>https://rrradio.org/sitemap-core.xml</loc>');
+    expect(idx).toContain('<loc>https://rrradio.org/sitemap-stations.xml</loc>');
+
+    const urlset = renderUrlset([
+      { loc: 'https://rrradio.org/', lastmod: '2026-11-28', changefreq: 'weekly', priority: '1.0' },
+    ]);
+    expect(urlset).toContain('<urlset');
+    expect(urlset).toContain('<loc>https://rrradio.org/</loc>');
+  });
+});

@@ -350,6 +350,19 @@ export default {
         : cors;
       return new Response(null, { status: 204, headers });
     }
+
+    // stats.rrradio.org is an API Worker, not a crawlable site. Serving a
+    // clean Disallow-all robots.txt before the admin auth gate clears Search
+    // Console's 401 crawl errors on the stats subdomain (rrradio-ios#167).
+    if (req.method === 'GET' && url.pathname === '/robots.txt') {
+      return new Response('User-agent: *\nDisallow: /\n', {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'public, max-age=86400',
+        },
+      });
+    }
     const days = clampDays(url.searchParams.get('days'));
 
     // Public, unauthenticated endpoints. Allowed origin is wide-open
