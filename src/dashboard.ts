@@ -68,6 +68,49 @@ export function aggregateDashboard(
   };
 }
 
+// ─── Countries for the selected platform ────────────────────
+
+export interface GeoView {
+  /** Section heading. */
+  title: string;
+  /** What a row counts: site visits, or plays for the iOS list. */
+  unit: 'Visits' | 'Plays';
+  /** Rows to draw; null when the selection has no countries to show. */
+  locations: PublicLocationItem[] | null;
+}
+
+/** The country list for one selector position. `all` is GoatCounter's
+ *  site-wide list, which counts an iOS play once like any other visit.
+ *  `ios` is the Worker's list for the iOS play events alone (null from
+ *  an older Worker, or when no iOS play in the window has a country).
+ *  `web` is the site-wide list less the iOS one. */
+export function geoView(
+  all: PublicLocationItem[],
+  ios: PublicLocationItem[] | null | undefined,
+  platform: StatsPlatform,
+  hasSplit: boolean,
+): GeoView {
+  if (!hasSplit || platform === 'all') {
+    return { title: 'Where listeners are', unit: 'Visits', locations: all };
+  }
+  if (platform === 'ios') {
+    return {
+      title: 'Where listeners are · iOS',
+      unit: 'Plays',
+      locations: ios && ios.length > 0 ? ios : null,
+    };
+  }
+  const onIos = new Map<string, number>();
+  for (const loc of ios ?? []) {
+    const cc = loc.code.toUpperCase();
+    onIos.set(cc, (onIos.get(cc) ?? 0) + loc.count);
+  }
+  const web = all
+    .map((loc) => ({ ...loc, count: loc.count - (onIos.get(loc.code.toUpperCase()) ?? 0) }))
+    .filter((loc) => loc.count > 0);
+  return { title: 'Where listeners are · web', unit: 'Visits', locations: web };
+}
+
 // ─── Web / iOS split of the plays ───────────────────────────
 
 /** What the sheet's selector can show. */

@@ -26,6 +26,8 @@ export function platformPlayPrefix(platform: NativePlatform): string {
 export interface HitLike {
   path: string;
   count: number;
+  /** GoatCounter's id for the path; `/stats/*` filters take these. */
+  path_id?: number;
   stats?: Array<{ day: string; daily: number }>;
 }
 
@@ -125,4 +127,17 @@ export function platformSplit(hits: HitLike[], days: string[], perList = 25): Pl
     plays_per_day: { all: perDay((s) => s.series), ios: perDay((s) => s.ios_series) },
     stations,
   };
+}
+
+/** GoatCounter path ids of one native platform's play events, busiest
+ *  first. Passed as `include_paths` to `/stats/locations` so the
+ *  countries of that platform's plays can be read on their own. Capped:
+ *  the ids travel in a query string. */
+export function nativePathIds(hits: HitLike[], platform: NativePlatform, cap = 200): number[] {
+  const prefix = platformPlayPrefix(platform);
+  return hits
+    .filter((h) => h.path.startsWith(prefix) && Number.isInteger(h.path_id) && h.count > 0)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, cap)
+    .map((h) => h.path_id as number);
 }

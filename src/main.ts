@@ -101,6 +101,7 @@ import {
 import { playbackErrorView, REGION_LOCK_SUFFIX } from './playback-error';
 import {
   aggregateDashboard,
+  geoView,
   playsView,
   type DashboardData,
   type PlatformsPayload,
@@ -455,6 +456,7 @@ const $dashDaily = document.getElementById('dash-daily') as HTMLElement;
 const $dashStationsEmpty = document.getElementById('dash-stations-empty') as HTMLElement;
 const $dashGeo = document.getElementById('dash-geo') as HTMLElement;
 const $dashGeoTitle = document.getElementById('dash-geo-title') as HTMLElement;
+const $dashCountryUnit = document.getElementById('dash-country-unit') as HTMLElement;
 const $dashGeoNa = document.getElementById('dash-geo-na') as HTMLElement;
 const $dashCountryTable = document.querySelector('#dash-country-table tbody') as HTMLTableSectionElement;
 const $dashStationTable = document.querySelector('#dash-station-table tbody') as HTMLTableSectionElement;
@@ -3575,6 +3577,9 @@ interface DashboardPayload {
     distinct_stations: number;
   };
   locations: { items: PublicLocationItem[]; total: number };
+  /** Countries of the iOS plays alone. Null when there are none in the
+   *  window; missing from older Worker builds. */
+  locations_ios?: { items: PublicLocationItem[]; total: number } | null;
   /** Web / iOS split of the plays. Missing from older Worker builds. */
   platforms?: PlatformsPayload | null;
 }
@@ -3869,18 +3874,14 @@ function renderDashboard(): void {
   const items = (payload?.top_stations.items ?? []).filter(
     (i) => typeof i.name === 'string' && i.name.length > 0,
   );
-  const data = aggregateDashboard(
-    payload?.locations.items ?? [],
-    payload?.top_stations.total ?? 0,
-    payload?.top_stations.distinct_stations ?? 0,
-    days,
-  );
+  const playsTotal = payload?.top_stations.total ?? 0;
+  const distinct = payload?.top_stations.distinct_stations ?? 0;
   const view = playsView(
     {
       platforms: payload?.platforms,
       items,
-      total: data.totalPlays,
-      distinct: data.totalStations,
+      total: playsTotal,
+      distinct,
       days,
     },
     dashPlatform,
@@ -3897,15 +3898,23 @@ function renderDashboard(): void {
   renderDashDaily(view);
   renderDashStationTable(view);
 
-  // Countries and the map are web visits. With iOS selected there is
-  // nothing to show, and the section says so instead of going blank.
-  const geoHidden = view.platform === 'ios';
-  $dashGeo.hidden = geoHidden;
-  $dashGeoNa.hidden = !geoHidden;
-  $dashGeoTitle.textContent = view.hasSplit ? 'Where listeners are · web' : 'Where listeners are';
-  if (geoHidden) {
+  // Countries for the selected platform. The iOS list exists only for
+  // plays that carried a country; without one the section says so
+  // instead of going blank.
+  const geo = geoView(
+    payload?.locations.items ?? [],
+    payload?.locations_ios?.items,
+    view.platform,
+    view.hasSplit,
+  );
+  $dashGeo.hidden = geo.locations === null;
+  $dashGeoNa.hidden = geo.locations !== null;
+  $dashGeoTitle.textContent = geo.title;
+  $dashCountryUnit.textContent = geo.unit;
+  if (geo.locations === null) {
     teardownDashMap();
   } else {
+    const data = aggregateDashboard(geo.locations, playsTotal, distinct, days);
     renderDashCountryTable(data);
     void renderDashMap(data);
   }

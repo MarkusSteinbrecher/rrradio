@@ -23,6 +23,7 @@
  *   GET  /api/public/report-status — per-receipt report status polling
  *                                    (?ids=a,b,c — see src/reports.ts)
  *   GET  /api/public/dashboard     — totals + top stations + locations
+ *                                    (+ the countries of the iOS plays)
  *                                    in one cache window, so the public
  *                                    stats sheet always shows a
  *                                    consistent snapshot (?days=N).
@@ -44,7 +45,7 @@ import type { Env } from './env';
 import { jsonResponse, noStoreJsonResponse } from './respond';
 import { handleAdminProbe } from './probe';
 import { handlePlay } from './plays';
-import { platformSplit } from './platforms';
+import { nativePathIds, platformSplit } from './platforms';
 import {
   edgeCountry,
   handleAdminReportsList,
@@ -64,6 +65,7 @@ const PUBLIC_CACHE_TTL_S = 300;
 
 interface GcHit {
   path: string;
+  path_id?: number;
   title?: string;
   event?: boolean;
   count: number;
@@ -222,6 +224,19 @@ function clampDays(raw: string | null): number {
 // GC's `daily` param is documented as deprecated in favor of
 // `group=day`, but the two are equivalent and the deprecated form is
 // what's wired up here.
+/** GC `/stats/locations` rows as the dashboard sends them: one per
+ *  country, busiest first. */
+function locationItemsOf(data: GcStatGroup): Array<{ code: string; name: string; count: number }> {
+  return (data.stats ?? [])
+    .map((s) => ({
+      code: (s.id ?? '').toUpperCase(),
+      name: s.name ?? (s.id ?? '').toUpperCase(),
+      count: s.count,
+    }))
+    .filter((i) => i.code)
+    .sort((a, b) => b.count - a.count);
+}
+
 async function fetchHitsRange(
   start: string,
   env: Env,
@@ -547,15 +562,31 @@ export default {
           // window. One country per stat, count = visits, no daily
           // series (GC's /stats/locations doesn't break out per-day and
           // the dashboard no longer asks for it).
-          const locationItems = (locationsData.stats ?? [])
-            .map((s) => ({
-              code: (s.id ?? '').toUpperCase(),
-              name: s.name ?? (s.id ?? '').toUpperCase(),
-              count: s.count,
-            }))
-            .filter((i) => i.code);
-          locationItems.sort((a, b) => b.count - a.count);
+          const locationItems = locationItemsOf(locationsData);
           const locationsTotal = locationItems.reduce((s, i) => s + i.count, 0);
+
+          // Countries of the iOS plays alone: the same GC call, narrowed
+          // to the `play-ios:` paths. The ids come from the hits above,
+          // so this call follows them. Null when there are no iOS plays
+          // in the window or the call failed; never an unfiltered list
+          // (an empty `include_paths` would mean every path).
+          const iosPathIds = nativePathIds(hits, 'ios');
+          const iosLocationsData =
+            iosPathIds.length === 0
+              ? null
+              : await tolerate<GcStatGroup | null>(
+                  () =>
+                    gcFetch<GcStatGroup>(
+                      `/stats/locations?${new URLSearchParams({
+                        start,
+                        limit: '50',
+                        include_paths: iosPathIds.join(','),
+                      })}`,
+                      env,
+                    ),
+                  null,
+                );
+          const iosLocationItems = iosLocationsData ? locationItemsOf(iosLocationsData) : null;
 
           return new Response(
             JSON.stringify({
@@ -574,6 +605,10 @@ export default {
               locations: {
                 items: locationItems,
                 total: locationsTotal,
+              },
+              locations_ios: iosLocationItems && {
+                items: iosLocationItems,
+                total: iosLocationItems.reduce((s, i) => s + i.count, 0),
               },
               platforms,
             }),
