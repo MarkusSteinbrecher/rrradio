@@ -53,6 +53,7 @@ function stubFetch(handler: FetchStub): void {
 function gcHits(
   items: Array<{
     path: string;
+    path_id?: number;
     count: number;
     title?: string;
     event?: boolean;
@@ -646,7 +647,11 @@ describe('unified public dashboard', () => {
   // for the same window, plus rrradio-specific extras (top `play:`
   // events). One Worker call, one cache key.
 
+  /** `include_paths` of every filtered /stats/locations call. */
+  let locationFilters: string[] = [];
+
   function setupDashboardStub(): void {
+    locationFilters = [];
     const today = new Date();
     const day = (offset: number): string => {
       const d = new Date(today);
@@ -663,12 +668,20 @@ describe('unified public dashboard', () => {
           { path: 'play: Gamma FM', count: 3 },
           { path: 'tab/browse', count: 99 }, // ignored — wrong prefix
           // iOS copy of four of Alpha FM's plays: not a station of its own.
-          { path: 'play-ios: Alpha FM', count: 4, stats: [{ day: day(0), daily: 4 }] },
+          { path: 'play-ios: Alpha FM', path_id: 77, count: 4, stats: [{ day: day(0), daily: 4 }] },
         ]);
       }
       if (u.pathname.endsWith('/stats/total')) {
         return new Response(
           JSON.stringify({ total: 500, total_events: 200 }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      if (u.pathname.endsWith('/stats/locations') && u.searchParams.has('include_paths')) {
+        // The same call narrowed to the iOS play paths.
+        locationFilters.push(u.searchParams.get('include_paths') ?? '');
+        return new Response(
+          JSON.stringify({ stats: [{ id: 'AT', name: 'Austria', count: 3 }, { id: 'ch', name: 'Switzerland', count: 1 }], total: 4 }),
           { status: 200, headers: { 'Content-Type': 'application/json' } },
         );
       }
@@ -707,6 +720,10 @@ describe('unified public dashboard', () => {
         items: Array<{ code: string; name: string; count: number }>;
         total: number;
       };
+      locations_ios: {
+        items: Array<{ code: string; name: string; count: number }>;
+        total: number;
+      } | null;
       platforms: {
         totals: { all: number; ios: number };
         distinct: { all: number; ios: number; web: number };
@@ -747,6 +764,17 @@ describe('unified public dashboard', () => {
     expect(body.locations.items[1]).toEqual({ code: 'CH', name: 'Switzerland', count: 7 });
     expect(body.locations.total).toBe(19);
 
+    // Countries of the iOS plays: the locations call again, narrowed to
+    // the `play-ios:` path ids found in the hits.
+    expect(locationFilters).toEqual(['77']);
+    expect(body.locations_ios).toEqual({
+      items: [
+        { code: 'AT', name: 'Austria', count: 3 },
+        { code: 'CH', name: 'Switzerland', count: 1 },
+      ],
+      total: 4,
+    });
+
     // generated_at is an ISO timestamp.
     expect(body.generated_at).toMatch(/^\d{4}-\d{2}-\d{2}T/);
   });
@@ -774,11 +802,45 @@ describe('unified public dashboard', () => {
     expect(res.status).toBe(200);
     const body = await json<{
       locations: { items: unknown[]; total: number };
+      locations_ios: unknown;
       top_stations: { items: unknown[] };
     }>(res);
     expect(body.locations.items).toEqual([]);
     expect(body.locations.total).toBe(0);
+    // No iOS plays in the window: no filtered call, and no list.
+    expect(body.locations_ios).toBeNull();
     expect(body.top_stations.items.length).toBeGreaterThan(0);
+  });
+
+  it('GET /api/public/dashboard keeps the rest when the iOS locations call fails', async () => {
+    stubFetch(async ({ url }) => {
+      const u = new URL(url);
+      if (u.pathname.endsWith('/stats/hits')) {
+        return gcHits([
+          { path: 'play: Alpha FM', count: 2 },
+          { path: 'play-ios: Alpha FM', path_id: 5, count: 1 },
+        ]);
+      }
+      if (u.pathname.endsWith('/stats/total')) {
+        return new Response(JSON.stringify({ total: 2, total_events: 2 }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      if (u.pathname.endsWith('/stats/locations')) {
+        if (u.searchParams.has('include_paths')) throw new Error('GC rejects the filter');
+        return new Response(
+          JSON.stringify({ stats: [{ id: 'DE', name: 'Germany', count: 2 }], total: 2 }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      throw new Error(`unexpected upstream: ${u.pathname}`);
+    });
+    const res = await call('/api/public/dashboard?days=7');
+    expect(res.status).toBe(200);
+    const body = await json<{ locations: { total: number }; locations_ios: unknown }>(res);
+    expect(body.locations.total).toBe(2);
+    expect(body.locations_ios).toBeNull();
   });
 
   it('GET /api/public/dashboard uses Access-Control-Allow-Origin: *', async () => {
