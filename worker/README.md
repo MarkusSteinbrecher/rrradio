@@ -180,6 +180,17 @@ addition to the Workers template. For local dev, `wrangler dev`
 provisions a local sqlite copy; apply migrations to it with the same
 command minus `--remote`.
 
+The same database holds one more table, `gc_state` (migration 0003):
+small keyed state for the stats endpoints. Its one row today is the
+index of GoatCounter paths the Worker reads (`src/event-paths.ts`): the
+ids and names of the `play:`, `play-ios:`, `error:`, `report-broken:`,
+`favorite:`, `tab/` and `genre/` paths. GoatCounter returns at most 100
+paths per call, ordered by count, so the Worker asks for exactly these
+by id instead of paging through every page of the site. The row holds
+nothing GoatCounter does not already hold; deleting it only makes the
+Worker rebuild the index over its next few reads, with the paged read
+(the thousand most-counted paths) standing in meanwhile.
+
 Inspect live reports without the dashboard:
 
 ```sh

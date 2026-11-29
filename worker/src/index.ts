@@ -45,7 +45,14 @@ import type { Env } from './env';
 import { jsonResponse, noStoreJsonResponse } from './respond';
 import { handleAdminProbe } from './probe';
 import { handlePlay } from './plays';
-import { nativePathIds, platformSplit } from './platforms';
+import {
+  NATIVE_PLATFORMS,
+  PLAY_PREFIX,
+  nativePathIds,
+  platformPlayPrefix,
+  platformSplit,
+} from './platforms';
+import { INDEXED_PREFIXES, fetchIndexedHits } from './event-paths';
 import {
   edgeCountry,
   handleAdminReportsList,
@@ -301,8 +308,34 @@ async function fetchHitsRange(
   return hits;
 }
 
-async function fetchAllHits(daysBack: number, env: Env): Promise<GcHit[]> {
-  return fetchHitsRange(rangeStart(daysBack), env);
+/** What the public dashboard reads: plays, combined and per native app. */
+const PLAY_PREFIXES: readonly string[] = [PLAY_PREFIX, ...NATIVE_PLATFORMS.map(platformPlayPrefix)];
+
+// The hits of a window for the given path prefixes. Asks GoatCounter
+// for exactly the indexed paths (src/event-paths.ts), so a path with one
+// hit is never cut off, whatever the window. While the index is still
+// being built, or when it cannot be read, the paged read stands in: the
+// most-counted thousand paths, as before.
+async function fetchHitsFor(
+  start: string,
+  prefixes: readonly string[],
+  env: Env,
+): Promise<GcHit[]> {
+  try {
+    const indexed = await fetchIndexedHits<GcHit>(start, prefixes, env, gcFetch);
+    if (indexed) return indexed;
+  } catch (err) {
+    console.warn('[gc-index]', err instanceof Error ? err.message : String(err));
+  }
+  return fetchHitsRange(start, env);
+}
+
+async function fetchAllHits(
+  daysBack: number,
+  env: Env,
+  prefixes: readonly string[] = INDEXED_PREFIXES,
+): Promise<GcHit[]> {
+  return fetchHitsFor(rangeStart(daysBack), prefixes, env);
 }
 
 // Canonical [oldest..today] list of YYYY-MM-DD day strings for a
@@ -461,7 +494,7 @@ export default {
 
         if (url.pathname === '/api/public/top-stations') {
           const limit = Math.min(50, Math.max(1, Number(url.searchParams.get('limit')) || 5));
-          const list = pickByPrefix(await fetchAllHits(days, env), 'play: ', limit, days);
+          const list = pickByPrefix(await fetchAllHits(days, env, ['play: ']), 'play: ', limit, days);
           // Strip the inner `title` field — not needed publicly and
           // keeps the payload tight. `total` is the sum across ALL
           // matched `play:` events in the window (not just the top
@@ -576,7 +609,7 @@ export default {
           // flaky upstream degrade just its card instead of blanking the
           // whole sheet.
           const [hits, tot, locationsData] = await Promise.all([
-            tolerate(() => fetchHitsRange(start, env), [] as GcHit[]),
+            tolerate(() => fetchHitsFor(start, PLAY_PREFIXES, env), [] as GcHit[]),
             tolerate(
               () => gcFetch<GcTotals>(`/stats/total?start=${start}`, env),
               {} as GcTotals,
@@ -828,22 +861,22 @@ export default {
           data = await totals(days, env);
           break;
         case '/api/top-stations':
-          data = pickByPrefix(await fetchAllHits(days, env), 'play: ', 20, days);
+          data = pickByPrefix(await fetchAllHits(days, env, ['play: ']), 'play: ', 20, days);
           break;
         case '/api/errors':
-          data = pickByPrefix(await fetchAllHits(days, env), 'error: ', 20, days);
+          data = pickByPrefix(await fetchAllHits(days, env, ['error: ']), 'error: ', 20, days);
           break;
         case '/api/reports':
-          data = pickByPrefix(await fetchAllHits(days, env), 'report-broken: ', 20, days);
+          data = pickByPrefix(await fetchAllHits(days, env, ['report-broken: ']), 'report-broken: ', 20, days);
           break;
         case '/api/tabs':
-          data = pickByPrefix(await fetchAllHits(days, env), 'tab/', 10, days);
+          data = pickByPrefix(await fetchAllHits(days, env, ['tab/']), 'tab/', 10, days);
           break;
         case '/api/genres':
-          data = pickByPrefix(await fetchAllHits(days, env), 'genre/', 10, days);
+          data = pickByPrefix(await fetchAllHits(days, env, ['genre/']), 'genre/', 10, days);
           break;
         case '/api/favorites':
-          data = pickByPrefix(await fetchAllHits(days, env), 'favorite: ', 20, days);
+          data = pickByPrefix(await fetchAllHits(days, env, ['favorite: ']), 'favorite: ', 20, days);
           break;
         case '/api/locations':
           data = await fetchStatGroup('locations', days, 20, env);
