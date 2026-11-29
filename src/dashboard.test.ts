@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aggregateDashboard, playsView, type PlatformsPayload } from './dashboard';
+import { aggregateDashboard, geoView, playsView, type PlatformsPayload } from './dashboard';
 
 describe('aggregateDashboard', () => {
   it('passes through worker-supplied totals', () => {
@@ -113,5 +113,53 @@ describe('playsView', () => {
     expect(v).toMatchObject({ hasSplit: false, platform: 'all', plays: 10, web: 10, ios: 0, stationsPlayed: 2 });
     expect(v.perDay.map((d) => d.web)).toEqual([5, 5]);
     expect(v.stations[0]).toEqual({ name: 'FM4', web: 6, ios: 0, plays: 6 });
+  });
+});
+
+describe('geoView', () => {
+  const all = [
+    { code: 'DE', name: 'Germany', count: 12 },
+    { code: 'AT', name: 'Austria', count: 3 },
+    { code: 'CH', name: 'Switzerland', count: 7 },
+  ];
+  const ios = [
+    { code: 'AT', name: 'Austria', count: 3 },
+    { code: 'ch', name: 'Switzerland', count: 2 },
+  ];
+
+  it('shows the site-wide list for All', () => {
+    expect(geoView(all, ios, 'all', true)).toEqual({
+      title: 'Where listeners are',
+      unit: 'Visits',
+      locations: all,
+    });
+  });
+
+  it('shows the iOS plays by country for iOS', () => {
+    expect(geoView(all, ios, 'ios', true)).toEqual({
+      title: 'Where listeners are · iOS',
+      unit: 'Plays',
+      locations: ios,
+    });
+  });
+
+  it('has nothing to show for iOS when no play carried a country', () => {
+    expect(geoView(all, null, 'ios', true).locations).toBeNull();
+    expect(geoView(all, [], 'ios', true).locations).toBeNull();
+    expect(geoView(all, undefined, 'ios', true).locations).toBeNull();
+  });
+
+  it('takes the iOS plays out of the web list', () => {
+    const view = geoView(all, ios, 'web', true);
+    expect(view.title).toBe('Where listeners are · web');
+    expect(view.unit).toBe('Visits');
+    expect(view.locations).toEqual([
+      { code: 'DE', name: 'Germany', count: 12 },
+      { code: 'CH', name: 'Switzerland', count: 5 },
+    ]);
+  });
+
+  it('ignores the selector when the Worker sent no split', () => {
+    expect(geoView(all, ios, 'ios', false).locations).toBe(all);
   });
 });

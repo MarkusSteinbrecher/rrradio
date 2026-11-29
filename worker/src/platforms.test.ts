@@ -1,6 +1,6 @@
 /** Web / iOS split of the play events for the public stats sheet. */
 import { describe, expect, it } from 'vitest';
-import { isNativePlatform, platformPlayPrefix, platformSplit } from './platforms';
+import { isNativePlatform, nativePathIds, platformPlayPrefix, platformSplit } from './platforms';
 
 const days = ['2026-11-25', '2026-11-26', '2026-11-27'];
 const hit = (path: string, perDay: number[]) => ({
@@ -65,5 +65,30 @@ describe('native platforms', () => {
     expect(isNativePlatform('unknown')).toBe(false);
     expect(platformPlayPrefix('ios')).toBe('play-ios: ');
     expect('play-ios: FM4'.startsWith('play: ')).toBe(false);
+  });
+});
+
+describe('nativePathIds', () => {
+  it('returns the ids of the iOS play paths, busiest first', () => {
+    const ids = nativePathIds(
+      [
+        { path: 'play: Alpha FM', path_id: 1, count: 9 },
+        { path: 'play-ios: Alpha FM', path_id: 2, count: 3 },
+        { path: 'play-ios: Beta FM', path_id: 3, count: 5 },
+        { path: 'play-ios: No Id FM', count: 4 },
+        { path: 'tab/browse', path_id: 4, count: 50 },
+      ],
+      'ios',
+    );
+    expect(ids).toEqual([3, 2]);
+  });
+
+  it('caps the list', () => {
+    const hits = Array.from({ length: 10 }, (_, i) => ({
+      path: `play-ios: S${i}`,
+      path_id: i + 1,
+      count: 10 - i,
+    }));
+    expect(nativePathIds(hits, 'ios', 3)).toEqual([1, 2, 3]);
   });
 });
