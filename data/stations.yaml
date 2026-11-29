@@ -19113,6 +19113,12 @@
   country: IN
   status: stream-only
 - id: in-radio-mirchi-hindi
+  # Unpublished by hand 2026-11-29 (issue #889): the fastcast4u mount now
+  # identifies as "SUNO FM" (suno1024.com), not Radio Mirchi, and the bound
+  # Radio Browser record no longer exists.
+  brokenSince: 2026-11-29
+  brokenFrom: stream-only
+  brokenReason: "stream plays another station (icy-name SUNO FM); RB record gone"
   favicon: "https://mirchi.in/static/media/mirchi.c5ec601c.png"
   faviconSource: radio-browser
   stationuuid: cdd3b5a0-47f6-46d5-8209-b78e8b10ff6e
@@ -19130,7 +19136,7 @@
     - indian
   homepage: https://www.radiomirchi.com/
   country: IN
-  status: stream-only
+  status: broken
 - id: in-mirchi-top-20
   favicon: "https://mirchi.in/static/media/mirchi.c5ec601c.png"
   faviconSource: broadcaster-site
