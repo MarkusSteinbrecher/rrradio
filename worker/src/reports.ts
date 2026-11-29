@@ -165,6 +165,14 @@ async function sha256Hex(input: string): Promise<string> {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+/** The caller's country as Cloudflare read it from the IP at the edge
+ *  (`CF-IPCountry`): two letters, or null. "XX" (unrecognised) and "T1"
+ *  (Tor exit) are unknown, not countries. */
+export function edgeCountry(req: Request): string | null {
+  const country = (req.headers.get('CF-IPCountry') || '').toUpperCase();
+  return /^[A-Z]{2}$/.test(country) && country !== 'XX' && country !== 'T1' ? country : null;
+}
+
 export interface GoatCounterEvent {
   path: string;
   title: string;
@@ -185,11 +193,19 @@ const GC_COUNT_USER_AGENT = 'rrradio-stats/1.0 (rrradio.org stats worker)';
  * count as one. Each call therefore gets a random session of its own:
  * nothing derived from the listener leaves the Worker.
  *
+ * `location` is the listener's country (`edgeCountry`), so native
+ * plays show up under listener locations like web plays do. It is not
+ * sent on the `/count` fallback below, which has no field for it.
+ *
  * A token without the "record pageviews" permission answers 401/403.
  * The events then go to the public `/count` endpoint instead, where
  * they are counted but can collapse as described above.
  */
-export async function recordGoatCounterEvents(events: GoatCounterEvent[], env: Env): Promise<void> {
+export async function recordGoatCounterEvents(
+  events: GoatCounterEvent[],
+  env: Env,
+  location: string | null = null,
+): Promise<void> {
   if (events.length === 0) return;
   const session = crypto.randomUUID();
   const res = await fetch(`https://${env.GOATCOUNTER_SITE}/api/v0/count`, {
@@ -200,7 +216,15 @@ export async function recordGoatCounterEvents(events: GoatCounterEvent[], env: E
       Accept: 'application/json',
     },
     body: JSON.stringify({
-      hits: events.map((e) => ({ path: e.path, title: e.title, event: true, session })),
+      hits: events.map((e) => ({
+        path: e.path,
+        title: e.title,
+        event: true,
+        session,
+        // Country only. Without it GoatCounter has nothing to place the
+        // hit by: the listener's IP never leaves the Worker.
+        ...(location ? { location } : {}),
+      })),
     }),
   });
   if (res.ok) return;

@@ -46,6 +46,7 @@ import { handleAdminProbe } from './probe';
 import { handlePlay } from './plays';
 import { platformSplit } from './platforms';
 import {
+  edgeCountry,
   handleAdminReportsList,
   handleReportBroken,
   handleReportStatus,
@@ -433,12 +434,10 @@ export default {
         // cache and the response is tiny anyway). The frontend caches
         // the value in localStorage for a session.
         if (url.pathname === '/api/public/region') {
-          const country = (req.headers.get('CF-IPCountry') || '').toUpperCase();
           // CF returns "XX" for unrecognized and "T1" for Tor exits;
           // surface both as "unknown" rather than a fake country code
           // so the frontend doesn't try to badge with garbage.
-          const known =
-            country.length === 2 && country !== 'XX' && country !== 'T1' ? country : null;
+          const known = edgeCountry(req);
           return noStoreJsonResponse(
             { country: known },
             200,
