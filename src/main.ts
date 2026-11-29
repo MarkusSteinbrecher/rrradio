@@ -416,6 +416,18 @@ const $listSheetBody = document.getElementById('list-sheet-body') as HTMLElement
 
 const $dashboardSheet = document.getElementById('dashboard-sheet') as HTMLElement;
 
+// Pre-rendered /station/<id>/ landing overlay (absent on '/'). Dismissed as
+// soon as the visitor switches tabs, searches, filters, or clicks Browse.
+const $stationLanding = document.getElementById('station-landing');
+const $stationLandingPlay = document.getElementById('station-landing-play') as HTMLButtonElement | null;
+const $stationLandingBrowse = document.getElementById('station-landing-browse') as HTMLButtonElement | null;
+let pendingStationLandingPlay = false;
+let stationLandingPlayLabelDefault = '';
+
+function dismissStationLanding(): void {
+  if ($stationLanding) $stationLanding.hidden = true;
+}
+
 // iOS-style top toolbar: filter funnel + settings gear, each opening a
 // slide-up sheet. The inline filter controls are relocated into
 // #filter-sheet at boot (see below).
@@ -2013,6 +2025,7 @@ async function surpriseMe(): Promise<void> {
     avoid: [currentNP.station.id, ...recent],
   });
   if (!pick) return;
+  dismissStationLanding();
   setString(SURPRISE_RECENT_KEY, JSON.stringify(rememberPick(recent, pick.id)));
   track(filtered ? 'surprise/filtered' : 'surprise');
   onRowPlay(pick);
@@ -3420,6 +3433,7 @@ function clearSearch(refocus: boolean): void {
 function goHome(): void {
   // Close Now Playing if open, then reset Browse to its discovery landing.
   if ($np.classList.contains('open')) openNp(false);
+  dismissStationLanding();
   const wasDiscovery = activeTab === 'browse' && inDiscovery();
   clearSearch(false);
   // Reset every Browse narrowing back to the discovery landing.
@@ -3444,6 +3458,7 @@ function goHome(): void {
 }
 
 function setTab(tab: Tab): void {
+  dismissStationLanding();
   // No-op when already there. Playing-tab tap with no station also no-ops.
   if (activeTab === tab) return;
   if (tab === 'playing' && !currentNP.station.id) return;
@@ -4180,6 +4195,7 @@ $topnavNav.addEventListener('click', handleNavClick);
 $npClose.addEventListener('click', () => miniClose());
 
 $search.addEventListener('input', () => {
+  if ($search.value.trim()) dismissStationLanding();
   // Typing while the Now Playing destination is open jumps back to Browse:
   // the results belong on a list, so we leave NP (which reveals the
   // mini-player) and let Browse run the query. setTab('browse') re-runs
@@ -4522,6 +4538,7 @@ document.addEventListener('keydown', (e) => {
  *  build the sheet (mirrors how the iOS sheet starts from `initial`). */
 function openFilterSheet(open: boolean): void {
   if (open) {
+    dismissStationLanding();
     copySet(draftGenres, filterGenres);
     copySet(draftCountries, filterCountries);
     draftNews = filterNews;
@@ -5961,7 +5978,7 @@ if (inboundCountry) {
 {
   const landing = getString(LANDING_KEY);
   const hasQuery = !!inboundParams.get('q');
-  if (!hasQuery && !inboundGenre && !inboundCountry && (landing === 'fav' || landing === 'recent')) setTab(landing);
+  if (!$stationLanding && !hasQuery && !inboundGenre && !inboundCountry && (landing === 'fav' || landing === 'recent')) setTab(landing);
 }
 // Paint the discovery landing from the few-KB summary first (genre/country
 // chips + the "Browse all N" count) so Browse is usable immediately instead
@@ -6042,26 +6059,68 @@ player.setSkipHandlers(
   () => skipStation(-1),
 );
 
-/** Pre-rendered /station/<id>/ landing pages set window.__STATION_ID__
- *  so the SPA can auto-play the station the visitor landed on. We also
- *  parse the URL path as a fallback (in case the injection was stripped
- *  or the user shared a link to a non-prerendered station id), plus the
- *  `?play=<id>` query — that's the Universal Link form the AASA hands to
- *  the iOS app (public/.well-known/apple-app-site-association), so the
- *  same link auto-plays in the browser when the app isn't installed.
- *  onRowPlay → syncUrlForStation then rewrites the address bar to the
- *  canonical /station/<id>/. The match is deferred until BUILTIN_STATIONS
- *  has hydrated. */
-function autoLoadStationFromUrl(): void {
+function resolveStationIdFromUrl(): string | undefined {
   const declared = (window as unknown as { __STATION_ID__?: unknown }).__STATION_ID__;
   const fromGlobal = typeof declared === 'string' ? declared : undefined;
   const fromPath = window.location.pathname.match(/\/station\/([^/]+)\/?$/)?.[1];
   const fromQuery =
     new URLSearchParams(window.location.search).get('play')?.trim() || undefined;
-  const id = fromGlobal ?? fromPath ?? fromQuery;
+  return fromGlobal ?? fromPath ?? fromQuery;
+}
+
+function setStationLandingPlayLabel(text: string): void {
+  const label = $stationLandingPlay?.querySelector<HTMLElement>('.station-landing__play-label');
+  if (label) label.textContent = text;
+}
+
+if ($stationLandingPlay) {
+  const label = $stationLandingPlay.querySelector<HTMLElement>('.station-landing__play-label');
+  stationLandingPlayLabelDefault = label?.textContent?.trim() || 'Play';
+  $stationLandingPlay.addEventListener('click', () => {
+    const id = $stationLandingPlay.dataset.stationId || resolveStationIdFromUrl();
+    if (!id) return;
+    const station = BUILTIN_STATIONS.find((s) => s.id === id);
+    if (station) {
+      pendingStationLandingPlay = false;
+      onRowPlay(station);
+      return;
+    }
+    pendingStationLandingPlay = true;
+    setStationLandingPlayLabel('Loading…');
+  });
+}
+
+if ($stationLandingBrowse) {
+  $stationLandingBrowse.addEventListener('click', () => {
+    goHome();
+  });
+}
+
+/** Pre-rendered /station/<id>/ landing pages render visible station details
+ *  and an explicit Play CTA so search visitors and crawlers see real content
+ *  immediately without blocked autoplay. If the visitor clicked Play while
+ *  stations.json was still hydrating, start playback now.
+ *  When no pre-rendered landing is present (e.g. `/?play=<id>` Universal Links
+ *  from AASA, or a non-prerendered `/station/<id>/` URL), keep the direct
+ *  auto-load behavior. */
+function autoLoadStationFromUrl(): void {
+  const id = resolveStationIdFromUrl();
   if (!id) return;
   const station = BUILTIN_STATIONS.find((s) => s.id === id);
-  if (!station) return;
+  if (!station) {
+    if (pendingStationLandingPlay) {
+      pendingStationLandingPlay = false;
+      setStationLandingPlayLabel(stationLandingPlayLabelDefault);
+    }
+    return;
+  }
+  if ($stationLanding) {
+    if (!pendingStationLandingPlay) return;
+    pendingStationLandingPlay = false;
+    setStationLandingPlayLabel(stationLandingPlayLabelDefault);
+    onRowPlay(station);
+    return;
+  }
   onRowPlay(station);
 }
 

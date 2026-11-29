@@ -5584,3 +5584,259 @@ body.is-playing .np-bottom .live-dot  {
   }
 }
 
+/* ─── Visible station landing (/station/<id>/) ───
+   Pre-rendered into static HTML inside .stage so visitors landing from
+   search and crawlers see real visible station details at 0 ms before the
+   catalog bundle hydrates. Dismissed when the user explores Browse / Search
+   / tabs; sits just below .np (z-index 5) so Now Playing slides cleanly over it. */
+.station-landing {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.station-landing[hidden] {
+  display: none;
+}
+.station-landing__inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 20px calc(136px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.station-landing__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.station-landing__crumbs a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.station-landing__crumbs a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.station-landing__sep {
+  color: var(--ink-4);
+}
+.station-landing__hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.station-landing__logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  object-fit: contain;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  padding: 4px;
+  flex-shrink: 0;
+}
+.station-landing__head {
+  min-width: 0;
+  flex: 1;
+}
+.station-landing__title {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.station-landing__sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.station-landing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.station-landing__play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #0e0e0d;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.12s, opacity 0.15s;
+}
+.station-landing__play svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.station-landing__play:hover {
+  opacity: 0.92;
+}
+.station-landing__play:active {
+  transform: scale(0.97);
+}
+[data-theme="light"] .station-landing__play {
+  color: #ffffff;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .station-landing__play {
+    color: #ffffff;
+  }
+}
+.station-landing__browse {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.15s, background 0.15s;
+}
+.station-landing__browse:hover {
+  border-color: var(--ink-3);
+}
+.station-landing__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.station-landing__copy p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.station-landing__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.station-landing__chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+a.station-landing__chip:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.station-landing__card {
+  background: var(--card-fill);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.station-landing__section-title {
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.station-landing__facts {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.station-landing__fact {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.station-landing__fact:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.station-landing__fact:last-child {
+  padding-bottom: 0;
+}
+.station-landing__fact dt {
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+.station-landing__fact dd {
+  margin: 0;
+  color: var(--ink);
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.station-landing__fact a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.station-landing__fact a:hover {
+  text-decoration: underline;
+}
+.station-landing__related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.station-landing__related-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.station-landing__related-link:hover {
+  border-color: var(--accent);
+}
+.station-landing__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.station-landing__foot a {
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.station-landing__foot a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+

@@ -52,6 +52,7 @@ import {
   renderUrlset,
   selectIndexableStations,
 } from './lib/seo-tiering.mjs';
+import { renderStationLanding } from './lib/station-landing.mjs';
 import { logoUrl, stationFacts } from './lib/station-page-facts.mjs';
 
 const DIST = 'dist';
@@ -104,7 +105,9 @@ const profilesById = new Map();
 try {
   const profiles = JSON.parse(readFileSync(`${DIST}/station-profiles.json`, 'utf8'));
   for (const row of profiles?.profiles ?? []) {
-    if (row.id) profilesById.set(row.id, row);
+    if (row.id && !profilesById.has(row.id)) profilesById.set(row.id, row);
+    const catalogId = row.identifiers?.catalogId;
+    if (catalogId && !profilesById.has(catalogId)) profilesById.set(catalogId, row);
   }
 } catch {
   // Non-fatal: fresh checkout without station-profiles.json skips editorial copy.
@@ -284,42 +287,6 @@ function relatedByTag(s, exclude) {
   return { tag: null, items: [] };
 }
 
-function renderRelatedNav(heading, items) {
-  if (!items.length) return '';
-  const lis = items
-    .map(
-      (o) =>
-        `        <li><a href="/station/${escapeAttr(o.id)}/">${escapeHtml(o.name)}</a></li>`,
-    )
-    .join('\n');
-  return `      <nav>
-        <h2>${escapeHtml(heading)}</h2>
-        <ul>
-${lis}
-        </ul>
-      </nav>`;
-}
-
-/** Station facts as a definition list. The homepage is a real link
- *  (rel="noopener", new tab) — the official site, so no nofollow. */
-function renderFacts(facts) {
-  if (!facts.length) return '';
-  const rows = facts
-    .map((f) => {
-      const value = f.href
-        ? `<a href="${escapeAttr(f.href)}" rel="noopener" target="_blank">${escapeHtml(f.text)}</a>`
-        : escapeHtml(f.text);
-      return `        <dt>${escapeHtml(f.label)}</dt><dd>${value}</dd>`;
-    })
-    .join('\n');
-  return `      <section>
-        <h2>Station details</h2>
-        <dl>
-${rows}
-        </dl>
-      </section>`;
-}
-
 function renderRecentlyAddedNav(items) {
   if (!items.length) return '';
   const lis = items
@@ -467,54 +434,35 @@ function renderStationPage(s) {
     primaryGenre,
   });
 
-  // Tags that map onto the genre taxonomy link to their /genre/<id>/ page.
-  const proseTags = tags.length
-    ? `Genres: ${tags
-        .map((t) => {
-          const g = genreForTag(t);
-          return g ? `<a href="/genre/${g.id}/">${escapeHtml(t)}</a>` : escapeHtml(t);
-        })
-        .join(', ')}.`
-    : '';
-  const proseCountryLink =
-    hasCountryHub && country
-      ? `<a href="/country/${escapeAttr(countryCode.toLowerCase())}/">${escapeHtml(country)}</a>`
-      : country
-        ? escapeHtml(country)
-        : '';
-  const editorialDesc =
-    typeof profile?.profile?.description === 'string' ? profile.profile.description.trim() : '';
-  const editorialDistinctive =
-    typeof profile?.profile?.distinctive === 'string' ? profile.profile.distinctive.trim() : '';
-  const editorialBlock = [editorialDesc, editorialDistinctive]
-    .filter(Boolean)
-    .map((p) => `      <p>${escapeHtml(p)}</p>`)
-    .join('\n');
-
   const countryRelated = relatedByCountry(s);
   const { tag: relatedTag, items: tagRelated } = relatedByTag(
     s,
     new Set(countryRelated.map((o) => o.id)),
   );
-  const countryNav = renderRelatedNav(
-    country ? `More radio from ${country}` : '',
-    country ? countryRelated : [],
-  );
-  const tagNav = renderRelatedNav(
-    relatedTag ? `More ${relatedTag} stations` : '',
-    relatedTag ? tagRelated : [],
-  );
+  // Relative path for local catalog favicons (so preview + prod both work),
+  // absolute https URL for remote favicons, or null for non-https schemes.
+  const logoSrc = (() => {
+    if (typeof s.favicon !== 'string' || !s.favicon.trim()) return null;
+    const f = s.favicon.trim();
+    if (/^https:\/\//i.test(f)) return f;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(f)) return null;
+    return `/${f.replace(/^\/+/, '')}`;
+  })();
 
-  const prose = `<aside class="seo-prose" aria-hidden="true">
-      <h1>${escapeHtml(s.name)} — listen live online</h1>
-      <p>${proseCountryLink ? `${proseCountryLink} — ` : ''}${escapeHtml(s.name)} live stream${tags.length ? ` (${escapeHtml(tags.join(', '))})` : ''}. Listen free in any browser or the <a href="/ios/">rrradio iPhone app</a> — no ads, no signup, no tracking.</p>
-${editorialBlock}
-      ${proseTags ? `<p>${proseTags}</p>` : ''}
-${renderFacts(facts)}
-${countryNav}
-${tagNav}
-      <p><a href="/">Browse all stations</a> · <a href="/genre/">Radio by genre</a> · <a href="/country/">Radio by country</a> · <a href="/ios/">iPhone app</a></p>
-    </aside>`;
+  const landingHtml = renderStationLanding(s, {
+    country,
+    countryCode,
+    hasCountryHub,
+    tags,
+    genreForTag,
+    primaryGenre,
+    facts,
+    logoSrc,
+    profile,
+    countryRelated,
+    relatedTag,
+    tagRelated,
+  });
 
   let html = template;
   html = replaceBlock(html, 'title', `    <title>${escapeHtml(title)}</title>`);
@@ -578,7 +526,10 @@ ${tagNav}
     'bootstation',
     `    <script>window.__STATION_ID__=${JSON.stringify(s.id)};</script>`,
   );
-  html = replaceBlock(html, 'prose', `    ${prose}`);
+  // Visible station details live inside `.stage` (`#seo:station-landing`),
+  // so clear the hidden `#seo:prose` block to avoid duplicate H1 / hidden text.
+  html = replaceBlock(html, 'prose', '');
+  html = replaceBlock(html, 'station-landing', `        ${landingHtml}`);
   // Recently-added is homepage-only; clear it on station pages so the
   // station page doesn't duplicate the homepage's "Recently added" nav.
   html = replaceBlock(html, 'recently-added', '');
