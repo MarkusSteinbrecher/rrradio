@@ -65,9 +65,9 @@ const PUBLIC_CACHE_TTL_S = 300;
 
 interface GcHit {
   // GoatCounter's id for the path; paging excludes the ids already seen.
+  // Also the filter for the iOS listener locations (`include_paths`).
   path_id?: number;
   path: string;
-  path_id?: number;
   title?: string;
   event?: boolean;
   count: number;
