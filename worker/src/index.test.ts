@@ -818,3 +818,81 @@ describe('stats window (#856)', () => {
     expect(stats[0].searchParams.get('start')).toBe(today);
   });
 });
+
+describe('stats hits paging (rrradio-ios#226)', () => {
+  // GoatCounter returns at most 100 paths per call. A station with one
+  // play sits below the top 100 of a longer window, so reading only the
+  // first page dropped it.
+  const json = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+  const firstPage = Array.from({ length: 100 }, (_, i) => ({
+    path_id: i + 1,
+    path: `play: Station ${i + 1}`,
+    count: 500 - i,
+    event: true,
+  }));
+  const secondPage = [
+    { path_id: 201, path: 'play: SRF 1', count: 1, event: true },
+    { path_id: 202, path: 'play-ios: SRF 1', count: 1, event: true },
+  ];
+  type Station = { name: string; count: number; ios: number };
+
+  it('reads the pages after the first and excludes the paths already read', async () => {
+    const hitCalls: URL[] = [];
+    stubFetch(async ({ url }) => {
+      const u = new URL(url);
+      if (!u.pathname.endsWith('/stats/hits')) return json({ stats: [], total: 0 });
+      hitCalls.push(u);
+      return u.searchParams.has('exclude_paths')
+        ? json({ hits: secondPage, total: 2, more: false })
+        : json({ hits: firstPage, total: 100, more: true });
+    });
+    const res = await call('/api/public/dashboard?days=7');
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { platforms: { totals: { ios: number }; stations: Station[] } };
+
+    expect(hitCalls).toHaveLength(2);
+    expect(hitCalls[0].searchParams.get('limit')).toBe('100');
+    expect(hitCalls[1].searchParams.get('exclude_paths')).toBe(firstPage.map((h) => h.path_id).join(','));
+    expect(body.platforms.totals.ios).toBe(1);
+    expect(body.platforms.stations.find((s) => s.name === 'SRF 1')).toMatchObject({ count: 1, ios: 1 });
+  });
+
+  it('keeps the first page when a later page fails', async () => {
+    stubFetch(async ({ url }) => {
+      const u = new URL(url);
+      if (!u.pathname.endsWith('/stats/hits')) return json({ stats: [], total: 0 });
+      return u.searchParams.has('exclude_paths')
+        ? json({ error: 'rate limited' }, 429)
+        : json({ hits: firstPage, total: 100, more: true });
+    });
+    const res = await call('/api/public/top-stations?days=7');
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { items: Array<{ name: string }> };
+    expect(body.items[0].name).toBe('Station 1');
+  });
+
+  it('stops after one call when the hits carry no path id', async () => {
+    let hitCalls = 0;
+    stubFetch(async ({ url }) => {
+      const u = new URL(url);
+      if (!u.pathname.endsWith('/stats/hits')) return json({ stats: [], total: 0 });
+      hitCalls++;
+      return json({ hits: [{ path: 'play: Alpha FM', count: 3 }], total: 1, more: true });
+    });
+    expect((await call('/api/public/top-stations?days=7')).status).toBe(200);
+    expect(hitCalls).toBe(1);
+  });
+
+  it('stops when a page brings nothing new', async () => {
+    let hitCalls = 0;
+    stubFetch(async ({ url }) => {
+      const u = new URL(url);
+      if (!u.pathname.endsWith('/stats/hits')) return json({ stats: [], total: 0 });
+      hitCalls++;
+      return json({ hits: firstPage, total: 100, more: true });
+    });
+    expect((await call('/api/public/top-stations?days=7')).status).toBe(200);
+    expect(hitCalls).toBe(2);
+  });
+});

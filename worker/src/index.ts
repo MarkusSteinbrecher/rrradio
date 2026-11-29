@@ -63,6 +63,8 @@ export type { Env } from './env';
 const PUBLIC_CACHE_TTL_S = 300;
 
 interface GcHit {
+  // GoatCounter's id for the path; paging excludes the ids already seen.
+  path_id?: number;
   path: string;
   title?: string;
   event?: boolean;
@@ -212,10 +214,30 @@ function clampDays(raw: string | null): number {
   return Math.min(90, Math.max(1, Math.round(n)));
 }
 
-// We fetch a large slice of /stats/hits once and filter client-side
+// GoatCounter returns at most 100 paths per /stats/hits call, whatever
+// `limit` asks for, ordered by count. It sets `more` when paths are left
+// and takes the ids already returned as `exclude_paths` for the next
+// page (handlers/api.go in arp242/goatcounter).
+const GC_HITS_PAGE_SIZE = 100;
+/** Upper bound on pages per read: 1000 paths, far above what one
+ *  window holds today, and a stop for a response that never ends. */
+const GC_HITS_MAX_PAGES = 10;
+/** Pause between pages, to stay under GoatCounter's 4 requests/second
+ *  next to the other calls a dashboard read makes. */
+const GC_HITS_PAGE_PAUSE_MS = 250;
+
+// Every path of the window, read page by page and filtered client-side
 // across all topByPrefix calls. GoatCounter's /stats/hits doesn't
 // accept a `filter` query param (we got 400 trying), and its results
 // are already aggregated per-path with counts ordered desc.
+//
+// Reading only the first page dropped every path below the top 100: a
+// station with one play showed today and was gone from the 7- and
+// 30-day views, which is why iOS plays seemed not to arrive
+// (rrradio-ios#226).
+//
+// A page that fails after the first keeps what was read so far: the
+// most-played paths are better than an empty card.
 //
 // `daily=true` so each hit also carries a per-day breakdown — the
 // public dashboard renders sparklines per station/country from it.
@@ -225,15 +247,43 @@ function clampDays(raw: string | null): number {
 async function fetchHitsRange(
   start: string,
   env: Env,
-  opts: { daily?: boolean; limit?: number } = {},
+  opts: { daily?: boolean } = {},
 ): Promise<GcHit[]> {
-  const params = new URLSearchParams({
-    start,
-    limit: String(opts.limit ?? 500),
-    daily: opts.daily === false ? 'false' : 'true',
-  });
-  const data = await gcFetch<GcStatsHits>(`/stats/hits?${params}`, env);
-  return data.hits ?? [];
+  const hits: GcHit[] = [];
+  const seen = new Set<number>();
+  for (let page = 0; page < GC_HITS_MAX_PAGES; page++) {
+    const params = new URLSearchParams({
+      start,
+      limit: String(GC_HITS_PAGE_SIZE),
+      daily: opts.daily === false ? 'false' : 'true',
+    });
+    if (seen.size > 0) params.set('exclude_paths', [...seen].join(','));
+    let data: GcStatsHits;
+    try {
+      data = await gcFetch<GcStatsHits>(`/stats/hits?${params}`, env);
+    } catch (err) {
+      if (page === 0) throw err;
+      console.warn('[gc-hits] page', page + 1, err instanceof Error ? err.message : String(err));
+      break;
+    }
+    // Without ids there is nothing to exclude, so no next page.
+    let pageable = true;
+    let fresh = 0;
+    for (const hit of data.hits ?? []) {
+      if (typeof hit.path_id !== 'number') {
+        pageable = false;
+      } else if (seen.has(hit.path_id)) {
+        continue;
+      } else {
+        seen.add(hit.path_id);
+      }
+      hits.push(hit);
+      fresh++;
+    }
+    if (!data.more || !pageable || fresh === 0) break;
+    await sleep(GC_HITS_PAGE_PAUSE_MS);
+  }
+  return hits;
 }
 
 async function fetchAllHits(daysBack: number, env: Env): Promise<GcHit[]> {
