@@ -2091,9 +2091,6 @@
       "tags": [
         "switzerland"
       ],
-      "favicon": "https://i0.wp.com/electronslibres.ch/wp-content/uploads/2021/06/cropped-LogoRadioSimpleSansTxt-1.png?fit=180%2C180&ssl=1",
-      "faviconSource": "broadcaster-api",
-      "faviconLicense": "broadcaster-implicit",
       "bitrate": 192,
       "codec": "MP3",
       "geo": [
@@ -12204,11 +12201,6 @@
         "talk",
         "usa"
       ],
-      "favicon": "https://radio-affiliates.foxnews.com/sites/default/files/imce/FNC_RADIO_LOGO_RGB_HEX.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://radio-affiliates.foxnews.com/logo",
-      "faviconLicense": "broadcaster-implicit",
       "bitrate": 64,
       "codec": "AAC",
       "geo": [
@@ -17718,6 +17710,11 @@
         "spanish",
         "ecuadorian"
       ],
+      "favicon": "https://www.canelaradio.com/assets/favicon/apple-touch-icon.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.canelaradio.com/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 64,
       "codec": "MP3",
       "geo": [
@@ -24408,6 +24405,11 @@
       "tags": [
         "kpop"
       ],
+      "favicon": "https://rey.fm/icons/apple-touch-icon.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://rey.fm/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 320,
       "codec": "MP3",
       "status": "stream-only"
@@ -39362,8 +39364,6 @@
       "streamUrl": "https://radiogroup-stream32.radiohost.de//antenne-koblenz_mp3-192",
       "homepage": "https://antenne-koblenz.de/",
       "country": "DE",
-      "favicon": "https://antenne-koblenz.de/wp-content/uploads/2021/06/Logo-Icon-270x270.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 192,
       "codec": "MP3",
       "geo": [
@@ -72379,8 +72379,6 @@
         "ccm",
         "gospel"
       ],
-      "favicon": "https://canaansdachurch.org/wp-content/uploads/2016/05/9180005.gif",
-      "faviconSource": "http-upgraded",
       "bitrate": 64,
       "codec": "AAC+",
       "status": "stream-only"
@@ -81131,8 +81129,6 @@
       "tags": [
         "alternative rock"
       ],
-      "favicon": "https://alt921reno.com/wp-content/uploads/2021/10/site-logo-150x150.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 32,
       "codec": "AAC+",
       "geo": [
@@ -81630,29 +81626,6 @@
       "faviconSource": "broadcaster-api",
       "faviconLicense": "broadcaster-implicit",
       "codec": "AAC",
-      "status": "stream-only"
-    },
-    {
-      "id": "us-89-5-wmfv-news",
-      "name": "89.5 WMFV News",
-      "broadcaster": "independent",
-      "streamUrl": "https://wmfe-iad.streamguys1.com/wmfv",
-      "homepage": "https://www.wmfe.org/",
-      "country": "US",
-      "tags": [
-        "news",
-        "news talk",
-        "public service",
-        "talk"
-      ],
-      "favicon": "https://www.wmfe.org/apple-touch-icon.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 64,
-      "codec": "MP3",
-      "geo": [
-        29.1456,
-        -81.8876
-      ],
       "status": "stream-only"
     },
     {
@@ -86825,8 +86798,6 @@
         "contemporary country",
         "country music"
       ],
-      "favicon": "https://www.931kmkt.com/wp-content/uploads/2016/04/cropped-kmkt-512x512-192x192.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 64,
       "codec": "MP3",
       "geo": [
@@ -91232,8 +91203,6 @@
         "jazz",
         "world"
       ],
-      "favicon": "https://musicradio.ai/wp-content/uploads/2025/01/DALL%C2%B7E-2025-01-23-00.01.41-A-retro-futuristic-styled-image-inspired-by-80s-aesthetics-featuring-a-glowing-neon-grid-fading-into-the-horizon-with-a-prominent-glowing-sun-at-the-.webp",
-      "faviconSource": "broadcaster-site",
       "codec": "MP3",
       "geo": [
         26.116,
@@ -95466,6 +95435,21 @@
         32.2998,
         -106.7778
       ],
+      "status": "stream-only"
+    },
+    {
+      "id": "us-ktmc-fm",
+      "name": "KTMC-FM",
+      "broadcaster": "independent",
+      "streamUrl": "https://ice42.securenetsystems.net/KTMC",
+      "homepage": "https://ice42.securenetsystems.net/KTMC",
+      "country": "US",
+      "tags": [
+        "music",
+        "news"
+      ],
+      "bitrate": 32,
+      "codec": "AAC",
       "status": "stream-only"
     },
     {
@@ -105673,6 +105657,11 @@
         "pop",
         "rock"
       ],
+      "favicon": "https://www.80srhythm.com/apple-touch-icon.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.80srhythm.com/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -113341,19 +113330,6 @@
       "status": "stream-only"
     },
     {
-      "id": "gb-ramsgate-radio",
-      "name": "Ramsgate Radio",
-      "broadcaster": "independent",
-      "streamUrl": "https://play.radioking.io/ramsgate-radio1/610934",
-      "homepage": "https://www.ramsgateradio.com/",
-      "country": "GB",
-      "favicon": "https://static.wixstatic.com/media/d883a7_649474a2c070450396a7c3d08a5ce624%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/d883a7_649474a2c070450396a7c3d08a5ce624%7Emv2.png",
-      "faviconSource": "radio-browser",
-      "bitrate": 192,
-      "codec": "MP3",
-      "status": "stream-only"
-    },
-    {
       "id": "gb-smooth-grooving-radio",
       "name": "Smooth Grooving Radio",
       "broadcaster": "independent",
@@ -117711,27 +117687,6 @@
         43.7751,
         2.6367
       ],
-      "status": "stream-only"
-    },
-    {
-      "id": "fr-modular-station",
-      "name": "Modular-Station",
-      "broadcaster": "independent",
-      "streamUrl": "https://broadcast.modular-station.com/radio/8000/radio.aac",
-      "homepage": "https://modular-station.com/",
-      "country": "FR",
-      "tags": [
-        "ambient",
-        "electronic",
-        "experimental",
-        "modular synthesis",
-        "soundscape",
-        "techno"
-      ],
-      "favicon": "https://modular-station.com/app/themes/modular-station/dist/images/modular-station-192_3bcbc4e6.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 192,
-      "codec": "AAC",
       "status": "stream-only"
     },
     {
@@ -122735,8 +122690,6 @@
         "rock",
         "world music"
       ],
-      "favicon": "https://www.frequenceluz.com/themes/custom/waldo/favicon.ico",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -123412,8 +123365,6 @@
       "tags": [
         "club"
       ],
-      "favicon": "https://m40radio.fr/wp-content/uploads/55afd64b8d32918fe6ef7ffc689ed2db-1024x538.webp",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "AAC",
       "status": "stream-only"
@@ -124595,8 +124546,6 @@
       "tags": [
         "dance"
       ],
-      "favicon": "https://m40radio.fr/wp-content/uploads/55afd64b8d32918fe6ef7ffc689ed2db-1024x538.webp",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "AAC",
       "status": "stream-only"
@@ -127899,6 +127848,11 @@
       "tags": [
         "italian pop"
       ],
+      "favicon": "https://lolliradio.net/wp-content/uploads/2025/11/Logo-Lolli-20-anni_3000x3000-px-370x370.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://lolliradio.net/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -128353,33 +128307,6 @@
       ],
       "bitrate": 128,
       "codec": "MP3",
-      "status": "stream-only"
-    },
-    {
-      "id": "it-50s-60s-retro-hits",
-      "name": "50s 60s RETRO HITS",
-      "broadcaster": "independent",
-      "streamUrl": "https://stream.zeno.fm/pxzwykxbluitv",
-      "homepage": "https://zeno.fm/radio/50s-60s-retro-hits/",
-      "country": "IT",
-      "tags": [
-        "50s",
-        "60s",
-        "classic hits",
-        "classic rock",
-        "community radio",
-        "fm",
-        "hits",
-        "music"
-      ],
-      "favicon": "https://static.wixstatic.com/media/f361b3_ea9b293c1b80488d97f24981e7c6c1d3~mv2.jpg",
-      "faviconSource": "radio-browser",
-      "bitrate": 128,
-      "codec": "MP3",
-      "geo": [
-        41.3583,
-        13.347
-      ],
       "status": "stream-only"
     },
     {
@@ -129081,6 +129008,11 @@
       "tags": [
         "world music"
       ],
+      "favicon": "https://lolliradio.net/wp-content/uploads/2025/11/Logo-Lolli-20-anni_3000x3000-px-370x370.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://lolliradio.net/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -134754,8 +134686,6 @@
         "pop",
         "r&b"
       ],
-      "favicon": "https://www.radioplaneta.com/icons/Icon-512.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 192,
       "codec": "MP3",
       "status": "stream-only"
@@ -136262,6 +136192,11 @@
       "streamUrl": "https://rtva-live-radio.flumotion.com/rtva/flamenco.mp3",
       "homepage": "https://www.canalsur.es/radio/flamencoradio-1313.html",
       "country": "ES",
+      "favicon": "https://static.canalsur.es/canalsur/public/file/2026/0506/13/apple-touch-icon-web-editorial.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.canalsur.es/radio/flamenco-radio/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 320,
       "codec": "MP3",
       "status": "stream-only"
@@ -139180,8 +139115,6 @@
         "latin",
         "worldbeat"
       ],
-      "favicon": "https://gladyspalmera.com/wp-content/uploads/2017/01/RGP.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -140811,8 +140744,6 @@
         "music",
         "spoken word"
       ],
-      "favicon": "https://radiomatorral.es/wp-content/uploads/2025/10/cropped-cropped-cropped-LOGO-RADIO-MATORRAL_JN2019-1-11.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -144957,8 +144888,6 @@
       "streamUrl": "https://betelgeuse.nucast.co.uk:8044/wifonfm",
       "homepage": "https://wifonfm.es/#player",
       "country": "ES",
-      "favicon": "https://wifonfm.es/images/favicon.ico",
-      "faviconSource": "broadcaster-site",
       "bitrate": 192,
       "codec": "AAC+",
       "status": "stream-only"
@@ -147619,6 +147548,11 @@
         "piraten hits",
         "piraten muziek"
       ],
+      "favicon": "https://www.radio1224.nl/assets/app-icoon-180.png?v=1.1.188",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.radio1224.nl/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 320,
       "codec": "MP3",
       "geo": [
@@ -151914,6 +151848,11 @@
       "streamUrl": "https://mpc1.mediacp.eu:8036/stream",
       "homepage": "https://powerfmbreda.x10.mx/",
       "country": "NL",
+      "favicon": "https://powerfmbreda.x10.mx/favicon-512x512.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://powerfmbreda.x10.mx/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "AAC+",
       "geo": [
@@ -168904,8 +168843,6 @@
       "streamUrl": "https://live.radyositesihazir.com:10997/stream?type=http&nocache=99881",
       "homepage": "https://www.damarturkfm.com/",
       "country": "TR",
-      "favicon": "https://www.damarturkfm.com/favicon.ico",
-      "faviconSource": "broadcaster-site",
       "bitrate": 192,
       "codec": "AAC+",
       "status": "stream-only"
@@ -169589,6 +169526,11 @@
       "streamUrl": "https://eustr73.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3c1520b2626.smil/playlist.m3u8",
       "homepage": "https://risaletradyo.com/Canli-Dinle",
       "country": "TR",
+      "favicon": "https://risaletradyo.com/assets/a096100b-bc9b-443b-8196-fac2c2cc554d",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://risaletradyo.com/canli-dinle",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 140,
       "codec": "AAC",
       "status": "stream-only"
@@ -174697,6 +174639,19 @@
       "status": "stream-only"
     },
     {
+      "id": "id-swara-semarang",
+      "name": "Swara Semarang",
+      "broadcaster": "independent",
+      "streamUrl": "https://server.radioimeldafm.co.id/listen/swarasemarang/swarasemarang",
+      "homepage": "https://radioswarasemarangfm.co.id/",
+      "country": "ID",
+      "favicon": "https://radioswarasemarangfm.co.id/wp-content/uploads/2023/08/cropped-Square-Logo-128-x-128-px-SSFM-180x180.jpg",
+      "faviconSource": "broadcaster-site",
+      "bitrate": 112,
+      "codec": "MP3",
+      "status": "stream-only"
+    },
+    {
       "id": "id-heartline-tangerang",
       "name": "Heartline Tangerang",
       "broadcaster": "independent",
@@ -177170,8 +177125,6 @@
       "streamUrl": "https://stream.avivamientoradio.net/radio/8000/radio.mp3",
       "homepage": "https://aviva2.com/web/",
       "country": "CO",
-      "favicon": "https://aviva2.com/web/wp-content/uploads/2019/07/cropped-avivamiento-192x192.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -181825,8 +181778,6 @@
         "rock",
         "vallenato"
       ],
-      "favicon": "https://www.lavozdelcanaguate.com/wp-content/uploads/2023/11/cropped-la-voz-del-canaguate-logo.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 96,
       "codec": "MP3",
       "status": "stream-only"
@@ -182577,24 +182528,6 @@
       "status": "stream-only"
     },
     {
-      "id": "ph-star-fm-95-5-cebu",
-      "name": "Star FM 95.5 Cebu",
-      "shortName": "95.5 Cebu",
-      "broadcaster": "independent",
-      "streamUrl": "https://stream-146.zeno.fm/60cb36c29heuv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiI2MGNiMzZjMjloZXV2IiwiaG9zdCI6InN0cmVhbS0xNDYuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6ImJMWEdONUVnUWFpUG1ETU1EeUhYX2ciLCJpYXQiOjE3NDE0MzA4NjIsImV4cCI6MTc0MTQzMDkyMn0.4qElo5I_0GF5A3aE5mUfF6T44wqKi0drur2zii2Q0KA",
-      "homepage": "https://news.bomboradyo.com/live-stream/",
-      "country": "PH",
-      "tags": [
-        "music",
-        "news"
-      ],
-      "favicon": "https://news.bomboradyo.com/wp-content/uploads/2024/08/brp-default-banner.webp",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 96,
-      "codec": "MP3",
-      "status": "stream-only"
-    },
-    {
       "id": "ph-hope-fm-kenya",
       "name": "Hope FM Kenya",
       "broadcaster": "independent",
@@ -182990,8 +182923,6 @@
       "streamUrl": "https://stream.zeno.fm/7neg6f1hbm0uv",
       "homepage": "https://teeradio.net/",
       "country": "PH",
-      "favicon": "https://teeradio.net/wp-content/uploads/2024/08/cropped-logo-teeradio-180x180.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -183121,20 +183052,6 @@
       "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "MP3",
-      "status": "stream-only"
-    },
-    {
-      "id": "ph-star-fm-zamboanga",
-      "name": "Star FM Zamboanga",
-      "shortName": "Zamboanga",
-      "broadcaster": "independent",
-      "streamUrl": "https://stream.zeno.fm/sfaqs2c29heuv",
-      "homepage": "https://www.bomboradyo.com/",
-      "country": "PH",
-      "favicon": "https://img.bomboradyo.com/newscenter/2024/01/Default-Banner-nEWSCenter.jpg",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 96,
-      "codec": "AAC",
       "status": "stream-only"
     },
     {
@@ -184090,19 +184007,6 @@
       "faviconSource": "broadcaster-site",
       "bitrate": 64,
       "codec": "AAC",
-      "status": "stream-only"
-    },
-    {
-      "id": "ph-star-fm-cebu",
-      "name": "Star FM Cebu",
-      "shortName": "Cebu",
-      "broadcaster": "independent",
-      "streamUrl": "https://stream.zeno.fm/60cb36c29heuv",
-      "homepage": "https://www.bomboradyo.com/starfm/star-fm-cebu",
-      "country": "PH",
-      "favicon": "https://upload.wikimedia.org/wikipedia/en/a/ae/95.5_Star_FM_Cebu_logo.png",
-      "faviconSource": "wiki",
-      "codec": "MP3",
       "status": "stream-only"
     },
     {
@@ -187018,11 +186922,6 @@
       "tags": [
         "christian"
       ],
-      "favicon": "https://panel.radiocaleasprecer.com/static/uploads/browser_icon/192.1650737876.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://radiocaleasprecer.com/",
-      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -188902,8 +188801,6 @@
       "streamUrl": "https://ssl.asculta.live:8288/stream",
       "homepage": "https://www.rcvcluj.ro/",
       "country": "RO",
-      "favicon": "https://rcvcluj.ro/wp-content/uploads/2026/02/cropped-sigla-color.Radio-Cuvantul-Vietii-180x180.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -201105,11 +201002,6 @@
       "streamUrl": "https://stream.zeno.fm/g2w7ukzh64zuv",
       "homepage": "https://radiochocolateperu.com/",
       "country": "PE",
-      "favicon": "https://radiochocolateperu.com/img/core-img/favicon.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://radiochocolateperu.com/",
-      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -201943,8 +201835,6 @@
         "merengue",
         "salsa"
       ],
-      "favicon": "https://radiochalaca.pe/wp-content/uploads/2023/06/cropped-perfil-2021.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 320,
       "codec": "MP3",
       "geo": [
@@ -215510,8 +215400,6 @@
         "music",
         "méxico"
       ],
-      "favicon": "https://nextfm.mx/cropped-android-chrome-512x512-2-180x180.webp",
-      "faviconSource": "broadcaster-site",
       "bitrate": 192,
       "codec": "MP3",
       "geo": [
@@ -217518,6 +217406,11 @@
         "español",
         "estación"
       ],
+      "favicon": "https://rcgmedia.mx/wp-content/uploads/2026/10/icono-rcg-media-180x180.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://rcgmedia.mx/digital-106-5-fm/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 192,
       "codec": "MP3",
       "geo": [
@@ -232777,8 +232670,6 @@
       "streamUrl": "https://stream-155.zeno.fm/s3oi06jeyifuv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJzM29pMDZqZXlpZnV2IiwiaG9zdCI6InN0cmVhbS0xNTUuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6IkZFUTZmNHhzUTAtVndoSWtMUWMtT1EiLCJpYXQiOjE3NDAwNTgzNzUsImV4cCI6MTc0MDA1ODQzNX0.C835q4_YtM42LLUvDBt7iCm5rCHy5Qs1EjmroTUTCN4",
       "homepage": "https://lakpitana.com/",
       "country": "MX",
-      "favicon": "https://lakpitana.com/wp-content/uploads/2025/12/favicon.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 96,
       "codec": "MP3",
       "geo": [
@@ -242606,11 +242497,6 @@
       "tags": [
         "classical"
       ],
-      "favicon": "https://mega-live.net/assets/favicon/android-chrome-512x512.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://mega-live.net/",
-      "faviconLicense": "broadcaster-implicit",
       "bitrate": 192,
       "codec": "MP3",
       "status": "stream-only"
@@ -242774,8 +242660,6 @@
         "news",
         "pop"
       ],
-      "favicon": "https://sarvarradio.hu/wp-content/uploads/2017/04/cropped-logo_fb-180x180.jpg",
-      "faviconSource": "broadcaster-site",
       "bitrate": 320,
       "codec": "MP3",
       "status": "stream-only"
@@ -243495,6 +243379,11 @@
         "hungarian ethno music",
         "hungarian folk music"
       ],
+      "favicon": "https://szentkoronaradio.com/wp-content/uploads/2026/04/cropped-szkrlogo-300x300.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://szentkoronaradio.com/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -245058,8 +244947,6 @@
         "pop rock",
         "popular"
       ],
-      "favicon": "https://www.ck-radio.com/upload/5fd8b3b7c4c2b2.18853261.ico",
-      "faviconSource": "broadcaster-site",
       "bitrate": 96,
       "codec": "MP3",
       "status": "stream-only"
@@ -252603,8 +252490,6 @@
       "tags": [
         "rock"
       ],
-      "favicon": "https://media-cdn.socastsrm.com/uploads/station/388/squareIcon.png?r=16056",
-      "faviconSource": "radio-browser",
       "bitrate": 48,
       "codec": "AAC+",
       "status": "stream-only"
@@ -253774,19 +253659,6 @@
         43.6496,
         -79.39
       ],
-      "status": "stream-only"
-    },
-    {
-      "id": "ca-citynews-570-kitchener",
-      "name": "CityNews 570 Kitchener",
-      "broadcaster": "independent",
-      "streamUrl": "https://rogers-hls.leanstream.co/rogers/kit570.stream/icy?environment=tunein&args=tunein_01",
-      "homepage": "https://kitchener.citynews.ca/",
-      "country": "CA",
-      "favicon": "https://kitchener.citynews.ca/wp-content/blogs.dir/sites/3/2023/11/24/cropped-CityNews-App-Logo.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 48,
-      "codec": "AAC+",
       "status": "stream-only"
     },
     {
@@ -262203,8 +262075,6 @@
         "news",
         "pop"
       ],
-      "favicon": "https://radiomelodija.lv/upload/design/68064b5f192a76.29120350.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 96,
       "codec": "AAC",
       "geo": [
@@ -263939,11 +263809,6 @@
         "music",
         "musica romantica"
       ],
-      "favicon": "https://disco89fm.com/logodisco.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://disco89fm.com/",
-      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -264237,8 +264102,6 @@
         "musica",
         "musica romantica"
       ],
-      "favicon": "https://amorfmcr.com/wp-content/uploads/2026/01/cropped-Logo-Amor-FM-Sin-Fondo-400-1-180x180.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -268012,8 +267875,6 @@
         "orthodox church",
         "orthodoxy"
       ],
-      "favicon": "https://antiochpatriarchate.org/img/radio.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -269279,6 +269140,28 @@
       "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
+      "status": "stream-only"
+    },
+    {
+      "id": "ng-konga103-7fm",
+      "name": "Konga103.7FM",
+      "broadcaster": "independent",
+      "streamUrl": "https://lunar.citrus3.com:8124/stream",
+      "homepage": "https://kongafm.com/",
+      "country": "NG",
+      "tags": [
+        "business",
+        "commerce",
+        "hits",
+        "inspiration",
+        "music"
+      ],
+      "bitrate": 96,
+      "codec": "MP3",
+      "geo": [
+        6.5515,
+        3.378
+      ],
       "status": "stream-only"
     },
     {
@@ -273192,8 +273075,6 @@
         "salsa",
         "tropical"
       ],
-      "favicon": "https://cumbre1470am.com/wp-content/uploads/2021/12/avatar.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -274649,8 +274530,6 @@
         "gospel",
         "gospel music"
       ],
-      "favicon": "https://thegospel.fm/wp-content/uploads/2025/09/The-Gospel-FM-scaled.jpg",
-      "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -277594,8 +277473,6 @@
       "streamUrl": "https://stream.zeno.fm/bhutktvbfv8uv",
       "homepage": "https://nicarebeldetv.com/",
       "country": "NI",
-      "favicon": "https://nicarebeldetv.com/favicon.ico",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -284849,8 +284726,6 @@
       "streamUrl": "https://streaming.exclusive.radio/er/deanmartin/icecast.audio?_=1407020069",
       "homepage": "https://exclusive.radio/",
       "country": "AE",
-      "favicon": "https://en-ie.radioline.co/favicon.ico",
-      "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -288778,6 +288653,11 @@
       "tags": [
         "entertainment"
       ],
+      "favicon": "https://p1.img.cctvpic.com/photoAlbum/templet/common/DEPA1548732472557170/logonew190218.jpg",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.cctv.com/",
+      "faviconLicense": "broadcaster-implicit",
       "codec": "UNKNOWN",
       "geo": [
         0,
@@ -295878,8 +295758,6 @@
         "deep house",
         "slap house"
       ],
-      "favicon": "https://dfm.ru/uploads/favicon.ico",
-      "faviconSource": "radio-browser",
       "bitrate": 96,
       "codec": "AAC+",
       "geo": [
@@ -301951,23 +301829,6 @@
       "status": "stream-only"
     },
     {
-      "id": "in-thaalam-radio",
-      "name": "thaalam-radio",
-      "broadcaster": "independent",
-      "streamUrl": "https://thaalam.out.airtime.pro/thaalam_b",
-      "homepage": "https://www.radio-browser.info/",
-      "country": "IN",
-      "favicon": "https://liveradios.in/wp-content/uploads/thalam-logo.jpg",
-      "faviconSource": "radio-browser",
-      "bitrate": 192,
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "in-vanavilfm-arr-radio",
       "name": "Vanavilfm - ARR Radio",
       "shortName": "ARR Radio",
@@ -307908,6 +307769,11 @@
       "tags": [
         "dance"
       ],
+      "favicon": "https://upload.sunshine-live.de/production/static/1795182495282/icons/icon_512.fmRwc30M41g.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.sunshine-live.de/",
+      "faviconLicense": "broadcaster-implicit",
       "codec": "MP3",
       "geo": [
         0,
@@ -309445,11 +309311,6 @@
         "musica",
         "tropical"
       ],
-      "favicon": "https://web.canelaradio.com/wp-content/uploads/2025/01/cropped-canela-logo-192x192.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://web.canelaradio.com/",
-      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "AAC",
       "geo": [
@@ -313581,6 +313442,11 @@
         "christmas music",
         "classical"
       ],
+      "favicon": "https://www.klassikradio.de/apple-touch-icon.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.klassikradio.de/",
+      "faviconLicense": "broadcaster-implicit",
       "codec": "AAC",
       "geo": [
         0,
@@ -314259,6 +314125,11 @@
       "tags": [
         "public radio"
       ],
+      "favicon": "https://p4.img.cctvpic.com/photoAlbum/templet/common/DEPA1356314678315297/sy_dyw377_0504.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://dygbjy.12371.cn/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 900,
       "codec": "UNKNOWN",
       "geo": [
@@ -314299,6 +314170,11 @@
         "music",
         "news"
       ],
+      "favicon": "https://prasarbharati.gov.in/wp-content/uploads/2024/03/cropped-Logo-180x180.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://prasarbharati.gov.in/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 126,
       "codec": "MP3",
       "geo": [
@@ -318222,6 +318098,11 @@
       "streamUrl": "https://stream.sunshine-live.de/MelodicB/mp3-192/stream.sunshine-live.de/",
       "homepage": "https://www.sunshine-live.de/",
       "country": "DE",
+      "favicon": "https://upload.sunshine-live.de/production/static/1795182495282/icons/icon_512.fmRwc30M41g.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.sunshine-live.de/",
+      "faviconLicense": "broadcaster-implicit",
       "codec": "MP3",
       "geo": [
         0,
@@ -321013,8 +320894,6 @@
         "musica",
         "tropical"
       ],
-      "favicon": "https://web.canelaradio.com/favicon.ico",
-      "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -321402,8 +321281,6 @@
       "streamUrl": "https://live-bauerdk.sharp-stream.com/DK_HQ_RP04.aac",
       "homepage": "https://radiostationer.dk/187-80-s-hits.html",
       "country": "DK",
-      "favicon": "https://radiostationer.dk",
-      "faviconSource": "radio-browser",
       "bitrate": 95,
       "codec": "AAC+",
       "geo": [
@@ -325592,6 +325469,11 @@
         "medieval",
         "relax"
       ],
+      "favicon": "https://www.spreeradio.de/assets/icons/apple-touch-icon.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.spreeradio.de/",
+      "faviconLicense": "broadcaster-implicit",
       "codec": "AAC",
       "geo": [
         0,
@@ -326904,7 +326786,6 @@
       "streamUrl": "https://a6.radioheart.ru:9046/RH1972",
       "homepage": "http://rnr.fm/",
       "country": "RU",
-      "favicon": "http://rnr.fm/static/favicon_150x150.png",
       "bitrate": 192,
       "codec": "MP3",
       "geo": [
@@ -334911,8 +334792,6 @@
       "tags": [
         "music"
       ],
-      "favicon": "https://radio.cassiopeia.center/images/%d0%bc%d0%b5%d0%b6%d0%b7%d0%b2%d1%91%d0%b7%d0%b4%d0%bd%d0%be%d0%b5%20%d1%80%d0%b0%d0%b4%d0%b8%d0%be.png?crc=79807785",
-      "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -339966,8 +339845,6 @@
       "streamUrl": "https://stream.zeno.fm/fjsl1teq6vjuv",
       "homepage": "https://poi.mapbar.com/shantou/MAPBXMFAQEJMYRSWZOYBX",
       "country": "CN",
-      "favicon": "https://poi.mapbar.com/favicon.ico",
-      "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -349843,7 +349720,6 @@
       "tags": [
         "full service"
       ],
-      "favicon": "http://pic.qtfm.cn/2022/0729/20220729042835.jpeg!200",
       "codec": "MP3",
       "geo": [
         0,
@@ -355330,21 +355206,6 @@
       "country": "CN",
       "favicon": "https://pic.qtfm.cn/2015/0730/20150730170512634.jpg",
       "faviconSource": "radio-browser",
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "cn-station-c4218b1e",
-      "name": "信阳广播二套",
-      "broadcaster": "independent",
-      "streamUrl": "https://lhttp.qtfm.cn/live/15318156/64k.mp3",
-      "homepage": "https://m.xyxww.com.cn/",
-      "country": "CN",
-      "favicon": "https://pic.qingting.fm/2016/0808/20160808041737.jpeg",
       "codec": "MP3",
       "geo": [
         0,
@@ -361471,8 +361332,6 @@
       "streamUrl": "https://tavria.hostingradio.ru/tavria192.mp3",
       "homepage": "https://tavria.tv/radio/channel",
       "country": "RU",
-      "favicon": "https://radiomap.eu/ru/images/tavriya.svg",
-      "faviconSource": "radio-browser",
       "codec": "MP3",
       "geo": [
         46.1655,
@@ -368673,23 +368532,6 @@
       "status": "stream-only"
     },
     {
-      "id": "fr-gay-radio",
-      "name": "Gay Radio",
-      "broadcaster": "independent",
-      "streamUrl": "https://srv.webradiomanager.fr:1285/stream",
-      "homepage": "http://www.gayradio.fr/",
-      "country": "FR",
-      "favicon": "https://static.wixstatic.com/media/a6829f_52646f2543c040f684f47d94f96c9545~mv2.jpg/v1/fill/w_179,h_179,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/FotoJet.jpg",
-      "faviconSource": "radio-browser",
-      "bitrate": 128,
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "de-gong-fm-best-of-2000",
       "name": "Gong FM Best of 2000",
       "shortName": "Best of 2000",
@@ -373504,8 +373346,6 @@
       "tags": [
         "information"
       ],
-      "favicon": "https://pic.qtfm.cn/2022/0711/20220711055656.jpeg",
-      "faviconSource": "radio-browser",
       "codec": "MP3",
       "geo": [
         0,
@@ -375734,8 +375574,6 @@
       "tags": [
         "разное"
       ],
-      "favicon": "https://volnorez.com/static/logo180/900927/663d589c.jpg",
-      "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -376972,6 +376810,11 @@
         "music",
         "news"
       ],
+      "favicon": "https://www.rtv80.nl/wp-content/uploads/2026/08/cropped-RTV80-logo-180x180.jpg",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.rtv80.nl/",
+      "faviconLicense": "broadcaster-implicit",
       "codec": "MP3",
       "geo": [
         52.6166,
@@ -394045,6 +393888,11 @@
         "news",
         "talk radio"
       ],
+      "favicon": "https://radio.ladiaria.com.uy/images/la-diaria-radio-og-image.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://radio.ladiaria.com.uy/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -394243,6 +394091,11 @@
         "firstplay",
         "halle"
       ],
+      "favicon": "https://www.mdr.de/resources/assets/resources/images/favicon/apple-touch-icon.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.mdr.de/sputnik",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 102,
       "codec": "AAC",
       "geo": [
@@ -395080,6 +394933,11 @@
         "soccer",
         "sports"
       ],
+      "favicon": "https://www.arminia-supporters-club.de/wp-content/uploads/2023/11/cropped-hp-icon-180x180.jpg",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.arminia-supporters-club.de/medien/asc-livestream/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 96,
       "codec": "MP3",
       "geo": [
@@ -395352,8 +395210,6 @@
       "tags": [
         "punk rock"
       ],
-      "favicon": "https://locomotiva-cooperativa.org/wp-content/uploads/2018/06/logo360.jpg",
-      "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -399005,6 +398861,11 @@
         "journalism",
         "literature"
       ],
+      "favicon": "https://cdn.prod.website-files.com/692be1f885c635e0ccbf39a2/69308955cfd4cff845c6aeea_IMG_2911-2.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://journal.catarxis.com/catarxis-fm",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 160,
       "codec": "MP3",
       "geo": [
@@ -399360,6 +399221,11 @@
         "disney",
         "disneyland"
       ],
+      "favicon": "https://dparkradio.com/wp-content/uploads/2024/01/lowres-pin.jpg",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://dparkradio.com/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -402891,6 +402757,11 @@
       "streamUrl": "https://player.streaming.abc.br/proxy/7400/;stream/1",
       "homepage": "https://radioparaty.com.br/",
       "country": "BR",
+      "favicon": "https://radioparaty.com.br/wp-content/uploads/2026/09/cropped-logo-melhor-paraty-top1-180x180.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://radioparaty.com.br/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 64,
       "codec": "AAC+",
       "geo": [
@@ -415123,6 +414994,11 @@
         "hits",
         "mediaset"
       ],
+      "favicon": "https://img-api.cloud.mediaset.net/api/images/rd/v1/ita/aHR0cHM6Ly93d3cucjEwMS5pdC93cC1jb250ZW50L3VwbG9hZHMvMjAyNS8xMS9Mb2dvLVIxMDEtMS5wbmc/-/0/0?r=f0ed6f72d738ea43aa909afc7b614724",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.r101.it/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 95,
       "codec": "AAC",
       "geo": [
@@ -418903,6 +418779,11 @@
         "soul",
         "stax"
       ],
+      "favicon": "https://www.jazzradio.fr/apple-touch-icon.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.jazzradio.fr/radio/webradio/24/stax-and-motown",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -434238,6 +434119,11 @@
         "70s",
         "mediaset"
       ],
+      "favicon": "https://img-api.cloud.mediaset.net/api/images/rd/v1/ita/aHR0cHM6Ly93d3cucjEwMS5pdC93cC1jb250ZW50L3VwbG9hZHMvMjAyNS8xMS9Mb2dvLVIxMDEtMS5wbmc/-/0/0?r=f0ed6f72d738ea43aa909afc7b614724",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.r101.it/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 95,
       "codec": "AAC",
       "geo": [
@@ -439721,6 +439607,11 @@
       "tags": [
         "rock"
       ],
+      "favicon": "https://onairmedia.gr/og/icon-legend-1016-c6283b48-180.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://onairmedia.gr/radio/legend-1016",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 160,
       "codec": "MP3",
       "geo": [
@@ -442485,6 +442376,11 @@
       "streamUrl": "https://silverrain.hostingradio.ru/silver128.mp3",
       "homepage": "https://www.silver.ru/",
       "country": "RU",
+      "favicon": "https://silver.ru/apple-touch-icon.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://silver.ru/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -445749,6 +445645,11 @@
         "funk",
         "psychedelic rock"
       ],
+      "favicon": "https://radiozica.eu/wp-content/uploads/sites/3/fbrfg/apple-touch-icon.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://radiozica.eu/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -449554,6 +449455,11 @@
         "sports",
         "talk"
       ],
+      "favicon": "https://bw-wgnsce-site.s3.amazonaws.com/general/favicon-196.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.wgnsradio.com/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 32,
       "codec": "AAC+",
       "geo": [
@@ -454885,30 +454791,6 @@
       "status": "stream-only"
     },
     {
-      "id": "ru-107-5-fm",
-      "name": "Радио Монте Карло Владикавказ 107.5 FM",
-      "broadcaster": "independent",
-      "streamUrl": "https://broadcast.osetiafm.ru/mc.mp3",
-      "homepage": "https://top-radio.ru/vladikavkaz/monte-karlo",
-      "country": "RU",
-      "tags": [
-        "15",
-        "music",
-        "pop",
-        "region 15",
-        "vladikavkaz"
-      ],
-      "favicon": "https://firebasestorage.googleapis.com/v0/b/radiogalaxy-580f4.appspot.com/o/images%2FIMG_20241120_195510022.jpg?alt=media&token=3fe72f07-9849-49f1-9e19-7189262a73ed",
-      "faviconSource": "radio-browser",
-      "bitrate": 192,
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "us-big-r-radio-100-9-star-country",
       "name": "Big R Radio - 100.9 Star Country",
       "shortName": "100.9 Star Country",
@@ -458762,8 +458644,6 @@
         "disco polo",
         "pop"
       ],
-      "favicon": "https://radiomaxhitpolska1.pl/wp-content/uploads/2024/09/cropped-323258144_1141304933418870_7733996194456816937_n.jpg",
-      "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -461113,23 +460993,6 @@
       "geo": [
         42.9942,
         -81.2522
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "fr-direct-fm",
-      "name": "Direct FM",
-      "broadcaster": "independent",
-      "streamUrl": "https://directfm.ice.infomaniak.ch/directfm-128.mp3",
-      "homepage": "http://www.directfm.fr/",
-      "country": "FR",
-      "favicon": "https://bocir-prod-bucket.s3.amazonaws.com/radios/directfm/images/favicon.x-icon",
-      "faviconSource": "radio-browser",
-      "bitrate": 128,
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
       ],
       "status": "stream-only"
     },
@@ -464085,6 +463948,11 @@
         "70s",
         "oldies"
       ],
+      "favicon": "https://radio-seefunk.imsueden.de/storage/thumbs/180x180/r:1754063560/ny6llcxxrxn5f.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://radio-seefunk.imsueden.de/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -465911,23 +465779,6 @@
       "status": "stream-only"
     },
     {
-      "id": "cn-station-3f7002bb",
-      "name": "孟村回族自治县人民广播电台",
-      "broadcaster": "independent",
-      "streamUrl": "https://lhttp.qingting.fm/live/5021914/64k.mp3",
-      "homepage": "http://cz.hebei.com.cn/",
-      "country": "CN",
-      "tags": [
-        "music"
-      ],
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "cn-station-4e8a35e1",
       "name": "海南国际旅游岛之声",
       "broadcaster": "independent",
@@ -467722,6 +467573,11 @@
         "spanish",
         "throwback"
       ],
+      "favicon": "https://i.iheart.com/v3/re/assets.brands/59511925b4542cc8ac8f2705?ops=new(),flood(%22white%22),swap(),merge(%22over%22),gravity(%22center%22),contain(167,167),quality(80),format(%22png%22)",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://throwback963.iheart.com/",
+      "faviconLicense": "broadcaster-implicit",
       "codec": "AAC",
       "geo": [
         0,
@@ -468498,6 +468354,11 @@
       "streamUrl": "https://allzic38.ice.infomaniak.ch/allzic38.mp3",
       "homepage": "http://www.allzicradio.com/",
       "country": "FR",
+      "favicon": "https://www.allzicradio.com/apple-touch-icon-120x120.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.allzicradio.com/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -468671,6 +468532,11 @@
         "halloween",
         "holiday"
       ],
+      "favicon": "https://folkalley.com/wp-content/themes/folkalley/dist/images/apple-touch-icon.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://folkalley.com/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -470933,6 +470799,11 @@
       "streamUrl": "https://kernews.ice.infomaniak.ch:8000/kernews-128.mp3",
       "homepage": "http://www.kernews.com/",
       "country": "FR",
+      "favicon": "https://www.kernews.com/wp-content/uploads/2025/12/logo-kernews.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.kernews.com/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -476552,6 +476423,11 @@
       "tags": [
         "rock"
       ],
+      "favicon": "https://www.weirdfishesradio.gr/wp-content/uploads/2021/02/cropped-150934885_193246392594684_3955385432865044749_n-180x180.jpg",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.weirdfishesradio.gr/",
+      "faviconLicense": "broadcaster-implicit",
       "codec": "MP3",
       "geo": [
         0,
@@ -486012,6 +485888,11 @@
       "tags": [
         "christian music"
       ],
+      "favicon": "https://vision.org.au/wp-content/uploads/2025/04/cropped-V_Logo_512x512-180x180.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://vision.org.au/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "AAC+",
       "geo": [
@@ -486123,8 +486004,6 @@
       "streamUrl": "https://a9.radioheart.ru:8050/RH8642",
       "homepage": "https://radiovolna.net/417328-radio-linia.html",
       "country": "RU",
-      "favicon": "https://radiovolna.net/img/apple-touch-icon-120x120.png",
-      "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -494810,6 +494689,11 @@
       "streamUrl": "https://live2.radioton.de/rt-live-mt",
       "homepage": "http://www.radioton.de/",
       "country": "DE",
+      "favicon": "https://www.radioton.de/storage/thumbs/180x180/r:1693564697/95010.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.radioton.de/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 192,
       "codec": "MP3",
       "geo": [
@@ -499144,8 +499028,6 @@
         "rock",
         "talk"
       ],
-      "favicon": "https://antennafm.gr/templates/gk_news/images/touch-device.png",
-      "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -500803,8 +500685,6 @@
         "local news",
         "pop"
       ],
-      "favicon": "https://ereglifm.com.tr/assets/imgs/logo.svg",
-      "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -501561,6 +501441,11 @@
         "musica italiana",
         "pop"
       ],
+      "favicon": "https://www.smcradio.it/wp-content/uploads/2026/09/playstore.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.smcradio.it/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 96,
       "codec": "AAC+",
       "geo": [
@@ -503796,6 +503681,11 @@
       "streamUrl": "https://stream.laut.fm/radioazzurralove",
       "homepage": "https://radioazzurra.altervista.org/radio-azzurra-love/",
       "country": "IT",
+      "favicon": "https://radioazzurra.altervista.org/wp-content/uploads/2020/03/cropped-radio-azzurra-x-zeno-piccola-180x180.jpg",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://radioazzurra.altervista.org/radio-azzurra-love/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -507983,6 +507873,11 @@
       "streamUrl": "https://hestia.cdnstream.com/1625_192",
       "homepage": "https://newcountryusa.com/",
       "country": "US",
+      "favicon": "https://newcountryusa.com/wp-content/uploads/2024/02/cropped-cropped-291849037_443909954410277_2925617389881771140_n-1-e1665621459523-180x180.jpeg",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://newcountryusa.com/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "AAC",
       "geo": [
@@ -515224,6 +515119,11 @@
         "metal",
         "power metal"
       ],
+      "favicon": "https://upload.radiobob.de/production/static/1795182201037/icons/icon_512.8WpccMNcjjc.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.radiobob.de/",
+      "faviconLicense": "broadcaster-implicit",
       "codec": "MP3",
       "geo": [
         0,
@@ -519442,23 +519342,6 @@
       "status": "stream-only"
     },
     {
-      "id": "ua-station-c3da81fa",
-      "name": "Канал Благодаті",
-      "broadcaster": "independent",
-      "streamUrl": "https://noasrv.caster.fm:10001/live",
-      "homepage": "https://www.kanalblagodati.org/",
-      "country": "UA",
-      "favicon": "https://www.kanalblagodati.org/favicon.ico",
-      "faviconSource": "radio-browser",
-      "bitrate": 128,
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "de-klassikradio-new-classics",
       "name": "Klassikradio - New Classics",
       "shortName": "New Classics",
@@ -519715,6 +519598,11 @@
         "latin music",
         "middletown"
       ],
+      "favicon": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/1620/2021/08/16135108/Latina-1024x1024-1-300x300.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.latina1003fm.com/",
+      "faviconLicense": "broadcaster-implicit",
       "codec": "MP3",
       "geo": [
         0,
@@ -523088,8 +522976,6 @@
       "streamUrl": "https://rvk2021.radioca.st/stream",
       "homepage": "https://www.radiovkladusa.ba/",
       "country": "BA",
-      "favicon": "https://www.radiovkladusa.ba/favicon.ico",
-      "faviconSource": "radio-browser",
       "bitrate": 192,
       "codec": "MP3",
       "geo": [
@@ -526281,6 +526167,11 @@
         "alternative rock",
         "edmonton"
       ],
+      "favicon": "https://www.seekyoursounds.com/apple-icon.png?7b0759b530904add",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.seekyoursounds.com/radio/sonic1029",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 47,
       "codec": "AAC+",
       "geo": [
@@ -527642,6 +527533,11 @@
         "community radio",
         "experimental"
       ],
+      "favicon": "https://wavefarm.org/favicon/apple-icon-180x180.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://wavefarm.org/radio/wgxc/schedule",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -528222,6 +528118,11 @@
         "motorsport",
         "nürburgring"
       ],
+      "favicon": "https://file.atsw.de/production/static/1795181903675/icons/icon_512.8O8cUwC83ch.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.rpr1.de/",
+      "faviconLicense": "broadcaster-implicit",
       "codec": "AAC",
       "geo": [
         50.3346,
@@ -528861,6 +528762,11 @@
         "classic rock",
         "owosso"
       ],
+      "favicon": "https://media-cdn.socastsrm.com/uploads/station/3467/squareIcon.png?r=89031",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.classicfox.com/",
+      "faviconLicense": "broadcaster-implicit",
       "codec": "MP3",
       "geo": [
         0,
@@ -529723,6 +529629,11 @@
         "boulder creek",
         "community radio"
       ],
+      "favicon": "https://www.kbcz.org/favicon.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://www.kbcz.org/",
+      "faviconLicense": "broadcaster-implicit",
       "bitrate": 64,
       "codec": "AAC+",
       "geo": [
