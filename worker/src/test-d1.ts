@@ -5,7 +5,6 @@
  * matching a stale string pattern. Test-only; never imported from the
  * deployed entry point.
  */
-import { EVENT_PATHS_SQL } from './event-paths';
 import { SQL } from './reports';
 
 export interface FakeReportRow {
@@ -36,8 +35,6 @@ export class FakeD1 {
   reports = new Map<string, FakeReportRow>();
   /** `${ip_hash}|${day}` → count */
   rate = new Map<string, number>();
-  /** gc_state: key → value */
-  state = new Map<string, string>();
   /** Simulates a D1 outage on the report INSERT path. */
   failInserts = false;
 
@@ -88,14 +85,6 @@ export class FakeStatement {
     });
 
     switch (this.sql) {
-      case EVENT_PATHS_SQL.select: {
-        const value = db.state.get(b[0] as string);
-        return result(value === undefined ? [] : [{ value }]);
-      }
-      case EVENT_PATHS_SQL.upsert: {
-        db.state.set(b[0] as string, b[1] as string);
-        return result([], 1);
-      }
       case SQL.insertReport:
       case SQL.insertFollowUp: {
         if (db.failInserts) throw new Error('D1 unavailable');
