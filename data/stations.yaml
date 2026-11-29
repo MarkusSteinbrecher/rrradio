@@ -56446,6 +56446,10 @@
   changeuuid: a691f81a-1460-4fb0-a788-004cf1046f4d
   reviewedAt: 2026-05-04
 - id: us-the-lot-radio
+  brokenSince: 2026-11-29
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 504 ×5 · 2026-11-25→2026-11-29 · edge agrees · highlighted
   tags: [dance, electronic]
   broadcaster: independent
   name: The Lot Radio
@@ -56456,7 +56460,7 @@
   faviconSource: radio-browser
   homepage: https://thelotradio.com/
   country: US
-  status: stream-only
+  status: broken
   stationuuid: 434e9a4b-018a-4557-8ca1-8c328bb1e09d
   changeuuid: 53f24b38-5c29-4c8b-b425-0cc53c90888f
   reviewedAt: 2026-05-04
