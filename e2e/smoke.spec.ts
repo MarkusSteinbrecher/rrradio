@@ -197,4 +197,31 @@ test.describe('cold-boot UI', () => {
     await page.locator('[aria-label="Remove stations"]').click();
     await expect(page.locator('#content .row-remove')).toHaveCount(0);
   });
+
+  test('station landing page renders visible station details and links without hidden prose', async ({
+    page,
+  }) => {
+    await page.goto('/station/builtin-grrif/');
+    const landing = page.locator('#station-landing');
+    await expect(landing).toBeVisible();
+    await expect(landing.locator('h1')).toHaveText('Grrif');
+    await expect(landing.locator('.station-landing__copy')).toContainText(
+      'Swiss French-language alternative music radio',
+    );
+    await expect(landing.locator('.station-landing__facts')).toBeVisible();
+    await expect(landing.locator('a[href="/country/ch/"]').first()).toBeVisible();
+    await expect(landing.locator('a[href="/genre/rock/"]').first()).toBeVisible();
+    await expect(landing.locator('.station-landing__related-link').first()).toBeVisible();
+
+    const csp = await page
+      .locator('meta[http-equiv="Content-Security-Policy"]')
+      .getAttribute('content');
+    const scriptSrc = csp?.match(/script-src\s+([^;]+);/)?.[1] ?? '';
+    expect(scriptSrc).not.toContain("'unsafe-inline'");
+
+    // Dismissing via "Browse all stations" reveals the main Browse view.
+    await page.locator('#station-landing-browse').click();
+    await expect(landing).toBeHidden();
+    await expect(page.locator('.disc-genre').first()).toBeVisible({ timeout: 10_000 });
+  });
 });
