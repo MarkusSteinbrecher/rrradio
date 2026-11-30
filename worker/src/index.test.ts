@@ -681,7 +681,15 @@ describe('unified public dashboard', () => {
         // The same call narrowed to the iOS play paths.
         locationFilters.push(u.searchParams.get('include_paths') ?? '');
         return new Response(
-          JSON.stringify({ stats: [{ id: 'AT', name: 'Austria', count: 3 }, { id: 'ch', name: 'Switzerland', count: 1 }], total: 4 }),
+          JSON.stringify({
+            stats: [
+              // Plays from before the country was recorded: left out.
+              { id: '(unknown)', name: '(unknown)', count: 13 },
+              { id: 'AT', name: 'Austria', count: 3 },
+              { id: 'ch', name: 'Switzerland', count: 1 },
+            ],
+            total: 17,
+          }),
           { status: 200, headers: { 'Content-Type': 'application/json' } },
         );
       }
@@ -765,7 +773,8 @@ describe('unified public dashboard', () => {
     expect(body.locations.total).toBe(19);
 
     // Countries of the iOS plays: the locations call again, narrowed to
-    // the `play-ios:` path ids found in the hits.
+    // the `play-ios:` path ids found in the hits. The "(unknown)" row
+    // GC returns is not passed on, and the total counts known rows only.
     expect(locationFilters).toEqual(['77']);
     expect(body.locations_ios).toEqual({
       items: [
