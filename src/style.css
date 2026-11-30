@@ -4417,7 +4417,24 @@ body.is-playing .np-bottom .live-dot  {
 .dash-daily {
   display: flex;
   align-items: stretch;
-  gap: 8px;
+}
+/* One block per month; a line marks where the next month starts. */
+.dash-daily__month {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dash-daily__month + .dash-daily__month {
+  margin-left: 6px;
+  padding-left: 6px;
+  border-left: 1px solid var(--line);
+}
+.dash-daily__cols {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
   height: 132px;
 }
 .dash-daily__col {
@@ -4432,16 +4449,29 @@ body.is-playing .np-bottom .live-dot  {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  border-radius: 3px;
+  border-radius: 2px;
   overflow: hidden;
 }
 .dash-daily__stack.is-empty { height: 1px; background: var(--bg-3); }
 .dash-daily__day {
   font-family: var(--mono);
   font-size: 9px;
+  line-height: 11px;
+  height: 11px;
   color: var(--ink-4);
-  text-align: center;
   font-variant-numeric: tabular-nums;
+  /* Wider than its bar: centred on it, free to run past it. */
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+}
+.dash-daily__month-name {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
 }
 .dash-na {
   margin: 0;
@@ -4566,6 +4596,18 @@ body.is-playing .np-bottom .live-dot  {
   text-overflow: ellipsis;
   max-width: 0; /* CSS magic so table-cell ellipsis works */
 }
+.dash-table tr.is-link { cursor: pointer; }
+.dash-table tr.is-link:hover td { background: var(--bg-2); }
+.dash-row-link {
+  all: unset;
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.dash-table tr.is-link:hover .dash-row-link { text-decoration: underline; text-underline-offset: 3px; }
+.dash-row-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .dash-table td.bar {
   width: 35%;
   padding: 0 12px;

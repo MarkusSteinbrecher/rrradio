@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aggregateDashboard, geoView, playsView, type PlatformsPayload } from './dashboard';
+import { aggregateDashboard, dayLabel, geoView, monthGroups, playsView, sheetLinks, type PlatformsPayload } from './dashboard';
 
 describe('aggregateDashboard', () => {
   it('passes through worker-supplied totals', () => {
@@ -161,5 +161,60 @@ describe('geoView', () => {
 
   it('ignores the selector when the Worker sent no split', () => {
     expect(geoView(all, ios, 'ios', false).locations).toBe(all);
+  });
+});
+
+describe('monthGroups', () => {
+  it('gathers consecutive days by month, oldest first', () => {
+    const groups = monthGroups([
+      { day: '2026-11-29' },
+      { day: '2026-11-30' },
+      { day: '2026-12-01' },
+    ]);
+    expect(groups.map((g) => [g.key, g.label, g.days.length])).toEqual([
+      ['2026-11', 'Nov', 2],
+      ['2026-12', 'Dec', 1],
+    ]);
+  });
+
+  it('keeps one group for a window inside a month, and none for no days', () => {
+    expect(monthGroups([{ day: '2026-03-04' }, { day: '2026-03-05' }])).toHaveLength(1);
+    expect(monthGroups([])).toEqual([]);
+  });
+
+  it('splits the same month of two years', () => {
+    expect(monthGroups([{ day: '2025-12-31' }, { day: '2026-01-01' }]).map((g) => g.label)).toEqual([
+      'Dec',
+      'Jan',
+    ]);
+  });
+});
+
+describe('dayLabel', () => {
+  it('labels every day of a short window', () => {
+    expect(dayLabel('2026-11-07', 7)).toBe('7');
+  });
+
+  it('labels the 1st and every fifth day of a long window', () => {
+    expect(dayLabel('2026-11-01', 30)).toBe('1');
+    expect(dayLabel('2026-11-15', 30)).toBe('15');
+    expect(dayLabel('2026-11-07', 30)).toBe('');
+  });
+});
+
+describe('sheetLinks', () => {
+  const links = sheetLinks([
+    { id: 'a', name: 'FM4', country: 'at' },
+    { id: 'b', name: ' fm4 ', country: 'AT' },
+    { id: 'c', name: 'Nameless Land' },
+  ]);
+
+  it('finds a station by its played name, first one winning', () => {
+    expect(links.stationByName.get('fm4')?.id).toBe('a');
+    expect(links.stationByName.get('gone fm')).toBeUndefined();
+  });
+
+  it('lists the countries that have stations', () => {
+    expect([...links.countries]).toEqual(['AT']);
   });
 });
