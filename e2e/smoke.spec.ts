@@ -201,6 +201,17 @@ test.describe('cold-boot UI', () => {
   test('station landing page renders visible station details and links without hidden prose', async ({
     page,
   }) => {
+    const deferredRequests: string[] = [];
+    page.on('request', (req) => {
+      const url = req.url();
+      if (
+        /\/(discovery-summary|highlights|genre-art|surprise-exclude)\.json\b/.test(url) ||
+        url.includes('/api/public/region')
+      ) {
+        deferredRequests.push(url);
+      }
+    });
+
     await page.goto('/station/builtin-grrif/');
     const landing = page.locator('#station-landing');
     await expect(landing).toBeVisible();
@@ -213,13 +224,17 @@ test.describe('cold-boot UI', () => {
     await expect(landing.locator('a[href="/genre/rock/"]').first()).toBeVisible();
     await expect(landing.locator('.station-landing__related-link').first()).toBeVisible();
 
+    // Hidden Browse surface stays unrendered and unfetched until dismissed.
+    await expect(page.locator('#content img')).toHaveCount(0);
+    expect(deferredRequests).toEqual([]);
+
     const csp = await page
       .locator('meta[http-equiv="Content-Security-Policy"]')
       .getAttribute('content');
     const scriptSrc = csp?.match(/script-src\s+([^;]+);/)?.[1] ?? '';
     expect(scriptSrc).not.toContain("'unsafe-inline'");
 
-    // Dismissing via "Browse all stations" reveals the main Browse view.
+    // Dismissing via "Browse all stations" boots and reveals the main Browse view.
     await page.locator('#station-landing-browse').click();
     await expect(landing).toBeHidden();
     await expect(page.locator('.disc-genre').first()).toBeVisible({ timeout: 10_000 });
