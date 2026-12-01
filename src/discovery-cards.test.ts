@@ -109,9 +109,17 @@ describe('sportCard', () => {
     expect(card.querySelector('.sport-card__title')?.textContent).toBe('A gegen B');
     expect(card.querySelector('.sport-card__sub')?.textContent).toBe('Football · DFB-Pokal');
     expect(card.querySelector('.sport-card__station-name')?.textContent).toBe('FB Spiel 1');
+    expect(card.dataset.sport).toBe('football');
+    expect(card.querySelector('.sport-card__icon svg')).not.toBeNull();
+    expect(card.querySelector('.sport-card__flag')).toBeNull();
     expect(card.getAttribute('aria-label')).toBe('Tue 17:45, A gegen B, Football · DFB-Pokal, FB Spiel 1');
     card.click();
     expect(onPlay).toHaveBeenCalledOnce();
+  });
+
+  it('closes the foot with the flag of the station\'s country', () => {
+    const card = sportCard({ ...item, station: station('nrk', { country: 'NO' }) }, 'Tue 17:45', () => {});
+    expect(card.querySelector('.sport-card__flag')?.textContent).toBe('🇳🇴');
   });
 
   it('marks a game on air as live and copes without a competition', () => {

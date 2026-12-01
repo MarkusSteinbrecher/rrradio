@@ -104,14 +104,16 @@ function searchText(s: string): string {
     .trim();
 }
 
-/** Does the game match a search? Every word of the query has to appear
- *  in its title, competition or sport ("bayern pokal", "football"). */
+/** Does the game match a search? Every word of the query has to start a
+ *  word of its title, competition or sport ("bayern pokal", "football");
+ *  a word of one or two letters has to be a whole word, so "serie a"
+ *  finds Serie A and not every "serie…" with an "a…" somewhere. */
 export function sportGameMatches(game: SportGame, query: string): boolean {
   const words = searchText(query).split(' ').filter(Boolean);
   if (words.length === 0) return false;
   const sport = SPORTS[game.sport];
-  const hay = searchText(`${game.title} ${game.subtitle ?? ''} ${sport.label} ${sport.words}`);
-  return words.every((w) => hay.includes(w));
+  const hay = searchText(`${game.title} ${game.subtitle ?? ''} ${sport.label} ${sport.words}`).split(' ');
+  return words.every((w) => hay.some((h) => (w.length <= 2 ? h === w : h.startsWith(w))));
 }
 
 /** Games for a search: on air first, then by start, however far ahead

@@ -5,6 +5,7 @@ import {
   BUILTIN_STATIONS,
   fetchBbcSportSchedules,
   fetchNrkSportDays,
+  fetchRaiSportDays,
   fetchSportschauEvents,
   findFetcher,
   findScheduleFetcher,
@@ -39,6 +40,7 @@ import { loadDiscoverySummary, getDiscoverySummary } from './discovery-summary';
 import { coversForRail, currentCovers, getGenreArt, loadGenreArt } from './genre-art';
 import { countryCard, genreCard, highlightCard, sportCard } from './discovery-cards';
 import { liveSportItems, searchSportItems, whenLabel, type LiveSportItem, type SportGame } from './sport-events';
+import { RAI_RADIO1_STATION_ID, raiSportGames, type RaiGuideDay } from './raiSport';
 import { sportschauGames, type SportschauResponse } from './sportschau';
 import { bbcSportGames, type BbcSchedule } from './bbcSport';
 import { NRK_SPORT_STATION_ID, nrkSportGames, type NrkEpgDay } from './nrkSport';
@@ -568,18 +570,21 @@ let browseAll = false;
 // the catalog at render time for the discovery Featured rail.
 let highlightsRaw: Highlight[] = [];
 // Schedules behind the "Live sport" rail and the game search, as each
-// source answered: Sportschau's event channels, NRK Sport's guide, the
-// BBC's schedules for 5 Live and Sports Extra.
+// source answered: Sportschau's event channels, the guides of NRK Sport
+// and Rai Radio 1, the BBC's schedules.
 let sportEvents: SportschauResponse = {};
 let nrkSportDays: NrkEpgDay[] = [];
+let raiSportDays: RaiGuideDay[] = [];
 let bbcSportSchedules = new Map<string, BbcSchedule>();
 
 /** Every known game with its catalog station, all sources merged. */
 function sportGames(): SportGame[] {
   const nrk = stationById(NRK_SPORT_STATION_ID);
+  const rai = stationById(RAI_RADIO1_STATION_ID);
   return [
     ...sportschauGames(sportEvents, BUILTIN_STATIONS),
     ...(nrk ? nrkSportGames(nrkSportDays, nrk) : []),
+    ...(rai ? raiSportGames(raiSportDays, rai) : []),
     ...bbcSportGames(bbcSportSchedules, BUILTIN_STATIONS),
   ];
 }
@@ -6123,6 +6128,10 @@ void fetchSportschauEvents()
   .catch(() => undefined);
 void fetchNrkSportDays().then((days) => {
   nrkSportDays = days;
+  if (activeTab === 'browse') renderContent();
+});
+void fetchRaiSportDays().then((days) => {
+  raiSportDays = days;
   if (activeTab === 'browse') renderContent();
 });
 // Pictures for the genre and featured cards. The cached copy already

@@ -75,6 +75,21 @@ describe('bbcSportEvent', () => {
   });
 });
 
+describe('Radio Scotland', () => {
+  it('reads the Sportsound fixture, and only fixtures', () => {
+    const scot = [st('scot', 'bbc_radio_scotland_fm')];
+    const schedule: BbcSchedule = {
+      data: [{ data: [
+        row('2026-12-05T12:00:00Z', '2026-12-05T14:00:00Z', 'Off the Ball', '05/12/2026'),
+        row('2026-12-05T14:00:00Z', '2026-12-05T17:00:00Z', 'Sportsound', 'Scottish Premiership: St Mirren v Hearts'),
+      ] }],
+    };
+    expect(bbcSportGames(new Map([['bbc_radio_scotland_fm', schedule]]), scot).map((g) => [g.title, g.subtitle, g.sport])).toEqual([
+      ['St Mirren v Hearts', 'Scottish Premiership', 'football'],
+    ]);
+  });
+});
+
 describe('bbcSportGames', () => {
   it('lists the commentaries of every wired service in time order', () => {
     const games = bbcSportGames(new Map([['bbc_radio_five_live', FIVE], ['bbc_radio_five_live_sports_extra', EXTRA]]), STATIONS);

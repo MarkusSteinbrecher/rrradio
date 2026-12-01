@@ -5444,8 +5444,10 @@ body.is-playing .np-bottom .live-dot  {
   overflow: hidden;
 }
 /* Sport card ("Live sport" rail, web only): a game on a sports channel.
-   Text on the card surface: when (or "Live" with the accent dot), the two
-   teams, the competition, and the station that carries it at the foot. */
+   Head: when (or "Live" with the accent dot) and the sport's icon in the
+   trailing corner. Then the two teams, sport + competition, and at the
+   foot the station that carries it with its country flag. A game on air
+   carries the accent on its leading edge. */
 .sport-card {
   flex: 0 0 248px;
   width: 248px;
@@ -5459,6 +5461,15 @@ body.is-playing .np-bottom .live-dot  {
   transition: border-color 0.14s;
 }
 .sport-card:hover { border-color: var(--line-2); }
+.sport-card.is-live { box-shadow: inset 3px 0 0 var(--accent), var(--card-shadow); }
+.sport-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  /* The icon is taller than the badge line; it must not push the title. */
+  height: 14px;
+}
 .sport-card__when {
   display: inline-flex;
   align-items: center;
@@ -5467,9 +5478,11 @@ body.is-playing .np-bottom .live-dot  {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.1em;
+  line-height: 14px;
   text-transform: uppercase;
   color: var(--ink-2);
 }
+.sport-card.is-live .sport-card__when { color: var(--ink); }
 .sport-card.is-live .sport-card__when::before {
   content: '';
   flex-shrink: 0;
@@ -5478,7 +5491,17 @@ body.is-playing .np-bottom .live-dot  {
   border-radius: 50%;
   background: var(--accent);
 }
+.sport-card__icon {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  color: var(--ink-3);
+}
+.sport-card__icon svg { display: block; width: 100%; height: 100%; }
+.sport-card.is-live .sport-card__icon { color: var(--accent); }
 .sport-card__title {
+  /* Clear of the icon in the corner. */
+  padding-right: 32px;
   font-size: 17px;
   font-weight: 800;
   line-height: 1.2;
@@ -5507,11 +5530,13 @@ body.is-playing .np-bottom .live-dot  {
 }
 .sport-card__logo { flex: 0 0 28px; width: 28px; border-radius: 6px; font-size: 10px; }
 .sport-card__station-name {
+  flex: 1 1 auto;
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.sport-card__flag { flex: 0 0 auto; font-size: 15px; line-height: 1; }
 /* Browse all — full-width tappable header row + a horizontal logo rail
    (iOS BrowseDiscoveryView.browseAllSection). Replaces the old stacked-
    avatar cluster footer. */

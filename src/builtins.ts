@@ -16,6 +16,7 @@ import {
 import { mediaOneUrl, parseMediaOne, type MediaOneResponse } from './mediaOne';
 import { bbcSportStations, type BbcSchedule } from './bbcSport';
 import { NRK_SPORT_EPG, nrkSportDates, type NrkEpgDay } from './nrkSport';
+import { RAI_RADIO1_GUIDE, raiSportDates, type RaiGuideDay } from './raiSport';
 import { parseSportschau, sportschauChannel, sportschauSchedule, type SportschauResponse } from './sportschau';
 import { parseTriton, tritonMount, tritonUrl } from './triton';
 import type { MetadataFetcher, ScheduleBroadcast, ScheduleDay, ScheduleFetcher } from './metadata';
@@ -990,6 +991,22 @@ function bbcService(station: Station): string | null {
   // Accept either a bare slug or a full proxy URL.
   const m = url.match(/([a-z0-9_]+)$/i);
   return m ? m[1] : null;
+}
+
+/** Rai Radio 1's guide for the coming days, one call per day. A day that
+ *  fails, or lies past the guide's reach, is left out. */
+export async function fetchRaiSportDays(signal?: AbortSignal): Promise<RaiGuideDay[]> {
+  const days = await Promise.all(
+    raiSportDates().map(async (date): Promise<RaiGuideDay[]> => {
+      try {
+        const res = await fetch(`${RAI_RADIO1_GUIDE}/${date}.json`, { signal });
+        return res.ok ? [(await res.json()) as RaiGuideDay] : [];
+      } catch {
+        return [];
+      }
+    }),
+  );
+  return days.flat();
 }
 
 /** Today's schedules of the BBC sport services the catalog carries, by

@@ -1,7 +1,8 @@
 import type { Sport, SportGame } from './sport-events';
 import type { Station } from './types';
 
-/** BBC live sport: Radio 5 Live and 5 Sports Extra. The BBC's schedule
+/** BBC live sport: Radio 5 Live, 5 Sports Extra, Radio Scotland
+ *  ("Sportsound") and Radio Cymru. The BBC's schedule
  *  names each commentary ("Women's International Football / 2026-27 /
  *  Ukraine v England"); the Worker's BBC proxy passes it on
  *  (`/api/public/bbc/schedule/<service>`, today's schedule). Pure helpers
@@ -14,6 +15,8 @@ export const BBC_SPORT_SERVICES = [
   'bbc_radio_five_live_sports_extra',
   'bbc_radio_five_sports_extra_2',
   'bbc_radio_five_sports_extra_3',
+  'bbc_radio_scotland_fm',
+  'bbc_radio_cymru',
 ];
 
 export interface BbcScheduleItem {
@@ -42,7 +45,7 @@ const SPORT_WORDS: Array<[RegExp, Sport]> = [
   [/formula 1|formula one|grand prix|motogp/i, 'motorsport'],
   [/tennis|wimbledon|australian open|french open|us open/i, 'tennis'],
   [/golf|ryder cup|the masters|the open\b/i, 'golf'],
-  [/football|premier league|champions league|europa league|fa cup|efl|championship|super league|world cup|euro 20|international/i, 'football'],
+  [/football|sportsound|scottish (premiership|championship|cup)|premier league|champions league|europa league|fa cup|efl|championship|super league|world cup|euro 20|international/i, 'football'],
 ];
 
 function sportOf(text: string): Sport {
@@ -74,7 +77,7 @@ export function bbcSportEvent(
     // part before the colon joins the competition line.
     const cut = fixture.indexOf(': ');
     const head = cut > 0 ? fixture.slice(0, cut).trim() : '';
-    const programme = fixture === primary || /^5 Live Sport$/i.test(primary) ? '' : primary;
+    const programme = fixture === primary || /^(5 Live Sport|Sportsound)$/i.test(primary) ? '' : primary;
     return {
       title: cut > 0 ? fixture.slice(cut + 2).trim() : fixture,
       subtitle: [programme, head].filter(Boolean).join(' · ') || undefined,
@@ -89,7 +92,7 @@ export function bbcSportEvent(
 export function bbcSportGames(schedules: ReadonlyMap<string, BbcSchedule>, stations: readonly Station[]): SportGame[] {
   const out: SportGame[] = [];
   for (const [service, station] of bbcSportStations(stations)) {
-    const extra = service !== 'bbc_radio_five_live';
+    const extra = /sports_extra/.test(service);
     for (const item of (schedules.get(service)?.data ?? []).flatMap((m) => m.data ?? [])) {
       const event = bbcSportEvent(item, extra);
       const from = Date.parse(item.start ?? '');

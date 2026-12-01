@@ -51,6 +51,11 @@ describe('game search', () => {
     expect(sportGameMatches(GAMES[4], 'bodo glimt')).toBe(true);
     expect(sportGameMatches(GAMES[3], 'winter sports')).toBe(true);
     expect(sportGameMatches(GAMES[3], 'football')).toBe(false);
+    const serieA = game('Bologna – Roma', '2026-12-04T19:45:00Z', '2026-12-04T21:35:00Z', { subtitle: 'Serie A' });
+    const serierunde = game('4-4-2 Radiosporten', '2026-12-06T15:20:00Z', '2026-12-06T16:00:00Z', { subtitle: 'Før 29. serierunde, alle kamper' });
+    expect(sportGameMatches(serieA, 'serie a')).toBe(true);
+    expect(sportGameMatches(serierunde, 'serie a')).toBe(false);
+    expect(sportGameMatches(GAMES[0], 'ayern')).toBe(false);
   });
 
   it('finds games beyond the rail window, on air first', () => {
