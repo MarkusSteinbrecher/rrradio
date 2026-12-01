@@ -248,6 +248,14 @@
       "providerCover": true,
       "selfContained": true,
       "notes": "Generic Triton Digital np.tritondigital.com now-playing XML; mount derived from any *.streamtheworld.com stream URL (URL-pattern rule), metadataUrl may override the mount; ICY fallback"
+    },
+    "sportschau": {
+      "broadcaster": null,
+      "schedule": true,
+      "program": true,
+      "providerCover": false,
+      "selfContained": true,
+      "notes": "Sportschau event channels (liga1spiel1-9, liga1konferenz, liga2…). Channel comes off the stream URL; games per channel from the worker route /api/public/sportschau. Programme only, no tracks."
     }
   },
   "wireableBroadcasters": ["br", "orf", "bbc", "hr", "ndr", "wdr", "npo", "radio-france", "soma-fm", "kexp"]

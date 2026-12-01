@@ -24,6 +24,10 @@ export const STATS_WORKER_BASE: string =
  *  Worker enforces a regex allowlist; see worker/src/index.ts. */
 export const STATS_PROXY = `${STATS_WORKER_BASE}/api/public/proxy`;
 
+/** Sportschau event channels: the games per channel, read off
+ *  sportschau.de by the Worker (worker/src/sportschau.ts). */
+export const STATS_SPORTSCHAU = `${STATS_WORKER_BASE}/api/public/sportschau`;
+
 /** BBC-specific proxy base (Origin-gated by upstream). Append
  *  `/schedule/<service>` or `/play/<service>`. */
 export const STATS_BBC_PROXY = `${STATS_WORKER_BASE}/api/public/bbc`;

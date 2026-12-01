@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { STATS_BBC_PROXY, STATS_PROXY } from './config';
+import { STATS_BBC_PROXY, STATS_PROXY, STATS_SPORTSCHAU } from './config';
 import { reportCatalogError } from './errors';
 import { titleCase, parseLooseJSON } from './format';
 import { icyFetcher } from './metadata';
@@ -14,6 +14,7 @@ import {
   type ChMediaResponse,
 } from './chFetchers';
 import { mediaOneUrl, parseMediaOne, type MediaOneResponse } from './mediaOne';
+import { parseSportschau, sportschauChannel, sportschauSchedule, type SportschauResponse } from './sportschau';
 import { parseTriton, tritonMount, tritonUrl } from './triton';
 import type { MetadataFetcher, ScheduleBroadcast, ScheduleDay, ScheduleFetcher } from './metadata';
 import type { Station, StreamVariant } from './types';
@@ -882,6 +883,40 @@ const fetchEnergyMetadata: MetadataFetcher = async (station, signal) => {
   if (!url) return null;
   try {
     return parseEnergy(await fetchJson(`${PROXY}?url=${encodeURIComponent(url)}`, signal));
+  } catch {
+    return null;
+  }
+};
+
+// ============================================================
+// Sportschau event channels (Bundesliga, 2. Bundesliga, DFB-Pokal).
+// Permanent stream addresses, changing games. The Worker reads
+// sportschau.de and lists the games per channel; the channel comes off
+// the stream address. The answer is the same for all 20 channels and
+// cached for five minutes, so the browser's HTTP cache is left on.
+// ============================================================
+
+async function fetchSportschauEvents(signal: AbortSignal): Promise<SportschauResponse> {
+  const res = await fetch(STATS_SPORTSCHAU, { signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return (await res.json()) as SportschauResponse;
+}
+
+const fetchSportschauMetadata: MetadataFetcher = async (station, signal) => {
+  const channel = sportschauChannel(station.streamUrl);
+  if (!channel) return null;
+  try {
+    return parseSportschau(await fetchSportschauEvents(signal), channel);
+  } catch {
+    return null;
+  }
+};
+
+const fetchSportschauSchedule: ScheduleFetcher = async (station, signal) => {
+  const channel = sportschauChannel(station.streamUrl);
+  if (!channel) return null;
+  try {
+    return sportschauSchedule(await fetchSportschauEvents(signal), channel);
   } catch {
     return null;
   }
@@ -1771,6 +1806,7 @@ const FETCHERS_BY_KEY: Record<string, MetadataFetcher> = {
   'soma-fm': fetchSomaFmMetadata,
   kexp: fetchKexpMetadata,
   triton: fetchTritonMetadata,
+  sportschau: fetchSportschauMetadata,
 };
 
 /** Schedule fetchers — keyed the same as MetadataFetchers. Optional —
@@ -1782,6 +1818,7 @@ const SCHEDULE_FETCHERS_BY_KEY: Record<string, ScheduleFetcher> = {
   hr: fetchHrSchedule,
   cro: fetchCroSchedule,
   mr: fetchMrSchedule,
+  sportschau: fetchSportschauSchedule,
 };
 
 /** URL-pattern fallback rules. Used when a Station object doesn't
@@ -1798,6 +1835,8 @@ interface UrlPatternRule {
   /** Variant for background polls that must not open the audio stream
    *  (the main fetcher may fall back to ICY-over-fetch). */
   backgroundFetcher?: MetadataFetcher;
+  /** Schedule fetcher for stations matched by this rule. */
+  schedule?: ScheduleFetcher;
 }
 const URL_PATTERN_RULES: UrlPatternRule[] = [
   {
@@ -1809,6 +1848,13 @@ const URL_PATTERN_RULES: UrlPatternRule[] = [
     match: (s) => tritonMount(s.streamUrl) !== null,
     fetcher: fetchTritonMetadata,
     backgroundFetcher: fetchTritonNowplaying,
+  },
+  {
+    // The 20 catalog entries are plain Radio Browser imports with no
+    // `metadata` key; the stream address alone identifies the channel.
+    match: (s) => sportschauChannel(s.streamUrl) !== null,
+    fetcher: fetchSportschauMetadata,
+    schedule: fetchSportschauSchedule,
   },
 ];
 
@@ -1852,7 +1898,7 @@ export function findScheduleFetcher(
         rule.fetcher === fetchOrfMetadata ? 'orf' :
         rule.fetcher === fetchBrMetadata ? 'br-radioplayer' :
         null;
-      const sf = ruleKey ? SCHEDULE_FETCHERS_BY_KEY[ruleKey] : null;
+      const sf = rule.schedule ?? (ruleKey ? SCHEDULE_FETCHERS_BY_KEY[ruleKey] : null);
       if (sf) return { fetcher: sf, station: withRuleUrl(station, rule) };
     }
   }
