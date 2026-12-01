@@ -636,7 +636,12 @@ export default {
                     ),
                   null,
                 );
-          const iosLocationItems = iosLocationsData ? locationItemsOf(iosLocationsData) : null;
+          // Rows without a two-letter country are left out: plays recorded
+          // before the Worker sent the country (before 2026-11-29) come
+          // back from GC as "(unknown)" and can't be corrected there.
+          const iosLocationItems = iosLocationsData
+            ? locationItemsOf(iosLocationsData).filter((i) => /^[A-Z]{2}$/.test(i.code))
+            : null;
 
           return new Response(
             JSON.stringify({
