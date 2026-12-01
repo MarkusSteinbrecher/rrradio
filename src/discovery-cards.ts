@@ -1,6 +1,7 @@
 import type { Station } from './types';
 import { coverSrc, type Cover } from './genre-art';
 import type { ResolvedHighlight } from './highlights';
+import type { LiveSportItem } from './sportschau';
 import { flagEmoji, stationInitials } from './station-display';
 
 // Cards of the Browse discovery landing, after the iOS discovery surface
@@ -9,6 +10,8 @@ import { flagEmoji, stationInitials } from './station-display';
 //   country card    a 2×2 collage of station logos, flag + name under it
 //   highlight card  a panel of three album covers with the station's
 //                   logo tile on it, then badge, name and blurb
+//   sport card      a game: "Live" or its start time, the two teams,
+//                   the competition, the station that carries it (web only)
 // Pure DOM builders: data in, element out, the tap handler passed in.
 
 function picture(src: string, className: string): HTMLImageElement {
@@ -182,6 +185,43 @@ export function highlightCard(item: ResolvedHighlight, covers: Cover[], onPlay: 
     body.append(blurb);
   }
   card.append(body);
+  card.addEventListener('click', onPlay);
+  return card;
+}
+
+/** A game on a sports channel. `when` is the start time, already in the
+ *  listener's words ("Sat 15:15"); a game on air shows "Live" instead.
+ *  The whole card plays the channel. */
+export function sportCard(item: LiveSportItem, when: string, onPlay: () => void): HTMLButtonElement {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'disc-card sport-card';
+  card.dataset.id = item.station.id;
+  if (item.live) card.classList.add('is-live');
+  const station = item.station.shortName ?? item.station.name;
+  const { title, subtitle } = item.event;
+  card.setAttribute('aria-label', [item.live ? 'Live' : when, title, subtitle, station].filter(Boolean).join(', '));
+
+  const badge = document.createElement('span');
+  badge.className = 'sport-card__when';
+  badge.textContent = item.live ? 'Live' : when;
+  const name = document.createElement('span');
+  name.className = 'sport-card__title';
+  name.textContent = title;
+  card.append(badge, name);
+  if (subtitle) {
+    const sub = document.createElement('span');
+    sub.className = 'sport-card__sub';
+    sub.textContent = subtitle;
+    card.append(sub);
+  }
+  const foot = document.createElement('span');
+  foot.className = 'sport-card__station';
+  const label = document.createElement('span');
+  label.className = 'sport-card__station-name';
+  label.textContent = station;
+  foot.append(logoTile(item.station, 'disc-tile sport-card__logo'), label);
+  card.append(foot);
   card.addEventListener('click', onPlay);
   return card;
 }

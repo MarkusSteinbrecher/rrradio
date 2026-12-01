@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { countryCard, genreCard, highlightCard } from './discovery-cards';
+import { countryCard, genreCard, highlightCard, sportCard } from './discovery-cards';
 import type { ResolvedHighlight } from './highlights';
 import type { Station } from './types';
 
@@ -94,5 +94,30 @@ describe('highlightCard', () => {
     const card = highlightCard(item, [], () => {});
     expect(card.querySelectorAll('.feat-card__cover')).toHaveLength(3);
     expect(card.querySelectorAll('.feat-card__cover img')).toHaveLength(0);
+  });
+});
+
+describe('sportCard', () => {
+  const event = { channel: 'liga1spiel1', title: 'A gegen B', subtitle: 'DFB-Pokal', start: '2026-12-01T16:45:00Z', end: '2026-12-01T20:10:00Z' };
+  const carrier = station('spiel1', { shortName: 'FB Spiel 1' });
+
+  it('shows the start time, the game, the competition and the station', () => {
+    const onPlay = vi.fn();
+    const card = sportCard({ event, station: carrier, live: false, from: 0 }, 'Tue 17:45', onPlay);
+    expect(card.classList.contains('is-live')).toBe(false);
+    expect(card.querySelector('.sport-card__when')?.textContent).toBe('Tue 17:45');
+    expect(card.querySelector('.sport-card__title')?.textContent).toBe('A gegen B');
+    expect(card.querySelector('.sport-card__sub')?.textContent).toBe('DFB-Pokal');
+    expect(card.querySelector('.sport-card__station-name')?.textContent).toBe('FB Spiel 1');
+    expect(card.getAttribute('aria-label')).toBe('Tue 17:45, A gegen B, DFB-Pokal, FB Spiel 1');
+    card.click();
+    expect(onPlay).toHaveBeenCalledOnce();
+  });
+
+  it('marks a game on air as live and copes without a competition', () => {
+    const card = sportCard({ event: { ...event, subtitle: undefined }, station: carrier, live: true, from: 0 }, 'Tue 17:45', () => {});
+    expect(card.classList.contains('is-live')).toBe(true);
+    expect(card.querySelector('.sport-card__when')?.textContent).toBe('Live');
+    expect(card.querySelector('.sport-card__sub')).toBeNull();
   });
 });

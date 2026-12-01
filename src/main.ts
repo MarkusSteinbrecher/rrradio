@@ -3,6 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
   BUILTIN_STATIONS,
+  fetchSportschauEvents,
   findFetcher,
   findScheduleFetcher,
   loadBuiltinStations,
@@ -34,7 +35,8 @@ import {
 } from './discovery';
 import { loadDiscoverySummary, getDiscoverySummary } from './discovery-summary';
 import { coversForRail, currentCovers, getGenreArt, loadGenreArt } from './genre-art';
-import { countryCard, genreCard, highlightCard } from './discovery-cards';
+import { countryCard, genreCard, highlightCard, sportCard } from './discovery-cards';
+import { liveSportItems, searchSportItems, whenLabel, type LiveSportItem, type SportschauResponse } from './sportschau';
 import {
   getSurpriseExclude,
   loadSurpriseExclude,
@@ -560,6 +562,8 @@ let browseAll = false;
 // Raw editorial highlights feed (loaded once at boot); resolved against
 // the catalog at render time for the discovery Featured rail.
 let highlightsRaw: Highlight[] = [];
+// Games on the Sportschau event channels, for the "Live sport" rail.
+let sportEvents: SportschauResponse = {};
 // Memoised discovery counts, recomputed when the catalog size changes.
 let discoveryCountsCache: DiscoveryCounts | null = null;
 let discoveryCountsForLen = -1;
@@ -1905,6 +1909,16 @@ function discoveryRail(className: string): HTMLDivElement {
   return rail;
 }
 
+/** The "Live sport" rail: one card per game, a tap plays its channel.
+ *  Nothing is added for an empty list. */
+function appendSportRail(games: LiveSportItem[]): void {
+  if (games.length === 0) return;
+  $content.append(discoverySection('Live sport'));
+  const rail = discoveryRail('feat-rail');
+  for (const g of games) rail.append(sportCard(g, whenLabel(g.from), () => onRowPlay(g.station)));
+  $content.append(rail);
+}
+
 function renderDiscovery(): void {
   const featured = resolveHighlights(
     highlightsRaw,
@@ -1961,6 +1975,9 @@ function renderDiscovery(): void {
     }
     $content.append(rail);
   }
+
+  // Games on air or starting within a day. No game near, no rail.
+  appendSportRail(liveSportItems(sportEvents, BUILTIN_STATIONS));
 
   if (featured.length > 0) {
     $content.append(discoverySection('Featured'));
@@ -2282,6 +2299,9 @@ function renderContent(): void {
       });
       const results = refine(lastBrowseStations, { textQuery: query, featuredFirst: false });
       $content.append(resultsRow(myFiltered.length + results.length));
+      // Games whose teams or competition match ("DFB-Pokal", "Bayern").
+      const games = searchSportItems(sportEvents, BUILTIN_STATIONS, query);
+      appendSportRail(games);
       const searchQueue: QueueSource = { kind: 'results', stations: [...myFiltered, ...results] };
       if (myFiltered.length > 0) {
         $content.append(sectionLabel('My stations', myFiltered.length));
@@ -2297,7 +2317,7 @@ function renderContent(): void {
           $content.append(loadMoreButton());
           pendingLoadMore = (): void => void loadMore();
         }
-      } else if (myFiltered.length === 0) {
+      } else if (myFiltered.length === 0 && games.length === 0) {
         $content.append(
           emptyState(ICON_EMPTY, 'No stations match', 'Try a different search'),
         );
@@ -6069,6 +6089,13 @@ void loadHighlights().then((list) => {
   highlightsRaw = list;
   if (inDiscovery()) renderContent();
 });
+// Games for the "Live sport" rail. A failed read leaves the rail out.
+void fetchSportschauEvents()
+  .then((data) => {
+    sportEvents = data;
+    if (activeTab === 'browse') renderContent();
+  })
+  .catch(() => undefined);
 // Pictures for the genre and featured cards. The cached copy already
 // painted; re-render only when the fetched file differs from it.
 {

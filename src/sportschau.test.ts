@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parseSportschau, sportschauChannel, sportschauSchedule, whenLabel, type SportschauResponse } from './sportschau';
+import type { Station } from './types';
+import { liveSportItems, parseSportschau, searchSportItems, sportEventMatches, sportschauChannel, sportschauSchedule, whenLabel, type SportschauResponse } from './sportschau';
 
 const DATA: SportschauResponse = {
   events: [
@@ -62,5 +63,71 @@ describe('sportschauSchedule', () => {
 
   it('answers null for a channel without games', () => {
     expect(sportschauSchedule(DATA, 'liga2spiel9', at('2026-12-01T12:00:00Z'))).toBeNull();
+  });
+});
+
+describe('liveSportItems', () => {
+  const st = (id: string, streamUrl: string, extra: Partial<Station> = {}): Station => ({ id, name: id, streamUrl, ...extra }) as Station;
+  const url = (ch: string) => `https://wdr-sportschau-${ch}.icecastssl.wdr.de/wdr/sportschau/${ch}/mp3/high`;
+  const stations = [
+    st('music', 'https://example.com/stream'),
+    st('spiel1', url('liga1spiel1')),
+    st('zwei', 'https://example.com/other', { streams: [{ url: 'https://example.com/other' }, { url: url('liga2spiel1') }] }),
+  ];
+  const at = (iso: string) => Date.parse(iso);
+
+  it('lists games on air first, then the ones starting within the window', () => {
+    const items = liveSportItems(DATA, stations, at('2026-12-01T17:00:00Z'));
+    expect(items.map((i) => [i.station.id, i.live, i.event.title])).toEqual([
+      ['spiel1', true, 'VfB Stuttgart gegen Dynamo Dresden'],
+      ['zwei', false, 'Bayern München gegen Hertha BSC'],
+      ['spiel1', false, 'Bayer Leverkusen gegen RB Leipzig'],
+    ]);
+  });
+
+  it('leaves out finished games, games too far ahead and channels the catalog lacks', () => {
+    expect(liveSportItems(DATA, stations, at('2026-11-29T12:00:00Z'))).toEqual([]);
+    expect(liveSportItems(DATA, stations, at('2026-12-05T12:00:00Z'))).toEqual([]);
+    expect(liveSportItems(DATA, [stations[0]], at('2026-12-01T17:00:00Z'))).toEqual([]);
+    expect(liveSportItems({}, stations)).toEqual([]);
+  });
+
+  it('caps the number of cards', () => {
+    expect(liveSportItems(DATA, stations, at('2026-12-01T17:00:00Z'), undefined, 2)).toHaveLength(2);
+  });
+});
+
+describe('game search', () => {
+  const st = (id: string, ch: string): Station =>
+    ({ id, name: id, streamUrl: `https://wdr-sportschau-${ch}.icecastssl.wdr.de/wdr/sportschau/${ch}/mp3/high` }) as Station;
+  const stations = [st('spiel1', 'liga1spiel1'), st('zwei', 'liga2spiel1')];
+  const now = Date.parse('2026-12-01T17:00:00Z');
+  const game = DATA.events![0];
+
+  it('matches on teams and competition, whatever the case, accents or hyphens', () => {
+    expect(sportEventMatches(game, 'DFB-Pokal')).toBe(true);
+    expect(sportEventMatches(game, 'dfb pokal')).toBe(true);
+    expect(sportEventMatches(game, 'bayern munchen')).toBe(true);
+    expect(sportEventMatches(game, 'hertha pokal')).toBe(true);
+    expect(sportEventMatches(game, 'dortmund')).toBe(false);
+    expect(sportEventMatches(game, '  ')).toBe(false);
+  });
+
+  it('finds games beyond the rail window, on air first', () => {
+    expect(searchSportItems(DATA, stations, 'pokal', Date.parse('2026-11-25T12:00:00Z')).map((i) => i.event.title)).toEqual([
+      'VfB Stuttgart gegen Dynamo Dresden',
+      'Bayern München gegen Hertha BSC',
+      'Bayer Leverkusen gegen RB Leipzig',
+    ]);
+    expect(searchSportItems(DATA, stations, 'leipzig', now).map((i) => i.station.id)).toEqual(['spiel1']);
+    expect(searchSportItems(DATA, stations, 'jazz', now)).toEqual([]);
+  });
+});
+
+describe('whenLabel dates', () => {
+  it('adds the date only for a game more than six days off', () => {
+    const now = Date.parse('2026-12-01T12:00:00Z');
+    expect(whenLabel(Date.parse('2026-12-05T14:30:00Z'), 'en-GB', now)).not.toMatch(/Dec/);
+    expect(whenLabel(Date.parse('2026-12-12T14:30:00Z'), 'en-GB', now)).toMatch(/12 Dec/);
   });
 });

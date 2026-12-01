@@ -896,7 +896,7 @@ const fetchEnergyMetadata: MetadataFetcher = async (station, signal) => {
 // cached for five minutes, so the browser's HTTP cache is left on.
 // ============================================================
 
-async function fetchSportschauEvents(signal: AbortSignal): Promise<SportschauResponse> {
+export async function fetchSportschauEvents(signal?: AbortSignal): Promise<SportschauResponse> {
   const res = await fetch(STATS_SPORTSCHAU, { signal });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return (await res.json()) as SportschauResponse;

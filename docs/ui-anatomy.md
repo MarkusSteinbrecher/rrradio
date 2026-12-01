@@ -26,9 +26,10 @@ Screens are tabs of one page, not routes: `browse`, `fav`, `library` (`Tab` in `
 
 | Region | What it is | Code |
 |---|---|---|
-| discovery landing | What the content shows with no search and no filter: the four sections below | `renderDiscovery()` |
+| discovery landing | What the content shows with no search and no filter: the sections below | `renderDiscovery()` |
 | genre rail | Section "Browse by genre": one rail of genre cards | `.disc-rail`, `genreCard()` in `src/discovery-cards.ts` |
 | country rail | Section "Browse by country": one rail of country cards | `.disc-rail`, `countryCard()` |
+| live sport rail | Section "Live sport" (web only): one rail of sport cards for the games on air or starting within a day; absent when no game is near. The same rail heads the text-search results when a game matches the query | `appendSportRail()`, `.feat-rail`, `sportCard()`, `liveSportItems()` / `searchSportItems()` in `src/sportschau.ts` |
 | featured rail | Section "Featured": one rail of highlight cards | `.feat-rail`, `highlightCard()` |
 | browse-all section | Last on the page: header row with the catalog count, over a rail of station logos | `browseAllSection()`, `.disc-browse-all`, `.disc-browse-all-rail` |
 | sort row | Above the results: back-to-discovery button, sort button, result count, shuffle | `resultsRow()`, `.results-row`, `.results-row__back`, `.results-row__sort`, `.results-row__count` |
@@ -43,6 +44,7 @@ Discovery components and their parts:
 | genre card | fill (page colour, hairline border, soft shadow), artwork (three circles: hero in front, leading and trailing ones cropped by the card edges), title inside the card at the bottom leading corner; no label | title: 15% of the card side, extra bold · `.disc-genre` |
 | country card | artwork (the card surface with a 2×2 collage of logo tiles; one tile with fewer than four logos; the flag with none), label under it: flag glyph + name | label: 13px semibold, emphasis one level down · gap artwork to label: space 2 · `.disc-mix` |
 | highlight card | artwork panel (three album covers edge to edge, logo tile on its bottom leading corner), badge (accent dot + mono caps), title + flag glyph, blurb (two lines) | title: 17px extra bold, one line · blurb: 13px medium, emphasis two levels down · seam between covers and around the logo tile: 2px · logo tile inset: space 2 · `.feat-card` |
+| sport card | fill (the card surface), badge (start time in mono caps; "Live" with the accent dot while on air), title (the two teams, two lines), competition (one line), foot: small logo tile + station name | title: 17px extra bold · competition: 13px medium, emphasis two levels down · station: 13px semibold, emphasis one level down · 248 × 150px, padding 12px · `.sport-card` |
 | logo tile | A station logo on a white plate with rounded corners; initials when there is no logo or it fails | `.disc-tile`, `logoTile()` |
 | browse-all logo | A station logo in a circle, 38px | `.disc-browse-all-logo` |
 
