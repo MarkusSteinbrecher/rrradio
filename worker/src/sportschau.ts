@@ -197,17 +197,18 @@ export async function sportschauEvents(now = Date.now()): Promise<SportEvent[]> 
 export async function handleSportschau(req: Request, headers: Record<string, string>): Promise<Response> {
   const cache = typeof caches === 'undefined' ? undefined : (caches as unknown as { default?: Cache }).default;
   const key = new Request(new URL(req.url).origin + '/api/public/sportschau');
+  const answer = (body: BodyInit | null, cacheControl: string): Response =>
+    new Response(body, {
+      status: 200,
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': cacheControl, ...headers },
+    });
+  const fresh = `public, max-age=${CACHE_TTL_S}`;
+  // A response read back from the edge cache carries the zone's browser
+  // cache lifetime (hours), so its body is sent under our own headers.
   const hit = await cache?.match(key);
-  if (hit) return hit;
+  if (hit) return answer(hit.body, fresh);
   const events = await sportschauEvents();
-  const res = new Response(JSON.stringify({ events }), {
-    status: 200,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': events.length > 0 ? `public, max-age=${CACHE_TTL_S}` : 'no-store',
-      ...headers,
-    },
-  });
-  if (cache && events.length > 0) await cache.put(key, res.clone());
-  return res;
+  const body = JSON.stringify({ events });
+  if (cache && events.length > 0) await cache.put(key, answer(body, fresh));
+  return answer(body, events.length > 0 ? fresh : 'no-store');
 }
