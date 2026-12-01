@@ -5,7 +5,8 @@
         "appIDs": ["AMWM3DHJSG.ios.rrradio.org"],
         "components": [
           { "/": "/", "?": { "play": "?*" }, "comment": "Play a station: /?play=<stationID>" },
-          { "/": "/", "?": { "list": "?*" }, "comment": "Play a list: /?list=<listID>" }
+          { "/": "/", "?": { "list": "?*" }, "comment": "Play a list: /?list=<listID>" },
+          { "/": "/station/?*", "comment": "Play a station page: /station/<stationID>/" }
         ]
       }
     ]
