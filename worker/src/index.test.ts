@@ -496,6 +496,17 @@ describe('proxy allowlist', () => {
   });
 });
 
+describe('live sport guides through the proxy', () => {
+  it('lets the NRK Sport and Rai Radio 1 guides through, and nothing else on those hosts', async () => {
+    stubFetch(async () => new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    const via = (target: string) => call(`/api/public/proxy?url=${encodeURIComponent(target)}`);
+    expect((await via('https://psapi.nrk.no/epg/sport?date=2026-12-05')).status).toBe(200);
+    expect((await via('https://www.raiplaysound.it/palinsesto/app/rai-radio-1/05-12-2026.json')).status).toBe(200);
+    expect((await via('https://psapi.nrk.no/playback/manifest/channel/sport')).status).toBe(403);
+    expect((await via('https://www.raiplaysound.it/palinsesto/app/rai-radio-2/05-12-2026.json')).status).toBe(403);
+  });
+});
+
 describe('BBC proxy routing', () => {
   it('matches /api/public/bbc/schedule/<service> and spoofs origin', async () => {
     let observedUrl: string | undefined;

@@ -4,8 +4,8 @@ import type { Station } from './types';
 /** NRK Sport (Norway): one station whose programme guide names each
  *  live broadcast, "Premier League: Liverpool - Leeds" or "V-cup,
  *  langrenn: Sprint, finale". The guide is open JSON, one day per call:
- *  https://psapi.nrk.no/epg/sport?date=YYYY-MM-DD. Pure helpers here,
- *  fetch glue in src/builtins.ts. */
+ *  https://psapi.nrk.no/epg/sport?date=YYYY-MM-DD, read through the
+ *  Worker's proxy. Pure helpers here, fetch glue in src/builtins.ts. */
 
 export const NRK_SPORT_STATION_ID = 'no-nrk-sport';
 export const NRK_SPORT_EPG = 'https://psapi.nrk.no/epg/sport';

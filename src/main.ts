@@ -1941,7 +1941,13 @@ function discoveryRail(className: string): HTMLDivElement {
  *  Nothing is added for an empty list. */
 function appendSportRail(games: LiveSportItem[]): void {
   if (games.length === 0) return;
-  $content.append(discoverySection('Live sport'));
+  const label = discoverySection('Live sport');
+  // New and still growing: sources and sports are being added.
+  const beta = document.createElement('span');
+  beta.className = 'disc-beta';
+  beta.textContent = 'Beta';
+  label.append(beta);
+  $content.append(label);
   const rail = discoveryRail('feat-rail');
   for (const g of games) rail.append(sportCard(g, whenLabel(g.from), () => onRowPlay(g.station)));
   $content.append(rail);

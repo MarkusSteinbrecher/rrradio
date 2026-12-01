@@ -695,6 +695,12 @@ export default {
             /^https:\/\/www\.bremen(?:eins|zwei|vier|next)\.de\/.+~ajax_ajaxType-epg\.json$/i,
             /^https:\/\/www\.sr\.de\/sr\/epg\/nowPlaying\.jsp\?welle=[a-z0-9]+$/i,
             /^https:\/\/energy\.ch\/api\/channels\/[a-z0-9-]+\/playouts$/i,
+            // Live sport guides (src/nrkSport.ts, src/raiSport.ts). Both allow
+            // cross-origin reads; they go through here so that opening Browse
+            // does not put the listener's address in front of a broadcaster
+            // they have not chosen to play.
+            /^https:\/\/psapi\.nrk\.no\/epg\/sport\?date=\d{4}-\d{2}-\d{2}$/i,
+            /^https:\/\/www\.raiplaysound\.it\/palinsesto\/app\/rai-radio-1\/\d{2}-\d{2}-\d{4}\.json$/i,
           ];
           if (!target || !ALLOW.some((re) => re.test(target))) {
             return jsonResponse({ error: 'host not allowed' }, 403, publicCors);

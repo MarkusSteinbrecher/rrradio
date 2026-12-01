@@ -906,13 +906,15 @@ export async function fetchSportschauEvents(signal?: AbortSignal): Promise<Sport
   return (await res.json()) as SportschauResponse;
 }
 
-/** NRK Sport's guide for the coming days, one call per day. A day that
- *  fails is left out. */
+/** NRK Sport's guide for the coming days, one call per day, through the
+ *  Worker's proxy: the guide allows cross-origin reads, but a listener
+ *  who only opened Browse should not show up at NRK. A day that fails is
+ *  left out. */
 export async function fetchNrkSportDays(signal?: AbortSignal): Promise<NrkEpgDay[]> {
   const days = await Promise.all(
     nrkSportDates().map(async (date): Promise<NrkEpgDay[]> => {
       try {
-        const res = await fetch(`${NRK_SPORT_EPG}?date=${date}`, { signal });
+        const res = await fetch(`${PROXY}?url=${encodeURIComponent(`${NRK_SPORT_EPG}?date=${date}`)}`, { signal });
         if (!res.ok) return [];
         const data = (await res.json()) as NrkEpgDay | NrkEpgDay[];
         return Array.isArray(data) ? data : [data];
@@ -994,13 +996,14 @@ function bbcService(station: Station): string | null {
   return m ? m[1] : null;
 }
 
-/** Rai Radio 1's guide for the coming days, one call per day. A day that
- *  fails, or lies past the guide's reach, is left out. */
+/** Rai Radio 1's guide for the coming days, one call per day, through
+ *  the Worker's proxy for the same reason as NRK's. A day that fails, or
+ *  lies past the guide's reach, is left out. */
 export async function fetchRaiSportDays(signal?: AbortSignal): Promise<RaiGuideDay[]> {
   const days = await Promise.all(
     raiSportDates().map(async (date): Promise<RaiGuideDay[]> => {
       try {
-        const res = await fetch(`${RAI_RADIO1_GUIDE}/${date}.json`, { signal });
+        const res = await fetch(`${PROXY}?url=${encodeURIComponent(`${RAI_RADIO1_GUIDE}/${date}.json`)}`, { signal });
         return res.ok ? [(await res.json()) as RaiGuideDay] : [];
       } catch {
         return [];

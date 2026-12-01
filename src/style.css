@@ -5141,6 +5141,23 @@ body.is-playing .np-bottom .live-dot  {
   font-weight: 700;
   color: var(--ink);
 }
+/* "Beta" mark after a section title (the Live sport rail): mono caps in
+   a hairline pill, one emphasis level down. */
+.disc-beta {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  vertical-align: middle;
+}
 /* Section header with a trailing control ("Browse by genre" · Surprise me). */
 .disc-section-head {
   display: flex;
