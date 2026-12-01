@@ -5,7 +5,7 @@ import type { Station } from './types';
  *  ("Sportsound") and Radio Cymru. The BBC's schedule
  *  names each commentary ("Women's International Football / 2026-27 /
  *  Ukraine v England"); the Worker's BBC proxy passes it on
- *  (`/api/public/bbc/schedule/<service>`, today's schedule). Pure helpers
+ *  (`/api/public/bbc/schedule/<service>[/YYYY-MM-DD]`). Pure helpers
  *  here, fetch glue in src/builtins.ts. */
 
 /** Services read for live sport. A service counts only when the catalog
@@ -102,4 +102,19 @@ export function bbcSportGames(schedules: ReadonlyMap<string, BbcSchedule>, stati
     }
   }
   return out.sort((a, b) => a.from - b.from);
+}
+
+/** Days of schedule to read, today included. */
+export const BBC_SPORT_DAYS = 5;
+
+/** The schedule dates after today, "YYYY-MM-DD" in London time. Today's
+ *  schedule is asked for without a date. */
+export function bbcSportLaterDates(now = Date.now(), days = BBC_SPORT_DAYS): string[] {
+  const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' });
+  return Array.from({ length: Math.max(0, days - 1) }, (_, i) => fmt.format(now + (i + 1) * 24 * 3600_000));
+}
+
+/** Several days of one service as one schedule. */
+export function mergeBbcSchedules(days: readonly BbcSchedule[]): BbcSchedule {
+  return { data: days.flatMap((d) => d.data ?? []) };
 }

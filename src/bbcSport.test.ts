@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bbcSportEvent, bbcSportGames, bbcSportStations, type BbcSchedule } from './bbcSport';
+import { bbcSportEvent, bbcSportGames, bbcSportLaterDates, bbcSportStations, mergeBbcSchedules, type BbcSchedule } from './bbcSport';
 import type { Station } from './types';
 
 const st = (id: string, metadataUrl?: string, metadata = 'bbc'): Station =>
@@ -111,5 +111,16 @@ describe('bbcSportGames', () => {
   it('copes with a missing schedule and an empty catalog', () => {
     expect(bbcSportGames(new Map(), STATIONS)).toEqual([]);
     expect(bbcSportGames(new Map([['bbc_radio_five_live', FIVE]]), [])).toEqual([]);
+  });
+});
+
+describe('several days', () => {
+  it('names the days after today in London time', () => {
+    expect(bbcSportLaterDates(Date.parse('2026-12-01T23:30:00Z'), 3)).toEqual(['2026-12-02', '2026-12-03']);
+    expect(bbcSportLaterDates(Date.parse('2026-12-01T12:00:00Z'), 1)).toEqual([]);
+  });
+
+  it('joins the days of a service', () => {
+    expect(mergeBbcSchedules([FIVE, {}, EXTRA]).data).toHaveLength(2);
   });
 });

@@ -5,6 +5,7 @@ import {
   BUILTIN_STATIONS,
   fetchBbcSportSchedules,
   fetchNrkSportDays,
+  fetchRac1Events,
   fetchRaiSportDays,
   fetchSportschauEvents,
   findFetcher,
@@ -40,6 +41,7 @@ import { loadDiscoverySummary, getDiscoverySummary } from './discovery-summary';
 import { coversForRail, currentCovers, getGenreArt, loadGenreArt } from './genre-art';
 import { countryCard, genreCard, highlightCard, sportCard } from './discovery-cards';
 import { liveSportItems, searchSportItems, whenLabel, type LiveSportItem, type SportGame } from './sport-events';
+import { rac1Games, type Rac1Response } from './rac1Sport';
 import { RAI_RADIO1_STATION_ID, raiSportGames, type RaiGuideDay } from './raiSport';
 import { sportschauGames, type SportschauResponse } from './sportschau';
 import { bbcSportGames, type BbcSchedule } from './bbcSport';
@@ -571,11 +573,12 @@ let browseAll = false;
 let highlightsRaw: Highlight[] = [];
 // Schedules behind the "Live sport" rail and the game search, as each
 // source answered: Sportschau's event channels, the guides of NRK Sport
-// and Rai Radio 1, the BBC's schedules.
+// and Rai Radio 1, the BBC's schedules, RAC1's games of the week.
 let sportEvents: SportschauResponse = {};
 let nrkSportDays: NrkEpgDay[] = [];
 let raiSportDays: RaiGuideDay[] = [];
 let bbcSportSchedules = new Map<string, BbcSchedule>();
+let rac1Events: Rac1Response = {};
 
 /** Every known game with its catalog station, all sources merged. */
 function sportGames(): SportGame[] {
@@ -586,6 +589,7 @@ function sportGames(): SportGame[] {
     ...(nrk ? nrkSportGames(nrkSportDays, nrk) : []),
     ...(rai ? raiSportGames(raiSportDays, rai) : []),
     ...bbcSportGames(bbcSportSchedules, BUILTIN_STATIONS),
+    ...rac1Games(rac1Events, stationById),
   ];
 }
 // Memoised discovery counts, recomputed when the catalog size changes.
@@ -6130,6 +6134,12 @@ void fetchNrkSportDays().then((days) => {
   nrkSportDays = days;
   if (activeTab === 'browse') renderContent();
 });
+void fetchRac1Events()
+  .then((data) => {
+    rac1Events = data;
+    if (activeTab === 'browse') renderContent();
+  })
+  .catch(() => undefined);
 void fetchRaiSportDays().then((days) => {
   raiSportDays = days;
   if (activeTab === 'browse') renderContent();

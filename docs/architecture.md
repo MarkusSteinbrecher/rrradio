@@ -50,6 +50,8 @@ src/
                         Worker's BBC proxy passes on.
   raiSport.ts         — Rai Radio 1 (Italy): Serie A fixtures out of its
                         open programme guide (raiplaysound.it/palinsesto).
+  rac1Sport.ts        — RAC1 (Catalonia): Barça and Espanyol games from the
+                        Worker's /api/public/rac1 answer.
   sport-icons.ts      — one line icon per sport for the sport card.
   telemetry.ts        — track() wrapper around GoatCounter's count API.
   queue.ts            — active playback queue: resolveQueue (list /
@@ -262,6 +264,8 @@ worker/                — Cloudflare Worker that proxies broadcaster
                            /api/public/proxy?url=<encoded> (allowlisted)
                            /api/public/sportschau (games per Sportschau
                              event channel, read off sportschau.de)
+                           /api/public/rac1 (RAC1's football commentaries
+                             of the week, read off rac1.cat/graella)
                          Adding a new CORS-blocked broadcaster: extend
                          the allowlist in /api/public/proxy.
 

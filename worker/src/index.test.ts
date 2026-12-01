@@ -516,6 +516,19 @@ describe('BBC proxy routing', () => {
     expect(observedOrigin).toBe('https://www.bbc.co.uk');
   });
 
+  it('passes a schedule date on, and refuses one on play', async () => {
+    let observedUrl: string | undefined;
+    stubFetch(async (c) => {
+      observedUrl = c.url;
+      return new Response('{"data":[]}', { status: 200, headers: { 'Content-Type': 'application/json' } });
+    });
+    const res = await call('/api/public/bbc/schedule/bbc_radio_scotland_fm/2026-12-05');
+    expect(res.status).toBe(200);
+    expect(observedUrl).toBe('https://rms.api.bbc.co.uk/v2/experience/inline/schedules/bbc_radio_scotland_fm/2026-12-05');
+    expect((await call('/api/public/bbc/play/bbc_radio_scotland_fm/2026-12-05')).status).toBe(404);
+    expect((await call('/api/public/bbc/schedule/bbc_radio_scotland_fm/tomorrow')).status).toBe(404);
+  });
+
   it('matches /api/public/bbc/play/<service>', async () => {
     let observedUrl: string | undefined;
     stubFetch(async (c) => {
