@@ -180,6 +180,29 @@ describe('GET /api/public/sportschau', () => {
     });
   });
 
+  it('sends a cached answer under its own five-minute lifetime', async () => {
+    const stored = new Map<string, Response>();
+    vi.stubGlobal('caches', {
+      default: {
+        match: async (k: Request) => {
+          const r = stored.get(k.url);
+          // The edge hands cached responses back with the zone's lifetime.
+          return r ? new Response(await r.clone().text(), { headers: { 'Cache-Control': 'public, max-age=14400' } }) : undefined;
+        },
+        put: async (k: Request, r: Response) => void stored.set(k.url, r),
+      },
+    });
+    vi.useFakeTimers({ now: NOW, toFake: ['Date'] });
+    const upstream = vi.fn(async (input: RequestInfo | URL) => new Response(String(input) === SPORTSCHAU_LIVE_PAGE ? LIVE : OVERVIEW));
+    vi.stubGlobal('fetch', upstream);
+    const first = await call();
+    const second = await call();
+    expect(upstream).toHaveBeenCalledTimes(4);
+    expect(second.headers.get('Cache-Control')).toBe('public, max-age=300');
+    expect(second.headers.get('Access-Control-Allow-Origin')).toBe('*');
+    expect(await second.json()).toEqual(await first.json());
+  });
+
   it('answers with an empty, uncached list when every page fails', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('nope', { status: 503 })));
     const res = await call();
