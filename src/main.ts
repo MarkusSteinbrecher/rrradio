@@ -101,13 +101,17 @@ import {
 import { playbackErrorView, REGION_LOCK_SUFFIX } from './playback-error';
 import {
   aggregateDashboard,
+  dayLabel,
   geoView,
+  monthGroups,
   playsView,
+  sheetLinks,
   type DashboardData,
   type PlatformsPayload,
   type PlaysView,
   type PublicLocationItem,
   type PublicTotals,
+  type SheetLinks,
   type StatsPlatform,
   type TopStationItem,
 } from './dashboard';import { emptyState, statusLine } from './empty';
@@ -1118,7 +1122,7 @@ function isLibraryTab(tab: Tab): boolean {
 
 // Default to a 7-day window to match the admin dashboard's headline
 // numbers.
-const STATS_DAYS = 7;
+const STATS_DAYS = 30;
 // Public stats sheet uses a single batched endpoint so totals + top
 // stations + locations all come from the same in-Worker snapshot.
 // Splitting them across four endpoints with independent edge-cache
@@ -3654,35 +3658,67 @@ function renderDashHero(view: PlaysView, totals: PublicTotals | null, rangeDays:
 function renderDashDaily(view: PlaysView): void {
   $dashDaily.replaceChildren();
   const max = Math.max(1, ...view.perDay.map((d) => d.web + d.ios));
-  for (const d of view.perDay) {
-    const total = d.web + d.ios;
-    const col = document.createElement('div');
-    col.className = 'dash-daily__col';
-    col.title = view.hasSplit && view.platform === 'all'
-      ? `${d.day}: ${total} (web ${d.web}, iOS ${d.ios})`
-      : `${d.day}: ${total}`;
-    col.setAttribute('role', 'img');
-    col.setAttribute('aria-label', col.title);
-    const stack = document.createElement('div');
-    stack.className = 'dash-daily__stack';
-    if (total === 0) stack.classList.add('is-empty');
-    else stack.style.height = `${Math.max(3, (total / max) * 100)}%`;
-    const ios = document.createElement('div');
-    ios.className = 'dash-daily__ios';
-    ios.style.flexGrow = String(d.ios);
-    const web = document.createElement('div');
-    web.className = 'dash-daily__web';
-    web.style.flexGrow = String(d.web);
-    stack.append(ios, web);
-    const label = document.createElement('span');
-    label.className = 'dash-daily__day';
-    label.textContent = d.day.slice(5);
-    col.append(stack, label);
-    $dashDaily.append(col);
+  // One block per month: its days, the month's name under them, and a
+  // line where the next month starts.
+  for (const group of monthGroups(view.perDay)) {
+    const month = document.createElement('div');
+    month.className = 'dash-daily__month';
+    month.style.flexGrow = String(group.days.length);
+    const cols = document.createElement('div');
+    cols.className = 'dash-daily__cols';
+    for (const d of group.days) {
+      const total = d.web + d.ios;
+      const col = document.createElement('div');
+      col.className = 'dash-daily__col';
+      col.title = view.hasSplit && view.platform === 'all'
+        ? `${d.day}: ${total} (web ${d.web}, iOS ${d.ios})`
+        : `${d.day}: ${total}`;
+      col.setAttribute('role', 'img');
+      col.setAttribute('aria-label', col.title);
+      const stack = document.createElement('div');
+      stack.className = 'dash-daily__stack';
+      if (total === 0) stack.classList.add('is-empty');
+      else stack.style.height = `${Math.max(3, (total / max) * 100)}%`;
+      const ios = document.createElement('div');
+      ios.className = 'dash-daily__ios';
+      ios.style.flexGrow = String(d.ios);
+      const web = document.createElement('div');
+      web.className = 'dash-daily__web';
+      web.style.flexGrow = String(d.web);
+      stack.append(ios, web);
+      const label = document.createElement('span');
+      label.className = 'dash-daily__day';
+      label.textContent = dayLabel(d.day, view.perDay.length);
+      col.append(stack, label);
+      cols.append(col);
+    }
+    const name = document.createElement('span');
+    name.className = 'dash-daily__month-name';
+    name.textContent = group.label;
+    month.append(cols, name);
+    $dashDaily.append(month);
   }
 }
 
-function renderDashCountryTable(d: DashboardData): void {
+/** A row's label as a button when the row leads somewhere, plain text
+ *  when it does not. The row carries the target; one listener per
+ *  table acts on it (`onDashRowClick`). */
+function dashRowLabel(tr: HTMLTableRowElement, cell: HTMLTableCellElement, text: string, hint: string | null): void {
+  cell.title = text;
+  if (hint === null) {
+    cell.textContent = text;
+    return;
+  }
+  tr.classList.add('is-link');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'dash-row-link';
+  btn.textContent = text;
+  btn.setAttribute('aria-label', hint);
+  cell.append(btn);
+}
+
+function renderDashCountryTable(d: DashboardData, links: SheetLinks<Station>): void {
   $dashCountryTable.replaceChildren();
   const sorted = [...d.byListenerCountry.entries()].sort((a, b) => b[1] - a[1]);
   const max = sorted[0]?.[1] ?? 1;
@@ -3694,7 +3730,9 @@ function renderDashCountryTable(d: DashboardData): void {
     rank.textContent = String(i + 1).padStart(2, '0');
     const country = document.createElement('td');
     country.className = 'country';
-    country.textContent = countryName(cc);
+    const browsable = links.countries.has(cc);
+    if (browsable) tr.dataset.country = cc;
+    dashRowLabel(tr, country, countryName(cc), browsable ? `Browse stations from ${countryName(cc)}` : null);
     const bar = document.createElement('td');
     bar.className = 'bar';
     bar.innerHTML = `<div class="bar__track"><div class="bar__fill" style="width:${(count / max) * 100}%"></div></div>`;
@@ -3711,7 +3749,7 @@ function renderDashCountryTable(d: DashboardData): void {
 
 /** Top stations for the selected platform. The bar is the station's
  *  plays against the list's leader, divided into its web and iOS parts. */
-function renderDashStationTable(view: PlaysView): void {
+function renderDashStationTable(view: PlaysView, links: SheetLinks<Station>): void {
   $dashStationTable.replaceChildren();
   $dashStationsEmpty.hidden = view.stations.length > 0;
   if (view.stations.length === 0) return;
@@ -3724,8 +3762,9 @@ function renderDashStationTable(view: PlaysView): void {
     rank.textContent = String(i + 1).padStart(2, '0');
     const name = document.createElement('td');
     name.className = 'country'; // reuse existing column class for the auto-width name slot
-    name.textContent = it.name;
-    name.title = it.name;
+    const station = links.stationByName.get(it.name.trim().toLowerCase());
+    if (station) tr.dataset.stationId = station.id;
+    dashRowLabel(tr, name, it.name, station ? `Play ${it.name}` : null);
     const bar = document.createElement('td');
     bar.className = 'bar';
     const split = document.createElement('div');
@@ -3911,7 +3950,8 @@ function renderDashboard(): void {
 
   renderDashHero(view, payload?.totals ?? null, payload?.range_days ?? STATS_DAYS);
   renderDashDaily(view);
-  renderDashStationTable(view);
+  const links = sheetLinks(BUILTIN_STATIONS);
+  renderDashStationTable(view, links);
 
   // Countries for the selected platform. The iOS list exists only for
   // plays that carried a country; without one the section says so
@@ -3930,10 +3970,35 @@ function renderDashboard(): void {
     teardownDashMap();
   } else {
     const data = aggregateDashboard(geo.locations, playsTotal, distinct, days);
-    renderDashCountryTable(data);
+    renderDashCountryTable(data, links);
     void renderDashMap(data);
   }
 }
+
+/** A click on a stats row: a station row plays that station, a country
+ *  row opens Browse narrowed to that country. Either way the sheet
+ *  closes, since the result is behind it. */
+function onDashRowClick(event: Event): void {
+  const tr = (event.target as HTMLElement).closest<HTMLTableRowElement>('tr.is-link');
+  if (!tr) return;
+  const stationId = tr.dataset.stationId;
+  const country = tr.dataset.country;
+  if (stationId) {
+    const station = BUILTIN_STATIONS.find((s) => s.id === stationId);
+    if (!station) return;
+    void openDashboardSheet(false);
+    if (currentNP.station.id !== station.id) onRowPlay(station);
+  } else if (country) {
+    void openDashboardSheet(false);
+    if ($np.classList.contains('open')) openNp(false);
+    dismissStationLanding();
+    clearSearch(false);
+    setTab('browse');
+    selectCountryChip(country);
+  }
+}
+$dashStationTable.addEventListener('click', onDashRowClick);
+$dashCountryTable.addEventListener('click', onDashRowClick);
 
 async function openDashboardSheet(open: boolean): Promise<void> {
   $dashboardSheet.classList.toggle('open', open);
