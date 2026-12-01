@@ -5463,8 +5463,7 @@ body.is-playing .np-bottom .live-dot  {
 /* Sport card ("Live sport" rail, web only): a game on a sports channel.
    Head: when (or "Live" with the accent dot) and the sport's icon in the
    trailing corner. Then the two teams, sport + competition, and at the
-   foot the station that carries it with its country flag. A game on air
-   carries the accent on its leading edge. */
+   foot the station that carries it with its country flag. */
 .sport-card {
   flex: 0 0 248px;
   width: 248px;
@@ -5478,7 +5477,6 @@ body.is-playing .np-bottom .live-dot  {
   transition: border-color 0.14s;
 }
 .sport-card:hover { border-color: var(--line-2); }
-.sport-card.is-live { box-shadow: inset 3px 0 0 var(--accent), var(--card-shadow); }
 .sport-card__head {
   display: flex;
   align-items: flex-start;
@@ -5499,7 +5497,16 @@ body.is-playing .np-bottom .live-dot  {
   text-transform: uppercase;
   color: var(--ink-2);
 }
-.sport-card.is-live .sport-card__when { color: var(--ink); }
+/* On air: the badge becomes a tinted pill with the accent dot. It is the
+   card's only live signal. */
+.sport-card.is-live .sport-card__when {
+  margin: -3px 0 -3px -2px;
+  padding: 0 8px 0 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  line-height: 20px;
+  color: var(--ink);
+}
 .sport-card.is-live .sport-card__when::before {
   content: '';
   flex-shrink: 0;
@@ -5515,7 +5522,6 @@ body.is-playing .np-bottom .live-dot  {
   color: var(--ink-3);
 }
 .sport-card__icon svg { display: block; width: 100%; height: 100%; }
-.sport-card.is-live .sport-card__icon { color: var(--accent); }
 .sport-card__title {
   /* Clear of the icon in the corner. */
   padding-right: 32px;
