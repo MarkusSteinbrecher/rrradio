@@ -9,8 +9,9 @@ name: Triage broken-station reports
 # and stamps the issue number so closing the issue (handled by
 # resolve-reports.yml) resolves the reports and notifies the apps.
 #
-# Daily by default — broken-station reports trickle in, they don't
-# burst — plus manual dispatch with an optional dry run.
+# Every three hours, so a report reaches its proposal (and the approver's
+# inbox) the same day rather than the next: propose-fixes.yml runs as soon
+# as this finishes. Plus manual dispatch with an optional dry run.
 #
 # Required repo secret:
 #   STATS_ADMIN_TOKEN — the Worker's ADMIN_TOKEN (read reports + apply
@@ -21,7 +22,7 @@ on:
   schedule:
     # Off the top of the hour: GitHub delays :00 schedules by hours under
     # load (06:00 runs were starting 14:00-15:30 UTC, #824).
-    - cron: '17 5 * * *' # daily 05:17 UTC
+    - cron: '17 */3 * * *' # every 3 hours at :17 UTC
   workflow_dispatch:
     inputs:
       dry_run:

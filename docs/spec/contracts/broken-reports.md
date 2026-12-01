@@ -117,7 +117,7 @@ touches `received`). Response: `{ "ok": true, "confirmed": <n>, "linked": <n> }`
 
 ### Triage automation
 
-- **Confirmation (P2 cron, daily — `.github/workflows/triage-reports.yml` →
+- **Confirmation (P2 cron, every three hours — `.github/workflows/triage-reports.yml` →
   `tools/triage-reports.mjs`):** reads non-resolved reports, aggregates by
   `(station, category)`, and probes the catalog stream (`no-audio`,
   `interruptions`) or favicon (`wrong-logo`). A category is confirmed when the
@@ -143,31 +143,47 @@ touches `received`). Response: `{ "ok": true, "confirmed": <n>, "linked": <n> }`
 
 ### Fix automation (P3)
 
-- **Fix agent (P3 cron, daily — `.github/workflows/propose-fixes.yml` →
-  `tools/propose-station-fix.mjs`, an hour after the P2 cron):** reads the open
-  `broken-station` issues (the confirmed work queue), parses the station-id
-  marker + category labels, and turns each into a **catalog-fix PR**:
+- **Fix agent (P3 — `.github/workflows/propose-fixes.yml` →
+  `tools/propose-station-fix.mjs`, run as soon as the P2 workflow finishes,
+  with a daily cron as the safety net):** reads the open `broken-station`
+  issues (the confirmed work queue), parses the station-id marker + category
+  labels, and gives each issue **one proposal**:
   - `no-audio` / `interruptions` → re-probe the stream; if dead, find a working
     **https** replacement (http→https upgrade, then Radio Browser by
     `stationuuid`, then exact name) and swap `streamUrl` (+ codec/bitrate); if
     none plays, propose `status: broken` (drops it from the published catalog).
+    A stream another catalog station already uses is never a replacement: the
+    name search also hits sibling stations (a regional or sister channel).
   - `wrong-logo` → probe the favicon; if 404/error, clear it so the app falls
     back to a monogram.
   - `wrong-station` / `wrong-info` → when Radio Browser disagrees on the
     country, correct it.
-- **Confidence gate:** anything it can't fix confidently — stream recovered,
-  favicon still loads, ambiguous name/tags, free-form `other` — becomes a
-  one-time research comment on the issue (marked `<!-- rrradio:fix-bot -->`)
-  rather than a guessed PR.
+- **One proposal per issue:**
+  - a catalog change → a **fix PR** titled `Report: <station> — <action>`;
+  - the station works in every check → a comment proposing **close as not
+    reproducible**;
+  - findings automation cannot judge (favicon still loads, ambiguous name/tags,
+    free-form `other`, a station missing from the catalog) → a comment that
+    lists the findings and asks the approver to decide.
+
+  The comment is posted once per issue (marked `<!-- rrradio:fix-bot -->`) and
+  the issue gets the `awaiting-approval` label.
+- **Notification:** the approver (`REPORT_APPROVER` repo variable, default the
+  repo owner) is asked for review on the PR or @-mentioned at the start of the
+  comment, so GitHub's own notification email carries the proposal and the
+  link. No mail service of our own.
+- **Approval:** merging the fix PR, or closing the issue. The open queue is
+  `is:open label:broken-station-fix,awaiting-approval`.
 - **Surgical patch:** both `data/stations.yaml` (source) and
   `public/stations.json` (the artifact deploys serve as-is, audit #65) are
   edited in place for a minimal diff — no full `npm run catalog` rebuild.
   `check-catalog` runs before each PR is pushed.
-- **Control point + resolution:** the PR is normal (ready to merge), labeled
+- **Resolution:** the PR is normal (ready to merge), labeled
   `broken-station-fix`, its body carries `Closes #<issue>`, and it is deduped
-  one-per-station by the `bot/broken-fix/<id>` branch. A human reviews and
-  merges; merging closes the issue → `resolve-reports.yml` resolves the linked
-  reports. P3 needs no Worker secret — it acts off the GitHub issues, not D1.
+  one-per-station by the `bot/broken-fix/<id>` branch. Merging closes the
+  issue → `resolve-reports.yml` resolves the linked reports. A removal PR puts
+  `resolved:removed` on the issue so reporters see "removed". P3 needs no
+  Worker secret — it acts off the GitHub issues, not D1.
 
 ### Client report flow
 

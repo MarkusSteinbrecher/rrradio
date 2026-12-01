@@ -15,12 +15,20 @@
  *   - wrong-station / wrong-info → when Radio Browser disagrees on the
  *     country, correct it; otherwise leave a research comment.
  *
- * Anything it can't fix confidently (stream recovered, favicon still
- * loads, ambiguous metadata, free-form `other`) becomes a research
- * comment on the issue instead of a guessed PR.
+ * Every issue ends in ONE proposal the approver can act on:
  *
- * The PR body carries `Closes #<issue>`. A human reviews the diff and
- * merges — that's the control point. Merging closes the issue, which
+ *   - a catalog change → a PR, review requested from the approver;
+ *     merging it is the approval.
+ *   - nothing wrong found (stream plays now) → a comment proposing
+ *     "close as not planned"; closing the issue is the approval.
+ *   - no automatic proposal (favicon still loads, ambiguous metadata,
+ *     free-form `other`) → a comment with the findings, asking the
+ *     approver to decide.
+ *
+ * The approver is @-mentioned (comment) or asked for review (PR), so
+ * GitHub's own notification email carries the proposal and the link.
+ *
+ * The PR body carries `Closes #<issue>`. Merging closes the issue, which
  * fires resolve-reports.yml → the Worker resolves the linked reports →
  * the apps' receipt polling notifies the reporters.
  *
@@ -34,6 +42,7 @@
  *
  *   GH_TOKEN            GitHub token: issues + pull-requests write (gh CLI)
  *   GITHUB_REPOSITORY   owner/repo (default MarkusSteinbrecher/rrradio)
+ *   REPORT_APPROVER     GitHub login to notify (default: the repo owner)
  *   flags: --dry-run (plan only, no writes/PRs), --verbose,
  *          --limit N (max stations this run), --station <id> (target one)
  */
@@ -76,6 +85,10 @@ export const KNOWN_CATEGORIES = [
 const STATION_MARKER_RE = /<!-- rrradio:station-id=([A-Za-z0-9._:-]+) -->/;
 const FIX_LABEL = 'broken-station-fix';
 const COMMENT_MARKER = '<!-- rrradio:fix-bot -->';
+// On an issue whose proposal is a comment (no PR): the approval queue.
+export const APPROVAL_LABEL = 'awaiting-approval';
+const NOT_REPRODUCIBLE = 'resolved:not-reproducible';
+const REMOVED_LABEL = 'resolved:removed';
 // lenientProbe verdicts that mean "plays" — a replacement must hit one.
 const STREAM_PASS = new Set(['ok', 'ok-hls', 'needs-playlist']);
 const RB_BASE = 'https://de1.api.radio-browser.info';
@@ -119,8 +132,65 @@ export function normaliseTags(rbTags) {
     .slice(0, 6);
 }
 
-export function buildPrTitle(stationName, stationId) {
-  return `Fix broken station: ${stationName} (${stationId})`.slice(0, 120);
+const ACTION_PHRASE = {
+  'stream-swap': 'replace the stream URL',
+  'mark-broken': 'remove the station',
+  'favicon-clear': 'clear the dead logo',
+  metadata: 'correct the country',
+};
+
+/** Short plain phrase for what a set of fixes does ("replace the stream
+ *  URL, clear the dead logo"). */
+export function summariseFixes(fixes) {
+  const phrases = (fixes || []).map((f) => ACTION_PHRASE[f.action] ?? f.action);
+  return phrases.filter((p, i, a) => p && a.indexOf(p) === i).join(', ');
+}
+
+/** The PR title is the subject of the notification email, so it leads
+ *  with the station and the proposed action. */
+export function buildPrTitle(stationName, stationId, fixes) {
+  const what = summariseFixes(fixes);
+  const title = what
+    ? `Report: ${stationName} — ${what} (${stationId})`
+    : `Fix broken station: ${stationName} (${stationId})`;
+  return title.slice(0, 120);
+}
+
+/**
+ * What kind of proposal a plan is:
+ *   'change'    — at least one catalog fix → a PR.
+ *   'no-change' — every finding says the station works now → propose
+ *                 closing as not reproducible.
+ *   'decide'    — findings automation cannot judge → the approver decides.
+ */
+export function proposalKind(fixes, unfixable) {
+  if ((fixes || []).length) return 'change';
+  const list = unfixable || [];
+  if (list.length && list.every((u) => u.suggest === NOT_REPRODUCIBLE)) return 'no-change';
+  return 'decide';
+}
+
+/** Comparable form of a stream URL: no scheme, lower-case, no trailing
+ *  slash. `http://A.b/x/` and `https://a.b/x` are the same stream. */
+export function normaliseStreamUrl(url) {
+  return String(url || '')
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .replace(/\/+$/, '')
+    .toLowerCase();
+}
+
+/** Stream URLs of every OTHER catalog station. A replacement must not be
+ *  one of these: an exact-name search also hits sibling stations (a
+ *  regional or sister channel), and proposing a sibling's stream turns
+ *  one station into a copy of another. */
+export function streamsOfOtherStations(entries, stationId) {
+  const taken = new Set();
+  for (const e of entries || []) {
+    if (!e || e.id === stationId || !e.streamUrl) continue;
+    taken.add(normaliseStreamUrl(e.streamUrl));
+  }
+  return taken;
 }
 
 function fixLine(fx) {
@@ -154,11 +224,14 @@ function footer({ generatedAt, runUrl }) {
 export function buildPrBody(station, fixes, unfixable, { issue, generatedAt, runUrl } = {}) {
   const lines = [];
   if (issue) lines.push(`Closes #${issue}`, '');
-  lines.push(`Automated catalog fix for the broken-station report on **${station.name}** (\`${station.id}\`).`);
-  lines.push('');
   lines.push(
-    '_Generated by the broken-station fix agent (issue #507, P3). A human reviews this diff and merges; merging closes the linked report issue, which notifies the reporters via receipt polling._',
+    `Proposed for the broken-station report on **${station.name}** (\`${station.id}\`): **${summariseFixes(fixes) || 'catalog fix'}**.`,
   );
+  lines.push('', '## To approve');
+  lines.push(
+    `Merge this pull request once the checks are green. That deploys the change${issue ? `, closes #${issue}` : ''} and tells the reporters their report is resolved.`,
+  );
+  lines.push('', 'To reject, close it without merging; the report issue stays open.');
   lines.push('', '## Changes');
   for (const fx of fixes) {
     lines.push(fixLine(fx));
@@ -172,19 +245,46 @@ export function buildPrBody(station, fixes, unfixable, { issue, generatedAt, run
     }
   }
   if (fixes.some((f) => f.action === 'mark-broken')) {
-    lines.push('', '> Tip: add the `resolved:removed` label before closing so reporters see "removed" rather than "fixed".');
+    lines.push(
+      '',
+      `> The report issue carries the \`${REMOVED_LABEL}\` label, so reporters see "removed" rather than "fixed". Remove that label if you close this without merging.`,
+    );
   }
   lines.push(...footer({ generatedAt, runUrl }));
   return lines.join('\n');
 }
 
-export function buildResearchComment(station, unfixable, { generatedAt, runUrl } = {}) {
+/**
+ * The proposal for an issue that gets no PR, posted as one comment. It
+ * opens with the @-mention so the notification email leads with the
+ * proposal. `kind` is 'no-change' or 'decide' (see proposalKind).
+ */
+export function buildProposalComment(station, unfixable, { kind, approver, generatedAt, runUrl } = {}) {
+  const who = approver ? `@${approver} ` : '';
   const lines = [COMMENT_MARKER, ''];
-  lines.push(`**Fix agent — no confident automated fix** for \`${station.id}\`. Findings for a human:`, '');
+  if (kind === 'no-change') {
+    lines.push(`${who}**Proposed: close as not reproducible** — ${station.name} (\`${station.id}\`) works in our checks.`);
+  } else {
+    lines.push(`${who}**No automatic proposal — your decision is needed** for ${station.name} (\`${station.id}\`).`);
+  }
+  lines.push('', '### What was checked');
   for (const u of unfixable) {
     lines.push(`- **${u.categories.join(', ')}** — ${u.reason}`);
     if (u.evidence) lines.push(`  - ${u.evidence}`);
-    if (u.suggest) lines.push(`  - suggested resolution label: \`${u.suggest}\``);
+  }
+  lines.push('', '### To approve');
+  if (kind === 'no-change') {
+    lines.push(
+      'Close this issue as **not planned**. Reporters then see that the problem could not be reproduced.',
+      '',
+      'If the station really is broken, leave the issue open and say what is wrong in a comment.',
+    );
+  } else {
+    lines.push(
+      'The checks cannot tell whether the report is right. Either:',
+      '- nothing is wrong: close this issue as **not planned**, or',
+      '- something is wrong: fix it in the catalog with `Closes` pointing at this issue, or leave a comment saying what should change.',
+    );
   }
   lines.push(...footer({ generatedAt, runUrl }));
   return lines.join('\n');
@@ -289,11 +389,13 @@ async function rbRecord(entry) {
 /** Find a working https replacement stream for a dead station. Tries an
  *  http→https upgrade of the current URL, then Radio Browser (by uuid,
  *  then exact name), probing https candidates until one plays. */
-async function findReplacement(entry) {
+async function findReplacement(entry, taken = new Set()) {
   const seen = new Set([entry.streamUrl]);
   const candidates = [];
   const add = (url, extra = {}) => {
     if (!url || seen.has(url) || !/^https:\/\//i.test(url)) return;
+    // Never propose a stream another catalog station already uses.
+    if (taken.has(normaliseStreamUrl(url))) return;
     seen.add(url);
     candidates.push({ url, ...extra });
   };
@@ -334,7 +436,7 @@ async function findReplacement(entry) {
  * Inspect one station against its reported categories and return the
  * planned { fixes, unfixable }. All probing/RB I/O happens here.
  */
-async function inspectStation(entry, categories, { verbose } = {}) {
+async function inspectStation(entry, categories, { verbose, taken } = {}) {
   const catSet = new Set(categories);
   const fixes = [];
   const unfixable = [];
@@ -345,7 +447,7 @@ async function inspectStation(entry, categories, { verbose } = {}) {
     const sp = await probeStreamUrl(entry.streamUrl);
     if (verbose) console.log(`    stream ${entry.streamUrl} → ${sp.failed ? 'DEAD' : 'ok'} (${sp.verdict ?? 'n/a'})`);
     if (sp.failed) {
-      const repl = await findReplacement(entry);
+      const repl = await findReplacement(entry, taken);
       if (repl) {
         fixes.push({
           categories: streamCats,
@@ -359,7 +461,7 @@ async function inspectStation(entry, categories, { verbose } = {}) {
         fixes.push({
           categories: streamCats,
           action: 'mark-broken',
-          evidence: `current stream ${sp.verdict ?? 'failed'} (${sp.reason}); no working https replacement found via http-upgrade or Radio Browser`,
+          evidence: `current stream ${sp.verdict ?? 'failed'} (${sp.reason}); no working https replacement found via http-upgrade or Radio Browser (streams of other catalog stations are not used)`,
         });
       }
     } else {
@@ -367,7 +469,7 @@ async function inspectStation(entry, categories, { verbose } = {}) {
         categories: streamCats,
         reason: 'stream probes OK now — likely transient or already fixed',
         evidence: `probe: ${sp.verdict} (${sp.reason})`,
-        suggest: 'resolved:not-reproducible',
+        suggest: NOT_REPRODUCIBLE,
       });
     }
   }
@@ -506,6 +608,16 @@ function issueHasFixBotComment(repo, number) {
   }
 }
 
+/** Post the no-PR proposal on an issue and put it in the approval queue. */
+function postProposal(repo, number, body) {
+  gh(['issue', 'comment', String(number), '--repo', repo, '--body-file', '-'], body);
+  try {
+    gh(['issue', 'edit', String(number), '--repo', repo, '--add-label', APPROVAL_LABEL]);
+  } catch (err) {
+    console.warn(`  #${number}: could not add the ${APPROVAL_LABEL} label (${String(err?.message ?? err).slice(0, 120)})`);
+  }
+}
+
 function parseArgs(argv) {
   const out = { dryRun: false, verbose: false, limit: DEFAULT_MAX, station: null };
   for (let i = 0; i < argv.length; i++) {
@@ -529,6 +641,9 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const dryRun = args.dryRun || process.env.DRY_RUN === '1';
   const repo = process.env.GITHUB_REPOSITORY || 'MarkusSteinbrecher/rrradio';
+  const approver = (process.env.REPORT_APPROVER || process.env.GITHUB_REPOSITORY_OWNER || repo.split('/')[0] || '')
+    .trim()
+    .replace(/^@/, '');
   const generatedAt = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
   const runUrl =
     process.env.GITHUB_SERVER_URL && process.env.GITHUB_RUN_ID
@@ -602,27 +717,33 @@ async function main() {
     if (!entry) {
       console.log(`  #${issue.number} ${stationId}: not in the bundled catalog (custom/unknown id)`);
       if (!dryRun && !issueHasFixBotComment(repo, issue.number)) {
-        const body = buildResearchComment(
+        const body = buildProposalComment(
           { id: stationId, name: stationId },
-          [{ categories: cats.length ? cats : ['unspecified'], reason: 'station id not found in data/stations.yaml — custom or already removed', evidence: 'nothing to patch' }],
-          { generatedAt, runUrl },
+          [{ categories: cats.length ? cats : ['unspecified'], reason: 'station id not found in data/stations.yaml — a station the reporter added themself, or one already removed', evidence: 'nothing to patch in the catalog' }],
+          { kind: 'decide', approver, generatedAt, runUrl },
         );
-        gh(['issue', 'comment', String(issue.number), '--repo', repo, '--body-file', '-'], body);
+        postProposal(repo, issue.number, body);
         comments += 1;
       }
       continue;
     }
 
-    const { fixes, unfixable } = await inspectStation(entry, cats, { verbose: args.verbose });
+    const { fixes, unfixable } = await inspectStation(entry, cats, {
+      verbose: args.verbose,
+      taken: streamsOfOtherStations(catalog.values(), stationId),
+    });
+    const kind = proposalKind(fixes, unfixable);
     console.log(
       `  #${issue.number} ${stationId} [${cats.join(',') || 'none'}] → ${fixes.length} fix(es), ${unfixable.length} for human`,
     );
 
     if (fixes.length === 0) {
-      // Nothing actionable — leave a one-time research comment.
+      // No catalog change — post the proposal once, as a comment.
       if (unfixable.length === 0) continue;
       if (dryRun) {
-        console.log(`  [dry-run] would comment on #${issue.number}: ${unfixable.map((u) => u.reason).join(' | ')}`);
+        console.log(
+          `  [dry-run] would propose on #${issue.number} (${kind === 'no-change' ? 'close as not reproducible' : 'approver decides'}): ${unfixable.map((u) => u.reason).join(' | ')}`,
+        );
         comments += 1;
         continue;
       }
@@ -630,13 +751,13 @@ async function main() {
         if (args.verbose) console.log(`  #${issue.number}: fix-bot comment already present — skipping`);
         continue;
       }
-      const body = buildResearchComment(entry, unfixable, { generatedAt, runUrl });
-      gh(['issue', 'comment', String(issue.number), '--repo', repo, '--body-file', '-'], body);
+      const body = buildProposalComment(entry, unfixable, { kind, approver, generatedAt, runUrl });
+      postProposal(repo, issue.number, body);
       comments += 1;
       continue;
     }
 
-    const title = buildPrTitle(entry.name, stationId);
+    const title = buildPrTitle(entry.name, stationId, fixes);
     const body = buildPrBody(entry, fixes, unfixable, { issue: issue.number, generatedAt, runUrl });
 
     if (dryRun) {
@@ -687,13 +808,31 @@ async function main() {
     ], body);
     prs += 1;
     console.log(`  #${issue.number} ${stationId}: opened PR on ${branch}`);
+    // The review request is the notification: GitHub mails the approver
+    // the PR, whose body says what merging does. Best effort — the PR
+    // exists either way.
+    if (approver) {
+      try {
+        gh(['pr', 'edit', branch, '--repo', repo, '--add-reviewer', approver]);
+      } catch (err) {
+        console.warn(`  #${issue.number}: could not request review from ${approver} (${String(err?.message ?? err).slice(0, 120)})`);
+      }
+    }
+    // A removal should reach reporters as "removed", not "fixed".
+    if (fixes.some((f) => f.action === 'mark-broken')) {
+      try {
+        gh(['issue', 'edit', String(issue.number), '--repo', repo, '--add-label', REMOVED_LABEL]);
+      } catch (err) {
+        console.warn(`  #${issue.number}: could not add ${REMOVED_LABEL} (${String(err?.message ?? err).slice(0, 120)})`);
+      }
+    }
 
     // Restore the working tree for the next iteration.
     git(['checkout', '-f', startRef]);
   }
 
   console.log(
-    `propose-fix done: ${prs} PR(s)${dryRun ? ' (planned)' : ''}, ${comments} comment(s), ${processed} issue(s) processed`,
+    `propose-fix done: ${prs} PR(s)${dryRun ? ' (planned)' : ''}, ${comments} proposal comment(s), ${processed} issue(s) processed`,
   );
 }
 
