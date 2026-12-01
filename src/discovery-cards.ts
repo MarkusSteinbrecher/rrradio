@@ -1,7 +1,7 @@
 import type { Station } from './types';
 import { coverSrc, type Cover } from './genre-art';
 import type { ResolvedHighlight } from './highlights';
-import type { LiveSportItem } from './sportschau';
+import { sportLabel, type LiveSportItem } from './sport-events';
 import { flagEmoji, stationInitials } from './station-display';
 
 // Cards of the Browse discovery landing, after the iOS discovery surface
@@ -11,7 +11,8 @@ import { flagEmoji, stationInitials } from './station-display';
 //   highlight card  a panel of three album covers with the station's
 //                   logo tile on it, then badge, name and blurb
 //   sport card      a game: "Live" or its start time, the two teams,
-//                   the competition, the station that carries it (web only)
+//                   sport + competition, the station that carries it
+//                   (web only)
 // Pure DOM builders: data in, element out, the tap handler passed in.
 
 function picture(src: string, className: string): HTMLImageElement {
@@ -199,7 +200,8 @@ export function sportCard(item: LiveSportItem, when: string, onPlay: () => void)
   card.dataset.id = item.station.id;
   if (item.live) card.classList.add('is-live');
   const station = item.station.shortName ?? item.station.name;
-  const { title, subtitle } = item.event;
+  const { title } = item;
+  const subtitle = [sportLabel(item.sport), item.subtitle].filter(Boolean).join(' · ');
   card.setAttribute('aria-label', [item.live ? 'Live' : when, title, subtitle, station].filter(Boolean).join(', '));
 
   const badge = document.createElement('span');
@@ -209,12 +211,10 @@ export function sportCard(item: LiveSportItem, when: string, onPlay: () => void)
   name.className = 'sport-card__title';
   name.textContent = title;
   card.append(badge, name);
-  if (subtitle) {
-    const sub = document.createElement('span');
-    sub.className = 'sport-card__sub';
-    sub.textContent = subtitle;
-    card.append(sub);
-  }
+  const sub = document.createElement('span');
+  sub.className = 'sport-card__sub';
+  sub.textContent = subtitle;
+  card.append(sub);
   const foot = document.createElement('span');
   foot.className = 'sport-card__station';
   const label = document.createElement('span');

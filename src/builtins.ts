@@ -14,6 +14,7 @@ import {
   type ChMediaResponse,
 } from './chFetchers';
 import { mediaOneUrl, parseMediaOne, type MediaOneResponse } from './mediaOne';
+import { NRK_SPORT_EPG, nrkSportDates, type NrkEpgDay } from './nrkSport';
 import { parseSportschau, sportschauChannel, sportschauSchedule, type SportschauResponse } from './sportschau';
 import { parseTriton, tritonMount, tritonUrl } from './triton';
 import type { MetadataFetcher, ScheduleBroadcast, ScheduleDay, ScheduleFetcher } from './metadata';
@@ -900,6 +901,24 @@ export async function fetchSportschauEvents(signal?: AbortSignal): Promise<Sport
   const res = await fetch(STATS_SPORTSCHAU, { signal });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return (await res.json()) as SportschauResponse;
+}
+
+/** NRK Sport's guide for the coming days, one call per day. A day that
+ *  fails is left out. */
+export async function fetchNrkSportDays(signal?: AbortSignal): Promise<NrkEpgDay[]> {
+  const days = await Promise.all(
+    nrkSportDates().map(async (date): Promise<NrkEpgDay[]> => {
+      try {
+        const res = await fetch(`${NRK_SPORT_EPG}?date=${date}`, { signal });
+        if (!res.ok) return [];
+        const data = (await res.json()) as NrkEpgDay | NrkEpgDay[];
+        return Array.isArray(data) ? data : [data];
+      } catch {
+        return [];
+      }
+    }),
+  );
+  return days.flat();
 }
 
 const fetchSportschauMetadata: MetadataFetcher = async (station, signal) => {

@@ -40,6 +40,11 @@ src/
   sportschau.ts       — Sportschau event channels: which game is on a
                         channel now or next, and its schedule, from the
                         Worker's /api/public/sportschau answer.
+  sport-events.ts     — live sport across sources: the merged game list
+                        behind the Browse "Live sport" rail and the game
+                        search (which games are near, which match a query).
+  nrkSport.ts         — NRK Sport (Norway): games and races out of its open
+                        programme guide (psapi.nrk.no/epg/sport).
   telemetry.ts        — track() wrapper around GoatCounter's count API.
   queue.ts            — active playback queue: resolveQueue (list /
                         favorites / recents / results, favorites fallback)

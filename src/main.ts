@@ -3,6 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
   BUILTIN_STATIONS,
+  fetchNrkSportDays,
   fetchSportschauEvents,
   findFetcher,
   findScheduleFetcher,
@@ -36,7 +37,9 @@ import {
 import { loadDiscoverySummary, getDiscoverySummary } from './discovery-summary';
 import { coversForRail, currentCovers, getGenreArt, loadGenreArt } from './genre-art';
 import { countryCard, genreCard, highlightCard, sportCard } from './discovery-cards';
-import { liveSportItems, searchSportItems, whenLabel, type LiveSportItem, type SportschauResponse } from './sportschau';
+import { liveSportItems, searchSportItems, whenLabel, type LiveSportItem, type SportGame } from './sport-events';
+import { sportschauGames, type SportschauResponse } from './sportschau';
+import { NRK_SPORT_STATION_ID, nrkSportGames, type NrkEpgDay } from './nrkSport';
 import {
   getSurpriseExclude,
   loadSurpriseExclude,
@@ -562,8 +565,16 @@ let browseAll = false;
 // Raw editorial highlights feed (loaded once at boot); resolved against
 // the catalog at render time for the discovery Featured rail.
 let highlightsRaw: Highlight[] = [];
-// Games on the Sportschau event channels, for the "Live sport" rail.
+// Schedules behind the "Live sport" rail and the game search, as each
+// source answered: Sportschau's event channels, NRK Sport's guide.
 let sportEvents: SportschauResponse = {};
+let nrkSportDays: NrkEpgDay[] = [];
+
+/** Every known game with its catalog station, all sources merged. */
+function sportGames(): SportGame[] {
+  const nrk = stationById(NRK_SPORT_STATION_ID);
+  return [...sportschauGames(sportEvents, BUILTIN_STATIONS), ...(nrk ? nrkSportGames(nrkSportDays, nrk) : [])];
+}
 // Memoised discovery counts, recomputed when the catalog size changes.
 let discoveryCountsCache: DiscoveryCounts | null = null;
 let discoveryCountsForLen = -1;
@@ -1977,7 +1988,7 @@ function renderDiscovery(): void {
   }
 
   // Games on air or starting within a day. No game near, no rail.
-  appendSportRail(liveSportItems(sportEvents, BUILTIN_STATIONS));
+  appendSportRail(liveSportItems(sportGames()));
 
   if (featured.length > 0) {
     $content.append(discoverySection('Featured'));
@@ -2300,7 +2311,7 @@ function renderContent(): void {
       const results = refine(lastBrowseStations, { textQuery: query, featuredFirst: false });
       $content.append(resultsRow(myFiltered.length + results.length));
       // Games whose teams or competition match ("DFB-Pokal", "Bayern").
-      const games = searchSportItems(sportEvents, BUILTIN_STATIONS, query);
+      const games = searchSportItems(sportGames(), query);
       appendSportRail(games);
       const searchQueue: QueueSource = { kind: 'results', stations: [...myFiltered, ...results] };
       if (myFiltered.length > 0) {
@@ -6096,6 +6107,10 @@ void fetchSportschauEvents()
     if (activeTab === 'browse') renderContent();
   })
   .catch(() => undefined);
+void fetchNrkSportDays().then((days) => {
+  nrkSportDays = days;
+  if (activeTab === 'browse') renderContent();
+});
 // Pictures for the genre and featured cards. The cached copy already
 // painted; re-render only when the fetched file differs from it.
 {

@@ -1,5 +1,6 @@
 import type { ParsedTitle } from './icyMetadata';
 import type { ScheduleBroadcast, ScheduleDay } from './metadata';
+import { whenLabel, type SportGame } from './sport-events';
 import type { Station } from './types';
 
 /** Sportschau event channels (Bundesliga, 2. Bundesliga, DFB-Pokal).
@@ -42,19 +43,6 @@ function channelEvents(data: SportschauResponse, channel: string): Timed[] {
     .sort((a, b) => a.from - b.from);
 }
 
-/** "Sat 15:15" in the listener's own time zone; a game more than six
- *  days off also gets its date ("Sat 12 Dec, 15:15"), since the weekday
- *  alone would read as this week's. */
-export function whenLabel(ts: number, locale?: string, now = Date.now()): string {
-  const far = ts - now > 6 * 24 * 3600_000;
-  return new Intl.DateTimeFormat(locale, {
-    weekday: 'short',
-    ...(far ? { day: 'numeric', month: 'short' } : {}),
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(ts);
-}
-
 /** The game on the channel right now; between games, the next one with
  *  its start time, so an idle channel reads as waiting and not broken.
  *  Null when the channel has nothing scheduled. */
@@ -88,30 +76,9 @@ export function sportschauSchedule(data: SportschauResponse, channel: string, no
   return [...byDay.entries()].sort((a, b) => a[0] - b[0]).map(([date, broadcasts]) => ({ date, broadcasts }));
 }
 
-/** One card of the Browse "Live sport" rail: a game and the catalog
- *  station that carries it. */
-export interface LiveSportItem {
-  event: SportEvent;
-  station: Station;
-  /** On air now; otherwise it starts at `from`. */
-  live: boolean;
-  from: number;
-}
-
-/** How far ahead the rail looks, and how many cards it shows. */
-export const LIVE_SPORT_AHEAD_MS = 24 * 3600_000;
-export const LIVE_SPORT_LIMIT = 12;
-
-/** Games on air now, then the ones starting within `aheadMs`, each with
- *  the catalog station on its channel. A game on a channel the catalog
- *  does not carry is left out. Empty when no game is near: the rail hides. */
-export function liveSportItems(
-  data: SportschauResponse,
-  stations: readonly Station[],
-  now = Date.now(),
-  aheadMs = LIVE_SPORT_AHEAD_MS,
-  limit = LIVE_SPORT_LIMIT,
-): LiveSportItem[] {
+/** Every game of the schedule with the catalog station on its channel.
+ *  A game on a channel the catalog does not carry is left out. */
+export function sportschauGames(data: SportschauResponse, stations: readonly Station[]): SportGame[] {
   const byChannel = new Map<string, Station>();
   for (const s of stations) {
     for (const url of [s.streamUrl, ...(s.streams ?? []).map((v) => v.url)]) {
@@ -119,51 +86,14 @@ export function liveSportItems(
       if (channel && !byChannel.has(channel)) byChannel.set(channel, s);
     }
   }
-  const out: LiveSportItem[] = [];
+  const out: SportGame[] = [];
   for (const e of data.events ?? []) {
     const station = byChannel.get(e.channel);
     const from = Date.parse(e.start);
     const to = Date.parse(e.end);
     if (!station || typeof e.title !== 'string' || e.title.trim() === '') continue;
-    if (!Number.isFinite(from) || !Number.isFinite(to) || to <= now || from > now + aheadMs) continue;
-    out.push({ event: e, station, live: from <= now, from });
+    if (!Number.isFinite(from) || !Number.isFinite(to) || to <= from) continue;
+    out.push({ title: e.title, subtitle: e.subtitle, sport: 'football', station, from, to });
   }
-  return out
-    .sort((a, b) => Number(b.live) - Number(a.live) || a.from - b.from || a.event.channel.localeCompare(b.event.channel))
-    .slice(0, limit);
-}
-
-/** Lower case, accents off, ß as ss, everything else that is not a letter
- *  or digit a space: "DFB-Pokal" and "dfb pokal" read the same. */
-function searchText(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/ß/g, 'ss')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-}
-
-/** Does the game match a search? Every word of the query has to appear
- *  in its title or competition ("bayern pokal"). */
-export function sportEventMatches(event: SportEvent, query: string): boolean {
-  const words = searchText(query).split(' ').filter(Boolean);
-  if (words.length === 0) return false;
-  const hay = searchText(`${event.title} ${event.subtitle ?? ''}`);
-  return words.every((w) => hay.includes(w));
-}
-
-/** Games for a search: on air first, then by start, however far ahead
- *  the schedule reaches. */
-export function searchSportItems(
-  data: SportschauResponse,
-  stations: readonly Station[],
-  query: string,
-  now = Date.now(),
-  limit = LIVE_SPORT_LIMIT,
-): LiveSportItem[] {
-  return liveSportItems(data, stations, now, Infinity, Infinity)
-    .filter((i) => sportEventMatches(i.event, query))
-    .slice(0, limit);
+  return out;
 }
