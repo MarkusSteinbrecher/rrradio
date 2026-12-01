@@ -5560,6 +5560,121 @@ body.is-playing .np-bottom .live-dot  {
   text-overflow: ellipsis;
 }
 .sport-card__flag { flex: 0 0 auto; font-size: 15px; line-height: 1; }
+/* DJ card ("Live DJ sets" rail, web only): a live show on an independent
+   station. A panel with the show's artwork, the when-badge on its top
+   leading corner and the station's logo tile on its bottom leading one;
+   then the show, its genres, and the station with its country flag. */
+.dj-card {
+  flex: 0 0 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+}
+.dj-card__panel {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.dj-card__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dj-card__when {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.dj-card.is-live .dj-card__when { color: var(--ink); }
+.dj-card.is-live .dj-card__when::before {
+  content: '';
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.dj-card__logo {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  width: 44px;
+  box-shadow: 0 0 0 2px var(--bg), var(--card-shadow);
+  font-size: 13px;
+}
+/* No artwork: the logo tile, larger, in the middle of the panel. */
+.dj-card__panel--logo .dj-card__logo {
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  width: 46%;
+  transform: translate(-50%, -50%);
+  box-shadow: var(--card-shadow);
+  font-size: 22px;
+}
+.dj-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 2px 0;
+  min-width: 0;
+}
+.dj-card__title {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dj-card__sub {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dj-card__station {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.dj-card__station-name {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dj-card__flag { flex: 0 0 auto; font-size: 13px; line-height: 1; }
 /* Browse all — full-width tappable header row + a horizontal logo rail
    (iOS BrowseDiscoveryView.browseAllSection). Replaces the old stacked-
    avatar cluster footer. */
