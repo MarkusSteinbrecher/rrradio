@@ -3914,6 +3914,34 @@
   homepage: https://www.bbc.co.uk/sounds/play/live:bbc_radio_five_live
   country: GB
   status: stream-only
+- id: gb-bbc-radio-5-sports-extra
+  # Live sport only (cricket, football, F1, rugby, tennis). The schedule
+  # names each commentary (src/bbcSport.ts picks the station up once it
+  # is published). Not published: on 2026-12-01, between events and from
+  # a Swiss connection, the BBC's international entry point answered but
+  # the stream it points to returned 410 Gone, while 5 Live played.
+  # Re-test during a live commentary before publishing. Sports Extra 2
+  # and 3 have no international stream at all (404).
+  reviewedAt: 2026-12-01
+  geo:
+    - 51.519
+    - -0.144
+  broadcaster: bbc
+  name: BBC Radio 5 Sports Extra
+  shortName: "5 Sports Extra"
+  streamUrl: https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/aks/bbc_radio_five_live_sports_extra.m3u8
+  metadataUrl: bbc_radio_five_live_sports_extra
+  bitrate: 96
+  codec: AAC
+  tags:
+    - sport
+    - public radio
+    - uk
+  favicon: https://sounds.files.bbci.co.uk/3.12.0/networks/bbc_radio_five_live_sports_extra/blocks-colour_600x600.png
+  faviconSource: broadcaster-site
+  homepage: https://www.bbc.co.uk/sounds/play/live:bbc_radio_five_live_sports_extra
+  country: GB
+  status: investigate
 - id: builtin-bbc-radio-6-music
   favicon: "https://static.files.bbci.co.uk/sounds/web/sounds-web/img/sounds-apple-touch-icon.ead169771d.png"
   faviconSource: radio-browser

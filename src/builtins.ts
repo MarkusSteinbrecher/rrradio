@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { STATS_BBC_PROXY, STATS_PROXY, STATS_SPORTSCHAU } from './config';
+import { STATS_BBC_PROXY, STATS_PROXY, STATS_RAC1, STATS_SPORTSCHAU } from './config';
 import { reportCatalogError } from './errors';
 import { titleCase, parseLooseJSON } from './format';
 import { icyFetcher } from './metadata';
@@ -14,6 +14,10 @@ import {
   type ChMediaResponse,
 } from './chFetchers';
 import { mediaOneUrl, parseMediaOne, type MediaOneResponse } from './mediaOne';
+import { bbcSportLaterDates, bbcSportStations, mergeBbcSchedules, type BbcSchedule } from './bbcSport';
+import type { Rac1Response } from './rac1Sport';
+import { NRK_SPORT_EPG, nrkSportDates, type NrkEpgDay } from './nrkSport';
+import { RAI_RADIO1_GUIDE, raiSportDates, type RaiGuideDay } from './raiSport';
 import { parseSportschau, sportschauChannel, sportschauSchedule, type SportschauResponse } from './sportschau';
 import { parseTriton, tritonMount, tritonUrl } from './triton';
 import type { MetadataFetcher, ScheduleBroadcast, ScheduleDay, ScheduleFetcher } from './metadata';
@@ -896,10 +900,30 @@ const fetchEnergyMetadata: MetadataFetcher = async (station, signal) => {
 // cached for five minutes, so the browser's HTTP cache is left on.
 // ============================================================
 
-async function fetchSportschauEvents(signal: AbortSignal): Promise<SportschauResponse> {
+export async function fetchSportschauEvents(signal?: AbortSignal): Promise<SportschauResponse> {
   const res = await fetch(STATS_SPORTSCHAU, { signal });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return (await res.json()) as SportschauResponse;
+}
+
+/** NRK Sport's guide for the coming days, one call per day, through the
+ *  Worker's proxy: the guide allows cross-origin reads, but a listener
+ *  who only opened Browse should not show up at NRK. A day that fails is
+ *  left out. */
+export async function fetchNrkSportDays(signal?: AbortSignal): Promise<NrkEpgDay[]> {
+  const days = await Promise.all(
+    nrkSportDates().map(async (date): Promise<NrkEpgDay[]> => {
+      try {
+        const res = await fetch(`${PROXY}?url=${encodeURIComponent(`${NRK_SPORT_EPG}?date=${date}`)}`, { signal });
+        if (!res.ok) return [];
+        const data = (await res.json()) as NrkEpgDay | NrkEpgDay[];
+        return Array.isArray(data) ? data : [data];
+      } catch {
+        return [];
+      }
+    }),
+  );
+  return days.flat();
 }
 
 const fetchSportschauMetadata: MetadataFetcher = async (station, signal) => {
@@ -970,6 +994,57 @@ function bbcService(station: Station): string | null {
   // Accept either a bare slug or a full proxy URL.
   const m = url.match(/([a-z0-9_]+)$/i);
   return m ? m[1] : null;
+}
+
+/** Rai Radio 1's guide for the coming days, one call per day, through
+ *  the Worker's proxy for the same reason as NRK's. A day that fails, or
+ *  lies past the guide's reach, is left out. */
+export async function fetchRaiSportDays(signal?: AbortSignal): Promise<RaiGuideDay[]> {
+  const days = await Promise.all(
+    raiSportDates().map(async (date): Promise<RaiGuideDay[]> => {
+      try {
+        const res = await fetch(`${PROXY}?url=${encodeURIComponent(`${RAI_RADIO1_GUIDE}/${date}.json`)}`, { signal });
+        return res.ok ? [(await res.json()) as RaiGuideDay] : [];
+      } catch {
+        return [];
+      }
+    }),
+  );
+  return days.flat();
+}
+
+/** The schedules of the BBC sport services the catalog carries, by
+ *  service slug: today's and the next days', joined. A day or service
+ *  that fails is left out (a Worker without the dated route answers
+ *  today only). */
+export async function fetchBbcSportSchedules(
+  stations: readonly Station[],
+  signal?: AbortSignal,
+): Promise<Map<string, BbcSchedule>> {
+  const out = new Map<string, BbcSchedule>();
+  const day = async (service: string, date?: string): Promise<BbcSchedule> => {
+    try {
+      const res = await fetch(`${BBC_PROXY}/schedule/${service}${date ? `/${date}` : ''}`, { signal });
+      return res.ok ? ((await res.json()) as BbcSchedule) : {};
+    } catch {
+      return {};
+    }
+  };
+  await Promise.all(
+    [...bbcSportStations(stations).keys()].map(async (service) => {
+      const days = await Promise.all([day(service), ...bbcSportLaterDates().map((d) => day(service, d))]);
+      const merged = mergeBbcSchedules(days);
+      if ((merged.data ?? []).length > 0) out.set(service, merged);
+    }),
+  );
+  return out;
+}
+
+/** RAC1's games of the week, from the Worker. */
+export async function fetchRac1Events(signal?: AbortSignal): Promise<Rac1Response> {
+  const res = await fetch(STATS_RAC1, { signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return (await res.json()) as Rac1Response;
 }
 
 const fetchBbcMetadata: MetadataFetcher = async (station, signal) => {

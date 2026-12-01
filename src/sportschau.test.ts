@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { parseSportschau, sportschauChannel, sportschauSchedule, whenLabel, type SportschauResponse } from './sportschau';
+import type { Station } from './types';
+import { whenLabel } from './sport-events';
+import { parseSportschau, sportschauChannel, sportschauGames, sportschauSchedule, type SportschauResponse } from './sportschau';
 
 const DATA: SportschauResponse = {
   events: [
@@ -62,5 +64,31 @@ describe('sportschauSchedule', () => {
 
   it('answers null for a channel without games', () => {
     expect(sportschauSchedule(DATA, 'liga2spiel9', at('2026-12-01T12:00:00Z'))).toBeNull();
+  });
+});
+
+describe('sportschauGames', () => {
+  const st = (id: string, streamUrl: string, extra: Partial<Station> = {}): Station => ({ id, name: id, streamUrl, ...extra }) as Station;
+  const url = (ch: string) => `https://wdr-sportschau-${ch}.icecastssl.wdr.de/wdr/sportschau/${ch}/mp3/high`;
+  const stations = [
+    st('music', 'https://example.com/stream'),
+    st('spiel1', url('liga1spiel1')),
+    st('zwei', 'https://example.com/other', { streams: [{ url: 'https://example.com/other' }, { url: url('liga2spiel1') }] }),
+  ];
+
+  it('pairs each game with the station on its channel, also through a stream variant', () => {
+    const games = sportschauGames(DATA, stations);
+    expect(games.map((g) => [g.station.id, g.title, g.subtitle, g.sport])).toEqual([
+      ['zwei', 'Bayern München gegen Hertha BSC', 'DFB-Pokal', 'football'],
+      ['spiel1', 'VfB Stuttgart gegen Dynamo Dresden', 'DFB-Pokal', 'football'],
+      ['spiel1', 'Bayer Leverkusen gegen RB Leipzig', 'DFB-Pokal', 'football'],
+    ]);
+    expect(games[0].from).toBe(Date.parse('2026-12-01T19:30:00Z'));
+    expect(games[0].to).toBe(Date.parse('2026-12-01T22:55:00Z'));
+  });
+
+  it('leaves out games on channels the catalog lacks, and bad rows', () => {
+    expect(sportschauGames(DATA, [stations[0]])).toEqual([]);
+    expect(sportschauGames({}, stations)).toEqual([]);
   });
 });

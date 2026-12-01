@@ -1,5 +1,7 @@
 import type { ParsedTitle } from './icyMetadata';
 import type { ScheduleBroadcast, ScheduleDay } from './metadata';
+import { whenLabel, type SportGame } from './sport-events';
+import type { Station } from './types';
 
 /** Sportschau event channels (Bundesliga, 2. Bundesliga, DFB-Pokal).
  *  The 20 stream addresses are permanent; the games on them change. The
@@ -41,11 +43,6 @@ function channelEvents(data: SportschauResponse, channel: string): Timed[] {
     .sort((a, b) => a.from - b.from);
 }
 
-/** "Sat 15:15" in the listener's own time zone. */
-export function whenLabel(ts: number, locale?: string): string {
-  return new Intl.DateTimeFormat(locale, { weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(ts);
-}
-
 /** The game on the channel right now; between games, the next one with
  *  its start time, so an idle channel reads as waiting and not broken.
  *  Null when the channel has nothing scheduled. */
@@ -60,7 +57,7 @@ export function parseSportschau(
   if (live) return { raw: '', program: { name: live.title, subtitle: live.subtitle } };
   const next = events.find((e) => e.from > now);
   if (!next) return null;
-  const parts = [whenLabel(next.from, locale), next.subtitle].filter(Boolean);
+  const parts = [whenLabel(next.from, locale, now), next.subtitle].filter(Boolean);
   return { raw: '', program: { name: `Next: ${next.title}`, subtitle: parts.join(' · ') } };
 }
 
@@ -77,4 +74,26 @@ export function sportschauSchedule(data: SportschauResponse, channel: string, no
   }
   if (byDay.size === 0) return null;
   return [...byDay.entries()].sort((a, b) => a[0] - b[0]).map(([date, broadcasts]) => ({ date, broadcasts }));
+}
+
+/** Every game of the schedule with the catalog station on its channel.
+ *  A game on a channel the catalog does not carry is left out. */
+export function sportschauGames(data: SportschauResponse, stations: readonly Station[]): SportGame[] {
+  const byChannel = new Map<string, Station>();
+  for (const s of stations) {
+    for (const url of [s.streamUrl, ...(s.streams ?? []).map((v) => v.url)]) {
+      const channel = sportschauChannel(url);
+      if (channel && !byChannel.has(channel)) byChannel.set(channel, s);
+    }
+  }
+  const out: SportGame[] = [];
+  for (const e of data.events ?? []) {
+    const station = byChannel.get(e.channel);
+    const from = Date.parse(e.start);
+    const to = Date.parse(e.end);
+    if (!station || typeof e.title !== 'string' || e.title.trim() === '') continue;
+    if (!Number.isFinite(from) || !Number.isFinite(to) || to <= from) continue;
+    out.push({ title: e.title, subtitle: e.subtitle, sport: 'football', station, from, to });
+  }
+  return out;
 }

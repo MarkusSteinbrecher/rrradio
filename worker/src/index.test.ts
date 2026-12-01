@@ -496,6 +496,17 @@ describe('proxy allowlist', () => {
   });
 });
 
+describe('live sport guides through the proxy', () => {
+  it('lets the NRK Sport and Rai Radio 1 guides through, and nothing else on those hosts', async () => {
+    stubFetch(async () => new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    const via = (target: string) => call(`/api/public/proxy?url=${encodeURIComponent(target)}`);
+    expect((await via('https://psapi.nrk.no/epg/sport?date=2026-12-05')).status).toBe(200);
+    expect((await via('https://www.raiplaysound.it/palinsesto/app/rai-radio-1/05-12-2026.json')).status).toBe(200);
+    expect((await via('https://psapi.nrk.no/playback/manifest/channel/sport')).status).toBe(403);
+    expect((await via('https://www.raiplaysound.it/palinsesto/app/rai-radio-2/05-12-2026.json')).status).toBe(403);
+  });
+});
+
 describe('BBC proxy routing', () => {
   it('matches /api/public/bbc/schedule/<service> and spoofs origin', async () => {
     let observedUrl: string | undefined;
@@ -514,6 +525,19 @@ describe('BBC proxy routing', () => {
       'https://rms.api.bbc.co.uk/v2/experience/inline/schedules/bbc_world_service',
     );
     expect(observedOrigin).toBe('https://www.bbc.co.uk');
+  });
+
+  it('passes a schedule date on, and refuses one on play', async () => {
+    let observedUrl: string | undefined;
+    stubFetch(async (c) => {
+      observedUrl = c.url;
+      return new Response('{"data":[]}', { status: 200, headers: { 'Content-Type': 'application/json' } });
+    });
+    const res = await call('/api/public/bbc/schedule/bbc_radio_scotland_fm/2026-12-05');
+    expect(res.status).toBe(200);
+    expect(observedUrl).toBe('https://rms.api.bbc.co.uk/v2/experience/inline/schedules/bbc_radio_scotland_fm/2026-12-05');
+    expect((await call('/api/public/bbc/play/bbc_radio_scotland_fm/2026-12-05')).status).toBe(404);
+    expect((await call('/api/public/bbc/schedule/bbc_radio_scotland_fm/tomorrow')).status).toBe(404);
   });
 
   it('matches /api/public/bbc/play/<service>', async () => {

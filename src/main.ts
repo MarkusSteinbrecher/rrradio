@@ -3,6 +3,11 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
   BUILTIN_STATIONS,
+  fetchBbcSportSchedules,
+  fetchNrkSportDays,
+  fetchRac1Events,
+  fetchRaiSportDays,
+  fetchSportschauEvents,
   findFetcher,
   findScheduleFetcher,
   loadBuiltinStations,
@@ -34,7 +39,13 @@ import {
 } from './discovery';
 import { loadDiscoverySummary, getDiscoverySummary } from './discovery-summary';
 import { coversForRail, currentCovers, getGenreArt, loadGenreArt } from './genre-art';
-import { countryCard, genreCard, highlightCard } from './discovery-cards';
+import { countryCard, genreCard, highlightCard, sportCard } from './discovery-cards';
+import { liveSportItems, searchSportItems, whenLabel, type LiveSportItem, type SportGame } from './sport-events';
+import { rac1Games, type Rac1Response } from './rac1Sport';
+import { RAI_RADIO1_STATION_ID, raiSportGames, type RaiGuideDay } from './raiSport';
+import { sportschauGames, type SportschauResponse } from './sportschau';
+import { bbcSportGames, type BbcSchedule } from './bbcSport';
+import { NRK_SPORT_STATION_ID, nrkSportGames, type NrkEpgDay } from './nrkSport';
 import {
   getSurpriseExclude,
   loadSurpriseExclude,
@@ -560,6 +571,27 @@ let browseAll = false;
 // Raw editorial highlights feed (loaded once at boot); resolved against
 // the catalog at render time for the discovery Featured rail.
 let highlightsRaw: Highlight[] = [];
+// Schedules behind the "Live sport" rail and the game search, as each
+// source answered: Sportschau's event channels, the guides of NRK Sport
+// and Rai Radio 1, the BBC's schedules, RAC1's games of the week.
+let sportEvents: SportschauResponse = {};
+let nrkSportDays: NrkEpgDay[] = [];
+let raiSportDays: RaiGuideDay[] = [];
+let bbcSportSchedules = new Map<string, BbcSchedule>();
+let rac1Events: Rac1Response = {};
+
+/** Every known game with its catalog station, all sources merged. */
+function sportGames(): SportGame[] {
+  const nrk = stationById(NRK_SPORT_STATION_ID);
+  const rai = stationById(RAI_RADIO1_STATION_ID);
+  return [
+    ...sportschauGames(sportEvents, BUILTIN_STATIONS),
+    ...(nrk ? nrkSportGames(nrkSportDays, nrk) : []),
+    ...(rai ? raiSportGames(raiSportDays, rai) : []),
+    ...bbcSportGames(bbcSportSchedules, BUILTIN_STATIONS),
+    ...rac1Games(rac1Events, stationById),
+  ];
+}
 // Memoised discovery counts, recomputed when the catalog size changes.
 let discoveryCountsCache: DiscoveryCounts | null = null;
 let discoveryCountsForLen = -1;
@@ -1905,6 +1937,22 @@ function discoveryRail(className: string): HTMLDivElement {
   return rail;
 }
 
+/** The "Live sport" rail: one card per game, a tap plays its channel.
+ *  Nothing is added for an empty list. */
+function appendSportRail(games: LiveSportItem[]): void {
+  if (games.length === 0) return;
+  const label = discoverySection('Live sport');
+  // New and still growing: sources and sports are being added.
+  const beta = document.createElement('span');
+  beta.className = 'disc-beta';
+  beta.textContent = 'Beta';
+  label.append(beta);
+  $content.append(label);
+  const rail = discoveryRail('feat-rail');
+  for (const g of games) rail.append(sportCard(g, whenLabel(g.from), () => onRowPlay(g.station)));
+  $content.append(rail);
+}
+
 function renderDiscovery(): void {
   const featured = resolveHighlights(
     highlightsRaw,
@@ -1961,6 +2009,9 @@ function renderDiscovery(): void {
     }
     $content.append(rail);
   }
+
+  // Games on air or starting within a day. No game near, no rail.
+  appendSportRail(liveSportItems(sportGames()));
 
   if (featured.length > 0) {
     $content.append(discoverySection('Featured'));
@@ -2282,6 +2333,9 @@ function renderContent(): void {
       });
       const results = refine(lastBrowseStations, { textQuery: query, featuredFirst: false });
       $content.append(resultsRow(myFiltered.length + results.length));
+      // Games whose teams or competition match ("DFB-Pokal", "Bayern").
+      const games = searchSportItems(sportGames(), query);
+      appendSportRail(games);
       const searchQueue: QueueSource = { kind: 'results', stations: [...myFiltered, ...results] };
       if (myFiltered.length > 0) {
         $content.append(sectionLabel('My stations', myFiltered.length));
@@ -2297,7 +2351,7 @@ function renderContent(): void {
           $content.append(loadMoreButton());
           pendingLoadMore = (): void => void loadMore();
         }
-      } else if (myFiltered.length === 0) {
+      } else if (myFiltered.length === 0 && games.length === 0) {
         $content.append(
           emptyState(ICON_EMPTY, 'No stations match', 'Try a different search'),
         );
@@ -6059,6 +6113,12 @@ void loadDiscoverySummary().then(() => {
 void loadBuiltinStations().then(() => {
   if (activeTab === 'browse') renderContent();
   autoLoadStationFromUrl();
+  // The BBC's sport schedules need the catalog first: only services with
+  // a station in it are read.
+  void fetchBbcSportSchedules(BUILTIN_STATIONS).then((schedules) => {
+    bbcSportSchedules = schedules;
+    if (schedules.size > 0 && activeTab === 'browse') renderContent();
+  });
   // Preload the Surprise me exclusions (~19 KB gz) once the catalog is in,
   // so the shuffle tap plays synchronously inside the user gesture.
   void loadSurpriseExclude();
@@ -6068,6 +6128,27 @@ void loadBuiltinStations().then(() => {
 void loadHighlights().then((list) => {
   highlightsRaw = list;
   if (inDiscovery()) renderContent();
+});
+// Games for the "Live sport" rail. A failed read leaves the rail out.
+void fetchSportschauEvents()
+  .then((data) => {
+    sportEvents = data;
+    if (activeTab === 'browse') renderContent();
+  })
+  .catch(() => undefined);
+void fetchNrkSportDays().then((days) => {
+  nrkSportDays = days;
+  if (activeTab === 'browse') renderContent();
+});
+void fetchRac1Events()
+  .then((data) => {
+    rac1Events = data;
+    if (activeTab === 'browse') renderContent();
+  })
+  .catch(() => undefined);
+void fetchRaiSportDays().then((days) => {
+  raiSportDays = days;
+  if (activeTab === 'browse') renderContent();
 });
 // Pictures for the genre and featured cards. The cached copy already
 // painted; re-render only when the fetched file differs from it.

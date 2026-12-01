@@ -45,6 +45,7 @@ import type { Env } from './env';
 import { jsonResponse, noStoreJsonResponse } from './respond';
 import { handleAdminProbe } from './probe';
 import { handlePlay } from './plays';
+import { handleRac1 } from './rac1';
 import { handleSportschau } from './sportschau';
 import { nativePathIds, platformSplit } from './platforms';
 import {
@@ -694,6 +695,12 @@ export default {
             /^https:\/\/www\.bremen(?:eins|zwei|vier|next)\.de\/.+~ajax_ajaxType-epg\.json$/i,
             /^https:\/\/www\.sr\.de\/sr\/epg\/nowPlaying\.jsp\?welle=[a-z0-9]+$/i,
             /^https:\/\/energy\.ch\/api\/channels\/[a-z0-9-]+\/playouts$/i,
+            // Live sport guides (src/nrkSport.ts, src/raiSport.ts). Both allow
+            // cross-origin reads; they go through here so that opening Browse
+            // does not put the listener's address in front of a broadcaster
+            // they have not chosen to play.
+            /^https:\/\/psapi\.nrk\.no\/epg\/sport\?date=\d{4}-\d{2}-\d{2}$/i,
+            /^https:\/\/www\.raiplaysound\.it\/palinsesto\/app\/rai-radio-1\/\d{2}-\d{2}-\d{4}\.json$/i,
           ];
           if (!target || !ALLOW.some((re) => re.test(target))) {
             return jsonResponse({ error: 'host not allowed' }, 403, publicCors);
@@ -721,18 +728,25 @@ export default {
           return await handleSportschau(req, publicCors);
         }
 
+        // RAC1 (Catalonia): the Barça and Espanyol commentaries of the week.
+        if (url.pathname === '/api/public/rac1') {
+          return await handleRac1(req, publicCors);
+        }
+
         // BBC proxy. rms.api.bbc.co.uk gates by Origin: a non-bbc.co.uk
         // origin gets 403 even though the preflight allows it. Proxy
         // here with the right origin so the browser can read the data.
         // Service slug is the path tail (e.g. "bbc_world_service").
         const bbcMatch = url.pathname.match(
-          /^\/api\/public\/bbc\/(schedule|play)\/([a-z0-9_]+)$/,
+          /^\/api\/public\/bbc\/(schedule|play)\/([a-z0-9_]+)(?:\/(\d{4}-\d{2}-\d{2}))?$/,
         );
-        if (bbcMatch) {
-          const [, kind, service] = bbcMatch;
+        if (bbcMatch && !(bbcMatch[1] === 'play' && bbcMatch[3])) {
+          const [, kind, service, date] = bbcMatch;
+          // A schedule may name its day (live sport looks a few days
+          // ahead); without one the BBC answers with today's.
           const upstream =
             kind === 'schedule'
-              ? `https://rms.api.bbc.co.uk/v2/experience/inline/schedules/${service}`
+              ? `https://rms.api.bbc.co.uk/v2/experience/inline/schedules/${service}${date ? `/${date}` : ''}`
               : `https://rms.api.bbc.co.uk/v2/experience/inline/play/${service}`;
           const upstreamRes = await fetch(upstream, {
             headers: {

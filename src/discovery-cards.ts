@@ -1,6 +1,8 @@
 import type { Station } from './types';
 import { coverSrc, type Cover } from './genre-art';
 import type { ResolvedHighlight } from './highlights';
+import { sportLabel, type LiveSportItem } from './sport-events';
+import { SPORT_ICONS } from './sport-icons';
 import { flagEmoji, stationInitials } from './station-display';
 
 // Cards of the Browse discovery landing, after the iOS discovery surface
@@ -9,6 +11,9 @@ import { flagEmoji, stationInitials } from './station-display';
 //   country card    a 2×2 collage of station logos, flag + name under it
 //   highlight card  a panel of three album covers with the station's
 //                   logo tile on it, then badge, name and blurb
+//   sport card      a game: "Live" or its start time and the sport's
+//                   icon, the two teams, sport + competition, the
+//                   station that carries it and its flag (web only)
 // Pure DOM builders: data in, element out, the tap handler passed in.
 
 function picture(src: string, className: string): HTMLImageElement {
@@ -182,6 +187,58 @@ export function highlightCard(item: ResolvedHighlight, covers: Cover[], onPlay: 
     body.append(blurb);
   }
   card.append(body);
+  card.addEventListener('click', onPlay);
+  return card;
+}
+
+/** A game on a sports channel. `when` is the start time, already in the
+ *  listener's words ("Sat 15:15"); a game on air shows "Live" instead.
+ *  The sport is drawn as an icon in the top trailing corner and named on
+ *  the line under the title; the station's country flag closes the foot.
+ *  The whole card plays the channel. */
+export function sportCard(item: LiveSportItem, when: string, onPlay: () => void): HTMLButtonElement {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'disc-card sport-card';
+  card.dataset.id = item.station.id;
+  card.dataset.sport = item.sport;
+  if (item.live) card.classList.add('is-live');
+  const station = item.station.shortName ?? item.station.name;
+  const subtitle = [sportLabel(item.sport), item.subtitle].filter(Boolean).join(' · ');
+  card.setAttribute('aria-label', [item.live ? 'Live' : when, item.title, subtitle, station].filter(Boolean).join(', '));
+
+  const head = document.createElement('span');
+  head.className = 'sport-card__head';
+  const badge = document.createElement('span');
+  badge.className = 'sport-card__when';
+  badge.textContent = item.live ? 'Live' : when;
+  const icon = document.createElement('span');
+  icon.className = 'sport-card__icon';
+  icon.innerHTML = SPORT_ICONS[item.sport];
+  head.append(badge, icon);
+
+  const name = document.createElement('span');
+  name.className = 'sport-card__title';
+  name.textContent = item.title;
+  const sub = document.createElement('span');
+  sub.className = 'sport-card__sub';
+  sub.textContent = subtitle;
+
+  const foot = document.createElement('span');
+  foot.className = 'sport-card__station';
+  const label = document.createElement('span');
+  label.className = 'sport-card__station-name';
+  label.textContent = station;
+  foot.append(logoTile(item.station, 'disc-tile sport-card__logo'), label);
+  const flag = flagEmoji(item.station.country);
+  if (flag) {
+    const glyph = document.createElement('span');
+    glyph.className = 'sport-card__flag';
+    glyph.textContent = flag;
+    glyph.setAttribute('aria-hidden', 'true');
+    foot.append(glyph);
+  }
+  card.append(head, name, sub, foot);
   card.addEventListener('click', onPlay);
   return card;
 }

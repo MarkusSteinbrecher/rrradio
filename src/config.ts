@@ -9,7 +9,9 @@
  * drift risk.
  *
  * Override via `VITE_STATS_WORKER_BASE` in `.env.local` for a
- * locally-running `wrangler dev` (typically `http://localhost:8787`).
+ * locally-running `wrangler dev`: `/__stats`, which the Vite dev server
+ * forwards to it (see `server.proxy` in vite.config.ts; `devhub run
+ * rrradio-stats-dev` starts the Worker on the port it expects).
  * Production reads the literal default, so a fresh `vite build` with
  * no env file ships the same URL the dashboard expects.
  */
@@ -27,6 +29,10 @@ export const STATS_PROXY = `${STATS_WORKER_BASE}/api/public/proxy`;
 /** Sportschau event channels: the games per channel, read off
  *  sportschau.de by the Worker (worker/src/sportschau.ts). */
 export const STATS_SPORTSCHAU = `${STATS_WORKER_BASE}/api/public/sportschau`;
+
+/** RAC1's football commentaries of the week, read off its schedule page
+ *  by the Worker (worker/src/rac1.ts). */
+export const STATS_RAC1 = `${STATS_WORKER_BASE}/api/public/rac1`;
 
 /** BBC-specific proxy base (Origin-gated by upstream). Append
  *  `/schedule/<service>` or `/play/<service>`. */
