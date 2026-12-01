@@ -45581,6 +45581,12 @@
   changeuuid: aa896ec1-6254-4924-a3e0-f696a6374d2a
   reviewedAt: 2026-05-04
 - id: us-fox-news
+  # Unpublished by hand 2026-12-01 (issue #867): the stream is a video-only
+  # preview of the Fox News TV channel (both HLS variants are avc1 video,
+  # no audio track), so it "plays" silently.
+  brokenSince: 2026-12-01
+  brokenFrom: stream-only
+  brokenReason: "video-only HLS preview of the TV channel, no audio track"
   tags: [fox news, news, 国家台, 新闻, 综合]
   favicon: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Fox_News_Radio_logo.png/330px-Fox_News_Radio_logo.png"
   faviconSource: wiki
@@ -45591,7 +45597,7 @@
   codec: UNKNOWN
   homepage: https://superradio.cc/
   country: US
-  status: stream-only
+  status: broken
   stationuuid: 3da2910e-3a5d-4d57-90bb-7fe6f00b29f8
   changeuuid: dc632b57-50ab-46f9-8b81-4769ebc1c549
   reviewedAt: 2026-05-04
@@ -111121,6 +111127,12 @@
   changeuuid: df8585ca-30ee-4e2c-b157-362e8f12bbe2
   reviewedAt: 2026-05-04
 - id: fr-100-pop-new-wave
+  # Unpublished by hand 2026-12-01 (issue #847): a spam record. The "stream"
+  # is a static MP3 of a national anthem on nationalanthems.info, the tags
+  # are a political message, the logo is the YouTube favicon.
+  brokenSince: 2026-12-01
+  brokenFrom: stream-only
+  brokenReason: "spam record: static anthem MP3, not a radio station"
   tags: [to people of russia ... there is a war in ukraine right now ... the forces of the russian federation are attacking civilian infrastructure in kharkiv ... kyiv ... chernihiv ... sumy ... irpin and dozens of other cities ... people are dying both civilians and military servicemen including russian conscripts who were thrown into the fighting ... in order to deprive its own people of access to information the government of the russian federation has forbidden calling a war a war ... shut down independent media and is passing a number of dictatorial laws ... these laws are meant to silence all those who are against war ... you can be jailed for multiple years for simply calling for peace ... do not be silent ... silence is a sign that you accept the russian governments policy ... you can choose not to be silent]
   broadcaster: independent
   name: 100% POP - NEW WAVE
@@ -111130,7 +111142,7 @@
   faviconSource: radio-browser
   homepage: https://rb.gy/jbj7y1
   country: FR
-  status: stream-only
+  status: broken
   stationuuid: 3630ef0a-4cab-480d-8ee4-d09a85edad5b
   changeuuid: 0586bf41-3549-4ef5-acbf-47dd11710538
   reviewedAt: 2026-05-04
