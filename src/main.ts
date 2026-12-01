@@ -1120,9 +1120,11 @@ function isLibraryTab(tab: Tab): boolean {
   return tab === 'library' || tab === 'recent';
 }
 
-// Default to a 7-day window to match the admin dashboard's headline
-// numbers.
-const STATS_DAYS = 30;
+// 7 days, matching the admin dashboard's headline numbers. A 30-day
+// window holds more GoatCounter paths than the Worker's paged hits read
+// covers (1000), so low-count play paths, and with them most iOS plays
+// and their countries, drop out. Go back to 30 once that read is whole.
+const STATS_DAYS = 7;
 // Public stats sheet uses a single batched endpoint so totals + top
 // stations + locations all come from the same in-Worker snapshot.
 // Splitting them across four endpoints with independent edge-cache
