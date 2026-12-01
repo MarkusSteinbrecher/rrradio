@@ -232,8 +232,10 @@ tools/
                          Radio Browser refresh + duplicates +
                          candidates + backlog + auto-curate. No longer
                          probes health (that moved to station-probe).
-  propose-fixes.yml    — daily broken-station fix PRs off the open
-                         `broken-station` issues.
+  propose-fixes.yml    — after each report triage run (every 3 h):
+                         one proposal per open `broken-station`
+                         issue, a fix PR or a comment, with the
+                         approver notified by GitHub.
 
 health-data branch     — orphan, bot-only, unprotected. Holds
                          observations/YYYY-MM-DD.ndjson,

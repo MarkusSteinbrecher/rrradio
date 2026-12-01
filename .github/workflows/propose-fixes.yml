@@ -4,25 +4,32 @@ name: Propose broken-station fixes
 # `broken-station` issues P2 upserts and turns each into a catalog-fix PR:
 # re-probes the stream (swap to a working https replacement, or mark it
 # `status: broken`), clears a dead favicon, or corrects the country when
-# Radio Browser disagrees. Anything it can't fix confidently becomes a
-# research comment on the issue instead of a guessed PR.
+# Radio Browser disagrees. Every issue ends in ONE proposal: a fix PR, or
+# a comment proposing "close as not reproducible", or a comment asking
+# the approver to decide.
 #
-# A human reviews the diff and merges — that is the control point.
-# Merging closes the linked issue (the PR body carries `Closes #N`),
-# which fires resolve-reports.yml → the Worker resolves the reports →
-# the apps' receipt polling notifies the reporters.
+# The approver (REPORT_APPROVER, default the repo owner) is asked for
+# review on the PR or @-mentioned in the comment, so GitHub's notification
+# email carries the proposal and the link. Merging the PR — or closing the
+# issue — is the approval. Merging closes the linked issue (the PR body
+# carries `Closes #N`), which fires resolve-reports.yml → the Worker
+# resolves the reports → the apps' receipt polling notifies the reporters.
 #
-# Daily, about an hour after the P2 triage cron, so same-day confirmed issues
-# get a fix PR. The tool dedups against open fix PRs, so a daily cadence
-# never piles up duplicate PRs. Plus manual dispatch with an optional
-# dry run (the recommended safe first run).
+# Runs as soon as the P2 triage workflow finishes (every three hours), so a
+# new issue gets its proposal within minutes; a daily cron is the safety
+# net. The tool dedups against open fix PRs and its own comments, so
+# re-runs never pile up duplicates. Plus manual dispatch with an optional
+# dry run.
 #
 # No Worker secret needed — P3 acts off the GitHub issues, not D1.
 # GITHUB_TOKEN writes the branch, PR, comments, and labels.
 
 on:
+  workflow_run:
+    workflows: ['Triage broken-station reports']
+    types: [completed]
   schedule:
-    - cron: '23 6 * * *' # daily 06:23 UTC (P2 triage runs 05:17; off the hour, #824)
+    - cron: '23 6 * * *' # daily 06:23 UTC safety net (off the hour, #824)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -41,6 +48,9 @@ concurrency:
 
 jobs:
   propose:
+    # After triage: only when it succeeded (a failed triage files its own
+    # tracking issue and left no new work).
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -63,20 +73,29 @@ jobs:
           gh label create broken-station-fix \
             --description "Automated broken-station catalog fix awaiting review" \
             --color 1D76DB --force >/dev/null 2>&1 || true
+          gh label create awaiting-approval \
+            --description "Report with a proposal waiting for the approver's decision" \
+            --color FBCA04 --force >/dev/null 2>&1 || true
+          gh label create "resolved:removed" \
+            --description "Report resolution: the station was removed" \
+            --color 0E8A16 >/dev/null 2>&1 || true
 
       - name: Propose fixes
         env:
           GH_TOKEN: ${{ github.token }}
+          # Who gets the proposal: review request on a fix PR, @-mention on
+          # a proposal comment. Set the repo variable to change it.
+          REPORT_APPROVER: ${{ vars.REPORT_APPROVER || github.repository_owner }}
           # GITHUB_REPOSITORY / GITHUB_SERVER_URL / GITHUB_RUN_ID are
           # provided automatically (issue repo + run link).
         run: |
           npm run propose-station-fix -- ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }} --verbose
 
-      # A scheduled cron fails silently — nobody watches an early-morning job. Surface
+      # An unattended run fails silently — nobody watches it. Surface
       # any failure as a tracking issue so a broken run can't accumulate
       # unnoticed (#517). Manual dispatch runs are visible to the operator.
       - name: File a tracking issue if the scheduled run failed
-        if: failure() && github.event_name == 'schedule'
+        if: failure() && github.event_name != 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
           WORKFLOW: ${{ github.workflow }}
