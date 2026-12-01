@@ -438,9 +438,88 @@ const $stationLandingPlay = document.getElementById('station-landing-play') as H
 const $stationLandingBrowse = document.getElementById('station-landing-browse') as HTMLButtonElement | null;
 let pendingStationLandingPlay = false;
 let stationLandingPlayLabelDefault = '';
+let browseSurfaceBooted = false;
+let bbcSportFetched = false;
 
-function dismissStationLanding(): void {
+function isStationLandingVisible(): boolean {
+  return !!$stationLanding && !$stationLanding.hidden;
+}
+
+function maybeFetchBbcSportSchedules(): void {
+  if (bbcSportFetched || !browseSurfaceBooted || BUILTIN_STATIONS.length === 0) return;
+  bbcSportFetched = true;
+  // The BBC's sport schedules need the catalog first: only services with
+  // a station in it are read.
+  void fetchBbcSportSchedules(BUILTIN_STATIONS).then((schedules) => {
+    bbcSportSchedules = schedules;
+    if (schedules.size > 0 && activeTab === 'browse') renderContent();
+  });
+}
+
+/** Hydrate the Browse discovery view and its supporting feeds. Called at boot
+ *  on '/', and lazily on pre-rendered /station/<id>/ pages once the visitor
+ *  leaves the static landing — avoiding ~150 hidden logo requests and worker
+ *  region/sport XHRs on initial station-page paint. */
+function bootBrowseSurface(renderNow = true): void {
+  if (browseSurfaceBooted) return;
+  browseSurfaceBooted = true;
+  // Paint the discovery landing from the few-KB summary first (genre/country
+  // chips + the "Browse all N" count) so Browse is usable immediately instead
+  // of waiting on the 21 MB catalog. Cheap re-render; no-op off-Browse.
+  void loadDiscoverySummary().then(() => {
+    if (inDiscovery()) renderContent();
+  });
+  // Editorial Featured rail on the discovery landing — load once, then
+  // re-render if we're still on the discovery view when it lands.
+  void loadHighlights().then((list) => {
+    highlightsRaw = list;
+    if (inDiscovery()) renderContent();
+  });
+  // Games for the "Live sport" rail. A failed read leaves the rail out.
+  maybeFetchBbcSportSchedules();
+  void fetchSportschauEvents()
+    .then((data) => {
+      sportEvents = data;
+      if (activeTab === 'browse') renderContent();
+    })
+    .catch(() => undefined);
+  void fetchNrkSportDays().then((days) => {
+    nrkSportDays = days;
+    if (activeTab === 'browse') renderContent();
+  });
+  void fetchRac1Events()
+    .then((data) => {
+      rac1Events = data;
+      if (activeTab === 'browse') renderContent();
+    })
+    .catch(() => undefined);
+  void fetchRaiSportDays().then((days) => {
+    raiSportDays = days;
+    if (activeTab === 'browse') renderContent();
+  });
+  // Pictures for the genre and featured cards. The cached copy already
+  // painted; re-render only when the fetched file differs from it.
+  {
+    const before = getGenreArt();
+    void loadGenreArt().then((art) => {
+      if (art !== before && inDiscovery()) renderContent();
+    });
+  }
+  // Fetch the visitor's country from the worker so geo-restricted station
+  // rows can show a "<Country> only" badge instead of failing silently at
+  // play time. Fire-and-forget; cached in localStorage for 24h.
+  void fetchUserRegion().then(() => {
+    renderContent();
+  });
+  // Preload the Surprise me exclusions (~19 KB gz) so the shuffle tap plays
+  // synchronously inside the user gesture.
+  void loadSurpriseExclude();
+  if (renderNow) void runQuery();
+}
+
+function dismissStationLanding(renderBrowse = true): void {
   if ($stationLanding) $stationLanding.hidden = true;
+  if (!browseSurfaceBooted) bootBrowseSurface(renderBrowse);
 }
 
 // iOS-style top toolbar: filter funnel + settings gear, each opening a
@@ -3518,7 +3597,17 @@ function goHome(): void {
 }
 
 function setTab(tab: Tab): void {
-  dismissStationLanding();
+  if (isStationLandingVisible()) {
+    if (tab === 'playing') {
+      // Mobile Play opens Now Playing over the stage; keep Browse lazy until
+      // the visitor actually returns to a list tab.
+      $stationLanding!.hidden = true;
+    } else {
+      dismissStationLanding(activeTab === tab);
+    }
+  } else if (tab !== 'playing' && !browseSurfaceBooted) {
+    bootBrowseSurface(false);
+  }
   // No-op when already there. Playing-tab tap with no station also no-ops.
   if (activeTab === tab) return;
   if (tab === 'playing' && !currentNP.station.id) return;
@@ -4316,7 +4405,7 @@ $topnavNav.addEventListener('click', handleNavClick);
 $npClose.addEventListener('click', () => miniClose());
 
 $search.addEventListener('input', () => {
-  if ($search.value.trim()) dismissStationLanding();
+  if ($search.value.trim()) dismissStationLanding(false);
   // Typing while the Now Playing destination is open jumps back to Browse:
   // the results belong on a list, so we leave NP (which reveals the
   // mini-player) and let Browse run the query. setTab('browse') re-runs
@@ -6101,73 +6190,14 @@ if (inboundCountry) {
   const hasQuery = !!inboundParams.get('q');
   if (!$stationLanding && !hasQuery && !inboundGenre && !inboundCountry && (landing === 'fav' || landing === 'recent')) setTab(landing);
 }
-// Paint the discovery landing from the few-KB summary first (genre/country
-// chips + the "Browse all N" count) so Browse is usable immediately instead
-// of waiting on the 21 MB catalog below. Cheap re-render; no-op off-Browse.
-void loadDiscoverySummary().then(() => {
-  if (inDiscovery()) renderContent();
-});
 // Stations.json defines the built-in catalog (Featured strip + per-station
-// metadata fetcher overrides). It loads in the background; re-render once it
-// lands so the Featured tiles + exact counts replace the summary view.
+// metadata fetcher overrides). It loads in the background so tapping Play on
+// a /station/<id>/ landing page can start audio synchronously inside the user
+// gesture; on station pages we skip rendering #content until dismissed.
 void loadBuiltinStations().then(() => {
-  if (activeTab === 'browse') renderContent();
+  if (browseSurfaceBooted && activeTab === 'browse') renderContent();
   autoLoadStationFromUrl();
-  // The BBC's sport schedules need the catalog first: only services with
-  // a station in it are read.
-  void fetchBbcSportSchedules(BUILTIN_STATIONS).then((schedules) => {
-    bbcSportSchedules = schedules;
-    if (schedules.size > 0 && activeTab === 'browse') renderContent();
-  });
-  // Preload the Surprise me exclusions (~19 KB gz) once the catalog is in,
-  // so the shuffle tap plays synchronously inside the user gesture.
-  void loadSurpriseExclude();
-});
-// Editorial Featured rail on the discovery landing — load once, then
-// re-render if we're still on the discovery view when it lands.
-void loadHighlights().then((list) => {
-  highlightsRaw = list;
-  if (inDiscovery()) renderContent();
-});
-// Games for the "Live sport" rail. A failed read leaves the rail out.
-void fetchSportschauEvents()
-  .then((data) => {
-    sportEvents = data;
-    if (activeTab === 'browse') renderContent();
-  })
-  .catch(() => undefined);
-void fetchNrkSportDays().then((days) => {
-  nrkSportDays = days;
-  if (activeTab === 'browse') renderContent();
-});
-void fetchRac1Events()
-  .then((data) => {
-    rac1Events = data;
-    if (activeTab === 'browse') renderContent();
-  })
-  .catch(() => undefined);
-void fetchRaiSportDays().then((days) => {
-  raiSportDays = days;
-  if (activeTab === 'browse') renderContent();
-});
-// Pictures for the genre and featured cards. The cached copy already
-// painted; re-render only when the fetched file differs from it.
-{
-  const before = getGenreArt();
-  void loadGenreArt().then((art) => {
-    if (art !== before && inDiscovery()) renderContent();
-  });
-}
-// Fetch the visitor's country from the worker so geo-restricted
-// station rows can show a "<Country> only" badge instead of failing
-// silently at play time. Fire-and-forget — the result is cached in
-// localStorage for 24h, and the rerender on resolve is cheap when
-// nothing geo-restricted is visible. We re-render unconditionally
-// because the answer could just as easily be "unknown" (in which
-// case we already render correctly), but a single extra renderContent
-// pass on page load is harmless.
-void fetchUserRegion().then(() => {
-  renderContent();
+  maybeFetchBbcSportSchedules();
 });
 // Sitelinks search box (Google / Bing) and any inbound link with
 // `?q=...` lands on '/' with a query — prefill the search input so
@@ -6180,7 +6210,9 @@ void fetchUserRegion().then(() => {
     syncSearchClear();
   }
 }
-void runQuery();
+if (!isStationLandingVisible()) {
+  bootBrowseSurface(true);
+}
 // Wake-to-radio left the web app (iOS-only now) — drop its stale keys.
 clearLegacyWakeKeys();
 
@@ -6227,6 +6259,7 @@ if ($stationLandingPlay) {
   $stationLandingPlay.addEventListener('click', () => {
     const id = $stationLandingPlay.dataset.stationId || resolveStationIdFromUrl();
     if (!id) return;
+    void fetchUserRegion();
     const station = BUILTIN_STATIONS.find((s) => s.id === id);
     if (station) {
       pendingStationLandingPlay = false;
