@@ -2,15 +2,33 @@ import type { Station } from './types';
 
 /** Live sport across sources: a game (or race) on a station at a time.
  *  Each source turns its own schedule into `SportGame`s (Sportschau in
- *  src/sportschau.ts, NRK Sport in src/nrkSport.ts); the Browse "Live
+ *  src/sportschau.ts, NRK Sport in src/nrkSport.ts, the BBC in
+ *  src/bbcSport.ts); the Browse "Live
  *  sport" rail and the game search work on the merged list. */
 
-export type Sport = 'football' | 'handball' | 'icehockey' | 'winter' | 'cycling' | 'athletics' | 'other';
+export type Sport =
+  | 'football'
+  | 'cricket'
+  | 'rugby'
+  | 'motorsport'
+  | 'tennis'
+  | 'golf'
+  | 'handball'
+  | 'icehockey'
+  | 'winter'
+  | 'cycling'
+  | 'athletics'
+  | 'other';
 
 /** The sport as the card names it, then the words a search may use. */
 const SPORTS: Record<Sport, { label: string; words: string }> = {
   football: { label: 'Football', words: 'soccer fussball fotball' },
-  handball: { label: 'Handball', words: 'handball' },
+  cricket: { label: 'Cricket', words: '' },
+  rugby: { label: 'Rugby', words: '' },
+  motorsport: { label: 'Motorsport', words: 'formula 1 f1 racing' },
+  tennis: { label: 'Tennis', words: '' },
+  golf: { label: 'Golf', words: '' },
+  handball: { label: 'Handball', words: '' },
   icehockey: { label: 'Ice hockey', words: 'hockey eishockey ishockey' },
   winter: { label: 'Winter sports', words: 'ski skiing biathlon wintersport' },
   cycling: { label: 'Cycling', words: 'radsport sykkel' },

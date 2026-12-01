@@ -14,6 +14,7 @@ import {
   type ChMediaResponse,
 } from './chFetchers';
 import { mediaOneUrl, parseMediaOne, type MediaOneResponse } from './mediaOne';
+import { bbcSportStations, type BbcSchedule } from './bbcSport';
 import { NRK_SPORT_EPG, nrkSportDates, type NrkEpgDay } from './nrkSport';
 import { parseSportschau, sportschauChannel, sportschauSchedule, type SportschauResponse } from './sportschau';
 import { parseTriton, tritonMount, tritonUrl } from './triton';
@@ -989,6 +990,26 @@ function bbcService(station: Station): string | null {
   // Accept either a bare slug or a full proxy URL.
   const m = url.match(/([a-z0-9_]+)$/i);
   return m ? m[1] : null;
+}
+
+/** Today's schedules of the BBC sport services the catalog carries, by
+ *  service slug. A service that fails is left out. */
+export async function fetchBbcSportSchedules(
+  stations: readonly Station[],
+  signal?: AbortSignal,
+): Promise<Map<string, BbcSchedule>> {
+  const out = new Map<string, BbcSchedule>();
+  await Promise.all(
+    [...bbcSportStations(stations).keys()].map(async (service) => {
+      try {
+        const res = await fetch(`${BBC_PROXY}/schedule/${service}`, { signal });
+        if (res.ok) out.set(service, (await res.json()) as BbcSchedule);
+      } catch {
+        // left out
+      }
+    }),
+  );
+  return out;
 }
 
 const fetchBbcMetadata: MetadataFetcher = async (station, signal) => {

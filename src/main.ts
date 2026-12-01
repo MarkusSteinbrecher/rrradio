@@ -3,6 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
   BUILTIN_STATIONS,
+  fetchBbcSportSchedules,
   fetchNrkSportDays,
   fetchSportschauEvents,
   findFetcher,
@@ -39,6 +40,7 @@ import { coversForRail, currentCovers, getGenreArt, loadGenreArt } from './genre
 import { countryCard, genreCard, highlightCard, sportCard } from './discovery-cards';
 import { liveSportItems, searchSportItems, whenLabel, type LiveSportItem, type SportGame } from './sport-events';
 import { sportschauGames, type SportschauResponse } from './sportschau';
+import { bbcSportGames, type BbcSchedule } from './bbcSport';
 import { NRK_SPORT_STATION_ID, nrkSportGames, type NrkEpgDay } from './nrkSport';
 import {
   getSurpriseExclude,
@@ -566,14 +568,20 @@ let browseAll = false;
 // the catalog at render time for the discovery Featured rail.
 let highlightsRaw: Highlight[] = [];
 // Schedules behind the "Live sport" rail and the game search, as each
-// source answered: Sportschau's event channels, NRK Sport's guide.
+// source answered: Sportschau's event channels, NRK Sport's guide, the
+// BBC's schedules for 5 Live and Sports Extra.
 let sportEvents: SportschauResponse = {};
 let nrkSportDays: NrkEpgDay[] = [];
+let bbcSportSchedules = new Map<string, BbcSchedule>();
 
 /** Every known game with its catalog station, all sources merged. */
 function sportGames(): SportGame[] {
   const nrk = stationById(NRK_SPORT_STATION_ID);
-  return [...sportschauGames(sportEvents, BUILTIN_STATIONS), ...(nrk ? nrkSportGames(nrkSportDays, nrk) : [])];
+  return [
+    ...sportschauGames(sportEvents, BUILTIN_STATIONS),
+    ...(nrk ? nrkSportGames(nrkSportDays, nrk) : []),
+    ...bbcSportGames(bbcSportSchedules, BUILTIN_STATIONS),
+  ];
 }
 // Memoised discovery counts, recomputed when the catalog size changes.
 let discoveryCountsCache: DiscoveryCounts | null = null;
@@ -6090,6 +6098,12 @@ void loadDiscoverySummary().then(() => {
 void loadBuiltinStations().then(() => {
   if (activeTab === 'browse') renderContent();
   autoLoadStationFromUrl();
+  // The BBC's sport schedules need the catalog first: only services with
+  // a station in it are read.
+  void fetchBbcSportSchedules(BUILTIN_STATIONS).then((schedules) => {
+    bbcSportSchedules = schedules;
+    if (schedules.size > 0 && activeTab === 'browse') renderContent();
+  });
   // Preload the Surprise me exclusions (~19 KB gz) once the catalog is in,
   // so the shuffle tap plays synchronously inside the user gesture.
   void loadSurpriseExclude();

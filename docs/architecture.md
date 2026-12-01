@@ -45,6 +45,8 @@ src/
                         search (which games are near, which match a query).
   nrkSport.ts         — NRK Sport (Norway): games and races out of its open
                         programme guide (psapi.nrk.no/epg/sport).
+  bbcSport.ts         — BBC 5 Live and Sports Extra: commentaries out of
+                        the schedule the Worker's BBC proxy passes on.
   telemetry.ts        — track() wrapper around GoatCounter's count API.
   queue.ts            — active playback queue: resolveQueue (list /
                         favorites / recents / results, favorites fallback)
