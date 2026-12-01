@@ -37,6 +37,9 @@ src/
                         + the bundled-catalog loader.
   fetchers.json       — fetcher manifest (single source of truth shared
                         between TS runtime and Node tooling, audit #68).
+  sportschau.ts       — Sportschau event channels: which game is on a
+                        channel now or next, and its schedule, from the
+                        Worker's /api/public/sportschau answer.
   telemetry.ts        — track() wrapper around GoatCounter's count API.
   queue.ts            — active playback queue: resolveQueue (list /
                         favorites / recents / results, favorites fallback)
@@ -246,6 +249,8 @@ worker/                — Cloudflare Worker that proxies broadcaster
                            /api/public/top-stations
                            /api/public/bbc/{schedule,play}/<service>
                            /api/public/proxy?url=<encoded> (allowlisted)
+                           /api/public/sportschau (games per Sportschau
+                             event channel, read off sportschau.de)
                          Adding a new CORS-blocked broadcaster: extend
                          the allowlist in /api/public/proxy.
 
