@@ -537507,3 +537507,31 @@
   homepage: https://radiomaria.ch/
   country: CH
   status: working
+- id: es-alex-wolf-radio
+  # Added on the station's own request (mail of 2026-12-04). The station
+  # of the artists ALEX WOLF and TOXIC, from Paterna near Valencia; pop,
+  # rock, indie and electronic in several languages. The stream sends
+  # ICY titles, but its server answers the browser's preflight with 502
+  # (`npm run probe`, 2026-12-04), so the web app cannot read them:
+  # stream-only until that changes.
+  stationuuid: edafa6ca-e7e7-4132-8bb6-e1f906ba69ec
+  changeuuid: 905da612-4864-4754-bf15-a50fc56cbbe4
+  reviewedAt: 2026-12-04
+  geo:
+    - 39.503
+    - -0.441
+  broadcaster: independent
+  name: ALEX WOLF RADIO
+  streamUrl: https://alexwolfradio.com/listen/stream
+  bitrate: 128
+  codec: MP3
+  tags:
+    - pop
+    - rock
+    - indie
+    - electronic
+  favicon: https://alexwolfradio.com/assets/radio-logo-original.jpg
+  faviconSource: broadcaster-site
+  homepage: https://alexwolfradio.com/en/
+  country: ES
+  status: stream-only
