@@ -3,13 +3,18 @@ import { findGenre } from './genre-taxonomy';
 import { normalizeStreamUrl, radioBrowser } from './radioBrowser';
 import type { Station } from './types';
 
-/** Hide Radio Browser rows that point at a stream URL we already curate.
+/** Hide Radio Browser rows that point at a stream URL we already curate:
+ *  a curated station's own address or any of its stream variants.
  *  Without this filter, searching e.g. "Kontrafunk" surfaces both our
  *  curated entry and the RB record(s) for the same stream — the user
  *  ends up seeing the same station several times under different cards. */
-function hideCuratedCollisions(stations: Station[]): Station[] {
-  if (BUILTIN_STATIONS.length === 0) return stations;
-  const curated = new Set(BUILTIN_STATIONS.map((s) => normalizeStreamUrl(s.streamUrl)));
+export function hideCuratedCollisions(stations: Station[], curatedStations: readonly Station[] = BUILTIN_STATIONS): Station[] {
+  if (curatedStations.length === 0) return stations;
+  const curated = new Set<string>();
+  for (const s of curatedStations) {
+    curated.add(normalizeStreamUrl(s.streamUrl));
+    for (const v of s.streams ?? []) curated.add(normalizeStreamUrl(v.url));
+  }
   return stations.filter((s) => !curated.has(normalizeStreamUrl(s.streamUrl)));
 }
 

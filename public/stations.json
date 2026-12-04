@@ -533563,6 +533563,43 @@
       "metadata": "streamabc",
       "metadataUrl": "https://api.streamabc.net/metadata/channel/108_d0ihxwoxywe_sok9.json",
       "status": "working"
+    },
+    {
+      "id": "es-alex-wolf-radio",
+      "name": "ALEX WOLF RADIO",
+      "broadcaster": "independent",
+      "streamUrl": "https://alexwolfradio.com/listen/stream",
+      "homepage": "https://alexwolfradio.com/en/",
+      "country": "ES",
+      "tags": [
+        "pop",
+        "rock",
+        "indie",
+        "electronic"
+      ],
+      "favicon": "https://alexwolfradio.com/assets/radio-logo-original.jpg",
+      "faviconSource": "broadcaster-site",
+      "bitrate": 128,
+      "codec": "MP3",
+      "geo": [
+        39.503,
+        -0.441
+      ],
+      "status": "stream-only",
+      "streams": [
+        {
+          "url": "https://alexwolfradio.com/listen/stream",
+          "bitrate": 128,
+          "codec": "MP3",
+          "tier": "best"
+        },
+        {
+          "url": "https://alexwolfradio.com:1040/stream",
+          "bitrate": 128,
+          "codec": "MP3",
+          "tier": "data"
+        }
+      ]
     }
   ]
 }
