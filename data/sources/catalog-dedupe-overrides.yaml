@@ -23,6 +23,9 @@
 #     - canonical: us-gbh-89-7-aac-256
 #       duplicates: [us-gbh-89-7, us-gbh-89-7-aac, us-gbh-89-7-hls, us-gbh-wgbh-87-9]
 
-force-merge: []
+force-merge:
+  # One station on two addresses (path /listen/stream and port 1040).
+  - canonical: es-alex-wolf-radio
+    duplicates: [es-alex-wolf-radio-direct]
 
 not-duplicate: []
