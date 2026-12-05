@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-05T14:08:45.385Z",
+ "generatedAt": "2026-12-05T15:13:43.773Z",
  "counts": {
   "published": 28496,
   "curated": 273,
@@ -1584,17 +1584,6 @@
  ],
  "automation": [
   {
-   "day": "2026-11-04",
-   "retired": 16,
-   "recovered": 6,
-   "urlSwapped": 0,
-   "logoCleared": 178,
-   "logoUpgraded": 0,
-   "logoFilled": 0,
-   "review": 3,
-   "held": false
-  },
-  {
    "day": "2026-11-05",
    "retired": 19,
    "recovered": 16,
@@ -1912,16 +1901,27 @@
    "logoFilled": 48,
    "review": 1,
    "held": false
+  },
+  {
+   "day": "2026-12-05",
+   "retired": 8,
+   "recovered": 49,
+   "urlSwapped": 1,
+   "logoCleared": 105,
+   "logoUpgraded": 0,
+   "logoFilled": 50,
+   "review": 1,
+   "held": false
   }
  ],
  "logoFill": {
-  "proposed": 464,
+  "proposed": 514,
   "landed": 461,
   "graded": 295,
   "ok": 290,
   "survival": 0.9831,
-  "pending": 0,
-  "oldestPending": null
+  "pending": 69,
+  "oldestPending": "2026-12-05"
  },
  "cols": [
   "id",
