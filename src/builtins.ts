@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
-import { STATS_BBC_PROXY, STATS_PROXY, STATS_RAC1, STATS_SPORTSCHAU } from './config';
+import { STATS_BBC_PROXY, STATS_DJ_SETS, STATS_PROXY, STATS_RAC1, STATS_SPORTSCHAU } from './config';
+import type { DjShowsResponse } from './djShows';
 import { reportCatalogError } from './errors';
 import { titleCase, parseLooseJSON } from './format';
 import { icyFetcher } from './metadata';
@@ -1038,6 +1039,13 @@ export async function fetchBbcSportSchedules(
     }),
   );
   return out;
+}
+
+/** The live DJ shows of the next hours, from the Worker. */
+export async function fetchDjShows(signal?: AbortSignal): Promise<DjShowsResponse> {
+  const res = await fetch(STATS_DJ_SETS, { signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return (await res.json()) as DjShowsResponse;
 }
 
 /** RAC1's games of the week, from the Worker. */

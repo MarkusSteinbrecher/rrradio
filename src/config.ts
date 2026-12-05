@@ -30,6 +30,10 @@ export const STATS_PROXY = `${STATS_WORKER_BASE}/api/public/proxy`;
  *  sportschau.de by the Worker (worker/src/sportschau.ts). */
 export const STATS_SPORTSCHAU = `${STATS_WORKER_BASE}/api/public/sportschau`;
 
+/** Live DJ shows on the independent stations, now and next, read off
+ *  their schedules by the Worker (worker/src/djsets.ts). */
+export const STATS_DJ_SETS = `${STATS_WORKER_BASE}/api/public/dj-sets`;
+
 /** RAC1's football commentaries of the week, read off its schedule page
  *  by the Worker (worker/src/rac1.ts). */
 export const STATS_RAC1 = `${STATS_WORKER_BASE}/api/public/rac1`;

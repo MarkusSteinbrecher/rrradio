@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import {
   BUILTIN_STATIONS,
   fetchBbcSportSchedules,
+  fetchDjShows,
   fetchNrkSportDays,
   fetchRac1Events,
   fetchRaiSportDays,
@@ -39,7 +40,8 @@ import {
 } from './discovery';
 import { loadDiscoverySummary, getDiscoverySummary } from './discovery-summary';
 import { coversForRail, currentCovers, getGenreArt, loadGenreArt } from './genre-art';
-import { countryCard, genreCard, highlightCard, sportCard } from './discovery-cards';
+import { countryCard, djCard, genreCard, highlightCard, sportCard } from './discovery-cards';
+import { liveDjItems, searchDjItems, type DjShowsResponse, type LiveDjItem } from './djShows';
 import { liveSportItems, searchSportItems, whenLabel, type LiveSportItem, type SportGame } from './sport-events';
 import { rac1Games, type Rac1Response } from './rac1Sport';
 import { RAI_RADIO1_STATION_ID, raiSportGames, type RaiGuideDay } from './raiSport';
@@ -497,6 +499,13 @@ function bootBrowseSurface(renderNow = true): void {
     raiSportDays = days;
     if (activeTab === 'browse') renderContent();
   });
+  // Shows for the "Live DJ sets" rail. A failed read leaves the rail out.
+  void fetchDjShows()
+    .then((data) => {
+      djShows = data;
+      if (activeTab === 'browse') renderContent();
+    })
+    .catch(() => undefined);
   // Pictures for the genre and featured cards. The cached copy already
   // painted; re-render only when the fetched file differs from it.
   {
@@ -658,6 +667,8 @@ let nrkSportDays: NrkEpgDay[] = [];
 let raiSportDays: RaiGuideDay[] = [];
 let bbcSportSchedules = new Map<string, BbcSchedule>();
 let rac1Events: Rac1Response = {};
+// Shows behind the "Live DJ sets" rail, as the Worker answered.
+let djShows: DjShowsResponse = {};
 
 /** Every known game with its catalog station, all sources merged. */
 function sportGames(): SportGame[] {
@@ -2020,16 +2031,30 @@ function discoveryRail(className: string): HTMLDivElement {
  *  Nothing is added for an empty list. */
 function appendSportRail(games: LiveSportItem[]): void {
   if (games.length === 0) return;
-  const label = discoverySection('Live sport');
-  // New and still growing: sources and sports are being added.
+  $content.append(betaSection('Live sport'));
+  const rail = discoveryRail('feat-rail');
+  for (const g of games) rail.append(sportCard(g, whenLabel(g.from), () => onRowPlay(g.station)));
+  $content.append(rail);
+}
+
+/** The "Live DJ sets" rail: one card per show on an independent station,
+ *  a tap plays the station. Nothing is added for an empty list. */
+function appendDjRail(shows: LiveDjItem[]): void {
+  if (shows.length === 0) return;
+  $content.append(betaSection('Live DJ sets'));
+  const rail = discoveryRail('feat-rail');
+  for (const d of shows) rail.append(djCard(d, whenLabel(d.from), () => onRowPlay(d.station)));
+  $content.append(rail);
+}
+
+/** A section title with the "Beta" mark: new and still growing. */
+function betaSection(title: string): HTMLDivElement {
+  const label = discoverySection(title);
   const beta = document.createElement('span');
   beta.className = 'disc-beta';
   beta.textContent = 'Beta';
   label.append(beta);
-  $content.append(label);
-  const rail = discoveryRail('feat-rail');
-  for (const g of games) rail.append(sportCard(g, whenLabel(g.from), () => onRowPlay(g.station)));
-  $content.append(rail);
+  return label;
 }
 
 function renderDiscovery(): void {
@@ -2091,6 +2116,8 @@ function renderDiscovery(): void {
 
   // Games on air or starting within a day. No game near, no rail.
   appendSportRail(liveSportItems(sportGames()));
+  // DJs on air on the independent stations, and the next ones up.
+  appendDjRail(liveDjItems(djShows, BUILTIN_STATIONS));
 
   if (featured.length > 0) {
     $content.append(discoverySection('Featured'));
@@ -2415,6 +2442,9 @@ function renderContent(): void {
       // Games whose teams or competition match ("DFB-Pokal", "Bayern").
       const games = searchSportItems(sportGames(), query);
       appendSportRail(games);
+      // Live shows whose DJ, genre or station match ("jungle", "rinse").
+      const djs = searchDjItems(djShows, BUILTIN_STATIONS, query);
+      appendDjRail(djs);
       const searchQueue: QueueSource = { kind: 'results', stations: [...myFiltered, ...results] };
       if (myFiltered.length > 0) {
         $content.append(sectionLabel('My stations', myFiltered.length));
@@ -2430,7 +2460,7 @@ function renderContent(): void {
           $content.append(loadMoreButton());
           pendingLoadMore = (): void => void loadMore();
         }
-      } else if (myFiltered.length === 0 && games.length === 0) {
+      } else if (myFiltered.length === 0 && games.length === 0 && djs.length === 0) {
         $content.append(
           emptyState(ICON_EMPTY, 'No stations match', 'Try a different search'),
         );
