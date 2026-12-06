@@ -56526,8 +56526,13 @@
   tags: [dance, electronic]
   broadcaster: independent
   name: The Lot Radio
-  streamUrl: https://live-test.thelotradio.com/live/index.m3u8
-  bitrate: 4828
+  # The station streams video. Its playlist (…/live/index.m3u8) offers
+  # 1080p and 480p with the sound as a separate audio rendition; the
+  # address below is that rendition alone, so the apps load about
+  # 0.2 Mbit/s of audio and not 4.8 Mbit/s of video (2026-12-06). The
+  # bitrate is measured from segment size.
+  streamUrl: https://live-test.thelotradio.com/live/vaudio/index.m3u8
+  bitrate: 192
   codec: AAC
   favicon: https://cdn.prod.website-files.com/5f4bdfc87623ea5cc5d24cf3/606da84551eef3d5fa8c0cb9_icon.png
   faviconSource: radio-browser
