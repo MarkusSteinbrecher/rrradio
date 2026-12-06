@@ -54,7 +54,7 @@ canonical publishes. The wire schema is in
 | `hasSchedule` | The fetcher has a schedule companion endpoint. |
 | `hasProviderCover` | The provider metadata can supply artwork beyond the station favicon. |
 
-The rules are intentionally conservative: `stream-only` becomes `metadataStrategy: none` and `backgroundPollPriority: never`; `icy-only` becomes `icy` or `hls`; stations with a known `metadata` key become `api`, as do stations the web app wires by stream URL (`URL_PATTERN_RULES` in `src/builtins.ts`, mirrored offline in `tools/lib/url-pattern-fetchers.mjs`): every `*.streamtheworld.com` stream gets `metadataKey: triton` (#233) whatever its status. `npm run health` uses the same resolution for its `fetcher`/`program` facets. This lets iOS/Android avoid bulk stream probing in Favorites and other station-heavy views while still using curated broadcaster APIs.
+The rules are intentionally conservative: `stream-only` becomes `metadataStrategy: none` and `backgroundPollPriority: never`; `icy-only` becomes `icy` or `hls`; stations with a known `metadata` key become `api`, as do stations the web app wires by stream URL (`URL_PATTERN_RULES` in `src/builtins.ts`, mirrored offline in `tools/lib/url-pattern-fetchers.mjs`): every `*.streamtheworld.com` stream gets `metadataKey: triton` (#233) whatever its status. Every RadioKing stream (`listen.radioking.com/radio/<id>/…`, `play.radioking.io/<slug>`, `www.radioking.com/play/<slug>`) gets `metadataKey: radioking` the same way. `npm run health` uses the same resolution for its `fetcher`/`program` facets. This lets iOS/Android avoid bulk stream probing in Favorites and other station-heavy views while still using curated broadcaster APIs.
 
 For local iOS scale testing, `npm run catalog:ios-local` writes the matching local-only pair:
 
@@ -302,6 +302,15 @@ Nothing to wire. Any station whose stream URL is on a `*.streamtheworld.com` hos
 - If the stream URL's mount carries no metadata but a sibling mount does, set `metadata: triton` and `metadataUrl: <MOUNT>` on the row to override.
 - Coverage on 2026-10-17: 802 of 1,619 streamtheworld stations returned a current track; 121 were stale and 696 empty (talk, AFN, several LatAm groups).
 - Status is not flipped automatically. Promote a row to `icy-only` or `working` per `docs/curation-checklist.md` after checking it.
+
+### Stations on RadioKing
+
+Nothing to wire. Any station whose stream URL is a RadioKing address picks up the generic `radioking` fetcher through a URL-pattern rule in `src/builtins.ts` (parsing in `src/radioking.ts`). The address names the radio by numeric id (`listen.radioking.com/radio/<id>/stream/<n>`) or by slug (`play.radioking.io/<slug>[/<n>]`, `www.radioking.com/play/<slug>[/<n>]`), and the fetcher polls the feed RadioKing's own player reads (CORS `*`, no auth): `https://api.radioking.io/widgets/api/v1/radio/<id>/track/current` for an id, `https://api.radioking.io/widget/radio/<slug>/track/current` for a slug. It never opens the audio stream, so background polls use it too.
+
+- Check a radio by hand: `curl -s 'https://api.radioking.io/widget/radio/radio-with-good-news/track/current'`.
+- No track is shown when the title is empty, the track ended more than 30 min ago (feed stopped), or the title is a station ident (no artist, title contains the station name). The cover is left out when it is the radio's default image.
+- If a station plays through its own stream host but is a RadioKing radio, set `metadata: radioking` and `metadataUrl: <slug>` on the row.
+- Status is not flipped automatically; the rows stay `stream-only` until checked per `docs/curation-checklist.md`.
 
 ## Geo-restricted stations
 

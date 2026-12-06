@@ -5,7 +5,7 @@ import {
   buildStationCapabilities,
   buildStationCapabilitiesPayload,
 } from './station-capabilities.mjs';
-import { effectiveMetadataKey, tritonMount } from './lib/url-pattern-fetchers.mjs';
+import { effectiveMetadataKey, isRadiokingStream, tritonMount } from './lib/url-pattern-fetchers.mjs';
 
 const manifest = {
   fetchers: {
@@ -160,6 +160,19 @@ describe('url-pattern fetchers', () => {
     expect(tritonMount('https://evilstreamtheworld.com/A.mp3')).toBeNull();
     expect(tritonMount('https://x.streamtheworld.com/')).toBeNull();
     expect(tritonMount('not a url')).toBeNull();
+  });
+
+  it('mirrors radiokingRef() from src/radioking.ts', () => {
+    expect(isRadiokingStream('https://listen.radioking.com/radio/882256/stream/952821')).toBe(true);
+    expect(isRadiokingStream('https://play.radioking.io/radio-with-good-news/952821')).toBe(true);
+    expect(isRadiokingStream('https://www.radioking.com/play/alles-deutsch/599126')).toBe(true);
+    expect(isRadiokingStream('https://listen.radioking.com/radio/abc/stream/1')).toBe(false);
+    expect(isRadiokingStream('https://www.radioking.com/radio/some-station')).toBe(false);
+    expect(isRadiokingStream('https://listen.radioking.com.evil.example/radio/1/stream/2')).toBe(false);
+    expect(isRadiokingStream('not a url')).toBe(false);
+    expect(effectiveMetadataKey({ streamUrl: 'https://listen.radioking.com/radio/882256/stream/952821' })).toBe(
+      'radioking',
+    );
   });
 
   it('prefers the catalog metadata key over URL patterns', () => {
