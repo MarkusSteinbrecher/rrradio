@@ -17,6 +17,7 @@ import {
   normaliseStreamUrl,
   streamsOfOtherStations,
   fixPrsWithoutChecks,
+  gateFailureLine,
   applyFixes,
 } from './propose-station-fix.mjs';
 
@@ -136,6 +137,18 @@ describe('fixPrsWithoutChecks', () => {
       ]),
     ).toEqual([]);
     expect(fixPrsWithoutChecks(null)).toEqual([]);
+  });
+});
+
+describe('gateFailureLine', () => {
+  it('returns the line that names the problem, not the count header', () => {
+    const out =
+      'check-highlights: 1 validation error(s):\n  highlights[10]: station "a-one" is not a published catalog station\n';
+    expect(gateFailureLine(out)).toBe('highlights[10]: station "a-one" is not a published catalog station');
+  });
+  it('falls back to the first line, and to empty', () => {
+    expect(gateFailureLine('boom')).toBe('boom');
+    expect(gateFailureLine('')).toBe('');
   });
 });
 

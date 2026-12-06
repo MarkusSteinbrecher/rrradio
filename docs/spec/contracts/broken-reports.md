@@ -177,7 +177,9 @@ touches `received`). Response: `{ "ok": true, "confirmed": <n>, "linked": <n> }`
 - **Surgical patch:** both `data/stations.yaml` (source) and
   `public/stations.json` (the artifact deploys serve as-is, audit #65) are
   edited in place for a minimal diff — no full `npm run catalog` rebuild.
-  `check-catalog` runs before each PR is pushed.
+  `check-catalog` and `check-highlights` run before each PR is pushed; a
+  change that fails them (removing a station featured in
+  `data/highlights.yaml`) becomes a "your decision" comment instead of a PR.
 - **CI on the fix PR:** GitHub starts no `pull_request` workflow for a PR
   opened with `GITHUB_TOKEN`, and `main` requires the CI checks, so the agent
   starts `deploy.yml` on the fix branch itself (`workflow_dispatch`, needs

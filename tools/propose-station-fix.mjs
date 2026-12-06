@@ -93,6 +93,8 @@ const NOT_REPRODUCIBLE = 'resolved:not-reproducible';
 // fix PR would sit blocked with no checks; the agent starts this workflow
 // on the fix branch itself (workflow_dispatch is exempt from that rule).
 const CI_WORKFLOW = 'deploy.yml';
+// Run before a fix branch is pushed; the cheap part of CI's catalog job.
+const GATE_CHECKS = ['tools/check-catalog.mjs', 'tools/check-highlights.mjs'];
 const REMOVED_LABEL = 'resolved:removed';
 // lenientProbe verdicts that mean "plays" — a replacement must hit one.
 const STREAM_PASS = new Set(['ok', 'ok-hls', 'needs-playlist']);
@@ -184,6 +186,17 @@ export function fixPrsWithoutChecks(prs) {
     .filter((p) => String(p.headRefName || '').startsWith('bot/broken-fix/'))
     .filter((p) => (p.statusCheckRollup || []).length === 0)
     .map((p) => p.headRefName);
+}
+
+/** The first line of a failed check's output that names the problem
+ *  (skips the "N validation error(s):" header), trimmed for a comment. */
+export function gateFailureLine(output) {
+  const lines = String(output || '')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const detail = lines.find((l) => !/validation error\(s\):?$/.test(l) && !/^>/.test(l));
+  return (detail ?? lines[0] ?? '').slice(0, 240);
 }
 
 /** Comparable form of a stream URL: no scheme, lower-case, no trailing
@@ -816,14 +829,40 @@ async function main() {
     writeFileSync(join(ROOT, 'data/stations.yaml'), yaml);
     writeFileSync(join(ROOT, 'public/stations.json'), JSON.stringify(json, null, 2) + '\n');
 
-    // Gate the change before pushing — never open a PR that fails check-catalog.
-    try {
-      execFileSync('node', ['tools/check-catalog.mjs'], { cwd: ROOT, stdio: 'pipe' });
-    } catch (err) {
-      console.error(`  #${issue.number} ${stationId}: check-catalog failed — abandoning this fix`);
-      console.error(String(err.stdout || '') + String(err.stderr || ''));
+    // Gate the change before pushing — never open a PR that CI's catalog
+    // job would fail. check-highlights matters for removals: a station
+    // featured in data/highlights.yaml cannot be unpublished.
+    let gateFailure = null;
+    for (const check of GATE_CHECKS) {
+      try {
+        execFileSync('node', [check], { cwd: ROOT, stdio: 'pipe' });
+      } catch (err) {
+        gateFailure = { check, output: String(err.stdout || '') + String(err.stderr || '') };
+        break;
+      }
+    }
+    if (gateFailure) {
+      console.error(`  #${issue.number} ${stationId}: ${gateFailure.check} failed — no PR, asking the approver`);
+      console.error(gateFailure.output);
       git(['checkout', '-f', startRef]);
       git(['branch', '-D', branch]);
+      // The plan is still worth a decision: say what was found and why it
+      // could not become a PR, once.
+      if (!issueHasFixBotComment(repo, issue.number)) {
+        const blocked = fixes.map((fx) => ({
+          categories: fx.categories,
+          reason: `would ${ACTION_PHRASE[fx.action] ?? fx.action}, but that change fails \`${gateFailure.check}\``,
+          evidence: [fx.evidence, gateFailureLine(gateFailure.output)].filter(Boolean).join(' · '),
+        }));
+        const comment = buildProposalComment(entry, [...blocked, ...unfixable], {
+          kind: 'decide',
+          approver,
+          generatedAt,
+          runUrl,
+        });
+        postProposal(repo, issue.number, comment);
+        comments += 1;
+      }
       continue;
     }
 
