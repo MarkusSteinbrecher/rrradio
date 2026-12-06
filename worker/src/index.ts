@@ -284,6 +284,13 @@ const GC_HITS_PAGE_SIZE = 100;
 /** Upper bound on pages per read: 1000 paths, far above what one
  *  window holds today, and a stop for a response that never ends. */
 const GC_HITS_MAX_PAGES = 10;
+/** Longest `exclude_paths` value (URL-encoded) a page request may carry.
+ *  The ids already read travel in the query string, and GoatCounter's
+ *  front end answers 520 once the URL passes about 8 KB: in production
+ *  600 ids (7.0 KB) went through and 700 ids (8.2 KB) never did. So the
+ *  read ends here, at about 700 paths, busiest first. That is a fixed
+ *  limit of this way of reading, not a failed read. */
+const GC_EXCLUDE_MAX_CHARS = 7400;
 /** Pause between pages, to stay under GoatCounter's 4 requests/second
  *  next to the other calls a dashboard read makes. */
 const GC_HITS_PAGE_PAUSE_MS = 250;
@@ -300,8 +307,10 @@ const GC_HITS_PAGE_PAUSE_MS = 250;
 //
 // A page that fails after the first keeps what was read so far: the
 // most-played paths are better than an empty card. `onPartial` tells
-// the caller the list is cut short, so it is not passed off (or
-// cached) as the whole window.
+// the caller the list is cut short by a failure, so it is not passed
+// off (or cached) as the whole window. `onCapped` tells it the read
+// stopped at its fixed limit with paths left: the least-played paths
+// of the window are missing, every time, and trying again won't help.
 //
 // `daily=true` so each hit also carries a per-day breakdown — the
 // public dashboard renders sparklines per station/country from it.
@@ -324,25 +333,32 @@ function locationItemsOf(data: GcStatGroup): Array<{ code: string; name: string;
 async function fetchHitsRange(
   start: string,
   env: Env,
-  opts: { daily?: boolean; onPartial?: () => void } = {},
+  opts: { daily?: boolean; onPartial?: () => void; onCapped?: () => void } = {},
 ): Promise<GcHit[]> {
   const hits: GcHit[] = [];
   const seen = new Set<number>();
+  let more = false;
   for (let page = 0; page < GC_HITS_MAX_PAGES; page++) {
     const params = new URLSearchParams({
       start,
       limit: String(GC_HITS_PAGE_SIZE),
       daily: opts.daily === false ? 'false' : 'true',
     });
-    if (seen.size > 0) params.set('exclude_paths', [...seen].join(','));
+    if (seen.size > 0) {
+      const exclude = [...seen].join(',');
+      // Past this the request cannot be delivered; stop instead of
+      // sending a call that is known to fail.
+      if (encodeURIComponent(exclude).length > GC_EXCLUDE_MAX_CHARS) break;
+      params.set('exclude_paths', exclude);
+    }
     let data: GcStatsHits;
     try {
       data = await gcFetch<GcStatsHits>(`/stats/hits?${params}`, env);
     } catch (err) {
       if (page === 0) throw err;
-      console.warn('[gc-hits] page', page + 1, err instanceof Error ? err.message : String(err));
+      console.warn('[gc-hits] page', page + 1, err instanceof Error ? err.message.slice(0, 200) : String(err));
       opts.onPartial?.();
-      break;
+      return hits;
     }
     // Without ids there is nothing to exclude, so no next page.
     let pageable = true;
@@ -358,9 +374,12 @@ async function fetchHitsRange(
       hits.push(hit);
       fresh++;
     }
-    if (!data.more || !pageable || fresh === 0) break;
+    more = Boolean(data.more) && pageable && fresh > 0;
+    if (!more) break;
     await sleep(GC_HITS_PAGE_PAUSE_MS);
   }
+  // Left the loop with paths still to read: the page or URL limit.
+  if (more) opts.onCapped?.();
   return hits;
 }
 
@@ -659,13 +678,21 @@ export default {
           const miss = (part: string) => () => {
             if (!failed.includes(part)) failed.push(part);
           };
+          // The plays read stopped at its fixed limit (fetchHitsRange).
+          let playsCapped = false;
 
           // Three concurrent GC calls. Each tolerate() makes one slow or
           // flaky upstream degrade just its card instead of blanking the
           // whole sheet.
           const [hits, tot, locationsData] = await Promise.all([
             tolerate(
-              () => fetchHitsRange(start, env, { onPartial: miss('plays') }),
+              () =>
+                fetchHitsRange(start, env, {
+                  onPartial: miss('plays'),
+                  onCapped: () => {
+                    playsCapped = true;
+                  },
+                }),
               [] as GcHit[],
               miss('plays'),
             ),
@@ -760,6 +787,10 @@ export default {
               total: iosLocationItems.reduce((s, i) => s + i.count, 0),
             },
             platforms,
+            // True when the window holds more paths than one read can
+            // fetch: the least-played stations are then missing from
+            // the plays, and the totals are a little low.
+            ...(playsCapped ? { plays_capped: true } : {}),
           };
 
           if (failed.length === 0) {

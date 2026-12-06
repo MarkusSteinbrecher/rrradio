@@ -1101,6 +1101,37 @@ describe('dashboard: incomplete reads and the cache', () => {
     expect(body.platforms.totals.all).toBe(200);
   });
 
+  it('stops at the URL limit without a failed call, and says the plays are capped', async () => {
+    // Nine-digit ids, like production: 100 ids are about 1.3 KB encoded.
+    const pageOf = (n: number) =>
+      Array.from({ length: 100 }, (_, i) => ({ path_id: 130000000 + n * 100 + i, path: `play: S ${n}-${i}`, count: 1, event: true }));
+    let hitCalls = 0;
+    let longest = 0;
+    stubFetch(async ({ url }) => {
+      const u = new URL(url);
+      if (!u.pathname.endsWith('/stats/hits')) return ok({ stats: [], total: 0 });
+      longest = Math.max(longest, encodeURIComponent(u.searchParams.get('exclude_paths') ?? '').length);
+      return ok({ hits: pageOf(hitCalls++), total: 100, more: true });
+    });
+    const res = await call('/api/public/dashboard?days=7');
+    const body = (await res.json()) as Body & { plays_capped?: boolean };
+    expect(longest).toBeLessThanOrEqual(7400);
+    // Every call made was answered: no page was sent past the limit.
+    expect(body.platforms.totals.all).toBe(hitCalls * 100);
+    expect(hitCalls).toBeGreaterThanOrEqual(5);
+    expect(hitCalls).toBeLessThan(10);
+    expect(body.plays_capped).toBe(true);
+    // A capped read is the normal case for a busy window: complete as far as it goes.
+    expect(body.partial).toBeUndefined();
+    expect(res.headers.get('Cache-Control')).toBe('public, max-age=300');
+  });
+
+  it('a read that reaches the end is not capped', async () => {
+    gc({ calls: 0, fail: new Set(), plays: 5 });
+    const body = (await (await call('/api/public/dashboard?days=7')).json()) as Body & { plays_capped?: boolean };
+    expect(body.plays_capped).toBeUndefined();
+  });
+
   it('retries once when GoatCounter answers 429', async () => {
     let limited = 0;
     stubFetch(async ({ url }) => {
