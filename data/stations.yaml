@@ -537931,3 +537931,30 @@
   homepage: https://alexwolfradio.com/en/
   country: ES
   status: stream-only
+- id: fr-radio-good-news
+  # Added on the station's own request (mail of 2026-12-06). An
+  # independent bilingual web radio from Paris on RadioKing; not in Radio
+  # Browser, so no stationuuid. Genres as the station names them. The
+  # address the station gave (play.radioking.io/radio-with-good-news/952821)
+  # redirects to the one below. RadioKing has a public current-track
+  # feed (api.radioking.io/widget/radio/radio-with-good-news/track/current)
+  # that no fetcher reads yet: stream-only until one does.
+  reviewedAt: 2026-12-06
+  geo:
+    - 48.857
+    - 2.352
+  broadcaster: independent
+  name: Radio Good News
+  streamUrl: https://listen.radioking.com/radio/882256/stream/952821
+  bitrate: 192
+  codec: MP3
+  tags:
+    - trip-hop
+    - downtempo
+    - ambient
+    - electronic
+  favicon: https://image.radioking.io/radios/882256/logo/d60e5703-e5d0-4861-965f-d8bb065d3a74.jpeg
+  faviconSource: broadcaster-site
+  homepage: https://thisisradiogoodnews.com/
+  country: FR
+  status: stream-only
