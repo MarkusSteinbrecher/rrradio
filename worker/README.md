@@ -336,10 +336,13 @@ worker/
                           Allowlist: const ALLOW = [...]
   src/reports.ts        — broken-station report pipeline (D1 ingest,
                           receipt polling, resolve, triage list)
+  src/appstore.ts       — iOS download count from Apple's daily sales
+                          reports (hourly cron → D1 → dashboard)
   src/env.ts            — Env bindings interface
   src/respond.ts        — shared JSON response helpers
   src/test-d1.ts        — in-memory D1 stand-in for tests
-  migrations/           — D1 schema migrations (broken_reports)
+  migrations/           — D1 schema migrations (broken_reports,
+                          app_store_downloads)
   wrangler.toml         — non-secret config (GC site, allowed origin,
                           D1 binding)
   .dev.vars             — local-dev secrets (gitignored)
@@ -365,3 +368,34 @@ Two secrets, set via `wrangler secret put`:
   GoatCounter then sees one sender for all of them and counts a station
   once per session, so plays by different listeners can merge into one.
 - `ADMIN_TOKEN` — bearer for the admin endpoints.
+
+Four more, optional, for the iOS download count on the stats sheet
+(`src/appstore.ts`). Without them the hourly run does nothing and the
+dashboard answers `app_store: null`:
+
+- `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY` — an App Store
+  Connect API key (Users and Access → Integrations → App Store Connect
+  API) with the **Sales** role: the issuer id, the key id, and the whole
+  text of the downloaded `.p8` file.
+- `ASC_VENDOR_NUMBER` — the vendor number shown in Sales and Trends.
+
+`IOS_APP_ID` in `wrangler.toml` `[vars]` is the app's public App Store id.
+
+## App Store downloads
+
+Apple has no "total downloads" figure in its API, only one sales report
+per day, published about a day late. The cron trigger in `wrangler.toml`
+(hourly) fetches the days that are not stored yet, counts the app's
+first downloads (product types `1`, `1F`, `1T`, `F1`, `1E*`; updates and
+redownloads are left out) and keeps one row per day in the D1 table
+`app_store_downloads` (migration `0004`). `/api/public/dashboard` sums
+that table into `app_store: { downloads, through }`; opening the stats
+sheet never calls Apple.
+
+- A first run backfills up to a year (Apple keeps daily reports that
+  long), 20 days per run.
+- Apple answers 404 both for "report not ready" and "no downloads that
+  day". A day without a report is retried for five days, then stored
+  as zero.
+- Check a run: `npx wrangler tail` shows `[app-store] {"stored":…}`;
+  `npx wrangler d1 execute rrradio-reports --remote --command "SELECT COUNT(*), SUM(units), MAX(day) FROM app_store_downloads"`.

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from './index';
 import { RAC1_SCHEDULE_PAGE, parseHours, parseRac1, zonedMs } from './rac1';
 import type { Env } from './env';
@@ -65,6 +65,10 @@ describe('parseRac1', () => {
 
 describe('GET /api/public/rac1', () => {
   const call = () => worker.fetch(new Request('https://stats.rrradio.org/api/public/rac1'), ENV);
+  // The handler reads the clock: without a fixed one, a SUNDAY game is
+  // already over on a Sunday evening and the answer is empty.
+  beforeEach(() => void vi.useFakeTimers({ now: NOW, toFake: ['Date'] }));
+  afterEach(() => void vi.useRealTimers());
 
   it('reads the schedule page and answers with the games', async () => {
     const seen: string[] = [];
