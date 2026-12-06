@@ -59,11 +59,56 @@ import {
 
 export type { Env } from './env';
 
-/** Public endpoints cache 5 min at the edge. Short enough that the
+/** Public endpoints ask to be cached for 5 min. Short enough that the
  *  numbers visibly track what GoatCounter's own dashboard shows; long
  *  enough that we stay polite to GC's 4 req/s rate limit even under
- *  bursty traffic. */
+ *  bursty traffic. A Worker's own response is NOT put in Cloudflare's
+ *  cache by this header alone; the dashboard does it itself (see
+ *  dashboardCache), the other endpoints are read rarely. */
 const PUBLIC_CACHE_TTL_S = 300;
+/** How long the last complete dashboard read stands in when GoatCounter
+ *  cannot be read in full. */
+const DASHBOARD_LAST_GOOD_TTL_S = 24 * 60 * 60;
+
+// The dashboard's two cache entries, per window: the current read (5
+// min) and the last complete one (a day). One dashboard read is eight
+// or more GoatCounter calls against a limit of 4 per second, so two
+// people opening the sheet at once used to push each other into 429s
+// and get zeros or half the plays, served as if they were complete.
+interface EdgeCache {
+  match(key: Request): Promise<Response | undefined>;
+  put(key: Request, res: Response): Promise<void>;
+}
+function dashboardCache(): EdgeCache | null {
+  const store = (globalThis as { caches?: { default?: EdgeCache } }).caches;
+  return store?.default ?? null;
+}
+function dashboardCacheKey(origin: string, days: number, kind: 'fresh' | 'last-good'): Request {
+  return new Request(`${origin}/__cache/dashboard/${kind}?days=${days}`);
+}
+async function cacheGet(key: Request): Promise<Response | null> {
+  try {
+    return (await dashboardCache()?.match(key)) ?? null;
+  } catch {
+    return null;
+  }
+}
+async function cachePut(key: Request, body: string, ttlSeconds: number): Promise<void> {
+  try {
+    await dashboardCache()?.put(
+      key,
+      new Response(body, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': `public, max-age=${ttlSeconds}`,
+        },
+      }),
+    );
+  } catch (err) {
+    console.warn('[dashboard-cache]', err instanceof Error ? err.message : String(err));
+  }
+}
 
 interface GcHit {
   // GoatCounter's id for the path; paging excludes the ids already seen.
@@ -144,10 +189,21 @@ function corsHeaders(origin: string, allowed: string): Record<string, string> {
 // almost certainly stuck and we'd rather fail this card than hold the
 // whole dashboard while siblings finish.
 const GC_FETCH_TIMEOUT_MS = 8_000;
-// One retry on transient GC errors (5xx, network hiccup). Backoff is
-// short on purpose — the dashboard waits inline and there's already a
-// 300ms gap between sibling calls.
+// One retry on transient GC errors (5xx, 429, network hiccup). Backoff
+// is short on purpose — the dashboard waits inline and there's already
+// a 300ms gap between sibling calls.
 const GC_RETRY_BACKOFF_MS = 400;
+/** GoatCounter allows 4 requests a second and answers 429 past that,
+ *  with the seconds until the window resets in `X-Rate-Limit-Reset`.
+ *  Wait that long, within these bounds. */
+const GC_RATE_LIMIT_WAIT_MAX_MS = 1500;
+
+function retryDelayMs(res: Response): number {
+  if (res.status !== 429) return GC_RETRY_BACKOFF_MS;
+  const reset = Number(res.headers.get('X-Rate-Limit-Reset'));
+  const wait = Number.isFinite(reset) && reset > 0 ? reset * 1000 : 1000;
+  return Math.min(GC_RATE_LIMIT_WAIT_MAX_MS, Math.max(GC_RETRY_BACKOFF_MS, wait));
+}
 
 async function gcFetch<T>(path: string, env: Env): Promise<T> {
   const url = `https://${env.GOATCOUNTER_SITE}/api/v0${path}`;
@@ -169,9 +225,11 @@ async function gcFetch<T>(path: string, env: Env): Promise<T> {
   let res: Response;
   try {
     res = await attempt();
-    // Retry once on 5xx — GoatCounter occasionally hiccups under load.
-    if (res.status >= 500 && res.status < 600) {
-      await sleep(GC_RETRY_BACKOFF_MS);
+    // Retry once on 5xx (GoatCounter occasionally hiccups under load)
+    // and on 429 (its rate limit; without this a second viewer of the
+    // dashboard emptied the first one's cards).
+    if (res.status === 429 || (res.status >= 500 && res.status < 600)) {
+      await sleep(retryDelayMs(res));
       res = await attempt();
     }
   } catch (err) {
@@ -241,7 +299,9 @@ const GC_HITS_PAGE_PAUSE_MS = 250;
 // (rrradio-ios#226).
 //
 // A page that fails after the first keeps what was read so far: the
-// most-played paths are better than an empty card.
+// most-played paths are better than an empty card. `onPartial` tells
+// the caller the list is cut short, so it is not passed off (or
+// cached) as the whole window.
 //
 // `daily=true` so each hit also carries a per-day breakdown — the
 // public dashboard renders sparklines per station/country from it.
@@ -264,7 +324,7 @@ function locationItemsOf(data: GcStatGroup): Array<{ code: string; name: string;
 async function fetchHitsRange(
   start: string,
   env: Env,
-  opts: { daily?: boolean } = {},
+  opts: { daily?: boolean; onPartial?: () => void } = {},
 ): Promise<GcHit[]> {
   const hits: GcHit[] = [];
   const seen = new Set<number>();
@@ -281,6 +341,7 @@ async function fetchHitsRange(
     } catch (err) {
       if (page === 0) throw err;
       console.warn('[gc-hits] page', page + 1, err instanceof Error ? err.message : String(err));
+      opts.onPartial?.();
       break;
     }
     // Without ids there is nothing to exclude, so no next page.
@@ -370,11 +431,12 @@ function sleep(ms: number): Promise<void> {
  *  throws. Used by /api/everything to keep one bad GC call from
  *  blanking the whole dashboard. The error is logged so wrangler-tail
  *  still surfaces what failed. */
-async function tolerate<T>(task: () => Promise<T>, fallback: T): Promise<T> {
+async function tolerate<T>(task: () => Promise<T>, fallback: T, onFail?: () => void): Promise<T> {
   try {
     return await task();
   } catch (err) {
     console.error('[gc-tolerate]', err instanceof Error ? err.message : String(err));
+    onFail?.();
     return fallback;
   }
 }
@@ -571,17 +633,46 @@ export default {
         // - listening window (top stations, totals, locations) uses
         //   the request's `?days=N` like the standalone endpoints.
         if (url.pathname === '/api/public/dashboard') {
+          const dashboardHeaders = {
+            'Content-Type': 'application/json; charset=utf-8',
+            ...publicCors,
+          };
+          // A read from the last five minutes answers without touching
+          // GoatCounter at all.
+          const freshKey = dashboardCacheKey(url.origin, days, 'fresh');
+          const lastGoodKey = dashboardCacheKey(url.origin, days, 'last-good');
+          const cached = await cacheGet(freshKey);
+          if (cached) {
+            return new Response(await cached.text(), {
+              status: 200,
+              headers: { ...dashboardHeaders, 'Cache-Control': `public, max-age=${PUBLIC_CACHE_TTL_S}` },
+            });
+          }
+
           const start = rangeStart(days);
           const trendDays = rangeDays(days);
+
+          // Which parts of this read failed. A read with a failed part is
+          // never cached and, when an earlier complete read exists, never
+          // shown: its zeros and half-counts look like real numbers.
+          const failed: string[] = [];
+          const miss = (part: string) => () => {
+            if (!failed.includes(part)) failed.push(part);
+          };
 
           // Three concurrent GC calls. Each tolerate() makes one slow or
           // flaky upstream degrade just its card instead of blanking the
           // whole sheet.
           const [hits, tot, locationsData] = await Promise.all([
-            tolerate(() => fetchHitsRange(start, env), [] as GcHit[]),
+            tolerate(
+              () => fetchHitsRange(start, env, { onPartial: miss('plays') }),
+              [] as GcHit[],
+              miss('plays'),
+            ),
             tolerate(
               () => gcFetch<GcTotals>(`/stats/total?start=${start}`, env),
               {} as GcTotals,
+              miss('visits'),
             ),
             tolerate(
               () =>
@@ -590,6 +681,7 @@ export default {
                   env,
                 ),
               { stats: [], total: 0 } as GcStatGroup,
+              miss('locations'),
             ),
           ]);
 
@@ -637,6 +729,7 @@ export default {
                       env,
                     ),
                   null,
+                  miss('locations_ios'),
                 );
           // Rows without a two-letter country are left out: plays recorded
           // before the Worker sent the country (before 2026-11-29) come
@@ -645,39 +738,57 @@ export default {
             ? locationItemsOf(iosLocationsData).filter((i) => /^[A-Z]{2}$/.test(i.code))
             : null;
 
-          return new Response(
-            JSON.stringify({
-              generated_at: new Date().toISOString(),
-              range_days: days,
-              days: trendDays,
-              totals: {
-                total: tot.total ?? 0,
-                total_events: tot.total_events ?? 0,
-              },
-              top_stations: {
-                items: stationItems,
-                total: stationsList.total,
-                distinct_stations: distinctStations,
-              },
-              locations: {
-                items: locationItems,
-                total: locationsTotal,
-              },
-              locations_ios: iosLocationItems && {
-                items: iosLocationItems,
-                total: iosLocationItems.reduce((s, i) => s + i.count, 0),
-              },
-              platforms,
-            }),
-            {
-              status: 200,
-              headers: {
-                'Content-Type': 'application/json; charset=utf-8',
-                'Cache-Control': `public, max-age=${PUBLIC_CACHE_TTL_S}`,
-                ...publicCors,
-              },
+          const payload = {
+            generated_at: new Date().toISOString(),
+            range_days: days,
+            days: trendDays,
+            totals: {
+              total: tot.total ?? 0,
+              total_events: tot.total_events ?? 0,
             },
-          );
+            top_stations: {
+              items: stationItems,
+              total: stationsList.total,
+              distinct_stations: distinctStations,
+            },
+            locations: {
+              items: locationItems,
+              total: locationsTotal,
+            },
+            locations_ios: iosLocationItems && {
+              items: iosLocationItems,
+              total: iosLocationItems.reduce((s, i) => s + i.count, 0),
+            },
+            platforms,
+          };
+
+          if (failed.length === 0) {
+            const body = JSON.stringify(payload);
+            await cachePut(freshKey, body, PUBLIC_CACHE_TTL_S);
+            await cachePut(lastGoodKey, body, DASHBOARD_LAST_GOOD_TTL_S);
+            return new Response(body, {
+              status: 200,
+              headers: { ...dashboardHeaders, 'Cache-Control': `public, max-age=${PUBLIC_CACHE_TTL_S}` },
+            });
+          }
+
+          // Incomplete. The last complete read is the honest answer: its
+          // `generated_at` says how old it is. Neither answer is cached,
+          // so the next request tries GoatCounter again.
+          console.warn('[dashboard] incomplete read:', failed.join(','));
+          const lastGood = await cacheGet(lastGoodKey);
+          if (lastGood) {
+            return new Response(await lastGood.text(), {
+              status: 200,
+              headers: { ...dashboardHeaders, 'Cache-Control': 'no-store', 'X-Stats-Stale': failed.join(',') },
+            });
+          }
+          // Nothing to fall back on: send what was read and name what is
+          // missing, so the sheet can say so instead of showing zeros.
+          return new Response(JSON.stringify({ ...payload, partial: failed }), {
+            status: 200,
+            headers: { ...dashboardHeaders, 'Cache-Control': 'no-store' },
+          });
         }
 
         // Generic proxy with host allowlist. For broadcaster APIs that
