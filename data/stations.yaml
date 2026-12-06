@@ -537953,8 +537953,10 @@
     - downtempo
     - ambient
     - electronic
-  favicon: https://image.radioking.io/radios/882256/logo/d60e5703-e5d0-4861-965f-d8bb065d3a74.jpeg
-  faviconSource: broadcaster-site
+  # Logo sent by the station (official V3, 1024 px), bundled at 512 px.
+  favicon: stations/fr-radio-good-news.png
+  faviconSource: broadcaster
+  faviconLicense: broadcaster
   homepage: https://thisisradiogoodnews.com/
   country: FR
   status: stream-only
