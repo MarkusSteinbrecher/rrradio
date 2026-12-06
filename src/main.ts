@@ -3820,10 +3820,23 @@ function renderDashDaily(view: PlaysView): void {
         : `${d.day}: ${total}`;
       col.setAttribute('role', 'img');
       col.setAttribute('aria-label', col.title);
+      // The plot is the column less its day label; the bar's height is
+      // a share of it, with room kept above for the day's number.
+      const plot = document.createElement('div');
+      plot.className = 'dash-daily__plot';
+      const bar = document.createElement('div');
+      bar.className = 'dash-daily__bar';
+      if (total > 0) {
+        bar.style.height = `${Math.max(3, (total / max) * 100)}%`;
+        const num = document.createElement('span');
+        num.className = 'dash-daily__num';
+        num.textContent = total.toLocaleString();
+        num.setAttribute('aria-hidden', 'true'); // the column's label says it
+        bar.append(num);
+      }
       const stack = document.createElement('div');
       stack.className = 'dash-daily__stack';
       if (total === 0) stack.classList.add('is-empty');
-      else stack.style.height = `${Math.max(3, (total / max) * 100)}%`;
       const ios = document.createElement('div');
       ios.className = 'dash-daily__ios';
       ios.style.flexGrow = String(d.ios);
@@ -3831,10 +3844,12 @@ function renderDashDaily(view: PlaysView): void {
       web.className = 'dash-daily__web';
       web.style.flexGrow = String(d.web);
       stack.append(ios, web);
+      bar.append(stack);
+      plot.append(bar);
       const label = document.createElement('span');
       label.className = 'dash-daily__day';
       label.textContent = dayLabel(d.day, view.perDay.length);
-      col.append(stack, label);
+      col.append(plot, label);
       cols.append(col);
     }
     const name = document.createElement('span');
@@ -4032,8 +4047,10 @@ function renderDashMap(d: DashboardData): void {
 
     // Resolve the theme accent at render time so the markers track
     // theme switches (Warm/Cool/Yellow × light/dark).
+    // The iOS view uses the iOS colour (ink), like its bars.
+    const accentVar = $dashboardSheet.dataset.platform === 'ios' ? '--ink' : '--accent';
     const accent =
-      getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#ffff00';
+      getComputedStyle(document.documentElement).getPropertyValue(accentVar).trim() || '#ffff00';
 
     const max = Math.max(...data.values());
     for (const [cc, count] of data) {
@@ -4087,6 +4104,9 @@ function renderDashboard(): void {
   );
 
   $dashPlatform.hidden = !view.hasSplit;
+  // The sheet knows which platform it shows, so everything that stands
+  // for iOS alone (figure, bars, map) takes the iOS colour.
+  $dashboardSheet.dataset.platform = view.platform;
   for (const tab of $dashPlatform.querySelectorAll<HTMLButtonElement>('[data-platform]')) {
     const active = tab.dataset.platform === view.platform;
     tab.classList.toggle('is-active', active);
