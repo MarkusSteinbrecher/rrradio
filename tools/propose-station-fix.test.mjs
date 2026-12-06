@@ -16,6 +16,7 @@ import {
   proposalKind,
   normaliseStreamUrl,
   streamsOfOtherStations,
+  fixPrsWithoutChecks,
   applyFixes,
 } from './propose-station-fix.mjs';
 
@@ -112,6 +113,29 @@ describe('proposalKind', () => {
   it('is decide when automation cannot judge, or found nothing', () => {
     expect(proposalKind([], [unsure])).toBe('decide');
     expect(proposalKind([], [])).toBe('decide');
+  });
+});
+
+describe('fixPrsWithoutChecks', () => {
+  const fix = [{ name: 'broken-station-fix' }];
+  it('lists open fix PRs that have no check at all', () => {
+    expect(
+      fixPrsWithoutChecks([
+        { headRefName: 'bot/broken-fix/a-one', labels: fix, statusCheckRollup: [] },
+        { headRefName: 'bot/broken-fix/a-two', labels: fix, statusCheckRollup: [{ name: 'web' }] },
+        { headRefName: 'bot/broken-fix/a-three', labels: fix },
+      ]),
+    ).toEqual(['bot/broken-fix/a-one', 'bot/broken-fix/a-three']);
+  });
+  it('ignores other PRs, whatever their checks', () => {
+    expect(
+      fixPrsWithoutChecks([
+        { headRefName: 'feat/something', labels: [], statusCheckRollup: [] },
+        { headRefName: 'feat/labelled', labels: fix, statusCheckRollup: [] },
+        { headRefName: 'bot/broken-fix/a-one', labels: [], statusCheckRollup: [] },
+      ]),
+    ).toEqual([]);
+    expect(fixPrsWithoutChecks(null)).toEqual([]);
   });
 });
 

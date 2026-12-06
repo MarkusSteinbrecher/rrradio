@@ -178,6 +178,11 @@ touches `received`). Response: `{ "ok": true, "confirmed": <n>, "linked": <n> }`
   `public/stations.json` (the artifact deploys serve as-is, audit #65) are
   edited in place for a minimal diff — no full `npm run catalog` rebuild.
   `check-catalog` runs before each PR is pushed.
+- **CI on the fix PR:** GitHub starts no `pull_request` workflow for a PR
+  opened with `GITHUB_TOKEN`, and `main` requires the CI checks, so the agent
+  starts `deploy.yml` on the fix branch itself (`workflow_dispatch`, needs
+  `actions: write`). Each run also starts CI for any open fix PR that still
+  has no check.
 - **Resolution:** the PR is normal (ready to merge), labeled
   `broken-station-fix`, its body carries `Closes #<issue>`, and it is deduped
   one-per-station by the `bot/broken-fix/<id>` branch. Merging closes the

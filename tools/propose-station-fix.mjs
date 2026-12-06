@@ -88,6 +88,11 @@ const COMMENT_MARKER = '<!-- rrradio:fix-bot -->';
 // On an issue whose proposal is a comment (no PR): the approval queue.
 export const APPROVAL_LABEL = 'awaiting-approval';
 const NOT_REPRODUCIBLE = 'resolved:not-reproducible';
+// The workflow whose jobs are main's required checks. GitHub does not
+// start `pull_request` workflows for a PR opened with GITHUB_TOKEN, so a
+// fix PR would sit blocked with no checks; the agent starts this workflow
+// on the fix branch itself (workflow_dispatch is exempt from that rule).
+const CI_WORKFLOW = 'deploy.yml';
 const REMOVED_LABEL = 'resolved:removed';
 // lenientProbe verdicts that mean "plays" — a replacement must hit one.
 const STREAM_PASS = new Set(['ok', 'ok-hls', 'needs-playlist']);
@@ -168,6 +173,17 @@ export function proposalKind(fixes, unfixable) {
   const list = unfixable || [];
   if (list.length && list.every((u) => u.suggest === NOT_REPRODUCIBLE)) return 'no-change';
   return 'decide';
+}
+
+/** Head branches of open fix PRs that have no check at all yet — CI was
+ *  never started for them (opened before the agent started it, or the
+ *  start failed). `prs` is `gh pr list --json headRefName,labels,statusCheckRollup`. */
+export function fixPrsWithoutChecks(prs) {
+  return (prs || [])
+    .filter((p) => (p.labels || []).some((l) => l.name === FIX_LABEL))
+    .filter((p) => String(p.headRefName || '').startsWith('bot/broken-fix/'))
+    .filter((p) => (p.statusCheckRollup || []).length === 0)
+    .map((p) => p.headRefName);
 }
 
 /** Comparable form of a stream URL: no scheme, lower-case, no trailing
@@ -608,6 +624,19 @@ function issueHasFixBotComment(repo, number) {
   }
 }
 
+/** Start CI on a fix branch so the PR gets main's required checks.
+ *  Best effort: needs `actions: write`; a failure leaves the PR open and
+ *  the next run retries (fixPrsWithoutChecks). */
+function startCi(repo, branch) {
+  try {
+    gh(['workflow', 'run', CI_WORKFLOW, '--repo', repo, '--ref', branch]);
+    return true;
+  } catch (err) {
+    console.warn(`  could not start CI on ${branch} (${String(err?.message ?? err).slice(0, 160)})`);
+    return false;
+  }
+}
+
 /** Post the no-PR proposal on an issue and put it in the approval queue. */
 function postProposal(repo, number, body) {
   gh(['issue', 'comment', String(number), '--repo', repo, '--body-file', '-'], body);
@@ -667,11 +696,25 @@ async function main() {
   ]);
 
   // Dedup: skip stations that already have an open fix PR.
-  const openPrHeads = new Set(
-    ghJson(['pr', 'list', '--repo', repo, '--state', 'open', '--json', 'headRefName', '--limit', '200']).map(
-      (p) => p.headRefName,
-    ),
-  );
+  const openPrs = ghJson([
+    'pr',
+    'list',
+    '--repo',
+    repo,
+    '--state',
+    'open',
+    '--json',
+    'headRefName,labels,statusCheckRollup',
+    '--limit',
+    '200',
+  ]);
+  const openPrHeads = new Set(openPrs.map((p) => p.headRefName));
+
+  // Catch-up: open fix PRs that never got CI cannot be merged.
+  for (const branch of fixPrsWithoutChecks(openPrs)) {
+    if (dryRun) console.log(`  [dry-run] would start CI on ${branch} (open fix PR without checks)`);
+    else if (startCi(repo, branch)) console.log(`  started CI on ${branch} (open fix PR without checks)`);
+  }
 
   const yamlText = loadYamlText();
   const catalog = parseCatalog(yamlText);
@@ -808,6 +851,7 @@ async function main() {
     ], body);
     prs += 1;
     console.log(`  #${issue.number} ${stationId}: opened PR on ${branch}`);
+    startCi(repo, branch);
     // The review request is the notification: GitHub mails the approver
     // the PR, whose body says what merging does. Best effort — the PR
     // exists either way.
