@@ -991,3 +991,131 @@ describe('stats hits paging (rrradio-ios#226)', () => {
     expect(hitCalls).toBe(2);
   });
 });
+
+describe('dashboard: incomplete reads and the cache', () => {
+  const ok = (body: unknown): Response =>
+    new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
+
+  /** In-memory stand-in for `caches.default`. */
+  function stubCache(): Map<string, string> {
+    const store = new Map<string, string>();
+    vi.stubGlobal('caches', {
+      default: {
+        async match(key: Request) {
+          const body = store.get(key.url);
+          return body === undefined ? undefined : new Response(body, { status: 200 });
+        },
+        async put(key: Request, res: Response) {
+          store.set(key.url, await res.text());
+        },
+      },
+    });
+    return store;
+  }
+
+  /** A healthy GoatCounter, counting its calls; `fail` names the
+   *  endpoints that answer 500 for now. */
+  function gc(state: { calls: number; fail: Set<string>; plays: number }): void {
+    stubFetch(async ({ url }) => {
+      state.calls++;
+      const u = new URL(url);
+      const name = u.pathname.split('/').pop() ?? '';
+      if (state.fail.has(name)) return new Response('down', { status: 500 });
+      if (name === 'hits') return ok({ hits: [{ path_id: 1, path: 'play: Alpha FM', count: state.plays, event: true }], total: state.plays, more: false });
+      if (name === 'total') return ok({ total: 9, total_events: 9 });
+      return ok({ stats: [{ id: 'ch', name: 'Switzerland', count: 3 }], total: 3 });
+    });
+  }
+  type Body = { partial?: string[]; totals: { total: number }; platforms: { totals: { all: number } } };
+
+  it('names the failed parts and is not cacheable when there is no earlier read', async () => {
+    const state = { calls: 0, fail: new Set(['total']), plays: 5 };
+    gc(state);
+    const res = await call('/api/public/dashboard?days=7');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
+    const body = (await res.json()) as Body;
+    expect(body.partial).toEqual(['visits']);
+    expect(body.platforms.totals.all).toBe(5);
+  });
+
+  it('a complete read carries no partial flag', async () => {
+    gc({ calls: 0, fail: new Set(), plays: 5 });
+    const body = (await (await call('/api/public/dashboard?days=7')).json()) as Body;
+    expect(body.partial).toBeUndefined();
+  });
+
+  it('answers from the cache without calling GoatCounter again', async () => {
+    stubCache();
+    const state = { calls: 0, fail: new Set<string>(), plays: 5 };
+    gc(state);
+    await call('/api/public/dashboard?days=7');
+    const after = state.calls;
+    state.plays = 99;
+    const body = (await (await call('/api/public/dashboard?days=7')).json()) as Body;
+    expect(state.calls).toBe(after);
+    expect(body.platforms.totals.all).toBe(5);
+  });
+
+  it('keeps a separate cache entry per window', async () => {
+    stubCache();
+    const state = { calls: 0, fail: new Set<string>(), plays: 5 };
+    gc(state);
+    await call('/api/public/dashboard?days=7');
+    const after = state.calls;
+    await call('/api/public/dashboard?days=30');
+    expect(state.calls).toBeGreaterThan(after);
+  });
+
+  it('serves the last complete read when GoatCounter cannot be read in full', async () => {
+    const store = stubCache();
+    const state = { calls: 0, fail: new Set<string>(), plays: 5 };
+    gc(state);
+    await call('/api/public/dashboard?days=7');
+    // The five-minute entry runs out; the last complete read stays.
+    for (const key of [...store.keys()]) if (key.includes('/fresh')) store.delete(key);
+    state.fail = new Set(['hits', 'total']);
+    state.plays = 0;
+    const res = await call('/api/public/dashboard?days=7');
+    const body = (await res.json()) as Body;
+    expect(body.partial).toBeUndefined();
+    expect(body.platforms.totals.all).toBe(5);
+    expect(body.totals.total).toBe(9);
+    expect(res.headers.get('X-Stats-Stale')).toBe('plays,visits');
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
+    // An incomplete read is never stored as the current one.
+    expect([...store.keys()].some((k) => k.includes('/fresh'))).toBe(false);
+  });
+
+  it('flags plays when a later page of hits fails', async () => {
+    const firstPage = Array.from({ length: 100 }, (_, i) => ({ path_id: i + 1, path: `play: S ${i}`, count: 2, event: true }));
+    stubFetch(async ({ url }) => {
+      const u = new URL(url);
+      if (!u.pathname.endsWith('/stats/hits')) return ok({ stats: [], total: 0 });
+      return u.searchParams.has('exclude_paths')
+        ? new Response('down', { status: 500 })
+        : ok({ hits: firstPage, total: 200, more: true });
+    });
+    const body = (await (await call('/api/public/dashboard?days=7')).json()) as Body;
+    expect(body.partial).toEqual(['plays']);
+    expect(body.platforms.totals.all).toBe(200);
+  });
+
+  it('retries once when GoatCounter answers 429', async () => {
+    let limited = 0;
+    stubFetch(async ({ url }) => {
+      const u = new URL(url);
+      const name = u.pathname.split('/').pop() ?? '';
+      if (name === 'total' && limited++ === 0) {
+        return new Response('rate limited', { status: 429, headers: { 'X-Rate-Limit-Reset': '1' } });
+      }
+      if (name === 'hits') return ok({ hits: [{ path_id: 1, path: 'play: Alpha FM', count: 5, event: true }], total: 5, more: false });
+      if (name === 'total') return ok({ total: 9, total_events: 9 });
+      return ok({ stats: [], total: 0 });
+    });
+    const body = (await (await call('/api/public/dashboard?days=7')).json()) as Body;
+    expect(limited).toBe(2);
+    expect(body.partial).toBeUndefined();
+    expect(body.totals.total).toBe(9);
+  });
+});

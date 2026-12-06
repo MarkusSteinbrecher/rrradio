@@ -100,7 +100,7 @@ Inset: 14px top and bottom, space 5 leading and trailing; gap between parts 14px
 | settings sheet | Three tabs: Preferences (theme, accent colour, landing page, music services, your data, more), About, Add Station | `#settings-sheet`, `.settings-section`, `.settings-row`, `.seg` |
 | filter sheet | See Browse | `#filter-sheet` |
 | add-list sheet | See Library | `#list-sheet` |
-| stats sheet | Listener statistics for the last 7 days: hero figure, plays per day (one block per month, month name under its days, a line where the month turns), top stations (a row plays the station), countries and map (a row opens Browse narrowed to that country) | `#dashboard-sheet`, `renderDashboard()`, `onDashRowClick()` |
+| stats sheet | Listener statistics for the last 7 days: a note when the Worker could not read every figure (`#dash-partial`), hero figure, plays per day (one block per month, month name under its days, a line where the month turns), top stations (a row plays the station), countries and map (a row opens Browse narrowed to that country) | `#dashboard-sheet`, `renderDashboard()`, `onDashRowClick()` |
 
 Shared sheet parts: `.sheet-head` (title or tabs, close button), `.sheet-body`, `.sheet-foot`, `.sheet-title`, `.sheet-lede`, `.sheet-tab`. A **segmented control** is `.seg` with `.seg__btn`.
 

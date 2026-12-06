@@ -552,6 +552,7 @@ const $dashStations = document.getElementById('dash-stations') as HTMLElement;
 const $dashPlaysLabel = document.getElementById('dash-plays-label') as HTMLElement;
 const $dashVisitsKpi = document.getElementById('dash-visits-kpi') as HTMLElement;
 const $dashPlatform = document.getElementById('dash-platform') as HTMLElement;
+const $dashPartial = document.getElementById('dash-partial') as HTMLElement;
 const $dashShare = document.getElementById('dash-share') as HTMLElement;
 const $dashShareBar = document.getElementById('dash-share-bar') as HTMLElement;
 const $dashShareWebBar = document.getElementById('dash-share-web-bar') as HTMLElement;
@@ -3746,6 +3747,9 @@ interface DashboardPayload {
   locations_ios?: { items: PublicLocationItem[]; total: number } | null;
   /** Web / iOS split of the plays. Missing from older Worker builds. */
   platforms?: PlatformsPayload | null;
+  /** Parts the Worker could not read from GoatCounter this time. Set
+   *  only when it had no earlier complete read to send instead. */
+  partial?: string[];
 }
 
 // `cache: 'no-store'` so the browser's HTTP cache never serves a stale
@@ -4069,6 +4073,7 @@ let dashPayload: DashboardPayload | null = null;
 
 function renderDashboard(): void {
   const payload = dashPayload;
+  $dashPartial.hidden = !(payload?.partial && payload.partial.length > 0);
   const days = payload?.days ?? [];
   const items = (payload?.top_stations.items ?? []).filter(
     (i) => typeof i.name === 'string' && i.name.length > 0,
