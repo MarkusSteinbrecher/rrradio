@@ -18,6 +18,7 @@ import { bbcSportLaterDates, bbcSportStations, mergeBbcSchedules, type BbcSchedu
 import type { Rac1Response } from './rac1Sport';
 import { NRK_SPORT_EPG, nrkSportDates, type NrkEpgDay } from './nrkSport';
 import { RAI_RADIO1_GUIDE, raiSportDates, type RaiGuideDay } from './raiSport';
+import { parseRadioking, radiokingOverride, radiokingRef, radiokingUrl, type RadiokingTrack } from './radioking';
 import { parseSportschau, sportschauChannel, sportschauSchedule, type SportschauResponse } from './sportschau';
 import { parseTriton, tritonMount, tritonUrl } from './triton';
 import type { MetadataFetcher, ScheduleBroadcast, ScheduleDay, ScheduleFetcher } from './metadata';
@@ -1845,6 +1846,26 @@ const fetchTritonMetadata: MetadataFetcher = async (station, signal) =>
   (await fetchTritonNowplaying(station, signal)) ?? icyFetcher(station, signal);
 
 // ============================================================
+// RadioKing: generic now-playing for every stream on RadioKing's
+// hosts. Public JSON feed (the one RadioKing's own player reads), CORS
+// *, no auth. Parsing lives in src/radioking.ts. The fetcher never
+// opens the audio stream, so background polls use it as it is.
+// ============================================================
+
+const fetchRadiokingMetadata: MetadataFetcher = async (station, signal) => {
+  const ref = radiokingOverride(station.metadataUrl) ?? radiokingRef(station.streamUrl);
+  if (!ref) return null;
+  try {
+    const res = await fetch(radiokingUrl(ref), { signal, cache: 'no-store' });
+    if (!res.ok) return null;
+    return parseRadioking((await res.json()) as RadiokingTrack, { stationName: station.name });
+  } catch (err) {
+    if (signal.aborted) throw err;
+    return null;
+  }
+};
+
+// ============================================================
 // Fetcher registry
 // ============================================================
 
@@ -1881,6 +1902,7 @@ const FETCHERS_BY_KEY: Record<string, MetadataFetcher> = {
   'soma-fm': fetchSomaFmMetadata,
   kexp: fetchKexpMetadata,
   triton: fetchTritonMetadata,
+  radioking: fetchRadiokingMetadata,
   sportschau: fetchSportschauMetadata,
 };
 
@@ -1923,6 +1945,10 @@ const URL_PATTERN_RULES: UrlPatternRule[] = [
     match: (s) => tritonMount(s.streamUrl) !== null,
     fetcher: fetchTritonMetadata,
     backgroundFetcher: fetchTritonNowplaying,
+  },
+  {
+    match: (s) => radiokingRef(s.streamUrl) !== null,
+    fetcher: fetchRadiokingMetadata,
   },
   {
     // The 20 catalog entries are plain Radio Browser imports with no

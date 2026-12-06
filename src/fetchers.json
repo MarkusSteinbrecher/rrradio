@@ -249,6 +249,14 @@
       "selfContained": true,
       "notes": "Generic Triton Digital np.tritondigital.com now-playing XML; mount derived from any *.streamtheworld.com stream URL (URL-pattern rule), metadataUrl may override the mount; ICY fallback"
     },
+    "radioking": {
+      "broadcaster": null,
+      "schedule": false,
+      "program": false,
+      "providerCover": true,
+      "selfContained": true,
+      "notes": "Generic RadioKing current-track JSON at api.radioking.io; radio id or slug derived from the stream URL (URL-pattern rule), metadataUrl may override with a slug"
+    },
     "sportschau": {
       "broadcaster": null,
       "schedule": true,
