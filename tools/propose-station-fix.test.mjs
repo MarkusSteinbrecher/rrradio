@@ -16,6 +16,8 @@ import {
   proposalKind,
   normaliseStreamUrl,
   streamsOfOtherStations,
+  fixPrsWithoutChecks,
+  gateFailureLine,
   applyFixes,
 } from './propose-station-fix.mjs';
 
@@ -112,6 +114,41 @@ describe('proposalKind', () => {
   it('is decide when automation cannot judge, or found nothing', () => {
     expect(proposalKind([], [unsure])).toBe('decide');
     expect(proposalKind([], [])).toBe('decide');
+  });
+});
+
+describe('fixPrsWithoutChecks', () => {
+  const fix = [{ name: 'broken-station-fix' }];
+  it('lists open fix PRs that have no check at all', () => {
+    expect(
+      fixPrsWithoutChecks([
+        { headRefName: 'bot/broken-fix/a-one', labels: fix, statusCheckRollup: [] },
+        { headRefName: 'bot/broken-fix/a-two', labels: fix, statusCheckRollup: [{ name: 'web' }] },
+        { headRefName: 'bot/broken-fix/a-three', labels: fix },
+      ]),
+    ).toEqual(['bot/broken-fix/a-one', 'bot/broken-fix/a-three']);
+  });
+  it('ignores other PRs, whatever their checks', () => {
+    expect(
+      fixPrsWithoutChecks([
+        { headRefName: 'feat/something', labels: [], statusCheckRollup: [] },
+        { headRefName: 'feat/labelled', labels: fix, statusCheckRollup: [] },
+        { headRefName: 'bot/broken-fix/a-one', labels: [], statusCheckRollup: [] },
+      ]),
+    ).toEqual([]);
+    expect(fixPrsWithoutChecks(null)).toEqual([]);
+  });
+});
+
+describe('gateFailureLine', () => {
+  it('returns the line that names the problem, not the count header', () => {
+    const out =
+      'check-highlights: 1 validation error(s):\n  highlights[10]: station "a-one" is not a published catalog station\n';
+    expect(gateFailureLine(out)).toBe('highlights[10]: station "a-one" is not a published catalog station');
+  });
+  it('falls back to the first line, and to empty', () => {
+    expect(gateFailureLine('boom')).toBe('boom');
+    expect(gateFailureLine('')).toBe('');
   });
 });
 

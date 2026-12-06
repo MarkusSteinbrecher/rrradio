@@ -15,6 +15,10 @@ name: Propose broken-station fixes
 # carries `Closes #N`), which fires resolve-reports.yml → the Worker
 # resolves the reports → the apps' receipt polling notifies the reporters.
 #
+# A PR opened with GITHUB_TOKEN does not start `pull_request` workflows, so
+# the tool starts deploy.yml (main's required checks) on the fix branch by
+# workflow_dispatch; deploy.yml only deploys on a push to main.
+#
 # Runs as soon as the P2 triage workflow finishes (every three hours), so a
 # new issue gets its proposal within minutes; a daily cron is the safety
 # net. The tool dedups against open fix PRs and its own comments, so
@@ -40,7 +44,8 @@ on:
 permissions:
   contents: write # push the fix branch
   pull-requests: write # open the catalog-fix PR
-  issues: write # research comments + label
+  issues: write # proposal comments + labels
+  actions: write # start CI on the fix branch (a GITHUB_TOKEN PR gets none by itself)
 
 concurrency:
   group: propose-fixes
