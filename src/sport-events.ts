@@ -104,16 +104,22 @@ function searchText(s: string): string {
     .trim();
 }
 
-/** Does the game match a search? Every word of the query has to start a
- *  word of its title, competition or sport ("bayern pokal", "football");
- *  a word of one or two letters has to be a whole word, so "serie a"
- *  finds Serie A and not every "serie…" with an "a…" somewhere. */
-export function sportGameMatches(game: SportGame, query: string): boolean {
+/** Does a text match a search? Every word of the query has to start a
+ *  word of the text; a word of one or two letters has to be a whole word,
+ *  so "serie a" finds Serie A and not every "serie…" with an "a…"
+ *  somewhere. Shared with the live DJ shows (src/djShows.ts). */
+export function matchesWords(text: string, query: string): boolean {
   const words = searchText(query).split(' ').filter(Boolean);
   if (words.length === 0) return false;
-  const sport = SPORTS[game.sport];
-  const hay = searchText(`${game.title} ${game.subtitle ?? ''} ${sport.label} ${sport.words}`).split(' ');
+  const hay = searchText(text).split(' ');
   return words.every((w) => hay.some((h) => (w.length <= 2 ? h === w : h.startsWith(w))));
+}
+
+/** Does the game match a search? Its title, competition and sport count
+ *  ("bayern pokal", "football"). */
+export function sportGameMatches(game: SportGame, query: string): boolean {
+  const sport = SPORTS[game.sport];
+  return matchesWords(`${game.title} ${game.subtitle ?? ''} ${sport.label} ${sport.words}`, query);
 }
 
 /** Games for a search: on air first, then by start, however far ahead

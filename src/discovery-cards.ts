@@ -1,6 +1,7 @@
 import type { Station } from './types';
 import { coverSrc, type Cover } from './genre-art';
 import type { ResolvedHighlight } from './highlights';
+import type { LiveDjItem } from './djShows';
 import { sportLabel, type LiveSportItem } from './sport-events';
 import { SPORT_ICONS } from './sport-icons';
 import { flagEmoji, stationInitials } from './station-display';
@@ -239,6 +240,83 @@ export function sportCard(item: LiveSportItem, when: string, onPlay: () => void)
     foot.append(glyph);
   }
   card.append(head, name, sub, foot);
+  card.addEventListener('click', onPlay);
+  return card;
+}
+
+/** A live DJ show. The panel shows the show's own artwork (the station's
+ *  logo, large, when it has none); the station's logo tile sits on the
+ *  panel's bottom leading corner as on the highlight card. `when` is the
+ *  start time in the listener's words; a show on air shows "Live". The
+ *  whole card plays the station. */
+export function djCard(item: LiveDjItem, when: string, onPlay: () => void): HTMLButtonElement {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'dj-card';
+  card.dataset.id = item.station.id;
+  if (item.live) card.classList.add('is-live');
+  const station = item.station.shortName ?? item.station.name;
+  const genres = item.genres.join(' · ');
+  card.setAttribute('aria-label', [item.live ? 'Live' : when, item.title, genres, station].filter(Boolean).join(', '));
+
+  const panel = document.createElement('span');
+  panel.className = 'dj-card__panel';
+  if (item.image) {
+    const img = document.createElement('img');
+    img.className = 'dj-card__art';
+    img.src = item.image;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    // Artwork that fails leaves the quiet panel and the logo tile.
+    img.addEventListener(
+      'error',
+      () => {
+        img.remove();
+        panel.classList.add('dj-card__panel--logo');
+      },
+      { once: true },
+    );
+    panel.append(img);
+  }
+  const badge = document.createElement('span');
+  badge.className = 'dj-card__when';
+  badge.textContent = item.live ? 'Live' : when;
+  // Without artwork the station's logo fills the panel's middle, so the
+  // card is never an empty square.
+  if (!item.image) panel.classList.add('dj-card__panel--logo');
+  panel.append(badge, logoTile(item.station, 'disc-tile dj-card__logo'));
+  panel.setAttribute('aria-hidden', 'true');
+
+  const body = document.createElement('span');
+  body.className = 'dj-card__body';
+  const name = document.createElement('span');
+  name.className = 'dj-card__title';
+  name.textContent = item.title;
+  body.append(name);
+  if (genres) {
+    const sub = document.createElement('span');
+    sub.className = 'dj-card__sub';
+    sub.textContent = genres;
+    body.append(sub);
+  }
+  const foot = document.createElement('span');
+  foot.className = 'dj-card__station';
+  const label = document.createElement('span');
+  label.className = 'dj-card__station-name';
+  label.textContent = station;
+  foot.append(label);
+  const flag = flagEmoji(item.station.country);
+  if (flag) {
+    const glyph = document.createElement('span');
+    glyph.className = 'dj-card__flag';
+    glyph.textContent = flag;
+    glyph.setAttribute('aria-hidden', 'true');
+    foot.append(glyph);
+  }
+  body.append(foot);
+  card.append(panel, body);
   card.addEventListener('click', onPlay);
   return card;
 }
