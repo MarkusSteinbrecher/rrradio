@@ -5,6 +5,7 @@
  * matching a stale string pattern. Test-only; never imported from the
  * deployed entry point.
  */
+import { APP_STORE_SQL } from './appstore';
 import { SQL } from './reports';
 
 export interface FakeReportRow {
@@ -35,6 +36,8 @@ export class FakeD1 {
   reports = new Map<string, FakeReportRow>();
   /** `${ip_hash}|${day}` → count */
   rate = new Map<string, number>();
+  /** day → first downloads (app_store_downloads). */
+  downloads = new Map<string, number>();
   /** Simulates a D1 outage on the report INSERT path. */
   failInserts = false;
 
@@ -206,6 +209,24 @@ export class FakeStatement {
           .sort((a, z) => z.created_at.localeCompare(a.created_at))
           .slice(0, limit);
         return result(rows.map((r) => ({ ...r })));
+      }
+
+      case APP_STORE_SQL.selectDays: {
+        const [first] = b as string[];
+        return result([...db.downloads.keys()].filter((day) => day >= first).map((day) => ({ day })));
+      }
+
+      case APP_STORE_SQL.upsertDay: {
+        const [day, units] = b as [string, number];
+        db.downloads.set(day, units);
+        return result([], 1);
+      }
+
+      case APP_STORE_SQL.selectTotal: {
+        if (db.downloads.size === 0) return result([{ downloads: null, through: null }]);
+        const days = [...db.downloads.keys()].sort();
+        const downloads = [...db.downloads.values()].reduce((s, n) => s + n, 0);
+        return result([{ downloads, through: days[days.length - 1] }]);
       }
 
       default:

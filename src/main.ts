@@ -551,6 +551,8 @@ const $dashMap = document.getElementById('dash-map') as HTMLElement;
 const $dashStations = document.getElementById('dash-stations') as HTMLElement;
 const $dashPlaysLabel = document.getElementById('dash-plays-label') as HTMLElement;
 const $dashVisitsKpi = document.getElementById('dash-visits-kpi') as HTMLElement;
+const $dashDownloads = document.getElementById('dash-downloads') as HTMLElement;
+const $dashDownloadsKpi = document.getElementById('dash-downloads-kpi') as HTMLElement;
 const $dashPlatform = document.getElementById('dash-platform') as HTMLElement;
 const $dashPartial = document.getElementById('dash-partial') as HTMLElement;
 const $dashShare = document.getElementById('dash-share') as HTMLElement;
@@ -3747,6 +3749,10 @@ interface DashboardPayload {
   locations_ios?: { items: PublicLocationItem[]; total: number } | null;
   /** Web / iOS split of the plays. Missing from older Worker builds. */
   platforms?: PlatformsPayload | null;
+  /** iOS app first downloads, all time (Apple's daily reports, up to
+   *  `through`). Null until the Worker has a count; missing from older
+   *  Worker builds. */
+  app_store?: { downloads: number; through: string } | null;
   /** Parts the Worker could not read from GoatCounter this time. Set
    *  only when it had no earlier complete read to send instead. */
   partial?: string[];
@@ -3780,12 +3786,21 @@ const PLAYS_LABEL: Record<StatsPlatform, string> = {
  *  are shown, the bar with each side's share. Visits is a web-only
  *  number (the iOS app sends plays, nothing else), so it steps aside
  *  when iOS is selected. */
-function renderDashHero(view: PlaysView, totals: PublicTotals | null, rangeDays: number): void {
+function renderDashHero(
+  view: PlaysView,
+  totals: PublicTotals | null,
+  rangeDays: number,
+  downloads: number | null,
+): void {
   $dashPlays.textContent = view.plays > 0 ? view.plays.toLocaleString() : '—';
   $dashPlaysLabel.textContent = `${PLAYS_LABEL[view.platform]} · last ${rangeDays} days`;
   $dashStations.textContent = view.stationsPlayed > 0 ? view.stationsPlayed.toLocaleString() : '—';
   $dashVisits.textContent = totals?.total != null ? totals.total.toLocaleString() : '—';
   $dashVisitsKpi.hidden = view.platform === 'ios';
+  // All-time App Store downloads: an iOS figure, so it steps aside
+  // when Web is selected, and stays hidden until the Worker has one.
+  $dashDownloadsKpi.hidden = downloads == null || view.platform === 'web';
+  if (downloads != null) $dashDownloads.textContent = downloads.toLocaleString();
 
   const showShare = view.hasSplit && view.platform === 'all' && view.plays > 0;
   $dashShare.hidden = !showShare;
@@ -4118,7 +4133,12 @@ function renderDashboard(): void {
     tab.setAttribute('aria-pressed', String(active));
   }
 
-  renderDashHero(view, payload?.totals ?? null, payload?.range_days ?? STATS_DAYS);
+  renderDashHero(
+    view,
+    payload?.totals ?? null,
+    payload?.range_days ?? STATS_DAYS,
+    payload?.app_store?.downloads ?? null,
+  );
   renderDashDaily(view);
   const links = sheetLinks(BUILTIN_STATIONS);
   renderDashStationTable(view, links);
