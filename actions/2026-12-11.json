@@ -1,0 +1,4143 @@
+{
+  "generatedAt": "2026-12-11T22:50:26.147Z",
+  "day": "2026-12-11",
+  "circuitBreaker": false,
+  "circuitBreakerReason": null,
+  "actions": [
+    {
+      "id": "ar-estacion-del-siglo-rio-grande-fm-105-3",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "at-red-bull-tv",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "be-onib-radio",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "cd-radio-svein",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "dns"
+      },
+      "edge": null,
+      "reason": "dns ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "cn-station-5096c0c3",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "cn-station-6e0a7b92",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "cn-station-fdd1ca92",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "es-radio-guardo",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "refused"
+      },
+      "edge": null,
+      "reason": "refused ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "es-vinilo-fm-bizkaia",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "dns"
+      },
+      "edge": null,
+      "reason": "dns ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "fr-mona-fm-plus-de-fiesta",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "id-imelda-fm",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "id-kpfm-balikpapan",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "in-air-jeypore",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "in-akashvani-dharamshala-103-4-fm",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "in-radio-olive",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "mx-la-q-cadereita-93-5-fm",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "pl-rmi-euro-disco",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "refused"
+      },
+      "edge": null,
+      "reason": "refused ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "ro-radio-orion-fm-campulung-muscel-96-6-fm",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "ru-107-9-fm",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "ru-dnb-fm",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "dns"
+      },
+      "edge": null,
+      "reason": "dns ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "us-dock-side-live",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "us-radio-iq",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "edge": null,
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "be-name-undefined-afn-360-benelux",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://27793.live.streamtheworld.com/AFNE_BLX_SC",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 686
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "cu-afn-360-guantanamo-bay",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://27783.live.streamtheworld.com/AFNE_GMO_SC",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 642
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "de-afn-360-bavaria",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://28563.live.streamtheworld.com/AFNE_BAV_SC",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 391
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "de-afn-360-kaiserslautern",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://27793.live.streamtheworld.com/AFNE_KTN_SC",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 499
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "es-cadena-ser-cartagena",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://21223.live.streamtheworld.com/SER_CARTAGENA.mp3",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 539
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "es-cadena-ser-granada-2",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://20043.live.streamtheworld.com/SER_ASO_GRANADAAAC.aac",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 378
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "es-radio-marca-la-coruna",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://27793.live.streamtheworld.com/RADIOMARCA_CORUNA.mp3?dist=radiomarcaweb",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 388
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "es-ser-segovia-20241023",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://20073.live.streamtheworld.com/SER_ASO_SEGOVIA_SC",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 499
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "fr-mohammed-ayyub",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 502"
+      },
+      "edge": {
+        "url": "https://qurango.net/radio/mohammed_ayyub",
+        "s": 502,
+        "ct": "text/plain; charset=utf-8",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 502",
+        "ms": 191
+      },
+      "reason": "HTTP 502 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "fr-riff",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "tls"
+      },
+      "edge": {
+        "url": "https://lsstream.riff-radio.org/;stream.m4a",
+        "s": 526,
+        "ct": "text/plain; charset=utf-8",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 526",
+        "ms": 335
+      },
+      "reason": "tls ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "hr-hrt-radio-pula",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://28513.live.streamtheworld.com/PULAAAC_SC",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 469
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "hr-hrvatski-radio-pop-glazba",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://27783.live.streamtheworld.com/HR_POP_SC",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 97
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "in-dil-fm-uk",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 502"
+      },
+      "edge": {
+        "url": "https://my4.radiolize.com/radio/8110/radio.mp3",
+        "s": 502,
+        "ct": "text/plain; charset=utf-8",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 502",
+        "ms": 386
+      },
+      "reason": "HTTP 502 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "in-sstamilradio",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 500"
+      },
+      "edge": {
+        "url": "https://stream.rcast.net/68750",
+        "s": 403,
+        "ct": "text/plain; charset=utf-8",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 86
+      },
+      "reason": "HTTP 500 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "lv-european-hit-radio",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://27783.live.streamtheworld.com/EHRAAC.aac",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 282
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "lv-european-hit-radio-superhits",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://27783.live.streamtheworld.com/EHR_SUPERHITSAAC.aac",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 98
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "mx-classic-106-9-fm-monterrey",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 400"
+      },
+      "edge": {
+        "url": "https://mdstrm.com/audio/673788019b826f0dc1842750/icecast.audio",
+        "s": 400,
+        "ct": "application/json; charset=utf-8",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 400",
+        "ms": 154
+      },
+      "reason": "HTTP 400 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "mx-la-lupe-104-9-san-luis-potosi-104-9-fm-xhcz-fm-m",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 400"
+      },
+      "edge": {
+        "url": "https://mdstrm.com/audio/6737a424ecba1df74a06e49e/icecast.audio",
+        "s": 400,
+        "ct": "application/json; charset=utf-8",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 400",
+        "ms": 80
+      },
+      "reason": "HTTP 400 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "mx-la-lupe-guadalajara-99-9-fm",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 400"
+      },
+      "edge": {
+        "url": "https://mdstrm.com/audio/6737875eb61ca2fa731a2891/icecast.audio",
+        "s": 400,
+        "ct": "application/json; charset=utf-8",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 400",
+        "ms": 54
+      },
+      "reason": "HTTP 400 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "mx-rg-la-deportiva-690-am-92-9-fm-monterrey",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 400"
+      },
+      "edge": {
+        "url": "https://mdstrm.com/audio/6737979da7a64ff86b12afc4/icecast.audio",
+        "s": 400,
+        "ct": "application/json; charset=utf-8",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 400",
+        "ms": 58
+      },
+      "reason": "HTTP 400 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "mx-stereo-saltillo-93-5-saltillo-93-5-fm-xhqc-fm-mu",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 400"
+      },
+      "edge": {
+        "url": "https://mdstrm.com/audio/6737a5d1405919f792cf355e/icecast.audio",
+        "s": 400,
+        "ct": "application/json; charset=utf-8",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 400",
+        "ms": 43
+      },
+      "reason": "HTTP 400 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "pt-rfm-toca-portugal",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://27793.live.streamtheworld.com/RFM_PORTUGALAAC.aac",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 98
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "tr-borusan-klasik",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://27783.live.streamtheworld.com/BORUSAN_KLASIKAAC_SC",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 602
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "tr-gol-radyo",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://28553.live.streamtheworld.com/SUPER_FM_ITUNES.mp3",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 373
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "tr-joyturk-fm",
+      "action": "swap-url",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "newUrl": "https://29344.live.streamtheworld.com/JOY_TURK_SC",
+      "newCodec": "MP3",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://27743.live.streamtheworld.com/JOY_TURK_SC",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 369
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees · RB url_resolved probes ok"
+    },
+    {
+      "id": "tr-omu-radyo",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 401"
+      },
+      "edge": {
+        "url": "https://omuradyo.ozelip.com/8042/stream",
+        "s": 401,
+        "ct": null,
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 401",
+        "ms": 574
+      },
+      "reason": "HTTP 401 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "tr-retro-turk-24a3740f",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://27783.live.streamtheworld.com/RETROTURKAAC_SC",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 98
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "us-hellasfm",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "HTTP 403"
+      },
+      "edge": {
+        "url": "https://s3.radio.co/s07f995997/listen?fbclid=IwAR2p6kx0zeO6XuUrVuToayTLCerPzYx13jvdmjceZtpYQyVTzWkD22USbSY",
+        "s": 403,
+        "ct": "text/html",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 403",
+        "ms": 644
+      },
+      "reason": "HTTP 403 ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "us-wabc-oldies-time-machine",
+      "action": "unpublish",
+      "auto": true,
+      "tier": "long-tail",
+      "from": "stream-only",
+      "streak": {
+        "o": "bad",
+        "c": "soft",
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "tls"
+      },
+      "edge": {
+        "url": "https://sonic-ca.instainternet.com/8144/stream",
+        "s": 526,
+        "ct": "text/plain; charset=utf-8",
+        "o": "bad",
+        "c": "soft",
+        "d": "HTTP 526",
+        "ms": 209
+      },
+      "reason": "tls ×5 · 2026-12-07→2026-12-11 · edge agrees"
+    },
+    {
+      "id": "fr-tempo-62",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 29,
+        "first": "2026-11-12",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×29 · 2026-11-12→2026-12-11"
+    },
+    {
+      "id": "mx-la-ke-buena-tlaltenango-zacatecas-90-1-fm",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 29,
+        "first": "2026-11-12",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×29 · 2026-11-12→2026-12-11"
+    },
+    {
+      "id": "rs-rock-radio-beograd",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 3,
+        "first": "2026-11-12",
+        "last": "2026-11-14",
+        "d": null
+      },
+      "reason": "ok ×3 · 2026-11-12→2026-11-14"
+    },
+    {
+      "id": "do-yarah-radio",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 28,
+        "first": "2026-11-13",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×28 · 2026-11-13→2026-12-11"
+    },
+    {
+      "id": "gb-festive365-mp3",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 28,
+        "first": "2026-11-13",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×28 · 2026-11-13→2026-12-11"
+    },
+    {
+      "id": "gr-98",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 28,
+        "first": "2026-11-13",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×28 · 2026-11-13→2026-12-11"
+    },
+    {
+      "id": "us-wcuc-91-7-clarion-pa",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 28,
+        "first": "2026-11-13",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×28 · 2026-11-13→2026-12-11"
+    },
+    {
+      "id": "cl-radio-sol-classic",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 3,
+        "first": "2026-11-14",
+        "last": "2026-11-16",
+        "d": null
+      },
+      "reason": "ok ×3 · 2026-11-14→2026-11-16"
+    },
+    {
+      "id": "cr-radio-revolucion",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 27,
+        "first": "2026-11-14",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×27 · 2026-11-14→2026-12-11"
+    },
+    {
+      "id": "de-strul-fm",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 27,
+        "first": "2026-11-14",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×27 · 2026-11-14→2026-12-11"
+    },
+    {
+      "id": "tr-ses-fm",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 27,
+        "first": "2026-11-14",
+        "last": "2026-12-11",
+        "d": "audio/aacp"
+      },
+      "reason": "audio/aacp ×27 · 2026-11-14→2026-12-11"
+    },
+    {
+      "id": "dk-radio-flr",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 26,
+        "first": "2026-11-15",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×26 · 2026-11-15→2026-12-11"
+    },
+    {
+      "id": "gb-oc-radio",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 26,
+        "first": "2026-11-15",
+        "last": "2026-12-11",
+        "d": "audio/aac; charset=utf-8"
+      },
+      "reason": "audio/aac; charset=utf-8 ×26 · 2026-11-15→2026-12-11"
+    },
+    {
+      "id": "au-the-buzzz",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 25,
+        "first": "2026-11-16",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×25 · 2026-11-16→2026-12-11"
+    },
+    {
+      "id": "gb-electric-circus",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 25,
+        "first": "2026-11-16",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×25 · 2026-11-16→2026-12-11"
+    },
+    {
+      "id": "ro-radio-romanian-dance",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 25,
+        "first": "2026-11-16",
+        "last": "2026-12-11",
+        "d": "audio/aacp"
+      },
+      "reason": "audio/aacp ×25 · 2026-11-16→2026-12-11"
+    },
+    {
+      "id": "us-radio-perolito",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 25,
+        "first": "2026-11-16",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×25 · 2026-11-16→2026-12-11"
+    },
+    {
+      "id": "ca-ckc455-91-9-cfre-radio-university-of-toronto-mis",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 24,
+        "first": "2026-11-17",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×24 · 2026-11-17→2026-12-11"
+    },
+    {
+      "id": "es-radio-cornella",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 24,
+        "first": "2026-11-17",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×24 · 2026-11-17→2026-12-11"
+    },
+    {
+      "id": "gr-radio-cafe",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 24,
+        "first": "2026-11-17",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×24 · 2026-11-17→2026-12-11"
+    },
+    {
+      "id": "lk-sitha-fm",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 24,
+        "first": "2026-11-17",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×24 · 2026-11-17→2026-12-11"
+    },
+    {
+      "id": "us-fernley-nv-noaa-weather-radio-wwg20",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 24,
+        "first": "2026-11-17",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×24 · 2026-11-17→2026-12-11"
+    },
+    {
+      "id": "us-radio-cafe-lepa-eeuu-fono-16787704169-dj-monkey",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 24,
+        "first": "2026-11-17",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×24 · 2026-11-17→2026-12-11"
+    },
+    {
+      "id": "au-highland-fm-bowral-107-1-fm-aac",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 23,
+        "first": "2026-11-18",
+        "last": "2026-12-11",
+        "d": "audio/aac"
+      },
+      "reason": "audio/aac ×23 · 2026-11-18→2026-12-11"
+    },
+    {
+      "id": "br-radio-gospel-hits",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 23,
+        "first": "2026-11-18",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×23 · 2026-11-18→2026-12-11"
+    },
+    {
+      "id": "br-radio-ministerio-cristo-pleno",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 23,
+        "first": "2026-11-18",
+        "last": "2026-12-11",
+        "d": "audio/aacp"
+      },
+      "reason": "audio/aacp ×23 · 2026-11-18→2026-12-11"
+    },
+    {
+      "id": "gb-nitro-fm",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 23,
+        "first": "2026-11-18",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×23 · 2026-11-18→2026-12-11"
+    },
+    {
+      "id": "mx-la-bonita-del-norte-rio-grande-92-7-fm-xhprgz-fm",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 23,
+        "first": "2026-11-18",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×23 · 2026-11-18→2026-12-11"
+    },
+    {
+      "id": "tw-1940-s-shanghai-vintage-jazz-shidaiqu-radio",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 23,
+        "first": "2026-11-18",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×23 · 2026-11-18→2026-12-11"
+    },
+    {
+      "id": "us-100-7-wrdu",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 23,
+        "first": "2026-11-18",
+        "last": "2026-12-11",
+        "d": "application/vnd.apple.mpegurl; charset=utf-8"
+      },
+      "reason": "application/vnd.apple.mpegurl; charset=utf-8 ×23 · 2026-11-18→2026-12-11"
+    },
+    {
+      "id": "us-105-7-wvbz-real-rock",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 23,
+        "first": "2026-11-18",
+        "last": "2026-12-11",
+        "d": "application/vnd.apple.mpegurl; charset=utf-8"
+      },
+      "reason": "application/vnd.apple.mpegurl; charset=utf-8 ×23 · 2026-11-18→2026-12-11"
+    },
+    {
+      "id": "us-96-3-wrov-the-rock-of-virginia",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 23,
+        "first": "2026-11-18",
+        "last": "2026-12-11",
+        "d": "application/vnd.apple.mpegurl; charset=utf-8"
+      },
+      "reason": "application/vnd.apple.mpegurl; charset=utf-8 ×23 · 2026-11-18→2026-12-11"
+    },
+    {
+      "id": "us-atlanta-96-rock",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 23,
+        "first": "2026-11-18",
+        "last": "2026-12-11",
+        "d": "application/vnd.apple.mpegurl; charset=utf-8"
+      },
+      "reason": "application/vnd.apple.mpegurl; charset=utf-8 ×23 · 2026-11-18→2026-12-11"
+    },
+    {
+      "id": "gr-ert-christmas-radio",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 22,
+        "first": "2026-11-19",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×22 · 2026-11-19→2026-12-11"
+    },
+    {
+      "id": "ua-station-7854411c",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 22,
+        "first": "2026-11-19",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×22 · 2026-11-19→2026-12-11"
+    },
+    {
+      "id": "pl-radio-wiatraczek",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 18,
+        "first": "2026-11-23",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×18 · 2026-11-23→2026-12-11"
+    },
+    {
+      "id": "br-radio-mega-87-9-fm",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 16,
+        "first": "2026-11-25",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×16 · 2026-11-25→2026-12-11"
+    },
+    {
+      "id": "gr-station-1c32e6f8",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 15,
+        "first": "2026-11-26",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×15 · 2026-11-26→2026-12-11"
+    },
+    {
+      "id": "id-radio-4-you-tv",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 8,
+        "first": "2026-12-04",
+        "last": "2026-12-11",
+        "d": "application/vnd.apple.mpegurl"
+      },
+      "reason": "application/vnd.apple.mpegurl ×8 · 2026-12-04→2026-12-11"
+    },
+    {
+      "id": "us-mpr-the-current",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 8,
+        "first": "2026-12-04",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×8 · 2026-12-04→2026-12-11"
+    },
+    {
+      "id": "gt-radio-central-91-9-fm",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 7,
+        "first": "2026-12-05",
+        "last": "2026-12-11",
+        "d": "audio/aacp"
+      },
+      "reason": "audio/aacp ×7 · 2026-12-05→2026-12-11"
+    },
+    {
+      "id": "gb-dance-classics-uk",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 6,
+        "first": "2026-12-06",
+        "last": "2026-12-11",
+        "d": "audio/aac; charset=utf-8"
+      },
+      "reason": "audio/aac; charset=utf-8 ×6 · 2026-12-06→2026-12-11"
+    },
+    {
+      "id": "br-radio-cambirela-virtual-mas-real",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 5,
+        "first": "2026-12-07",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×5 · 2026-12-07→2026-12-11"
+    },
+    {
+      "id": "be-pink",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 4,
+        "first": "2026-12-08",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×4 · 2026-12-08→2026-12-11"
+    },
+    {
+      "id": "gr-ikaria",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 4,
+        "first": "2026-12-08",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×4 · 2026-12-08→2026-12-11"
+    },
+    {
+      "id": "ro-radio-oradea",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 4,
+        "first": "2026-12-08",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×4 · 2026-12-08→2026-12-11"
+    },
+    {
+      "id": "at-modular-station",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "audio/aac"
+      },
+      "reason": "audio/aac ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "au-rocket-range-radio",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "fr-modular-station",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "audio/aac"
+      },
+      "reason": "audio/aac ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "gr-alpha-omega-107-3",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "gr-lampsi-92-3",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "in-ilayaraja-radio",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "audio/aacp"
+      },
+      "reason": "audio/aacp ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "it-fango-radio",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "mx-la-bella-culiacan",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "mx-radio-bemba-veracruz-online-www-radiobembaveracr",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "audio/mpeg"
+      },
+      "reason": "audio/mpeg ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "mx-radio-formula-100-1-poza-rica-100-1-fm-xhxk-fm-g",
+      "action": "republish",
+      "auto": true,
+      "tier": "unpublished",
+      "to": "stream-only",
+      "streak": {
+        "o": "ok",
+        "c": null,
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "audio/aac"
+      },
+      "reason": "audio/aac ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "at-life-radio-80er",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 12,
+        "first": "2026-09-16",
+        "last": "2026-12-09",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×12 · 2026-09-16→2026-12-09"
+    },
+    {
+      "id": "at-life-radio-sommersongs",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-16",
+        "last": "2026-12-09",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×13 · 2026-09-16→2026-12-09"
+    },
+    {
+      "id": "ca-ckpp-107-9-moose-fm-prescott-on",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-18",
+        "last": "2026-12-09",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-18→2026-12-09"
+    },
+    {
+      "id": "de-radio-psr-sommerhits-aac-64-kbps",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-18",
+        "last": "2026-12-09",
+        "d": "not-image"
+      },
+      "reason": "not-image ×3 · 2026-11-18→2026-12-09"
+    },
+    {
+      "id": "fr-franceinfo-aac-lofi",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-18",
+        "last": "2026-12-09",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-18→2026-12-09"
+    },
+    {
+      "id": "mx-vox-fm-radio-hits-96-7-puerto-vallarta-96-7-fm-x",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-18",
+        "last": "2026-12-09",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-18→2026-12-09"
+    },
+    {
+      "id": "nl-piraten-fm-11",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-18",
+        "last": "2026-12-09",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-18→2026-12-09"
+    },
+    {
+      "id": "nl-piraten-fm-18",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-18",
+        "last": "2026-12-09",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-18→2026-12-09"
+    },
+    {
+      "id": "nl-piraten-fm-25",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-18",
+        "last": "2026-12-09",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-18→2026-12-09"
+    },
+    {
+      "id": "nl-piraten-fm-5",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-18",
+        "last": "2026-12-09",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-18→2026-12-09"
+    },
+    {
+      "id": "pl-dubstep24h",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-18",
+        "last": "2026-12-09",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-18→2026-12-09"
+    },
+    {
+      "id": "re-le-passage-du-chat-blanc",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-18",
+        "last": "2026-12-09",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-18→2026-12-09"
+    },
+    {
+      "id": "ro-radio-oldies",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-18",
+        "last": "2026-12-09",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-18→2026-12-09"
+    },
+    {
+      "id": "de-pony-radio",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-21",
+        "last": "2026-12-05",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-21→2026-12-05"
+    },
+    {
+      "id": "gb-amber-radio",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-21",
+        "last": "2026-12-05",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-21→2026-12-05"
+    },
+    {
+      "id": "nl-piraten-fm-13",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-21",
+        "last": "2026-12-05",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-21→2026-12-05"
+    },
+    {
+      "id": "nl-piraten-fm-3",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-21",
+        "last": "2026-12-05",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-21→2026-12-05"
+    },
+    {
+      "id": "nl-piraten-fm-8",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-21",
+        "last": "2026-12-05",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-21→2026-12-05"
+    },
+    {
+      "id": "nl-piraten-fm-top-stream-2",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-21",
+        "last": "2026-12-05",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-21→2026-12-05"
+    },
+    {
+      "id": "ro-radio-coresi-80s-brasov",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-21",
+        "last": "2026-12-05",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-21→2026-12-05"
+    },
+    {
+      "id": "cn-station-9e5922da",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-22",
+        "last": "2026-12-06",
+        "d": "not-image"
+      },
+      "reason": "not-image ×3 · 2026-11-22→2026-12-06"
+    },
+    {
+      "id": "it-radio-nuoro-centrale",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-22",
+        "last": "2026-12-06",
+        "d": "not-image"
+      },
+      "reason": "not-image ×3 · 2026-11-22→2026-12-06"
+    },
+    {
+      "id": "mx-860-lider-informativo-ciudad-juarez-860-am-xezol",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-22",
+        "last": "2026-12-06",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-22→2026-12-06"
+    },
+    {
+      "id": "nl-piraten-fm-17",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-22",
+        "last": "2026-12-06",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-22→2026-12-06"
+    },
+    {
+      "id": "nl-piraten-fm-22",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-22",
+        "last": "2026-12-06",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-22→2026-12-06"
+    },
+    {
+      "id": "nl-piraten-fm-7",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-22",
+        "last": "2026-12-06",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-22→2026-12-06"
+    },
+    {
+      "id": "ro-rockradio-ro",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-22",
+        "last": "2026-12-06",
+        "d": "not-image"
+      },
+      "reason": "not-image ×3 · 2026-11-22→2026-12-06"
+    },
+    {
+      "id": "gb-source-fm",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-23",
+        "last": "2026-12-07",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-23→2026-12-07"
+    },
+    {
+      "id": "it-lolli-radio-soft",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-23",
+        "last": "2026-12-07",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-23→2026-12-07"
+    },
+    {
+      "id": "mx-magia-digital-89-9-gdl-89-9-fm-xhra-fm-megaradio",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-23",
+        "last": "2026-12-07",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-23→2026-12-07"
+    },
+    {
+      "id": "nl-90s-alive",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-23",
+        "last": "2026-12-07",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-23→2026-12-07"
+    },
+    {
+      "id": "nl-br6-radio",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-23",
+        "last": "2026-12-07",
+        "d": "not-image"
+      },
+      "reason": "not-image ×3 · 2026-11-23→2026-12-07"
+    },
+    {
+      "id": "ar-radio-buenos-aires-ls6-am-1350-khz",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-24",
+        "last": "2026-12-08",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-24→2026-12-08"
+    },
+    {
+      "id": "ar-sonifo-fm-103-5-el-clasico-sonido-de-buenos-aire",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-24",
+        "last": "2026-12-08",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-24→2026-12-08"
+    },
+    {
+      "id": "br-radio-aparecida",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-24",
+        "last": "2026-12-08",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-24→2026-12-08"
+    },
+    {
+      "id": "cl-radio-paloma",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-24",
+        "last": "2026-12-08",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-24→2026-12-08"
+    },
+    {
+      "id": "cn-jianli-national-radio",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-24",
+        "last": "2026-12-08",
+        "d": "refused"
+      },
+      "reason": "refused ×3 · 2026-11-24→2026-12-08"
+    },
+    {
+      "id": "ec-contigo-fm-104-9",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-24",
+        "last": "2026-12-08",
+        "d": "not-image"
+      },
+      "reason": "not-image ×3 · 2026-11-24→2026-12-08"
+    },
+    {
+      "id": "ma-med-radio",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-24",
+        "last": "2026-12-08",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-24→2026-12-08"
+    },
+    {
+      "id": "mx-la-mexicana-92-3-fm-culiacan",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-24",
+        "last": "2026-12-08",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-24→2026-12-08"
+    },
+    {
+      "id": "mx-la-mexicana-93-3-fm-los-mochis",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-24",
+        "last": "2026-12-08",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-24→2026-12-08"
+    },
+    {
+      "id": "ru-fm-c1d4ec99",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-24",
+        "last": "2026-12-08",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-24→2026-12-08"
+    },
+    {
+      "id": "ru-station-763df85a",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-24",
+        "last": "2026-12-08",
+        "d": "refused"
+      },
+      "reason": "refused ×3 · 2026-11-24→2026-12-08"
+    },
+    {
+      "id": "us-colorado-public-radio-news",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-24",
+        "last": "2026-12-08",
+        "d": "not-image"
+      },
+      "reason": "not-image ×3 · 2026-11-24→2026-12-08"
+    },
+    {
+      "id": "au-3cr",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-26",
+        "last": "2026-12-10",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-26→2026-12-10"
+    },
+    {
+      "id": "br-radio-lagoa-nova-fm",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-26",
+        "last": "2026-12-10",
+        "d": "not-image"
+      },
+      "reason": "not-image ×3 · 2026-11-26→2026-12-10"
+    },
+    {
+      "id": "cz-radio-jih-cimbalka",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-26",
+        "last": "2026-12-10",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-26→2026-12-10"
+    },
+    {
+      "id": "es-scotlander-radio",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-26",
+        "last": "2026-12-10",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-26→2026-12-10"
+    },
+    {
+      "id": "iq-alseraj-radio-islam",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-26",
+        "last": "2026-12-10",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-26→2026-12-10"
+    },
+    {
+      "id": "it-radio-deejay",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-26",
+        "last": "2026-12-10",
+        "d": "not-image"
+      },
+      "reason": "not-image ×3 · 2026-11-26→2026-12-10"
+    },
+    {
+      "id": "it-radio-wow",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-26",
+        "last": "2026-12-10",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-26→2026-12-10"
+    },
+    {
+      "id": "mx-la-bestia-grupera-culiacan-102-5-fm",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-26",
+        "last": "2026-12-10",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-26→2026-12-10"
+    },
+    {
+      "id": "mx-la-mera-jefa-93-7-fm-guasave",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-26",
+        "last": "2026-12-10",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-26→2026-12-10"
+    },
+    {
+      "id": "pe-ke-brava",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-26",
+        "last": "2026-12-10",
+        "d": "not-image"
+      },
+      "reason": "not-image ×3 · 2026-11-26→2026-12-10"
+    },
+    {
+      "id": "us-wrmi-legends-the-bigger-one",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-26",
+        "last": "2026-12-10",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-26→2026-12-10"
+    },
+    {
+      "id": "at-austrian-rock-radio",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-27",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-27→2026-12-11"
+    },
+    {
+      "id": "es-flow-radio",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-27",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-27→2026-12-11"
+    },
+    {
+      "id": "mx-la-poderosa-rpl",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-27",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-27→2026-12-11"
+    },
+    {
+      "id": "nl-glassrock",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-27",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-27→2026-12-11"
+    },
+    {
+      "id": "ru-overdrive-live-station",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-27",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-27→2026-12-11"
+    },
+    {
+      "id": "tr-radyo-sampiyon",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-27",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-27→2026-12-11"
+    },
+    {
+      "id": "us-radio-trop-rock",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-27",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-27→2026-12-11"
+    },
+    {
+      "id": "ve-studio-102-7-fm",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-28",
+        "last": "2026-12-05",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-11-28→2026-12-05"
+    },
+    {
+      "id": "cn-fm102-0",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-11-30",
+        "last": "2026-12-08",
+        "d": "dns"
+      },
+      "reason": "dns ×3 · 2026-11-30→2026-12-08"
+    },
+    {
+      "id": "sn-radio-keur-massar",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-03",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-12-03→2026-12-11"
+    },
+    {
+      "id": "ru-101-ru-robbie-williams",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-08",
+        "last": "2026-12-10",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-12-08→2026-12-10"
+    },
+    {
+      "id": "ro-anisoara-radio",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "dns"
+      },
+      "reason": "dns ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "ro-radio-orion-fm-campulung-muscel-96-6-fm",
+      "action": "clear-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 3,
+        "first": "2026-12-09",
+        "last": "2026-12-11",
+        "d": "HTTP 404"
+      },
+      "reason": "HTTP 404 ×3 · 2026-12-09→2026-12-11"
+    },
+    {
+      "id": "ca-cjtn-107-1-rock-107-trenton-on",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://media-cdn.socastsrm.com/uploads/station/1665/squareIcon.png?r=48093",
+      "sourceUrl": "https://www.rock107.ca/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 14,
+        "first": "2026-09-11",
+        "last": "2026-12-11",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "cn-station-5d14e2f9",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.cztv.tv/logo.svg",
+      "sourceUrl": "https://www.cztv.tv/",
+      "kind": "icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 14,
+        "first": "2026-09-11",
+        "last": "2026-12-11",
+        "d": "missing"
+      },
+      "reason": "no logo · icon on the station's site · judge yes"
+    },
+    {
+      "id": "de-radio-saw-good-life",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.radiosaw.de/apple-icon-180x180.png",
+      "sourceUrl": "https://www.radiosaw.de/musikwelt/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 14,
+        "first": "2026-09-11",
+        "last": "2026-12-11",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "de-rpr1-90er-rock",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://file.atsw.de/production/static/1796905810284/icons/icon_512.8O8cUwC83ch.png",
+      "sourceUrl": "https://www.rpr1.de/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 14,
+        "first": "2026-09-11",
+        "last": "2026-12-11",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "gb-hearme-trance",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://hearme.fm/wp-content/uploads/2024/06/cropped-2024-Redrafted-Transparent-Circular-180x180.png",
+      "sourceUrl": "https://hearme.fm/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 14,
+        "first": "2026-09-11",
+        "last": "2026-12-11",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "nl-omroep-heemskerk",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://ijmond360.nl/wp-content/uploads/2026/07/IJmond360_144x144.png",
+      "sourceUrl": "https://ijmond360.nl/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 14,
+        "first": "2026-09-11",
+        "last": "2026-12-11",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "ro-radio-dada",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.radiodada.ro/wp-content/uploads/2025/01/cropped-LOGO-180x180.png",
+      "sourceUrl": "https://www.radiodada.ro/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 14,
+        "first": "2026-09-11",
+        "last": "2026-12-11",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "ru-kurs-radio",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://kursradio.live/app-icon-512.png",
+      "sourceUrl": "https://kursradio.live/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 14,
+        "first": "2026-09-11",
+        "last": "2026-12-11",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "us-kswg-96-3-real-country-wickenburg-az",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://i0.wp.com/arizonarealcountry.com/wp-content/uploads/2023/01/cropped-963RealCountry_3favCON.webp?fit=180%2C180&#038;ssl=1",
+      "sourceUrl": "https://arizonarealcountry.com/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 14,
+        "first": "2026-09-11",
+        "last": "2026-12-11",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "ca-rdmix-love-songs",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://radiodimensionemix.torontocast.stream/wp-content/uploads/2020/02/cropped-RDMIX_NET_2020.jpg",
+      "sourceUrl": "https://radiodimensionemix.torontocast.stream/",
+      "kind": "icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-12",
+        "last": "2026-12-05",
+        "d": "missing"
+      },
+      "reason": "no logo · icon on the station's site · judge yes"
+    },
+    {
+      "id": "it-r101-urban-night",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://img-api.cloud.mediaset.net/api/images/rd/v1/ita/aHR0cHM6Ly93d3cucjEwMS5pdC93cC1jb250ZW50L3VwbG9hZHMvMjAyNS8xMS9Mb2dvLVIxMDEtMS5wbmc/-/0/0?r=f0ed6f72d738ea43aa909afc7b614724",
+      "sourceUrl": "https://www.r101.it/",
+      "kind": "jsonld-logo",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-12",
+        "last": "2026-12-05",
+        "d": "missing"
+      },
+      "reason": "no logo · jsonld-logo on the station's site · judge yes"
+    },
+    {
+      "id": "it-radio-k55",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.radiok55.it/apple-touch-icon.png",
+      "sourceUrl": "https://www.radiok55.it/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-12",
+        "last": "2026-12-05",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "mx-azul-radio",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://azulradio.org/wp-content/uploads/2026/06/favic.png",
+      "sourceUrl": "https://azulradio.org/",
+      "kind": "icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-12",
+        "last": "2026-12-05",
+        "d": "missing"
+      },
+      "reason": "no logo · icon on the station's site · judge yes"
+    },
+    {
+      "id": "fr-france-bleu-gascogne",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.ici.fr/images/apple-touch-icon.png",
+      "sourceUrl": "https://www.ici.fr/radio/gascogne",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-13",
+        "last": "2026-12-06",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "at-life-radio-chill-out-hits",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.liferadio.at/wp-content/themes/radio-life-radio/assets/icon-512.png",
+      "sourceUrl": "https://www.liferadio.at/",
+      "kind": "manifest-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · manifest-icon on the station's site · judge yes"
+    },
+    {
+      "id": "ch-tvm3-tv",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://tvm3.ch/data/files/logo-tvm3/big3.png",
+      "sourceUrl": "https://tvm3.ch/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "de-charivari-regensburg",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.charivari.de/apple-icon-180x180.png",
+      "sourceUrl": "https://www.charivari.de/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "de-klassik-radio-friends-home-aac-64-kbit-s",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.klassikradio.de/apple-touch-icon.png",
+      "sourceUrl": "https://www.klassikradio.de/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "gb-the-thread-102-8fm",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://b2718823.assetcdn.net/2.0/2718823/wp-content/uploads/2022/05/cropped-canalside-radio-icon-1-192x192.jpg?lossy=1&strip=1&webp=1",
+      "sourceUrl": "https://www.canalsideradio.net/",
+      "kind": "icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · icon on the station's site · judge yes"
+    },
+    {
+      "id": "in-air-kolhapur",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://prasarbharati.gov.in/wp-content/uploads/2024/03/cropped-Logo-180x180.png",
+      "sourceUrl": "https://prasarbharati.gov.in/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 15,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "it-r101-katy-perry",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://img-api.cloud.mediaset.net/api/images/rd/v1/ita/aHR0cHM6Ly93d3cucjEwMS5pdC93cC1jb250ZW50L3VwbG9hZHMvMjAyNS8xMS9Mb2dvLVIxMDEtMS5wbmc/-/0/0?r=f0ed6f72d738ea43aa909afc7b614724",
+      "sourceUrl": "https://www.r101.it/",
+      "kind": "jsonld-logo",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · jsonld-logo on the station's site · judge yes"
+    },
+    {
+      "id": "it-rai-gr-parlamento-96199adc",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.raiplaysound.it/assets/img/favicon/favicon.svg",
+      "sourceUrl": "https://www.raiplaysound.it/grparlamento",
+      "kind": "icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · icon on the station's site · judge yes"
+    },
+    {
+      "id": "mx-miled-music-carlos-gardel",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://miledmusic.com/wp-content/uploads/2026/08/cropped-miledmusic_icon_512x512-180x180.png",
+      "sourceUrl": "https://miledmusic.com/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "no-radio-bardufoss",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://bardufoss.no/wp-content/uploads/2019/11/cropped-radiobardufoss600x600-180x180.jpg",
+      "sourceUrl": "https://bardufoss.no/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "py-aspen-fm-102-7-paraguay",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.radioaspen.com.py/wp-content/uploads/2021/05/cropped-android-chrome-512x512-1-1-180x180.png",
+      "sourceUrl": "https://www.radioaspen.com.py/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "tw-station-93f83583",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.csbc.com.tw/wp-content/uploads/2019/12/cropped-6044e1b77e91b4fe89b435-2-180x180.png",
+      "sourceUrl": "https://www.csbc.com.tw/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "us-atl-paper-chasers-radio",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://img1.wsimg.com/isteam/ip/73ac67fd-9154-4008-9cee-3a69a1f93bdc/IMG_20250424_220209-a02eb9f.png/:/rs=w:180,h:180,m",
+      "sourceUrl": "https://atlpaperchasers.com/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "us-q101-chicago-s-alternative",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://media-cdn.socastsrm.com/uploads/station/2979/squareIcon.png?r=80010",
+      "sourceUrl": "https://www.q101.com/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 15,
+        "first": "2026-09-14",
+        "last": "2026-12-07",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "fr-allzic-radio-country",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.allzicradio.com/apple-touch-icon-120x120.png",
+      "sourceUrl": "https://www.allzicradio.com/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-15",
+        "last": "2026-12-08",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "ug-capital-fm-uganda",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://capitalradio.co.ug/apple-touch-icon.png",
+      "sourceUrl": "https://capitalradio.co.ug/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-15",
+        "last": "2026-12-08",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "cn-station-12885e21",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.cztv.tv/logo.svg",
+      "sourceUrl": "https://www.cztv.tv/",
+      "kind": "icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-16",
+        "last": "2026-12-10",
+        "d": "missing"
+      },
+      "reason": "no logo · icon on the station's site · judge yes"
+    },
+    {
+      "id": "de-98-8-kiss-fm-sextime",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://upload.kissfm.de/production/static/1796906057977/icons/icon_512.a14wx284wwg.png",
+      "sourceUrl": "https://www.kissfm.de/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 12,
+        "first": "2026-09-16",
+        "last": "2026-12-09",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "de-hit-radio-ffh-90er-aac",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.ffh.de/apple-touch-icon.png",
+      "sourceUrl": "https://www.ffh.de/musik/webradio/10-just-90s-online-radio-spielt-die-90er-hits.html",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 12,
+        "first": "2026-09-16",
+        "last": "2026-12-09",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "de-rockantenne-lagerfeuer-rock",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.rockantenne.de/logos/station-rock-antenne/apple-touch-icon.png",
+      "sourceUrl": "https://www.rockantenne.de/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 12,
+        "first": "2026-09-16",
+        "last": "2026-12-09",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "es-los40-2",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://los40.com/resizer/v2/https%3A%2F%2Flos40es00.epimg.net%2Festaticos%2Frecursosgraficos%2Fv1%2Fimg%2Fapp%2Flos40_192.png?auth=32f2d5776906986266d4ac7ee0df35866e0a525f5c4171baff7cbec94ad64e6f&quality=70&smart=true",
+      "sourceUrl": "https://los40.com/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 12,
+        "first": "2026-09-16",
+        "last": "2026-12-09",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "gb-lbc-london-national-stream",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.lbc.co.uk/apple-touch-icon.png",
+      "sourceUrl": "https://www.lbc.co.uk/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 12,
+        "first": "2026-09-16",
+        "last": "2026-12-09",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "it-radio-onda-libera-gold",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://ondalibera.it/_assets/images/2e3adb8af814f234955e4e8acd9bc22b.png",
+      "sourceUrl": "https://ondalibera.it/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 12,
+        "first": "2026-09-16",
+        "last": "2026-12-09",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "ru-radio-record-electro",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://www.radiorecord.ru/icons/apple-touch-icon.png",
+      "sourceUrl": "https://www.radiorecord.ru/station/elect",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 12,
+        "first": "2026-09-16",
+        "last": "2026-12-09",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "us-wsku-105-5-central-new-york-s-kiss-fm",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://cnykiss.com/wp-content/uploads/2024/09/SiteIcon-300x300.webp",
+      "sourceUrl": "https://cnykiss.com/",
+      "kind": "icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-16",
+        "last": "2026-12-09",
+        "d": "missing"
+      },
+      "reason": "no logo · icon on the station's site · judge yes"
+    },
+    {
+      "id": "uy-inolvidable-fm",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://inolvidablefm.com.uy/wp-content/uploads/2023/09/cropped-Icono-LocationMesa-de-trabajo-1-1-180x180.png",
+      "sourceUrl": "https://inolvidablefm.com.uy/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 12,
+        "first": "2026-09-16",
+        "last": "2026-12-09",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "cl-radio-marcela",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://radiomarcela.cl/wp-content/uploads/2022/12/ico-radiom.png",
+      "sourceUrl": "https://radiomarcela.cl/",
+      "kind": "icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 15,
+        "first": "2026-09-17",
+        "last": "2026-12-10",
+        "d": "missing"
+      },
+      "reason": "no logo · icon on the station's site · judge yes"
+    },
+    {
+      "id": "hu-passion-radio-hungary",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://passionradiohungary.hu/wp-content/uploads/2026/11/cropped-passion-logo-bordo-korall-180x180.png",
+      "sourceUrl": "https://passionradiohungary.hu/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-17",
+        "last": "2026-12-10",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "md-love-pro-dj-radio-chisinau",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://prodjradio.net/wp-content/uploads/2025/10/logo-foter.png",
+      "sourceUrl": "https://prodjradio.net/",
+      "kind": "jsonld-logo",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 13,
+        "first": "2026-09-17",
+        "last": "2026-12-10",
+        "d": "missing"
+      },
+      "reason": "no logo · jsonld-logo on the station's site · judge yes"
+    },
+    {
+      "id": "us-high-plains-public-radio-94-9-connect-kanz",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://npr-brightspot.s3.amazonaws.com/01/55/58db5ebd4184bc2cd702f8c240b8/hppr-specific-factimpact-4.png",
+      "sourceUrl": "https://www.hppr.org/",
+      "kind": "jsonld-logo",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 14,
+        "first": "2026-09-17",
+        "last": "2026-12-11",
+        "d": "missing"
+      },
+      "reason": "no logo · jsonld-logo on the station's site · judge yes"
+    },
+    {
+      "id": "us-krushnation",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://thekrushnation.com/apple-touch-icon.png",
+      "sourceUrl": "https://thekrushnation.com/index.html",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 12,
+        "first": "2026-09-20",
+        "last": "2026-12-06",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "bs-103-the-beat",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://103beat.com/apple-touch-icon.png",
+      "sourceUrl": "https://103beat.com/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 11,
+        "first": "2026-10-08",
+        "last": "2026-12-10",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "ng-domi-radio",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://domimedia.org/assets/apple-touch-icon.png",
+      "sourceUrl": "https://domimedia.org/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 8,
+        "first": "2026-11-01",
+        "last": "2026-12-11",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    },
+    {
+      "id": "ru-station-8a5496c9",
+      "action": "fill-logo",
+      "auto": true,
+      "tier": "long-tail",
+      "newFavicon": "https://radiomv.ru/apple-touch-icon.png",
+      "sourceUrl": "https://radiomv.ru/",
+      "kind": "apple-touch-icon",
+      "judge": "brand mark matches station",
+      "streak": {
+        "o": "bad",
+        "c": "hard",
+        "n": 4,
+        "first": "2026-11-15",
+        "last": "2026-12-06",
+        "d": "missing"
+      },
+      "reason": "no logo · apple-touch-icon on the station's site · judge yes"
+    }
+  ],
+  "skipped": [
+    {
+      "id": "ar-delta-90-3",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "ca-bpm-sport-91-9",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "cn-1079",
+      "why": "edge-disagrees"
+    },
+    {
+      "id": "cz-impuls",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "in-air-agra",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "in-air-tiruchirapalli",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "in-kochifm",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "jp-fm-3",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "pl-polskie-radio-nostalgia",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "se-disco-54",
+      "why": "edge-disagrees"
+    },
+    {
+      "id": "soma-groove-salad",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "soma-secret-agent",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "soma-space-station",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-sf-10-33",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-black-rock-fm-128k-aac-non-ssl",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-black-rock-fm-64k",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "us-somafm-chillits-128k-aac",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-christmas-lounge-256k",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-cliqhop-idm-128k-mp3",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-deep-space-one-128-kb-s-aac",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-def-con-radio-128k-aac",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-department-store-christmas",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-digitalis-128k-mp3",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-digitalis-256k-mp3",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-doomed-256k-mp3",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-drone-zone-2-128k-aac",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-dubstep",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "us-somafm-groove-salad-64k-aac",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-groove-salad-classic-128k-mp3",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "us-somafm-heavyweight-reggae-128k-mp3",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-heavyweight-reggae-256k-mp3",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "us-somafm-left-coast-70s-128k-mp3",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-live-128k-mp3",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-metal-detector-128k-aac",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "us-somafm-metal-detector-128k-mp3",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-mission-control-32k-aac",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-secret-agent-64k-aac",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-seven-inch-soul-128k-mp3",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-sf-10-33-128k-mp3",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-sf-in-sf",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-space-station-soma-64k-aac",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-specials-128k-aac",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-suburbs-of-goa-64k-aac",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-synphaera-radio",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-the-dark-zone-256k-mp3",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-the-in-sound",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-the-in-sound-256k-mp3",
+      "why": "probe-blocked-host"
+    },
+    {
+      "id": "us-somafm-the-trip-128k-aac",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "us-somafm-thistleradio-128k-aac",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "us-somafm-thistleradio-128k-mp3",
+      "why": "fold-canonical"
+    },
+    {
+      "id": "us-somafm-xmas-in-frisco-64k-aac",
+      "why": "probe-blocked-host"
+    }
+  ]
+}
