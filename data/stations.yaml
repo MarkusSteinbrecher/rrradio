@@ -263881,20 +263881,29 @@
 
 # Auto-imported from Radio Browser (2026-05-11)
 - id: me-radio-porto-montenegro
-  favicon: "https://www.radio-portomontenegro.com/wp-content/uploads/2024/01/cropped-Radio-PM_500x500_Radio-de-180x180.png"
+  # Rebranded on the station's own request (mail of 2026-12-13): Radio
+  # Porto Montenegro is now SONA Montenegro Radio. The id stays, so
+  # listeners keep their favourite. Same stream as before; its Icecast
+  # header already says "SONA Montenegro" and the station's new player
+  # (radio.sona-montenegro.com) plays this address. Name, homepage,
+  # genres and logo as the station gives them; the logo is the icon of
+  # its own player. The Radio Browser record still has the old name.
+  favicon: "https://radio.sona-montenegro.com/icons/sona-radio-512.png"
   faviconSource: broadcaster-site
-  tags: [dance, electro, house]
+  tags: [electronic, house, deep house, organic house, melodic house, nu disco, lounge, chillout]
   broadcaster: independent
-  name: "Radio Porto Montenegro"
+  name: "SONA Montenegro Radio"
   streamUrl: https://malta1491.startdedicated.de:8443/main
   bitrate: 320
   codec: MP3
-  homepage: "https://radio-portomontenegro.com/"
+  homepage: "https://sona-montenegro.com/"
   country: ME
+  # Tivat
+  geo: [42.43, 18.7]
   status: stream-only
   stationuuid: 049f1a33-78e6-45dc-a94d-ae5fae629408
   changeuuid: 13a258dd-386c-4667-b22d-0b554702a8f1
-  reviewedAt: "2026-05-11"
+  reviewedAt: "2026-12-13"
 
 # Auto-imported from Radio Browser (2026-05-11)
 - id: me-radio-elmag-izvorne-i-starogradske
