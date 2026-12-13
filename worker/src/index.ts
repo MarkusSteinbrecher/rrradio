@@ -43,6 +43,7 @@
 
 import type { Env } from './env';
 import { jsonResponse, noStoreJsonResponse } from './respond';
+import { appStoreTotals, syncAppStoreDownloads } from './appstore';
 import { handleAdminProbe } from './probe';
 import { handlePlay } from './plays';
 import { handleRac1 } from './rac1';
@@ -765,6 +766,11 @@ export default {
             ? locationItemsOf(iosLocationsData).filter((i) => /^[A-Z]{2}$/.test(i.code))
             : null;
 
+          // iOS downloads, all time: a D1 read of what the scheduled run
+          // stored. Null until it has stored a day, or when the read
+          // fails; it never makes the rest of the sheet incomplete.
+          const appStore = await tolerate(() => appStoreTotals(env), null);
+
           const payload = {
             generated_at: new Date().toISOString(),
             range_days: days,
@@ -787,6 +793,7 @@ export default {
               total: iosLocationItems.reduce((s, i) => s + i.count, 0),
             },
             platforms,
+            app_store: appStore,
             // True when the window holds more paths than one read can
             // fetch: the least-played stations are then missing from
             // the plays, and the totals are a little low.
@@ -1097,5 +1104,17 @@ export default {
         cors,
       );
     }
+  },
+
+  /** Cron (wrangler.toml [triggers]): store the App Store download
+   *  counts that are missing. */
+  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(
+      syncAppStoreDownloads(env)
+        .then((r) => {
+          if (r && r.stored + r.skipped > 0) console.log('[app-store]', JSON.stringify(r));
+        })
+        .catch((err) => console.error('[app-store]', err instanceof Error ? err.message : String(err))),
+    );
   },
 };

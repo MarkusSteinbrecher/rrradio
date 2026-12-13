@@ -4349,7 +4349,8 @@ body.is-playing .np-bottom .live-dot  {
 }
 .dash-hero__side {
   display: flex;
-  gap: 36px;
+  flex-wrap: wrap;
+  gap: 20px 36px;
   align-items: flex-end;
 }
 .dash-share { margin-top: 16px; }
