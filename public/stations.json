@@ -6932,11 +6932,6 @@
         "public radio",
         "spain"
       ],
-      "favicon": "https://upload.wikimedia.org/wikipedia/commons/1/11/Radio_5_RNE_Spain.svg",
-      "faviconSource": "wiki",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://commons.wikimedia.org/wiki/File:Radio_5_RNE_Spain.svg",
-      "faviconLicense": "cc-by-3.0",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -59463,6 +59458,26 @@
       "status": "stream-only"
     },
     {
+      "id": "us-your-classical-holiday",
+      "name": "Your Classical - Holiday",
+      "shortName": "Holiday",
+      "broadcaster": "independent",
+      "streamUrl": "https://holiday.stream.publicradio.org/holiday_yc.mp3?cb=8282040137",
+      "homepage": "https://www.yourclassical.org/",
+      "country": "US",
+      "tags": [
+        "christmas music",
+        "classical",
+        "holiday",
+        "seasonal"
+      ],
+      "favicon": "https://www.yourclassical.org/apple-touch-icon.png",
+      "faviconSource": "broadcaster-site",
+      "bitrate": 128,
+      "codec": "MP3",
+      "status": "stream-only"
+    },
+    {
       "id": "us-new-sounds-radio",
       "name": "New Sounds Radio",
       "broadcaster": "independent",
@@ -104609,8 +104624,6 @@
         "opera",
         "symphony"
       ],
-      "favicon": "https://pumpkinfm.com/wp-content/uploads/2018/08/radio-32-16135.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -129622,29 +129635,6 @@
       "status": "stream-only"
     },
     {
-      "id": "it-radio-laziale",
-      "name": "Radio Laziale",
-      "broadcaster": "independent",
-      "streamUrl": "https://router.xdevel.com/video5s975363-2398/stream/playlist.m3u8",
-      "homepage": "https://www.cusanomediaplay.it/",
-      "country": "IT",
-      "tags": [
-        "calcio",
-        "lazio",
-        "sports",
-        "sports news"
-      ],
-      "favicon": "https://www.cusanomediaplay.it/apple-icon-120x120.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 4811,
-      "codec": "AAC,H.264",
-      "geo": [
-        41.9063,
-        12.4818
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "it-italo-sound-radio",
       "name": "Italo Sound Radio",
       "broadcaster": "independent",
@@ -152554,19 +152544,6 @@
       "status": "stream-only"
     },
     {
-      "id": "pl-anty-radio",
-      "name": "Anty Radio",
-      "broadcaster": "independent",
-      "streamUrl": "https://an.cdn.eurozet.pl/ant-web.mp3?t=1713710188361",
-      "homepage": "https://www.antyradio.pl/",
-      "country": "PL",
-      "favicon": "https://gfx.antyradio.pl/design/antyradio/src/images/logo.jpg",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 128,
-      "codec": "MP3",
-      "status": "stream-only"
-    },
-    {
       "id": "pl-radio-z-ote-przeboje-bia-ystok",
       "name": "Radio Złote Przeboje Białystok",
       "shortName": "Białystok",
@@ -163735,25 +163712,6 @@
       "status": "stream-only"
     },
     {
-      "id": "au-indian-link-radio",
-      "name": "Indian link radio",
-      "broadcaster": "independent",
-      "streamUrl": "https://indianlink1.radioca.st/",
-      "homepage": "https://indianlink1.radioca.st/",
-      "country": "AU",
-      "tags": [
-        "music"
-      ],
-      "favicon": "https://radio.indianlink.com.au/wp-content/uploads/2020/10/Favicon-Radio.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://radio.indianlink.com.au/",
-      "faviconLicense": "broadcaster-implicit",
-      "bitrate": 128,
-      "codec": "MP3",
-      "status": "stream-only"
-    },
-    {
       "id": "au-97-3fm-brisbane",
       "name": "97.3fm Brisbane",
       "broadcaster": "independent",
@@ -166088,23 +166046,6 @@
       "favicon": "https://www.3wbc.org.au/wp-content/uploads/2021/06/cropped-3wbcicon-180x180.jpg",
       "faviconSource": "broadcaster-site",
       "bitrate": 56,
-      "codec": "AAC+",
-      "status": "stream-only"
-    },
-    {
-      "id": "au-emfm-echuca-moama-community-radio-echuca-104-7-f",
-      "name": "EMFM - Echuca Moama Community Radio - Echuca - 104.7 FM (AAC+)",
-      "broadcaster": "independent",
-      "streamUrl": "https://emfm-https.rezuru.com:9300/;",
-      "homepage": "https://radioemfm.org.au/",
-      "country": "AU",
-      "tags": [
-        "community radio",
-        "miscellaneous"
-      ],
-      "favicon": "https://radioemfm.org.au/wp-content/uploads/2020/09/cropped-EMFM-logo-Retina-01-01-01-e1511917645874-180x180.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 32,
       "codec": "AAC+",
       "status": "stream-only"
     },
@@ -170621,23 +170562,6 @@
         40.2041,
         25.9185
       ],
-      "status": "stream-only"
-    },
-    {
-      "id": "tr-koroglu-fm",
-      "name": "Köroğlu FM",
-      "broadcaster": "independent",
-      "streamUrl": "https://yayin.turkhosted.com:6068/stream?/;stream.mp3",
-      "homepage": "https://www.canliradyodinle.fm/radyo-cal?type=shouthtml&radyoid=8278&yayinno=1",
-      "country": "TR",
-      "tags": [
-        "pop",
-        "turkish pop"
-      ],
-      "favicon": "https://www.canliradyodinle.fm/wp-content/uploads/koroglu-fm.jpg",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 96,
-      "codec": "AAC+",
       "status": "stream-only"
     },
     {
@@ -183856,19 +183780,6 @@
       "faviconSource": "broadcaster-site",
       "bitrate": 64,
       "codec": "AAC",
-      "status": "stream-only"
-    },
-    {
-      "id": "ph-radyong-sira",
-      "name": "Radyong Sira!",
-      "broadcaster": "independent",
-      "streamUrl": "https://a7.asurahosting.com:9110/radio.mp3",
-      "homepage": "https://radyongsira.ltg.network/",
-      "country": "PH",
-      "favicon": "https://radyongsira.ltg.network/favicons/web-app-manifest-512x512.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 128,
-      "codec": "MP3",
       "status": "stream-only"
     },
     {
@@ -204692,23 +204603,6 @@
       "status": "stream-only"
     },
     {
-      "id": "br-radio-do-jhoninho",
-      "name": "Radio do Jhoninho",
-      "broadcaster": "independent",
-      "streamUrl": "https://radio.joao.tec.br:8443/radio",
-      "homepage": "https://joao.tec.br/radio/",
-      "country": "BR",
-      "favicon": "https://joao.tec.br/radio/favicon.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 128,
-      "codec": "MP3",
-      "geo": [
-        -23.1296,
-        -46.5928
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "br-radio-scalla-instrumental-sao-paulo-sp-brasil",
       "name": "Rádio Scalla Instrumental São Paulo / SP - Brasil",
       "shortName": "Instrumental São Paulo / SP - Brasil",
@@ -207087,23 +206981,6 @@
       "faviconSource": "radio-browser",
       "bitrate": 48,
       "codec": "AAC",
-      "status": "stream-only"
-    },
-    {
-      "id": "br-radio-mineira",
-      "name": "Radio Mineira",
-      "broadcaster": "independent",
-      "streamUrl": "https://servidor20-1.brlogic.com:7172/live",
-      "homepage": "https://radiomineira.com/",
-      "country": "BR",
-      "favicon": "https://public-rf-upload.minhawebradio.net/172544/mobileicon/fbd3dd04bc16506a257b58fb7935a808.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 128,
-      "codec": "MP3",
-      "geo": [
-        -21.7609,
-        -43.3501
-      ],
       "status": "stream-only"
     },
     {
@@ -229537,8 +229414,6 @@
       "streamUrl": "https://stream3.mexiserver.com:10034/stream?icy=https",
       "homepage": "https://radiouagro.com/",
       "country": "MX",
-      "favicon": "https://radiouagro.com/gallery/favicons/favicon-120x120.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 64,
       "codec": "AAC+",
       "status": "stream-only"
@@ -273747,17 +273622,6 @@
       "status": "stream-only"
     },
     {
-      "id": "sn-radio-keur-massar",
-      "name": "Radio Keur Massar",
-      "broadcaster": "independent",
-      "streamUrl": "https://stream.keurmassar.info/",
-      "homepage": "https://www.keurmassar.info/",
-      "country": "SN",
-      "bitrate": 128,
-      "codec": "MP3",
-      "status": "stream-only"
-    },
-    {
       "id": "re-reunion-la-1ere",
       "name": "Réunion La 1ère",
       "broadcaster": "independent",
@@ -274887,22 +274751,6 @@
       "geo": [
         41.7099,
         44.7855
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "ge-radio-obieqtivi",
-      "name": "რადიო ობიექტივი (Radio Obieqtivi)",
-      "broadcaster": "independent",
-      "streamUrl": "https://nue01-edge01.itdc.ge/fm-obieqtivi-105.1/mono.m3u8",
-      "homepage": "https://obieqtivi.info/",
-      "country": "GE",
-      "favicon": "https://obieqtivi.info/imgs/logo.png",
-      "faviconSource": "broadcaster-site",
-      "codec": "AAC",
-      "geo": [
-        41.6982,
-        44.802
       ],
       "status": "stream-only"
     },
@@ -312606,32 +312454,6 @@
       "status": "stream-only"
     },
     {
-      "id": "in-air-alwar",
-      "name": "AIR Alwar",
-      "broadcaster": "independent",
-      "streamUrl": "https://air.pc.cdn.bitgravity.com/air/live/pbaudio153/playlist.m3u8",
-      "homepage": "https://prasarbharati.gov.in/",
-      "country": "IN",
-      "tags": [
-        "drama",
-        "infotainment",
-        "music",
-        "news"
-      ],
-      "favicon": "https://prasarbharati.gov.in/wp-content/uploads/2024/03/cropped-Logo-180x180.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://prasarbharati.gov.in/",
-      "faviconLicense": "broadcaster-implicit",
-      "bitrate": 126,
-      "codec": "MP3",
-      "geo": [
-        27.5823,
-        76.6187
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "gr-camara",
       "name": "Camara",
       "broadcaster": "independent",
@@ -324199,23 +324021,6 @@
       "streamUrl": "https://stream.starfm.de/blues/mp3-192/iradio",
       "homepage": "https://nbg.starfm.de/",
       "country": "DE",
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "gr-suburbia-parties-athens-hardcore-radio",
-      "name": "Suburbia Parties - Athens Hardcore Radio",
-      "broadcaster": "independent",
-      "streamUrl": "https://s9.webradio-hosting.com/proxy/suburbiaparties/stream",
-      "homepage": "https://radio.suburbiaparties.com/",
-      "country": "GR",
-      "favicon": "https://www.suburbiaparties.com/images/logo_header_white_800.png",
-      "faviconSource": "radio-browser",
-      "bitrate": 128,
       "codec": "MP3",
       "geo": [
         0,
@@ -352842,28 +352647,6 @@
       "status": "stream-only"
     },
     {
-      "id": "cn-990",
-      "name": "米东广播电台（新疆990音乐广播）",
-      "broadcaster": "independent",
-      "streamUrl": "https://lhttp-hw.qtfm.cn/live/21001/64k.mp3",
-      "homepage": "http://www.mdtvs.net/",
-      "country": "CN",
-      "tags": [
-        "entertainment",
-        "information",
-        "music",
-        "news"
-      ],
-      "favicon": "https://pic.qtfm.cn/2022/0118/20220118090331.png",
-      "faviconSource": "radio-browser",
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "cn-station-6e28a243",
       "name": "运城金荔枝经典流行音乐广播电台",
       "broadcaster": "independent",
@@ -353452,7 +353235,6 @@
       "streamUrl": "https://cast.uncuartocomunicacion.com/listen/radioimpacto/live",
       "homepage": "https://radioimpacto.com.ec/",
       "country": "EC",
-      "favicon": "https://radioimpacto.com.ec/wp-content/uploads/2023/03/logo-impacto-new1.png",
       "bitrate": 128,
       "codec": "AAC",
       "geo": [
@@ -379808,23 +379590,6 @@
       "status": "stream-only"
     },
     {
-      "id": "gr-greek-gold-classic-radio",
-      "name": "Greek-gold Classic Radio",
-      "broadcaster": "independent",
-      "streamUrl": "https://s4.voscast.com:8899/stream",
-      "homepage": "https://greekgoldclassicradio.com/",
-      "country": "GR",
-      "favicon": "https://greekgoldclassicradio.com/wp-content/uploads/sites/2/2026/01/cropped-GGCR_Logo_2026.jpg",
-      "faviconSource": "radio-browser",
-      "bitrate": 128,
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "pl-happy-station",
       "name": "Happy Station",
       "broadcaster": "independent",
@@ -382965,26 +382730,6 @@
       "status": "stream-only"
     },
     {
-      "id": "do-nex-hits",
-      "name": "Nex Hits",
-      "broadcaster": "independent",
-      "streamUrl": "https://nexhits.net:8050/stream",
-      "homepage": "https://nexhits.net/",
-      "country": "DO",
-      "tags": [
-        "hits",
-        "pop",
-        "urban"
-      ],
-      "bitrate": 128,
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "gr-nextradio",
       "name": "NextRadio",
       "broadcaster": "independent",
@@ -384989,24 +384734,6 @@
       "status": "stream-only"
     },
     {
-      "id": "cn-station-68aadf63",
-      "name": "怀化综合广播",
-      "broadcaster": "independent",
-      "streamUrl": "https://lhttp-hw.qtfm.cn/live/5022069/64k.mp3",
-      "homepage": "http://www.0745tv.com/",
-      "country": "CN",
-      "tags": [
-        "full service"
-      ],
-      "favicon": "https://pic.qtfm.cn/2020/1126/20201126063658.png",
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "tw-station-e1cc37a7",
       "name": "講客廣播電台",
       "broadcaster": "independent",
@@ -386021,21 +385748,6 @@
       "geo": [
         0,
         0
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "ru-dewoq-lo-fi-radio",
-      "name": "dewoq Lo-Fi Radio",
-      "broadcaster": "independent",
-      "streamUrl": "https://radio.dewoq.ru/listen/dewoq_lo-fi_radio/radio.mp3",
-      "homepage": "https://dewoq.ru/lofi-radio/",
-      "country": "RU",
-      "bitrate": 128,
-      "codec": "MP3",
-      "geo": [
-        55.7408,
-        52.4014
       ],
       "status": "stream-only"
     },
@@ -403230,6 +402942,26 @@
         "full service"
       ],
       "favicon": "https://pic.qtfm.cn/2015/0922/20150922153913649.jpg",
+      "faviconSource": "radio-browser",
+      "codec": "MP3",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
+      "id": "cn-1058",
+      "name": "孟村综合广播 沧州1058汽车音乐广播",
+      "broadcaster": "independent",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/5021914/64k.mp3",
+      "homepage": "http://czpingan.gov.cn/e/action/ListInfo/?classid=52",
+      "country": "CN",
+      "tags": [
+        "entertainment",
+        "music"
+      ],
+      "favicon": "https://pic.qtfm.cn/2026/0121/20260121091136.png",
       "faviconSource": "radio-browser",
       "codec": "MP3",
       "geo": [
@@ -436235,8 +435967,6 @@
         "acoustic",
         "guitar"
       ],
-      "favicon": "https://gitarre.blog//wp-content/uploads/2019/06/gitarre_logo_rund-150x150.jpg.webp",
-      "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
       "geo": [
@@ -441167,24 +440897,6 @@
       "geo": [
         35.0893,
         -89.9519
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "ru-badbeatradio",
-      "name": "BadBeatRadio",
-      "broadcaster": "independent",
-      "streamUrl": "https://misato.ru-hoster.com:8061/badbeatradio",
-      "homepage": "http://badbeatradio.16mb.com/",
-      "country": "RU",
-      "tags": [
-        "big beat"
-      ],
-      "bitrate": 256,
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
       ],
       "status": "stream-only"
     },
@@ -465658,21 +465370,6 @@
       "geo": [
         -35.66,
         -59.7794
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "id-radio-elfara-malang",
-      "name": "Radio Elfara Malang",
-      "broadcaster": "independent",
-      "streamUrl": "https://c4.siar.us:8123/live",
-      "homepage": "http://radioelfara.com/",
-      "country": "ID",
-      "bitrate": 96,
-      "codec": "AAC+",
-      "geo": [
-        0,
-        0
       ],
       "status": "stream-only"
     },
@@ -496973,24 +496670,6 @@
       "faviconSource": "radio-browser",
       "bitrate": 64,
       "codec": "AAC+",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "br-dj-guu-ofc-qby-n1l-sigam-no-instagram-guu-duvak-",
-      "name": "Dj Guu Ofc - (QBY-N1L) - Sigam no Instagram @guu_duvak @familia_duvak_ofc",
-      "broadcaster": "independent",
-      "streamUrl": "https://jpdofunk3.com.br:8262/stream",
-      "homepage": "http://jpdofunk3.com.br:2020/public/8262",
-      "country": "BR",
-      "tags": [
-        "funk"
-      ],
-      "bitrate": 128,
-      "codec": "MP3",
       "geo": [
         0,
         0
