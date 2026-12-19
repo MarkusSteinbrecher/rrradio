@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#121110" />
+    <meta name="theme-color" content="#1e1d19" />
     <meta name="robots" content="index,follow" />
     <!-- Same stance as the app (audit #75): policy ships as a meta tag
          because GitHub Pages sets no headers. No inline script or style
          anywhere on this page, so no hashes and no 'unsafe-inline'.
-         Fonts and styles are self-hosted (SteinerDesign, vendored under
-         public/vendor/steinerdesign). connect-src allows the live copy of
+         Fonts and styles are self-hosted (IBM Plex from /fonts, and
+         SteinerDesign's base, vendored under public/vendor/steinerdesign). connect-src allows the live copy of
          the dashboard artifact on the health-data branch
          (docs/station-health.md, "Public dashboard"). -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -37,7 +37,10 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="wordmark" href="/" aria-label="rrradio home">rrradio</a>
+      <a class="wordmark" href="/" aria-label="rrradio home">
+        <img class="wordmark-logo wordmark-logo--dark" src="/rrradio-logo-app-dark.svg" alt="" />
+        <img class="wordmark-logo wordmark-logo--light" src="/rrradio-logo-app-light.svg" alt="" />
+      </a>
       <span class="topbar__label">Station dashboard</span>
       <span class="topbar__spacer"></span>
       <button type="button" data-variant="ghost" data-size="sm" class="icon-btn" id="theme-toggle" aria-label="Switch theme"></button>

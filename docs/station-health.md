@@ -685,9 +685,12 @@ as the same-origin fallback. Locally: `npm run health-dashboard -- --data
 grades, `filters.ts` filter / sort / URL state, `aggregate.ts` play figures,
 all unit-tested; `main.ts` boot and rendering; `ui.ts` and `charts.ts` DOM
 pieces; `theme.ts` shares the app's `rrradio.theme` key; `health.css` layout
-only). Styled with SteinerDesign, vendored at
-`public/vendor/steinerdesign/` (tag in its `VERSION`; re-copy `dist/` and
-`assets/` from a newer tag to upgrade). Strict CSP: no inline script or style,
+only). It looks like the rest of rrradio.org: `health.css` points SteinerDesign's
+role tokens at the app's palette (`src/style.css`), loads IBM Plex from
+`src/fonts.css`, and adds the app's cards, pill controls and mono-caps
+labels. SteinerDesign, vendored at `public/vendor/steinerdesign/` (tag in its
+`VERSION`), still supplies the reset and the control and table mechanics.
+Strict CSP: no inline script or style,
 everything self-hosted (`style-src`/`font-src 'self'`), `connect-src` limited
 to self + raw.githubusercontent.com. Grades are always a dot plus a word,
 never colour alone.

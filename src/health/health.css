@@ -1,21 +1,54 @@
 /* rrradio — station dashboard at /catalog-health (public).
  *
- * Built on SteinerDesign (vendored v1.2.2, public/vendor/steinerdesign):
- * this file only lays the dashboard out. Every colour, size and space is a
- * SteinerDesign role token; status colours carry text, tint and border only,
- * and every grade is a dot plus a word, never colour alone. Flat: structure
- * comes from 1px rules, not cards. */
+ * Looks like the rest of rrradio.org: the app's palette (RrradioTheme, as
+ * in src/style.css), IBM Plex, cards with the app's fill, pill controls and
+ * mono-caps labels. SteinerDesign (vendored, public/vendor/steinerdesign)
+ * still supplies the reset and the control and table mechanics; the block
+ * below points its role tokens at the app's values, so nothing here or
+ * there carries a colour of its own. Every grade is a dot plus a word,
+ * never colour alone. */
+
+@import '../fonts.css';
 
 :root {
-  /* Data colours (checked with the dataviz palette validator, both themes):
-     healthy recedes as neutral grey, odd replies are amber, failures crimson,
-     and the current pick is the one accent red. Status colours never fill
-     text, and every mark sits next to its number or word. */
-  --grade-good: var(--border-default);
+  /* The app's two palettes. light-dark() follows color-scheme, which
+     SteinerDesign switches from the OS or from <html data-theme>. */
+  --bg-page: light-dark(#f8f8f6, #1e1d19);
+  --bg-surface: light-dark(#f1f1ee, #25241e);
+  --bg-raised: light-dark(#fffeff, #2f2e29);
+  --fill-subtle: light-dark(rgb(14 14 13 / 0.04), rgb(244 244 242 / 0.05));
+  --fill-hover: light-dark(rgb(14 14 13 / 0.07), rgb(244 244 242 / 0.08));
+  --fill-active: light-dark(rgb(14 14 13 / 0.12), rgb(244 244 242 / 0.14));
+  --border-subtle: light-dark(rgb(14 14 13 / 0.08), rgb(244 244 242 / 0.08));
+  --border-default: light-dark(rgb(14 14 13 / 0.20), rgb(244 244 242 / 0.14));
+  --border-strong: light-dark(rgb(14 14 13 / 0.40), rgb(244 244 242 / 0.40));
+  --fg-default: light-dark(#0e0e0d, #f4f4f2);
+  --fg-muted: light-dark(rgb(14 14 13 / 0.70), rgb(244 244 242 / 0.70));
+  --fg-subtle: light-dark(rgb(14 14 13 / 0.55), rgb(244 244 242 / 0.50));
+  /* One accent: green on light, yellow on dark, as in the app. */
+  --accent-solid: light-dark(#00a040, #ffff00);
+  --accent-solid-hover: light-dark(#008f39, #e6e600);
+  --accent-fg: light-dark(#007f33, #ffff00);
+  --accent-tint: light-dark(rgb(0 160 64 / 0.12), rgb(255 255 0 / 0.10));
+  --accent-border: light-dark(rgb(0 160 64 / 0.50), rgb(255 255 0 / 0.45));
+  --fg-on-accent: #0e0e0d;
+  --focus-ring: var(--accent-solid);
+
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --radius: 4px;
+
+  --card-fill: light-dark(#fffefb, #292822);
+  --card-shadow: 0 2px 5px light-dark(rgb(0 0 0 / 0.10), rgb(0 0 0 / 0.40));
+
+  /* Data colours: healthy recedes as the app's neutral (bg-3), odd replies
+     are amber, failures crimson, and the current pick is the accent.
+     Every mark sits next to its number or word. */
+  --grade-good: light-dark(#c2c1bf, #62615c);
   --grade-weak: light-dark(var(--warn-border), var(--warn-fg));
   --grade-bad: var(--bad-fg);
   /* Single-series bars, and the current pick. */
-  --bar-plain: var(--border-strong);
+  --bar-plain: light-dark(#a9a8a5, #7d7c76);
   --bar-pick: var(--accent-solid);
 }
 
@@ -43,11 +76,14 @@ html.theme-switching *::after { transition: none !important; }
   padding-inline: var(--space-gutter);
   border-bottom: var(--border-hairline) solid var(--border-subtle);
 }
-.wordmark {
-  font: var(--font-title);
-  letter-spacing: var(--tracking-xl);
-  color: var(--fg-default);
-  text-decoration: none;
+.wordmark { display: inline-flex; align-items: center; }
+.wordmark-logo { display: block; height: var(--space-6); width: auto; }
+.wordmark-logo--light { display: none; }
+[data-theme="light"] .wordmark-logo--light { display: block; }
+[data-theme="light"] .wordmark-logo--dark { display: none; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .wordmark-logo--light { display: block; }
+  :root:not([data-theme]) .wordmark-logo--dark { display: none; }
 }
 .topbar__label {
   font: var(--font-label);
@@ -579,4 +615,71 @@ th[aria-sort="ascending"] .sort, th[aria-sort="descending"] .sort { color: var(-
   .kpis__list { grid-template-columns: minmax(0, 1fr); }
   .tile, .tile + .tile { border-left: 0; padding-inline: 0; }
   .tile + .tile { border-top: var(--border-hairline) solid var(--border-subtle); }
+}
+
+/* ── The app's shapes and labels ─────────────────────────────────── */
+
+/* Mono caps, tracked: the app's section label. */
+.tile__title,
+.table th,
+.table th .sort,
+.topbar__label,
+.total__label {
+  font: var(--weight-medium) 0.625rem / 1.4 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.table th { background: transparent; }
+
+/* Figures and ids in mono, like the app's counts. */
+.plays__num, .plays__where, .tab__count, .station__meta, .pager__info {
+  font-family: var(--font-mono);
+}
+
+.dash-head__title { font: var(--weight-bold) var(--text-xl) / 1.2 var(--font-sans); letter-spacing: -0.01em; font-size: 1.75rem; }
+.panel__title { font: var(--weight-bold) 1.0625rem / 1.3 var(--font-sans); letter-spacing: 0; }
+.tile__value { font-size: 2.75rem; line-height: 1.1; letter-spacing: -0.02em; }
+
+/* Cards: the app's fill, hairline and shadow. */
+.kpis__list { gap: var(--space-3); border-bottom: 0; padding-block: var(--space-4) var(--space-3); }
+.tile__sub { font-size: var(--text-sm); }
+.tile,
+.tile + .tile,
+.tile:first-child,
+.panels .panel {
+  padding: var(--space-5);
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--card-fill);
+  box-shadow: var(--card-shadow);
+}
+.panels { column-gap: var(--space-3); row-gap: var(--space-3); margin-top: var(--space-3); }
+.panels .panel { border-bottom: var(--border-hairline) solid var(--border-subtle); }
+.filterbar { border-bottom: 0; }
+
+/* Pill controls. */
+button, .seg, .chip, .check__key,
+.filterbar__search, .filterbar__select { border-radius: var(--radius-pill); }
+.filterbar__search, .filterbar__select { background: var(--bg-raised); border-color: var(--border-subtle); }
+.filterbar__search { padding-inline: var(--space-4); }
+.seg { background: var(--bg-raised); border-color: var(--border-subtle); }
+.seg__btn { border-radius: 0; }
+.sd-tab { border-radius: 0; }
+.topbar { border-bottom: 0; }
+.topbar__link { color: var(--fg-muted); text-decoration: none; }
+.topbar__link:hover { color: var(--fg-default); }
+.station__name { font-weight: var(--weight-medium); }
+.sd-badge { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.5625rem; border-radius: var(--radius-pill); }
+
+@media (max-width: 1024px) {
+  .tile:nth-child(3) { padding: var(--space-5); border: var(--border-hairline) solid var(--border-subtle); }
+  .tile:nth-child(n + 3) { border-top: var(--border-hairline) solid var(--border-subtle); }
+}
+@media (max-width: 520px) {
+  /* Two figures a row on a phone, so the work list is not four screens down. */
+  .kpis__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile, .tile + .tile { padding: var(--space-4); border: var(--border-hairline) solid var(--border-subtle); }
+  .tile__value { font-size: 2rem; }
+  .panels .panel { padding: var(--space-4); }
 }
