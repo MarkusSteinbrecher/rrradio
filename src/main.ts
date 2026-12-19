@@ -195,6 +195,7 @@ import {
 import { bootstrapAccent, readAccent, setAccent, DEFAULT_ACCENT } from './accent';
 import { safeUrl, urlDisplay } from './url';
 import { SLEEP_FADE_MS, SleepFade } from './sleepFade';
+import { isSnowSeason, prefersReducedMotion, setSnowEnabled, snowEnabled, startSnow } from './snow';
 import type { NowPlaying, Station } from './types';
 
 // ─────────────────────────────────────────────────────────────
@@ -4999,6 +5000,43 @@ function bindMusicToggle(btn: HTMLButtonElement, svc: MusicService): void {
 bindMusicToggle($msApple, 'apple');
 bindMusicToggle($msSpotify, 'spotify');
 bindMusicToggle($msYoutube, 'youtube');
+
+// ─── Seasonal snow (src/snow.ts) ───
+// Three canvases: behind the page, behind Now Playing, and across the
+// mini player. `?snow` in the URL forces the season on, for a look
+// outside December.
+const $snowPage = document.getElementById('snow-page') as HTMLCanvasElement;
+const $snowNp = document.getElementById('snow-np') as HTMLCanvasElement;
+const $snowMini = document.getElementById('snow-mini') as HTMLCanvasElement;
+const $snowSection = document.getElementById('snow-section') as HTMLElement;
+const $snowToggle = document.getElementById('snow-toggle') as HTMLButtonElement;
+const snowSeason =
+  isSnowSeason(new Date()) || new URLSearchParams(location.search).has('snow');
+let stopSnow: Array<() => void> = [];
+function syncSnow(): void {
+  const on = snowSeason && snowEnabled() && !prefersReducedMotion();
+  $snowToggle.setAttribute('aria-pressed', String(snowEnabled()));
+  if (on === stopSnow.length > 0) return;
+  for (const stop of stopSnow) stop();
+  stopSnow = [];
+  $snowPage.hidden = !on;
+  $snowNp.hidden = !on;
+  $snowMini.hidden = !on;
+  // px² of canvas per flake: sparse behind the page, denser on the small bar.
+  if (on) {
+    stopSnow = [
+      startSnow($snowPage, 7000),
+      startSnow($snowNp, 7000),
+      startSnow($snowMini, 3200),
+    ];
+  }
+}
+$snowSection.hidden = !snowSeason;
+$snowToggle.addEventListener('click', () => {
+  setSnowEnabled(!snowEnabled());
+  syncSnow();
+});
+syncSnow();
 
 $settingsBackup.addEventListener('click', () => {
   openSettingsSheet(false);
