@@ -12,8 +12,9 @@
  * for a site deploy. Locally, point --out at public/catalog-health.json
  * (gitignored) to feed `npm run dev`.
  *
- * Next to the artifact it writes the station logos as `<out>-logos.json`
- * (dashboard-logos.json), which the page loads after it has drawn.
+ * Next to the artifact it writes each station's logo, website, stream
+ * address and format as `<out>-stations.json` (dashboard-stations.json),
+ * which the page loads after it has drawn.
  *
  * Plays come from the stats Worker (GET /api/public/station-plays): plays
  * per station and listener countries, last 30 days. `--plays <file>` reads
@@ -25,7 +26,7 @@
 
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { buildDashboard, buildLogos, serialiseDashboard, serialiseLogos } from './lib/health-dashboard.mjs';
+import { buildDashboard, buildStationDetails, serialiseDashboard, serialiseStationDetails } from './lib/health-dashboard.mjs';
 
 function parseArgs(argv) {
   const out = { data: 'health-data', catalog: 'public/stations.json', out: null, plays: null, offline: false };
@@ -139,11 +140,10 @@ const outPath = resolve(args.out);
 mkdirSync(dirname(outPath), { recursive: true });
 const text = serialiseDashboard(dashboard);
 writeFileSync(outPath, text, 'utf8');
-const logos = buildLogos(catalog);
-const logosPath = outPath.replace(/(\.json)?$/, '-logos.json');
-writeFileSync(logosPath, serialiseLogos(logos), 'utf8');
+const details = buildStationDetails(catalog);
+writeFileSync(outPath.replace(/(\.json)?$/, '-stations.json'), serialiseStationDetails(details), 'utf8');
 console.log(
   `build-health-dashboard: ${dashboard.rows.length} rows (${dashboard.counts.curated} curated), ` +
     `${dashboard.plays ? `${dashboard.plays.matched}/${dashboard.plays.total} plays matched` : 'no play data'}, ` +
-    `${Object.keys(logos).length} logos, ${dashboard.history.length} history points, ${(text.length / 1024 / 1024).toFixed(1)} MB → ${args.out}`,
+    `${dashboard.history.length} history points, ${(text.length / 1024 / 1024).toFixed(1)} MB → ${args.out}`,
 );

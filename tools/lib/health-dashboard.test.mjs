@@ -2,13 +2,13 @@ import { describe, it, expect } from 'vitest';
 import {
   COLS,
   buildDashboard,
-  buildLogos,
+  buildStationDetails,
   buildRow,
   compactHistory,
   joinPlays,
   nowPlayingKind,
   serialiseDashboard,
-  serialiseLogos,
+  serialiseStationDetails,
   summariseActions,
   tierOf,
 } from './health-dashboard.mjs';
@@ -262,17 +262,21 @@ describe('joinPlays', () => {
   });
 });
 
-describe('buildLogos', () => {
-  it('keeps https and site-relative logos, by id, and drops plain http', () => {
-    const logos = buildLogos([
-      { id: 'b', favicon: 'https://example.org/b.png' },
+describe('buildStationDetails', () => {
+  it('carries logo, website, stream and format by id, and drops a plain-http logo', () => {
+    const details = buildStationDetails([
+      { id: 'b', favicon: 'https://example.org/b.png', homepage: 'https://b.example', streamUrl: 'https://s.example/b', codec: 'AAC', bitrate: 128 },
       { id: 'a', favicon: 'stations/a.png?v=1' },
-      { id: 'c', favicon: 'http://example.org/c.png' },
-      { id: 'd' },
+      { id: 'c', favicon: 'http://example.org/c.png', homepage: 'http://c.example' },
     ]);
-    expect(logos).toEqual({ a: 'stations/a.png?v=1', b: 'https://example.org/b.png' });
-    expect(Object.keys(logos)).toEqual(['a', 'b']);
-    expect(JSON.parse(serialiseLogos(logos))).toEqual(logos);
-    expect(serialiseLogos(logos).split('\n')).toHaveLength(5);
+    expect(details.cols).toEqual(['logo', 'home', 'stream', 'codec', 'bitrate']);
+    expect(details.stations).toEqual({
+      a: ['stations/a.png?v=1', '', '', '', 0],
+      b: ['https://example.org/b.png', 'https://b.example', 'https://s.example/b', 'AAC', 128],
+      c: ['', 'http://c.example', '', '', 0],
+    });
+    const text = serialiseStationDetails(details);
+    expect(JSON.parse(text)).toEqual(details);
+    expect(text.split('\n').filter((l) => l.startsWith('  "'))).toHaveLength(3);
   });
 });

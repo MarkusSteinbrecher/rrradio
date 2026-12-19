@@ -296,3 +296,69 @@ export function logoDetailLabel(row: HealthRow): string {
   if (row.logo === '') return 'Not checked';
   return map[row.logoDetail] ?? row.logoDetail ?? row.logo;
 }
+
+/* ── Station details (the lazy second file) ──────────────────────── */
+
+/** tools/lib/health-dashboard.mjs, buildStationDetails. */
+export interface StationDetail {
+  /** https or site-relative address; '' when the station has no logo. */
+  logo: string;
+  home: string;
+  stream: string;
+  codec: string;
+  /** kbps; 0 when unknown. */
+  bitrate: number;
+}
+
+interface RawStationDetails {
+  cols?: string[];
+  stations?: Record<string, unknown>;
+}
+
+/** Read by column name, like the rows of the main artifact. */
+export function parseStationDetails(raw: RawStationDetails | null | undefined): Map<string, StationDetail> {
+  const out = new Map<string, StationDetail>();
+  if (!raw || typeof raw !== 'object' || !raw.stations) return out;
+  const cols = raw.cols ?? [];
+  const at = (name: string): number => cols.indexOf(name);
+  const ix = { logo: at('logo'), home: at('home'), stream: at('stream'), codec: at('codec'), bitrate: at('bitrate') };
+  for (const [id, row] of Object.entries(raw.stations)) {
+    if (!Array.isArray(row)) continue;
+    const get = (i: number): unknown => (i < 0 ? undefined : row[i]);
+    const bitrate = get(ix.bitrate);
+    out.set(id, {
+      logo: str(get(ix.logo)),
+      home: str(get(ix.home)),
+      stream: str(get(ix.stream)),
+      codec: str(get(ix.codec)),
+      bitrate: typeof bitrate === 'number' && bitrate > 0 ? bitrate : 0,
+    });
+  }
+  return out;
+}
+
+/** The address if it is a web link, else null: catalog data is never
+ *  trusted as an href (no javascript:, no data:). */
+export function webLink(url: string | undefined): string | null {
+  if (!url) return null;
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
+/** "www.fip.fr" → "fip.fr". */
+export function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
+
+/** "AAC · 128 kbps", as the app's station info shows it. */
+export function formatLabel(d: StationDetail): string {
+  return [d.codec, d.bitrate ? `${d.bitrate} kbps` : ''].filter(Boolean).join(' · ');
+}

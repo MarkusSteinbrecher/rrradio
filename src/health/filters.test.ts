@@ -173,3 +173,21 @@ describe('plays', () => {
     expect(filtersFromParams(filtersToParams(state))).toEqual(state);
   });
 });
+
+describe('station details', () => {
+  it('reads the lazy file by column name and only links to the web', async () => {
+    const { formatLabel, hostOf, parseStationDetails, webLink } = await import('./model');
+    const d = parseStationDetails({
+      cols: ['logo', 'home', 'stream', 'codec', 'bitrate'],
+      stations: { a: ['stations/a.png', 'https://www.a.example/x', 'https://s.example/a', 'AAC', 128], b: ['', 'javascript:alert(1)', '', '', 0], c: 'nope' },
+    });
+    expect(d.size).toBe(2);
+    const a = d.get('a');
+    expect(a && formatLabel(a)).toBe('AAC · 128 kbps');
+    expect(webLink(a?.home)).toBe('https://www.a.example/x');
+    expect(hostOf('https://www.a.example/x')).toBe('a.example');
+    expect(webLink(d.get('b')?.home)).toBeNull();
+    expect(webLink('')).toBeNull();
+    expect(parseStationDetails(null).size).toBe(0);
+  });
+});

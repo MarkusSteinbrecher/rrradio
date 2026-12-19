@@ -74,4 +74,17 @@ test.describe('station dashboard', () => {
     await expect(page.locator('#listeners-chart .hbar[aria-pressed="true"]')).toHaveCount(1);
     await expect(page.locator('#result-line')).toContainText(/in view/);
   });
+
+  test('the info button opens the station-info card', async ({ page }) => {
+    await page.goto('/catalog-health.html');
+    const loaded = page.locator('#f-q');
+    const failed = page.locator('#load-status.is-error');
+    await expect(loaded.or(failed)).toBeVisible({ timeout: 20_000 });
+    test.skip(await failed.isVisible(), 'no dashboard data available in this build');
+    await page.locator('#table-body button.info-btn').first().click();
+    const card = page.locator('#station-info');
+    await expect(card).toBeVisible();
+    await expect(card.locator('.info__cell')).toHaveCount(3);
+    await expect(card.locator('a.info__row', { hasText: 'Tracker' })).toHaveAttribute('href', /station-tracker\.html#\/station\//);
+  });
 });

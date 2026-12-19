@@ -42,7 +42,19 @@ import {
   type SortKey,
 } from './filters';
 import { icon, type IconName } from './icons';
-import { NP_LABEL, logoDetailLabel, parseDashboard, streamDetailLabel, type Dashboard, type HealthRow } from './model';
+import {
+  NP_LABEL,
+  formatLabel,
+  hostOf,
+  logoDetailLabel,
+  parseDashboard,
+  parseStationDetails,
+  streamDetailLabel,
+  webLink,
+  type Dashboard,
+  type HealthRow,
+  type StationDetail,
+} from './model';
 import {
   DIMENSIONS,
   DIMENSION_HINT,
@@ -69,9 +81,10 @@ const LISTENER_COUNTRIES = 10;
 const BASE = import.meta.env.BASE_URL;
 const LIVE_URL = 'https://raw.githubusercontent.com/MarkusSteinbrecher/rrradio/health-data/dashboard.json';
 const LOCAL_URL = `${BASE}catalog-health.json`;
-// Station logos: a file of their own, loaded after the page has drawn.
-const LIVE_LOGOS_URL = 'https://raw.githubusercontent.com/MarkusSteinbrecher/rrradio/health-data/dashboard-logos.json';
-const LOCAL_LOGOS_URL = `${BASE}catalog-health-logos.json`;
+// Logo, website, stream address and format per station: a file of its
+// own, loaded after the page has drawn.
+const LIVE_DETAILS_URL = 'https://raw.githubusercontent.com/MarkusSteinbrecher/rrradio/health-data/dashboard-stations.json';
+const LOCAL_DETAILS_URL = `${BASE}catalog-health-stations.json`;
 
 function must<T extends HTMLElement = HTMLElement>(id: string): T {
   const node = document.getElementById(id);
@@ -101,11 +114,11 @@ async function loadDashboard(): Promise<Dashboard> {
   return parseDashboard(raw as Parameters<typeof parseDashboard>[0]);
 }
 
-/** Logo address by station id; empty until loaded, or when neither copy answers. */
-let logos: Record<string, string> = {};
+/** Station details by id; empty until loaded, or when neither copy answers. */
+let details = new Map<string, StationDetail>();
 
-async function loadLogos(): Promise<void> {
-  const [first, second] = import.meta.env.DEV ? [LOCAL_LOGOS_URL, LIVE_LOGOS_URL] : [LIVE_LOGOS_URL, LOCAL_LOGOS_URL];
+async function loadDetails(): Promise<void> {
+  const [first, second] = import.meta.env.DEV ? [LOCAL_DETAILS_URL, LIVE_DETAILS_URL] : [LIVE_DETAILS_URL, LOCAL_DETAILS_URL];
   let raw: unknown;
   try {
     raw = await fetchJson(first);
@@ -113,16 +126,16 @@ async function loadLogos(): Promise<void> {
     try {
       raw = await fetchJson(second);
     } catch {
-      return; // rows keep their initials
+      return; // rows keep their initials, the info column stays empty
     }
   }
-  if (raw && typeof raw === 'object') logos = raw as Record<string, string>;
+  details = parseStationDetails(raw as Parameters<typeof parseStationDetails>[0]);
 }
 
 /** Site-relative logos (stations/…) resolve against the app's base. */
 function logoUrl(id: string): string | null {
-  const v = logos[id];
-  if (typeof v !== 'string' || !v) return null;
+  const v = details.get(id)?.logo;
+  if (!v) return null;
   if (/^https:\/\//i.test(v)) return v;
   return /^[a-z][a-z0-9+.-]*:/i.test(v) ? null : BASE + v.replace(/^\/+/, '');
 }
@@ -678,6 +691,102 @@ function playsCell(row: HealthRow, max: number): HTMLElement {
   return td;
 }
 
+/** The logo check with its reason spelled out when it is not good: "weak"
+ *  alone hides whether the image is small, gone, or hosted somewhere we
+ *  don't control. */
+function logoCell(row: HealthRow): HTMLElement {
+  const g = grade(row, 'logo');
+  const reason = logoDetailLabel(row);
+  if (g === 'good' || g === 'skip') return dimCell(row, 'logo', reason);
+  return el(
+    'td',
+    { class: 'col-dim col-logo', 'data-label': DIMENSION_LABEL.logo },
+    stateMark(GRADE_STATE[g], reason, { title: `Logo: ${GRADE_LABEL.logo[g]} (${reason})` }),
+  );
+}
+
+/* ── Station info ────────────────────────────────────────────────── */
+
+/** One row of the info card: label, value, and where it leads. */
+function infoLink(label: string, value: string, href: string): HTMLElement {
+  return el(
+    'a',
+    { class: 'info__row', href, target: '_blank', rel: 'noopener noreferrer' },
+    el('span', { class: 'info__k' }, label),
+    el('span', { class: 'info__v' }, value),
+    icon('external'),
+  );
+}
+
+function infoCellOf(label: string, value: string): HTMLElement {
+  return el('div', { class: 'info__cell' }, el('div', { class: 'info__k' }, label), el('div', { class: 'info__v sd-num' }, value));
+}
+
+/** The app's station-info card (Now Playing): format, country, a count,
+ *  then stream and site links. The app shows live listeners; here the
+ *  third figure is the station's plays. */
+function fillInfoCard(row: HealthRow): void {
+  const d = details.get(row.id);
+  const site = webLink(d?.home);
+  const stream = webLink(d?.stream);
+  const links: HTMLElement[] = [];
+  if (stream) links.push(infoLink('Stream', hostOf(stream), stream));
+  if (site) links.push(infoLink('Site', hostOf(site), site));
+  links.push(
+    infoLink('App', 'Open on rrradio', `${BASE}station/${encodeURIComponent(row.id)}/`),
+    infoLink('Tracker', 'Station record', `${BASE}station-tracker.html#/station/${encodeURIComponent(row.id)}`),
+  );
+  must('station-info').replaceChildren(
+    el('p', { class: 'info__name' }, row.name),
+    el(
+      'div',
+      { class: 'info__meta' },
+      infoCellOf('Format', (d && formatLabel(d)) || '—'),
+      infoCellOf('Country', row.cc ? countryName(row.cc) : '—'),
+      infoCellOf('Plays', dash.plays ? fmtInt(row.plays) : '—'),
+    ),
+    el('div', { class: 'info__links' }, ...links),
+  );
+}
+
+let infoAnchor: HTMLElement | null = null;
+
+function initInfoCard(): void {
+  const card = must('station-info');
+  // Popovers open at the viewport origin; pin this one beside its button, kept on screen.
+  card.addEventListener('toggle', (e) => {
+    if ((e as ToggleEvent).newState !== 'open' || !infoAnchor) return;
+    const a = infoAnchor.getBoundingClientRect();
+    const box = card.getBoundingClientRect();
+    const left = Math.min(a.left, window.innerWidth - box.width - 8);
+    const below = a.bottom + 6 + box.height <= window.innerHeight;
+    card.style.left = `${Math.max(8, left)}px`;
+    card.style.top = `${Math.max(8, below ? a.bottom + 6 : a.top - 6 - box.height)}px`;
+  });
+  window.addEventListener('scroll', () => card.hidePopover?.(), { passive: true });
+}
+
+/** Info button (the full card) and, where the station has one, a direct
+ *  link to its website. */
+function infoCell(row: HealthRow): HTMLElement {
+  const info = el('button', { type: 'button', class: 'info-btn', popovertarget: 'station-info', popovertargetaction: 'show' }, icon('info'));
+  info.setAttribute('aria-label', `Station info: ${row.name}`);
+  info.title = 'Station info';
+  // Listeners run before the popover opens, so the card is filled in time.
+  info.addEventListener('click', () => {
+    infoAnchor = info;
+    fillInfoCard(row);
+  });
+  const td = el('td', { class: 'col-info', 'data-label': 'Info' }, info);
+  const site = webLink(details.get(row.id)?.home);
+  if (site) {
+    const link = el('a', { class: 'info-btn', href: site, target: '_blank', rel: 'noopener noreferrer', title: `Website: ${hostOf(site)}` }, icon('external'));
+    link.setAttribute('aria-label', `Website of ${row.name}`);
+    td.append(link);
+  }
+  return td;
+}
+
 /** Up to two initials, as the app draws a station with no logo. */
 function initials(name: string): string {
   const letters = name
@@ -733,6 +842,7 @@ function stationRow(row: HealthRow, maxPlays: number): HTMLElement {
         ),
       ),
     ),
+    infoCell(row),
     el('td', { class: 'col-cc', 'data-label': 'Country' }, row.cc ? countryName(row.cc) : '—'),
     playsCell(row, maxPlays),
     el(
@@ -743,7 +853,7 @@ function stationRow(row: HealthRow, maxPlays: number): HTMLElement {
     dimCell(row, 'np', NP_LABEL[row.np]),
     featureCell(row, 'lyrics'),
     featureCell(row, 'program'),
-    dimCell(row, 'logo', logoDetailLabel(row)),
+    logoCell(row),
     dimCell(row, 'home', homeG === 'skip' ? 'Not checked' : GRADE_LABEL.home[homeG]),
   );
 }
@@ -760,7 +870,7 @@ function renderTable(): void {
   must('table-body').replaceChildren(
     ...(slice.length
       ? slice.map((r) => stationRow(r, maxPlays))
-      : [el('tr', {}, el('td', { class: 'empty', colspan: '9' }, 'No station matches these filters.'))]),
+      : [el('tr', {}, el('td', { class: 'empty', colspan: '10' }, 'No station matches these filters.'))]),
   );
   must('page-info').textContent = total ? `${fmtInt(start + 1)}–${fmtInt(start + slice.length)} of ${fmtInt(total)}` : '';
   must<HTMLButtonElement>('page-prev').disabled = view.page === 0;
@@ -830,12 +940,13 @@ async function boot(): Promise<void> {
   renderMeta();
   initFilterBar();
   initTable();
+  initInfoCard();
   wireStaticControls();
   renderTrend();
   renderAutomation();
   render();
-  // Logos arrive after the first paint; rows show initials until then.
-  await loadLogos();
+  // Logos and the info column arrive after the first paint.
+  await loadDetails();
   renderTable();
 }
 

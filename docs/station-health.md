@@ -641,7 +641,11 @@ healthy the catalog is, and what to fix next. It is public. (The older
   tooltip and written out on a phone), next to two features that are never a
   fault: Lyrics (there wherever artist and title arrive, since the app looks
   them up per track) and Program (the `program` facet: a fetcher that knows
-  the schedule). The station id links to the tracker.
+  the schedule). A weak or missing logo shows its reason (Third-party, Too
+  small, Missing, …) next to the icon. The Info column, right after the
+  station, has a button that opens the app's station-info card (format,
+  country, plays, then Stream / Site / App / Tracker links) and a direct link
+  to the station's website. The station id links to the tracker.
 - **Trend and automatic fixes**, folded away: failing streams, share playing
   and good logos over time, and what the catalog-actions loop changed.
 
@@ -679,12 +683,13 @@ page carries the image. The merge job of `station-probe.yml` builds it after
 `derive-health` and commits it onto `health-data` with the rest; `catalog-actions.yml` rebuilds
 it after its run so "Fixed automatically" includes the same morning.
 
-**Logos.** The same build writes `dashboard-logos.json` next to the artifact:
-logo address by station id (https and site-relative only), one per line,
-~2.2 MB raw / ~0.6 MB gzipped. The page fetches it after it has drawn, so the
-logos never delay the figures. `deploy.yml` overlays it as
-`dist/catalog-health-logos.json`; the page's CSP allows `img-src https:` for
-them, as the app's does.
+**Station details.** The same build writes `dashboard-stations.json` next to
+the artifact: logo, website, stream address, codec and bitrate by station id
+(`DETAIL_COLS`, append-only; a plain-http logo is left out), one station per
+line, ~5.4 MB raw / ~1.2 MB gzipped. The page fetches it after it has drawn,
+so it never delays the figures; until then rows show initials and no website
+link. `deploy.yml` overlays it as `dist/catalog-health-stations.json`; the
+page's CSP allows `img-src https:` for the logos, as the app's does.
 
 **Freshness without a deploy.** The page fetches the artifact from
 `raw.githubusercontent.com/…/health-data/dashboard.json` first (CORS `*`,

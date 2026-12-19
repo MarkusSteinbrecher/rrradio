@@ -223,28 +223,38 @@ export function summariseLogoFills(files, catalog, record, queue = {}) {
   return out;
 }
 
+/** Column order of every row in the station details file. Append-only. */
+export const DETAIL_COLS = Object.freeze(['logo', 'home', 'stream', 'codec', 'bitrate']);
+
 /**
- * Logo address per station id, for the page's station column. A file of
- * its own (dashboard-logos.json): the addresses are 1.6 MB, and the page
- * loads them after it has drawn. Plain-http logos are left out, since the
- * https page could not show them.
+ * What the page shows about a station beyond its health: logo, website,
+ * stream address, format. A file of its own (dashboard-stations.json): the
+ * addresses are several MB, and the page loads them after it has drawn.
+ * A plain-http logo is left out, since the https page could not show it.
  * @param {object[]} catalog published stations
- * @returns {Record<string, string>}
+ * @returns {{cols: string[], stations: Record<string, (string | number)[]>}}
  */
-export function buildLogos(catalog) {
-  const out = {};
+export function buildStationDetails(catalog) {
+  const str = (v) => (typeof v === 'string' ? v.trim() : '');
+  const stations = {};
   for (const s of [...catalog].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) {
-    const url = typeof s?.favicon === 'string' ? s.favicon.trim() : '';
-    if (!s?.id || !url || /^http:/i.test(url)) continue;
-    out[s.id] = url;
+    if (!s?.id) continue;
+    const logo = str(s.favicon);
+    stations[s.id] = [
+      /^http:/i.test(logo) ? '' : logo,
+      str(s.homepage),
+      str(s.streamUrl),
+      str(s.codec),
+      Number(s.bitrate) > 0 ? Number(s.bitrate) : 0,
+    ];
   }
-  return out;
+  return { cols: [...DETAIL_COLS], stations };
 }
 
-/** One logo per line, so the daily commit on health-data diffs per station. */
-export function serialiseLogos(logos) {
-  const lines = Object.entries(logos).map(([id, url]) => ` ${JSON.stringify(id)}: ${JSON.stringify(url)}`);
-  return `{\n${lines.join(',\n')}\n}\n`;
+/** One station per line, so the daily commit on health-data diffs per station. */
+export function serialiseStationDetails(details) {
+  const lines = Object.entries(details.stations).map(([id, row]) => `  ${JSON.stringify(id)}: ${JSON.stringify(row)}`);
+  return `{\n "cols": ${JSON.stringify(details.cols)},\n "stations": {\n${lines.join(',\n')}\n }\n}\n`;
 }
 
 const playKey = (name) => cleanName(name).toLowerCase();
