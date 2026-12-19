@@ -60,6 +60,76 @@
 # next weeks here, pick stations not already featured below, write an
 # accurate blurb, run `npm run highlights`, commit both files.
 
+# ── Christmas 2026 — seasonal picks ─────────────────────────────────────
+# Until 26 December the rail is Christmas only: these eight entries come
+# first in the file, and clients show the first 8 visible entries, so
+# everything below is off the rail until the 27th. They drop out by
+# themselves afterwards and can be deleted (or re-dated) next year.
+
+- station: ie-christmas-fm
+  badge:
+    label: Christmas hits
+    accent: "#c8102e"
+  blurb: Ireland's volunteer-run seasonal station — on air every December, raising money for charity.
+  startsOn: "2026-12-19"
+  endsOn: "2026-12-26"
+
+- station: us-somafm-christmas-lounge-256k
+  badge:
+    label: Christmas lounge
+    accent: "#c8102e"
+  blurb: SomaFM's chilled holiday channel — downtempo and lounge takes on the season, no ads.
+  startsOn: "2026-12-19"
+  endsOn: "2026-12-26"
+
+- station: us-king-fm-christmas-channel
+  badge:
+    label: Classical Christmas
+    accent: "#c8102e"
+  blurb: Carols, choirs and orchestral Christmas music from Seattle's listener-supported classical station.
+  startsOn: "2026-12-19"
+  endsOn: "2026-12-26"
+
+- station: de-antenne-bayern-weihnachtshits
+  badge:
+    label: Weihnachtshits
+    accent: "#c8102e"
+  blurb: Antenne Bayern's Christmas pop channel — the familiar seasonal hits, back to back.
+  startsOn: "2026-12-19"
+  endsOn: "2026-12-26"
+
+- station: gb-smooth-christmas
+  badge:
+    label: Christmas classics
+    accent: "#c8102e"
+  blurb: Smooth Radio's seasonal channel from the UK — the easy-going Christmas songbook, crooners to pop.
+  startsOn: "2026-12-19"
+  endsOn: "2026-12-26"
+
+- station: de-klassik-radio-christmas
+  badge:
+    label: Klassische Weihnacht
+    accent: "#c8102e"
+  blurb: Klassik Radio's Christmas channel — festive classical, choirs and film music.
+  startsOn: "2026-12-19"
+  endsOn: "2026-12-26"
+
+- station: de-rock-antenne-xmas-rock
+  badge:
+    label: Xmas rock
+    accent: "#c8102e"
+  blurb: Rock Antenne's Christmas channel — the season with guitars turned up.
+  startsOn: "2026-12-19"
+  endsOn: "2026-12-26"
+
+- station: nl-sky-radio-christmas
+  badge:
+    label: Dutch Christmas station
+    accent: "#c8102e"
+  blurb: Sky Radio's Christmas station from the Netherlands — non-stop seasonal hits.
+  startsOn: "2026-12-19"
+  endsOn: "2026-12-26"
+
 # ── Station of the week — rotation queue ────────────────────────────────
 
 - station: builtin-grrif
@@ -257,43 +327,6 @@
   blurb: Independent online radio born in Lyon — resident shows across club, jazz, experimental and beyond.
   startsOn: "2027-01-04"
   endsOn: "2027-01-10"
-
-# ── Christmas 2026 — seasonal picks ─────────────────────────────────────
-# Windowed to 19–26 December; they drop out by themselves afterwards and
-# can be deleted (or re-dated) next year. While they show, the rail's
-# 8-card limit pushes the last evergreen picks off the end.
-
-- station: ie-christmas-fm
-  badge:
-    label: Christmas hits
-    accent: "#c8102e"
-  blurb: Ireland's volunteer-run seasonal station — on air every December, raising money for charity.
-  startsOn: "2026-12-19"
-  endsOn: "2026-12-26"
-
-- station: us-somafm-christmas-lounge-256k
-  badge:
-    label: Christmas lounge
-    accent: "#c8102e"
-  blurb: SomaFM's chilled holiday channel — downtempo and lounge takes on the season, no ads.
-  startsOn: "2026-12-19"
-  endsOn: "2026-12-26"
-
-- station: us-king-fm-christmas-channel
-  badge:
-    label: Classical Christmas
-    accent: "#c8102e"
-  blurb: Carols, choirs and orchestral Christmas music from Seattle's listener-supported classical station.
-  startsOn: "2026-12-19"
-  endsOn: "2026-12-26"
-
-- station: de-antenne-bayern-weihnachtshits
-  badge:
-    label: Weihnachtshits
-    accent: "#c8102e"
-  blurb: Antenne Bayern's Christmas pop channel — the familiar seasonal hits, back to back.
-  startsOn: "2026-12-19"
-  endsOn: "2026-12-26"
 
 # ── New on rrradio ──────────────────────────────────────────────────────
 # Stations added within the last few weeks; each entry ends itself.
