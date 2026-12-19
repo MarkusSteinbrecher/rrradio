@@ -309,10 +309,11 @@ export const WEAK_DETAILS = Object.freeze(['poor', 'third-party', 'generic']);
 /**
  * Which stations to look for today: published, logo verdict `missing` (or,
  * with `details`, one of the weak ones), a homepage that is the station's
- * own and not known dead, not tried within FILL_RETRY_DAYS. Most-played
- * first, then curated, then a stable spread — and within all of that,
- * stations whose stream plays before those whose stream fails (a logo on a
- * station nobody can hear can wait). A weak-logo target carries its
+ * own and not known dead, not tried within FILL_RETRY_DAYS. Never-tried
+ * stations come before retries, and retries go oldest attempt first, so
+ * every station gets looked at. Within that: stations whose stream plays
+ * before those whose stream fails (a logo on a station nobody can hear can
+ * wait), then most-played, then curated, then a stable spread. A weak-logo target carries its
  * `detail` and current `favicon`: that logo is only ever replaced, on the
  * judges' word, by a better one.
  *
@@ -342,8 +343,9 @@ export function fillTargets({ published, latestLogoDetail, homepageVerdict, stre
     if (last && (Date.parse(day) - Date.parse(last)) / 86_400_000 < FILL_RETRY_DAYS) continue;
     const rank = hotSet.has(s.id) || plays[s.id] ? 0 : tiers[s.id] === 'curated' ? 1 : 2;
     const dead = get(streamVerdict, s.id) === 'bad' ? 1 : 0;
-    out.push({ id: s.id, homepage: s.homepage, dead, rank, plays: plays[s.id] ?? 0, ...(detail === 'missing' ? {} : { detail, favicon: s.favicon }) });
+    out.push({ id: s.id, homepage: s.homepage, dead, rank, plays: plays[s.id] ?? 0, last: last ?? '', ...(detail === 'missing' ? {} : { detail, favicon: s.favicon }) });
   }
-  out.sort((a, b) => a.dead - b.dead || a.rank - b.rank || b.plays - a.plays || spread(a.id) - spread(b.id) || a.id.localeCompare(b.id));
-  return out.slice(0, Math.max(0, max)).map(({ dead, rank, plays: _plays, ...t }) => t);
+  // `last` is '' for never tried, which sorts before any ISO day.
+  out.sort((a, b) => a.last.localeCompare(b.last) || a.dead - b.dead || a.rank - b.rank || b.plays - a.plays || spread(a.id) - spread(b.id) || a.id.localeCompare(b.id));
+  return out.slice(0, Math.max(0, max)).map(({ dead, rank, plays: _plays, last: _last, ...t }) => t);
 }

@@ -431,6 +431,8 @@ three steps for published stations whose logo verdict is `missing`, and
    (`tools/lib/logo-fill.mjs`). An image with "logo" only in its file name is
    never a candidate: on rockantenne.de those are other channels' tiles.
    Aggregator and social homepages are skipped.
+   Never-tried stations are searched before 30-day retries, and retries go
+   oldest attempt first.
 2. **Guard** (free) — the image must load with the app as Referer, decode,
    be at least 120 px (`og:image` / JSON-LD also near-square), be visible on
    the dark theme, be the same picture the site's own page gets (hotlink
