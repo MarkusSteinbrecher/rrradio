@@ -67,6 +67,7 @@ export function selectIndexableStations(
   {
     isStreamBad = () => false,
     profileIds = new Set(),
+    highlightedIds = new Set(),
     hubStationIds = new Set(),
     recentlyAddedIds = new Set(),
   } = {},
@@ -117,6 +118,7 @@ export function selectIndexableStations(
       s.status === 'working' ||
       s.status === 'icy-only' ||
       profileIds.has(s.id) ||
+      highlightedIds.has(s.id) ||
       recentlyAddedIds.has(s.id);
     if (isCurated) {
       indexableIds.add(s.id);

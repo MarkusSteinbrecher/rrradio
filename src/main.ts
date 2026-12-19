@@ -2108,6 +2108,30 @@ function renderDiscovery(): void {
   }
 
   $content.append(browseAllSection(featured));
+  $content.append(discoveryFooter());
+}
+
+/** Quiet, visible directory links at the bottom of the Browse landing so
+ *  visitors and crawlers alike can reach the static genre, country,
+ *  Christmas, recently-added, and iOS pages directly from `/`. */
+function discoveryFooter(): HTMLElement {
+  const footer = document.createElement('footer');
+  footer.className = 'disc-footer';
+  footer.setAttribute('aria-label', 'Explore rrradio');
+  const links: ReadonlyArray<readonly [string, string]> = [
+    ['/genre/', 'Radio by genre'],
+    ['/country/', 'Radio by country'],
+    ['/christmas/', 'Christmas radio'],
+    ['/recently-added/', 'Recently added'],
+    ['/ios/', 'iPhone app'],
+  ];
+  for (const [href, label] of links) {
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = label;
+    footer.append(a);
+  }
+  return footer;
 }
 
 // ─── Surprise me (#97) ───

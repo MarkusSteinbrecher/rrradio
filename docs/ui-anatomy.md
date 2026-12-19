@@ -32,7 +32,8 @@ Screens are tabs of one page, not routes: `browse`, `fav`, `library` (`Tab` in `
 | country rail | Section "Browse by country": one rail of country cards | `.disc-rail`, `countryCard()` |
 | live sport rail | Section "Live sport" (web only), its title followed by a "Beta" mark (`.disc-beta`): one rail of sport cards for the games on air or starting within a day; absent when no game is near. The same rail heads the text-search results when a game matches the query | `appendSportRail()`, `.feat-rail`, `sportCard()`, `liveSportItems()` / `searchSportItems()` in `src/sport-events.ts`; sources: `src/sportschau.ts`, `src/nrkSport.ts`, `src/bbcSport.ts`, `src/raiSport.ts`, `src/rac1Sport.ts` |
 | featured rail | Section "Featured": one rail of highlight cards | `.feat-rail`, `highlightCard()` |
-| browse-all section | Last on the page: header row with the catalog count, over a rail of station logos | `browseAllSection()`, `.disc-browse-all`, `.disc-browse-all-rail` |
+| browse-all section | Last rail on the page: header row with the catalog count, over a rail of station logos | `browseAllSection()`, `.disc-browse-all`, `.disc-browse-all-rail` |
+| directory footer | Quiet link row below browse-all to `/genre/`, `/country/`, `/christmas/`, `/recently-added/`, and `/ios/` | `discoveryFooter()`, `.disc-footer` |
 | sort row | Above the results: back-to-discovery button, sort button, result count, shuffle | `resultsRow()`, `.results-row`, `.results-row__back`, `.results-row__sort`, `.results-row__count` |
 | station list | Search or filter results as station rows | `renderRows()`, `buildRow()` |
 | filter sheet | Genre / Country / Quality sections and the news toggle; a sheet on a phone, a popover by the filter button on desktop | `#filter-sheet`, `renderFilterSheet()` |

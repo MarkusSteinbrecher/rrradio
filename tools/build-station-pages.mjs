@@ -45,6 +45,10 @@ import {
   renderCountryPage,
 } from './lib/country-pages.mjs';
 import {
+  renderChristmasPage,
+  selectChristmasStations,
+} from './lib/christmas-page.mjs';
+import {
   buildStationBreadcrumbJsonLd,
   buildStationDescription,
   buildStationTitle,
@@ -122,6 +126,20 @@ try {
   // Non-fatal: missing record keeps all stations eligible.
 }
 const isStreamBad = (id) => healthStations[id]?.stream?.v === 'bad';
+
+// Editorial highlights (public/highlights.json → dist/highlights.json):
+// highlighted stations (including windowed seasonal picks) earn indexable
+// status and supply curated blurbs on the /christmas/ hub page.
+let highlightsList = [];
+try {
+  const rawHighlights = JSON.parse(readFileSync(`${DIST}/highlights.json`, 'utf8'));
+  highlightsList = Array.isArray(rawHighlights?.highlights) ? rawHighlights.highlights : [];
+} catch {
+  // Non-fatal: fresh checkout without highlights.json skips curated blurbs.
+}
+const highlightedIds = new Set(
+  highlightsList.map((h) => h?.stationId ?? h?.station).filter(Boolean),
+);
 
 // ─── 2. Helpers ─────────────────────────────────────────────────────
 const escapeHtml = (s) =>
@@ -217,9 +235,15 @@ const recentlyAdded = stations
 const RECENT_HOME_LIMIT = 12;
 const RECENT_PAGE_LIMIT = 30;
 
-// Stations highlighted on /genre/<id>/ (top 60) or /country/<cc>/ (top 20)
-// earn indexable status alongside all curated / profiled / recently-added
-// stations, keeping the indexed footprint tight and 100% hub-linked.
+// Stations highlighted on /genre/<id>/ (top 60), /country/<cc>/ (top 20), or
+// /christmas/ earn indexable status alongside all curated / profiled /
+// highlighted / recently-added stations, keeping the indexed footprint tight
+// and 100% hub-linked.
+const christmasHub = selectChristmasStations(stations, {
+  isStreamBad,
+  highlights: highlightsList,
+});
+
 const COUNTRY_INDEX_TOP_N = 20;
 const hubStationIds = new Set();
 for (const { items } of genreHubs) {
@@ -228,10 +252,14 @@ for (const { items } of genreHubs) {
 for (const entry of countryEntries) {
   for (const s of entry.items.slice(0, COUNTRY_INDEX_TOP_N)) hubStationIds.add(s.id);
 }
+for (const c of christmasHub.curated) hubStationIds.add(c.station.id);
+for (const s of christmasHub.german) hubStationIds.add(s.id);
+for (const s of christmasHub.world) hubStationIds.add(s.id);
 
 const { indexableIds, canonicalById } = selectIndexableStations(stations, {
   isStreamBad,
   profileIds: new Set(profilesById.keys()),
+  highlightedIds,
   hubStationIds,
   recentlyAddedIds: new Set(recentlyAdded.slice(0, RECENT_PAGE_LIMIT).map((s) => s.id)),
 });
@@ -302,6 +330,7 @@ ${lis}
           <li><a href="/recently-added/">See all recently added →</a></li>
           <li><a href="/genre/">Browse radio by genre →</a></li>
           <li><a href="/country/">Browse radio by country →</a></li>
+          <li><a href="/christmas/">Christmas radio stations →</a></li>
         </ul>
       </nav>`;
 }
@@ -385,7 +414,7 @@ function renderRecentlyAddedPage(items) {
     <ul>
 ${liHtml}
     </ul>
-    <nav><a href="/genre/">Radio by genre</a> · <a href="/country/">Radio by country</a> · <a href="/">← Back to all stations</a></nav>
+    <nav><a href="/genre/">Radio by genre</a> · <a href="/country/">Radio by country</a> · <a href="/christmas/">Christmas radio</a> · <a href="/">← Back to all stations</a></nav>
   </body>
 </html>
 `);
@@ -527,8 +556,10 @@ function renderStationPage(s) {
     `    <script>window.__STATION_ID__=${JSON.stringify(s.id)};</script>`,
   );
   // Visible station details live inside `.stage` (`#seo:station-landing`),
-  // so clear the hidden `#seo:prose` block to avoid duplicate H1 / hidden text.
+  // so clear the hidden `#seo:prose` block and homepage footer to avoid
+  // duplicate H1 / hidden text / redundant nav.
   html = replaceBlock(html, 'prose', '');
+  html = replaceBlock(html, 'home-footer', '');
   html = replaceBlock(html, 'station-landing', `        ${landingHtml}`);
   // Recently-added is homepage-only; clear it on station pages so the
   // station page doesn't duplicate the homepage's "Recently added" nav.
@@ -654,11 +685,26 @@ for (const entry of countryEntries) {
 mkdirSync(join(DIST, 'country'), { recursive: true });
 writeFileSync(join(DIST, 'country', 'index.html'), renderCountryIndex(countryEntries, { site: SITE }), 'utf8');
 
+// ─── 4d. Evergreen Christmas & Weihnachtsradio landing page ───────────
+const hasChristmasHub = christmasHub.all.length > 0;
+if (hasChristmasHub) {
+  const christmasDir = join(DIST, 'christmas');
+  mkdirSync(christmasDir, { recursive: true });
+  writeFileSync(
+    join(christmasDir, 'index.html'),
+    renderChristmasPage(christmasHub, { site: SITE, countryName }),
+    'utf8',
+  );
+}
+
 // ─── 5. Tiered Sitemaps (sitemapindex + core + stations) ────────────
 const today = new Date().toISOString().slice(0, 10);
 const coreEntries = [
   { loc: `${SITE}/`, lastmod: today, changefreq: 'weekly', priority: '1.0' },
   { loc: `${SITE}/ios/`, lastmod: today, changefreq: 'monthly', priority: '0.9' },
+  ...(hasChristmasHub
+    ? [{ loc: `${SITE}/christmas/`, lastmod: today, changefreq: 'weekly', priority: '0.9' }]
+    : []),
   { loc: `${SITE}/genre/`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
   ...genreHubs.map(({ genre }) => ({
     loc: `${SITE}/genre/${genre.id}/`,
