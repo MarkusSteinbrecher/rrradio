@@ -43,16 +43,23 @@ describe('selectIndexableStations', () => {
       st('cn-station-2e4e4cab', { name: 'CN 901', country: 'CN', favicon: 'f' }),
       st('de-longtail', { name: 'Obscure Stream' }),
       st('de-profiled', { name: 'Profiled Radio' }),
+      st('de-highlighted', { name: 'Seasonal Pick' }),
     ];
 
     const { indexableIds, canonicalById } = selectIndexableStations(stations, {
       isStreamBad: (id) => id === 'de-bad-working',
       profileIds: new Set(['de-profiled']),
+      highlightedIds: new Set(['de-highlighted']),
       hubStationIds: new Set(['de-hub-clean', 'cn-station-2e4e4cab']),
       recentlyAddedIds: new Set(),
     });
 
-    expect([...indexableIds].sort()).toEqual(['de-good-working', 'de-hub-clean', 'de-profiled']);
+    expect([...indexableIds].sort()).toEqual([
+      'de-good-working',
+      'de-highlighted',
+      'de-hub-clean',
+      'de-profiled',
+    ]);
     // Duplicate points canonical to the working primary station.
     expect(canonicalById.get('de-bayern-1-90613b8c')).toBe('de-good-working');
     expect(canonicalById.get('de-good-working')).toBe('de-good-working');

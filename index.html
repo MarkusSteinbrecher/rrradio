@@ -84,10 +84,10 @@
          rewritten by tools/build-station-pages.mjs to emit a unique
          landing page per curated station at /station/<id>/. -->
     <!-- #seo:title -->
-    <title>rrradio · minimal browser internet radio</title>
+    <title>rrradio — Free Ad-Free Internet Radio Online (No Signup)</title>
     <!-- /#seo:title -->
     <!-- #seo:description -->
-    <meta name="description" content="A minimal, ad-free internet radio player you run in your browser. Play FM4, Bayern 1, Grrif, BBC and thousands more — no signup, no app, no tracking." />
+    <meta name="description" content="Stream 28,000+ live FM and internet radio stations worldwide — free, ad-free, instant play in your browser or iPhone app. No signup, no tracking." />
     <!-- /#seo:description -->
     <!-- #seo:canonical -->
     <link rel="canonical" href="https://rrradio.org/" />
@@ -120,23 +120,23 @@
     <!-- #seo:og -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="rrradio" />
-    <meta property="og:title" content="rrradio · minimal browser internet radio" />
-    <meta property="og:description" content="Ad-free, signup-free internet radio in your browser. Late-night radio vibes, real stations, lock-screen controls on mobile." />
+    <meta property="og:title" content="rrradio — Free Ad-Free Internet Radio Online (No Signup)" />
+    <meta property="og:description" content="Stream 28,000+ live FM and internet radio stations worldwide — free, ad-free, instant play in your browser or iPhone app. No signup, no tracking." />
     <meta property="og:url" content="https://rrradio.org/" />
     <meta property="og:image" content="https://rrradio.org/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="rrradio.org — minimal browser internet radio" />
+    <meta property="og:image:alt" content="rrradio.org — free, ad-free internet radio online" />
     <!-- /#seo:og -->
 
     <!-- Twitter card. summary_large_image renders the 1200x630 image
          inline above the title, vs. summary's tiny thumbnail. -->
     <!-- #seo:twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="rrradio · minimal browser internet radio" />
-    <meta name="twitter:description" content="Ad-free, signup-free internet radio in your browser." />
+    <meta name="twitter:title" content="rrradio — Free Ad-Free Internet Radio Online (No Signup)" />
+    <meta name="twitter:description" content="Stream 28,000+ live FM and internet radio stations worldwide — free, ad-free, no signup." />
     <meta name="twitter:image" content="https://rrradio.org/og-image.png" />
-    <meta name="twitter:image:alt" content="rrradio.org — minimal browser internet radio" />
+    <meta name="twitter:image:alt" content="rrradio.org — free, ad-free internet radio online" />
     <!-- /#seo:twitter -->
 
     <!-- Structured data — eligible for Google rich results when crawled.
@@ -169,7 +169,7 @@
         "@type": "WebApplication",
         "name": "rrradio",
         "url": "https://rrradio.org/",
-        "description": "Minimal, ad-free internet radio player that runs in any modern browser. No signup, no app install, no tracking.",
+        "description": "Free, ad-free internet radio player with 28,000+ live FM and online stations worldwide. Instant playback in your browser or iPhone app — no signup, no tracking.",
         "image": "https://rrradio.org/og-image.png",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any (modern browser)",
@@ -209,6 +209,7 @@
       <p>
         <a href="/genre/">Radio by genre</a> ·
         <a href="/country/">Radio by country</a> ·
+        <a href="/christmas/">Christmas radio</a> ·
         <a href="/recently-added/">Recently added</a> ·
         <a href="/ios/">iPhone &amp; Apple Watch app</a>
       </p>
@@ -310,7 +311,17 @@
 
       <!-- ============== STAGE: content + Now Playing ============== -->
       <div class="stage">
-        <main class="content" id="content"></main>
+        <main class="content" id="content">
+          <!-- #seo:home-footer -->
+          <footer class="disc-footer" aria-label="Explore rrradio">
+            <a href="/genre/">Radio by genre</a>
+            <a href="/country/">Radio by country</a>
+            <a href="/christmas/">Christmas radio</a>
+            <a href="/recently-added/">Recently added</a>
+            <a href="/ios/">iPhone app</a>
+          </footer>
+          <!-- /#seo:home-footer -->
+        </main>
         <!-- #seo:station-landing -->
         <!-- /#seo:station-landing -->
 

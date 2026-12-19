@@ -181,7 +181,7 @@ export function renderGenrePage(genre, items, { site, countryName, total }) {
     <ul>
 ${shown.map((s) => stationLi(s, countryName)).join('\n')}
     </ul>
-    <nav><a href="/genre/">All genres</a> · <a href="/country/">Radio by country</a> · <a href="/">Browse all stations</a> · <a href="/ios/">iPhone app</a></nav>`;
+    <nav><a href="/genre/">All genres</a> · <a href="/country/">Radio by country</a> · <a href="/christmas/">Christmas radio</a> · <a href="/">Browse all stations</a> · <a href="/ios/">iPhone app</a></nav>`;
   return shell({ site, path, title, description, jsonld, breadcrumb, body });
 }
 
@@ -217,7 +217,7 @@ export function renderGenreIndex(entries, { site }) {
     <ul class="chips">
 ${lis}
     </ul>
-    <nav><a href="/country/">Radio by country</a> · <a href="/">← Back to all stations</a></nav>`;
+    <nav><a href="/country/">Radio by country</a> · <a href="/christmas/">Christmas radio</a> · <a href="/">← Back to all stations</a></nav>`;
   return shell({ site, path: '/genre/', title, description, jsonld, breadcrumb, body });
 }
 

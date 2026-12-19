@@ -5673,6 +5673,28 @@ body.is-playing .np-bottom .live-dot  {
 }
 .disc-browse-all-logo:hover { transform: translateY(-2px); }
 
+/* Directory footer — visible bottom links on the Browse landing so visitors
+   and search crawlers can reach the static hub pages directly from `/`. */
+.disc-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 20px 20px 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.disc-footer a {
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color 0.14s;
+}
+.disc-footer a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 /* Back to discovery */
 .disc-back {
   display: inline-flex;

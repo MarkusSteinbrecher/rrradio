@@ -208,7 +208,7 @@ export function renderCountryPage(entry, { site }) {
     <ul>
 ${shown.map(stationLi).join('\n')}
     </ul>
-    <nav><a href="/country/">All countries</a> · <a href="/genre/">Radio by genre</a> · <a href="/">Browse all stations</a> · <a href="/ios/">iPhone app</a></nav>`;
+    <nav><a href="/country/">All countries</a> · <a href="/genre/">Radio by genre</a> · <a href="/christmas/">Christmas radio</a> · <a href="/">Browse all stations</a> · <a href="/ios/">iPhone app</a></nav>`;
   return shell({ site, path, title, description, jsonldBlocks: [collectionLd, breadcrumbLd], body });
 }
 
@@ -244,6 +244,6 @@ export function renderCountryIndex(entries, { site }) {
     <ul class="chips">
 ${lis}
     </ul>
-    <nav><a href="/genre/">Radio by genre</a> · <a href="/">← Back to all stations</a></nav>`;
+    <nav><a href="/genre/">Radio by genre</a> · <a href="/christmas/">Christmas radio</a> · <a href="/">← Back to all stations</a></nav>`;
   return shell({ site, path: '/country/', title, description, jsonldBlocks: [collectionLd, breadcrumbLd], body });
 }
