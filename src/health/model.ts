@@ -270,7 +270,7 @@ export function logoDetailLabel(row: HealthRow): string {
     remote: 'Remote',
     'poor-quality': 'Low quality',
     weak: 'Weak',
-    'third-party': 'Third-party',
+    'third-party': '3rd party',
     'unknown-quality': 'Unverified',
     'non-free-wiki': 'Non-free',
     missing: 'Missing',

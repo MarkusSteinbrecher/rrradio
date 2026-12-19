@@ -32,6 +32,7 @@ import {
   filtersFromParams,
   filtersToParams,
   hasIssue,
+  logoIssue,
   scopeRows,
   sortRows,
   toggle,
@@ -412,7 +413,10 @@ function checkRow(dim: Dimension, scope: HealthRow[]): HTMLElement {
     }
     if (g === 'good') continue;
     const action = checkPick(dim, g);
-    const text = `${fmtInt(n)} ${labels[g].toLowerCase()}`;
+    // A 3rd-party logo may look fine: it counts toward the weak segment of
+    // the bar, but is named for what it is, with a count of its own.
+    const thirdParty = dim === 'logo' && g === 'weak' ? scope.filter((r) => logoIssue(r) === 'third-party').length : 0;
+    const text = `${fmtInt(n - thirdParty)} ${labels[g].toLowerCase()}`;
     if (action) {
       const btn = el('button', { type: 'button', class: 'check__key', 'aria-pressed': String(selected) }, keyed(g, text));
       btn.setAttribute('aria-label', `${text}. ${selected ? 'Selected; press to clear.' : 'Press to list them.'}`);
@@ -421,6 +425,14 @@ function checkRow(dim: Dimension, scope: HealthRow[]): HTMLElement {
       keys.append(el('li', {}, btn));
     } else {
       keys.append(el('li', {}, el('span', { class: 'check__key check__key--static' }, keyed(g, text))));
+    }
+    if (thirdParty > 0) {
+      const on = view.f.logoWhy === 'third-party';
+      const label = `${fmtInt(thirdParty)} 3rd party`;
+      const btn = el('button', { type: 'button', class: 'check__key', 'aria-pressed': String(on) }, keyed('weak', label));
+      btn.setAttribute('aria-label', `${label}. ${on ? 'Selected; press to clear.' : 'Press to list them.'}`);
+      btn.addEventListener('click', () => pick('logoWhy', 'third-party'));
+      keys.append(el('li', {}, btn));
     }
   }
 
@@ -701,7 +713,7 @@ function logoCell(row: HealthRow): HTMLElement {
   return el(
     'td',
     { class: 'col-dim col-logo', 'data-label': DIMENSION_LABEL.logo },
-    stateMark(GRADE_STATE[g], reason, { title: `Logo: ${GRADE_LABEL.logo[g]} (${reason})` }),
+    stateMark(GRADE_STATE[g], reason, { title: logoIssue(row) === 'third-party' ? 'Logo: 3rd party (hosted by a directory, not the station)' : `Logo: ${reason}` }),
   );
 }
 
@@ -753,9 +765,11 @@ let infoAnchor: HTMLElement | null = null;
 
 function initInfoCard(): void {
   const card = must('station-info');
+  let openedAt = 0;
   // Popovers open at the viewport origin; pin this one beside its button, kept on screen.
   card.addEventListener('toggle', (e) => {
     if ((e as ToggleEvent).newState !== 'open' || !infoAnchor) return;
+    openedAt = window.scrollY;
     const a = infoAnchor.getBoundingClientRect();
     const box = card.getBoundingClientRect();
     const left = Math.min(a.left, window.innerWidth - box.width - 8);
@@ -763,7 +777,15 @@ function initInfoCard(): void {
     card.style.left = `${Math.max(8, left)}px`;
     card.style.top = `${Math.max(8, below ? a.bottom + 6 : a.top - 6 - box.height)}px`;
   });
-  window.addEventListener('scroll', () => card.hidePopover?.(), { passive: true });
+  // The card is pinned to the viewport, so it leaves once the page has
+  // really moved under it; a scroll that only settles after the click does not count.
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (card.matches(':popover-open') && Math.abs(window.scrollY - openedAt) > 24) card.hidePopover();
+    },
+    { passive: true },
+  );
 }
 
 /** Info button (the full card) and, where the station has one, a direct
@@ -948,6 +970,8 @@ async function boot(): Promise<void> {
   // Logos and the info column arrive after the first paint.
   await loadDetails();
   renderTable();
+  // Rows are final from here on (the e2e waits for this before it clicks).
+  must('table-body').dataset.details = 'ready';
 }
 
 void boot();

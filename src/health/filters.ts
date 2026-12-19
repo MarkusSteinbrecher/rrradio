@@ -34,7 +34,7 @@ export const LOGO_ISSUE_LABEL: Record<LogoIssue, string> = {
   missing: 'Missing',
   small: 'Too small',
   dead: 'Dead link',
-  'third-party': 'Third-party',
+  'third-party': '3rd party',
   'not-image': 'Not an image',
   generic: 'Generic icon',
   'non-free': 'Non-free',

@@ -641,7 +641,7 @@ healthy the catalog is, and what to fix next. It is public. (The older
   tooltip and written out on a phone), next to two features that are never a
   fault: Lyrics (there wherever artist and title arrive, since the app looks
   them up per track) and Program (the `program` facet: a fetcher that knows
-  the schedule). A weak or missing logo shows its reason (Third-party, Too
+  the schedule). A weak or missing logo shows its reason (3rd party, Too
   small, Missing, …) next to the icon. The Info column, right after the
   station, has a button that opens the app's station-info card (format,
   country, plays, then Stream / Site / App / Tracker links) and a direct link
@@ -682,6 +682,10 @@ raw / ~0.7 MB gzipped. No favicon URLs (they were 1.8 MB alone); the station
 page carries the image. The merge job of `station-probe.yml` builds it after
 `derive-health` and commits it onto `health-data` with the rest; `catalog-actions.yml` rebuilds
 it after its run so "Fixed automatically" includes the same morning.
+
+A 3rd-party logo (hosted by a directory, not the station) is never worded
+"weak": it is labelled "3rd party" in the table and has a count of its own in
+the Logo row of the quality panel, though it still grades `warn`.
 
 **Station details.** The same build writes `dashboard-stations.json` next to
 the artifact: logo, website, stream address, codec and bitrate by station id

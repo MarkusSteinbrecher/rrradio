@@ -81,6 +81,8 @@ test.describe('station dashboard', () => {
     const failed = page.locator('#load-status.is-error');
     await expect(loaded.or(failed)).toBeVisible({ timeout: 20_000 });
     test.skip(await failed.isVisible(), 'no dashboard data available in this build');
+    // The table is redrawn once the station details arrive; click after that.
+    await expect(page.locator('#table-body[data-details="ready"]')).toBeVisible({ timeout: 20_000 });
     await page.locator('#table-body button.info-btn').first().click();
     const card = page.locator('#station-info');
     await expect(card).toBeVisible();
