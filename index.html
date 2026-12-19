@@ -222,6 +222,8 @@
       <!-- /#seo:recently-added -->
     </aside>
     <div class="app">
+      <!-- Seasonal snow behind the page (src/snow.ts); shown 1 Dec – 6 Jan. -->
+      <canvas class="snow snow--page" id="snow-page" aria-hidden="true" hidden></canvas>
       <!-- ====== TOP NAV — full-width: logo + search + actions (mirrors iOS TopBrandRow) ====== -->
       <header class="topnav">
         <button type="button" class="wordmark" id="wordmark" data-action="home" aria-label="Go to home">
@@ -313,6 +315,8 @@
         <!-- /#seo:station-landing -->
 
         <section class="np" id="np" aria-label="Now playing">
+          <!-- Seasonal snow behind the Now Playing content (src/snow.ts). -->
+          <canvas class="snow snow--page" id="snow-np" aria-hidden="true" hidden></canvas>
           <!-- Desktop: close the player so browse fills the full width.
                Audio keeps playing via the mini-player bar, which doubles as
                the reopen affordance. -->
@@ -611,6 +615,8 @@
 
       <!-- ============== MINI PLAYER ============== -->
       <div class="mini" id="mini" hidden>
+        <!-- Seasonal snow drifting across the bar (src/snow.ts). -->
+        <canvas class="snow snow--mini" id="snow-mini" aria-hidden="true" hidden></canvas>
         <!-- Swipe-to-close reveal (iOS parity): the sliding content moves left
              to expose this red zone; tap the X (or fling past the threshold)
              to stop playback and dismiss the bar. -->
@@ -1049,6 +1055,15 @@
               <button type="button" class="seg__btn" data-landing="fav" role="radio" aria-checked="false">Favorites</button>
               <button type="button" class="seg__btn" data-landing="recent" role="radio" aria-checked="false">Recents</button>
             </div>
+          </div>
+
+          <!-- Only in the snow season; main.ts unhides it. -->
+          <div class="settings-section" id="snow-section" hidden>
+            <div class="settings-section__title">Season</div>
+            <button type="button" class="settings-row settings-row--toggle" id="snow-toggle" aria-pressed="true">
+              <span class="settings-row__label">Snow</span>
+              <span class="switch" aria-hidden="true"></span>
+            </button>
           </div>
 
           <div class="settings-section">

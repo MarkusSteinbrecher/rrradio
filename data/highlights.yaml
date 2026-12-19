@@ -258,6 +258,43 @@
   startsOn: "2027-01-04"
   endsOn: "2027-01-10"
 
+# ── Christmas 2026 — seasonal picks ─────────────────────────────────────
+# Windowed to 19–26 December; they drop out by themselves afterwards and
+# can be deleted (or re-dated) next year. While they show, the rail's
+# 8-card limit pushes the last evergreen picks off the end.
+
+- station: ie-christmas-fm
+  badge:
+    label: Christmas hits
+    accent: "#c8102e"
+  blurb: Ireland's volunteer-run seasonal station — on air every December, raising money for charity.
+  startsOn: "2026-12-19"
+  endsOn: "2026-12-26"
+
+- station: us-somafm-christmas-lounge-256k
+  badge:
+    label: Christmas lounge
+    accent: "#c8102e"
+  blurb: SomaFM's chilled holiday channel — downtempo and lounge takes on the season, no ads.
+  startsOn: "2026-12-19"
+  endsOn: "2026-12-26"
+
+- station: us-king-fm-christmas-channel
+  badge:
+    label: Classical Christmas
+    accent: "#c8102e"
+  blurb: Carols, choirs and orchestral Christmas music from Seattle's listener-supported classical station.
+  startsOn: "2026-12-19"
+  endsOn: "2026-12-26"
+
+- station: de-antenne-bayern-weihnachtshits
+  badge:
+    label: Weihnachtshits
+    accent: "#c8102e"
+  blurb: Antenne Bayern's Christmas pop channel — the familiar seasonal hits, back to back.
+  startsOn: "2026-12-19"
+  endsOn: "2026-12-26"
+
 # ── Evergreen picks ─────────────────────────────────────────────────────
 
 - station: builtin-bbc-radio-6-music
