@@ -282,7 +282,9 @@ const get = (m, k) => (m instanceof Map ? m.get(k) : m?.[k]);
 /**
  * Which stations to look for today: published, logo verdict `missing`, a
  * homepage that is the station's own and not known dead, not tried within
- * FILL_RETRY_DAYS. Most-played first, then curated, then a stable spread.
+ * FILL_RETRY_DAYS. Never-tried stations come before retries, and retries go
+ * oldest attempt first, so every station gets looked at. Within that:
+ * most-played first, then curated, then a stable spread.
  *
  * @param {{published: Iterable<{id: string, homepage?: string}>,
  *          latestLogoDetail: Map<string, string|null>|Record<string, string|null>,
@@ -303,8 +305,9 @@ export function fillTargets({ published, latestLogoDetail, homepageVerdict, tier
     const last = attempts?.[s.id]?.day;
     if (last && (Date.parse(day) - Date.parse(last)) / 86_400_000 < FILL_RETRY_DAYS) continue;
     const rank = hotSet.has(s.id) || plays[s.id] ? 0 : tiers[s.id] === 'curated' ? 1 : 2;
-    out.push({ id: s.id, homepage: s.homepage, rank, plays: plays[s.id] ?? 0 });
+    out.push({ id: s.id, homepage: s.homepage, rank, plays: plays[s.id] ?? 0, last: last ?? '' });
   }
-  out.sort((a, b) => a.rank - b.rank || b.plays - a.plays || spread(a.id) - spread(b.id) || a.id.localeCompare(b.id));
+  // `last` is '' for never tried, which sorts before any ISO day.
+  out.sort((a, b) => a.last.localeCompare(b.last) || a.rank - b.rank || b.plays - a.plays || spread(a.id) - spread(b.id) || a.id.localeCompare(b.id));
   return out.slice(0, Math.max(0, max)).map(({ id, homepage }) => ({ id, homepage }));
 }
