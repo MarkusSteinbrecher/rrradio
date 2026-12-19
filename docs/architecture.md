@@ -53,6 +53,11 @@ src/
   rac1Sport.ts        — RAC1 (Catalonia): Barça and Espanyol games from the
                         Worker's /api/public/rac1 answer.
   sport-icons.ts      — one line icon per sport for the sport card.
+  djShows.ts          — live DJ shows on the independent stations (NTS,
+                        Rinse, Refuge, Airtime Pro and Radiocult hosts):
+                        pairs the Worker's /api/public/dj-sets answer with
+                        catalog stations for the "Live DJ sets" rail and
+                        the search.
   telemetry.ts        — track() wrapper around GoatCounter's count API.
   queue.ts            — active playback queue: resolveQueue (list /
                         favorites / recents / results, favorites fallback)
@@ -268,6 +273,8 @@ worker/                — Cloudflare Worker that proxies broadcaster
                              event channel, read off sportschau.de)
                            /api/public/rac1 (RAC1's football commentaries
                              of the week, read off rac1.cat/graella)
+                           /api/public/dj-sets (live DJ shows of the next
+                             twelve hours, read off station schedules)
                          Adding a new CORS-blocked broadcaster: extend
                          the allowlist in /api/public/proxy.
 
