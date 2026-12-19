@@ -8,6 +8,7 @@ import {
   hamming,
   isAggregatorHomepage,
   manifestIcons,
+  orderCandidates,
   rejectDimensions,
   siteOf,
 } from './logo-fill.mjs';
@@ -28,11 +29,11 @@ const PAGE = `<!doctype html><html><head>
 describe('extractLogoCandidates', () => {
   const { candidates, manifestUrl } = extractLogoCandidates(PAGE, 'https://radio.example/home');
 
-  it('orders by trust, largest declared size first within a kind', () => {
+  it('orders by trust, and the declared icons by size whatever their kind', () => {
     expect(candidates.map((c) => [c.kind, c.url])).toEqual([
+      ['icon', 'https://radio.example/site/icon-192.png'],
       ['apple-touch-icon', 'https://cdn.example.net/touch-180.png?v=1&x=2'],
       ['apple-touch-icon', 'https://radio.example/site/touch-120.png'],
-      ['icon', 'https://radio.example/site/icon-192.png'],
       ['jsonld-logo', 'https://radio.example/brand/logo.png'],
       ['og:image', 'https://radio.example/hero.jpg'],
     ]);
@@ -52,6 +53,37 @@ describe('extractLogoCandidates', () => {
   it('survives an empty or broken page', () => {
     expect(extractLogoCandidates('', 'https://x.example/')).toEqual({ candidates: [], manifestUrl: null });
     expect(extractLogoCandidates('<script type="application/ld+json">{oops</script>', 'https://x.example/').candidates).toEqual([]);
+  });
+});
+
+describe('a site with a header logo and a large manifest icon (rockantenne.de, 2026-12-19)', () => {
+  const html = `<html><head>
+<link rel="apple-touch-icon" sizes="180x180" href="/logos/ra/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/logos/ra/favicon-96x96.png">
+<link rel="icon" type="image/svg+xml" href="/logos/ra/station.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:image" content="https://www.rock.example/media/homepage-screenshot.jpg">
+</head><body>
+<header><a href="/" aria-label="Logo - zur Startseite"><img class="c-mainlogo" src="/logos/ra/station.svg" alt="ROCK Logo"></a></header>
+<a href="/webradio/oldies/"><img src="/media/80er90er-oldie-logo-2000x2000.jpg" width="300"></a>
+<header><a href="/"><img class="logo" src="/logos/ra/wordmark.png" width="400" height="140"></a></header>
+</body></html>`;
+  const page = extractLogoCandidates(html, 'https://www.rock.example/');
+  const all = orderCandidates([...page.candidates, ...manifestIcons({ icons: [{ src: '/logos/ra/android-chrome-192x192.png', sizes: '192x192' }, { src: '/logos/ra/android-chrome-512x512.png', sizes: '512x512' }] }, page.manifestUrl)]);
+
+  it('tries the 512 px icon and the vector before the 180 px touch icon', () => {
+    expect(all.map((c) => [c.kind, c.url.split('/').pop()])).toEqual([
+      ['manifest-icon', 'android-chrome-512x512.png'],
+      ['icon', 'station.svg'],
+      ['manifest-icon', 'android-chrome-192x192.png'],
+      ['apple-touch-icon', 'apple-touch-icon.png'],
+      ['header-logo', 'wordmark.png'],
+      ['og:image', 'homepage-screenshot.jpg'],
+    ]);
+  });
+
+  it('never offers an image that only has logo in its file name', () => {
+    expect(all.some((c) => c.url.includes('oldie-logo'))).toBe(false);
   });
 });
 

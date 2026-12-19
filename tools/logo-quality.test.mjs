@@ -150,3 +150,20 @@ describe('shouldReplaceLogo', () => {
     expect(shouldReplaceLogo('https://example.com/current-logo-512x512.png', candidate, { replaceGood: true })).toBe(true);
   });
 });
+
+describe('where an image sits on the page (rockantenne.de, 2026-12-19)', () => {
+  const header = { rel: 'header-logo', url: 'https://www.rock.example/logos/ra/station.svg', size: 0 };
+  const tile = { rel: 'content-logo', url: 'https://www.rock.example/media/80er90er-oldie-logo-2000x2000.jpg', size: 300 };
+  const named = { rel: 'html-logo', url: 'https://www.rock.example/media/partner.png', size: 300 };
+  const touch = { rel: 'apple-touch-icon', url: 'https://www.rock.example/logos/ra/apple-touch-icon.png', size: 180 };
+
+  it('ranks the vector header logo above a tile that only has logo in its file name', () => {
+    expect(scoreLogoCandidate(header)).toBeGreaterThan(scoreLogoCandidate(tile));
+    expect(scoreLogoCandidate(header)).toBeGreaterThan(scoreLogoCandidate(named));
+    expect(scoreLogoCandidate(header)).toBeGreaterThan(scoreLogoCandidate(touch));
+  });
+
+  it('counts a vector as large', () => {
+    expect(scoreLogoCandidate(header)).toBe(scoreLogoCandidate({ ...header, size: 512 }));
+  });
+});

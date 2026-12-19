@@ -260,9 +260,16 @@ export function scoreLogoCandidate(candidate) {
     case 'jsonld-logo':
       base = 1250;
       break;
-    case 'html-logo':
     case 'header-logo':
+      // In the page header, linked to the front page: the site's own mark.
+      base = 1300;
+      break;
+    case 'html-logo':
       base = 1150;
+      break;
+    case 'content-logo':
+      // "logo" only in the file name, or one of a wall of logos.
+      base = 700;
       break;
     case 'manifest-icon':
       base = 1100;
@@ -295,7 +302,8 @@ export function scoreLogoCandidate(candidate) {
       base = 100;
   }
 
-  const size = Number(candidate.size) || 0;
+  // A vector has no size; it ranks with the largest raster.
+  const size = Number(candidate.size) || (/\.svg(?:[?#]|$)/i.test(candidate.url ?? '') ? 512 : 0);
   base += Math.min(size, 512);
 
   const classified = classifyLogoUrl(candidate.url);

@@ -17,7 +17,8 @@
  * Per station:
  *   1. GET the station homepage HTML (8s timeout, 256 KB cap).
  *   2. Parse icons, apple-touch-icon, og/twitter images, itemprop logo,
- *      JSON-LD logo/image fields, and web app manifest icons.
+ *      JSON-LD logo/image fields, web app manifest icons, and the logo
+ *      image in the page header (tools/lib/logo-context.mjs).
  *   3. Resolve relative URLs against the homepage.
  *   4. Drop non-HTTPS candidates.
  *   5. Score candidates and verify the best few return usable image bytes.
@@ -40,6 +41,7 @@ import {
   shouldReplaceLogo,
 } from './logo-quality.mjs';
 import { bucketForNp, parseImageHeader } from './lib/image-header.mjs';
+import { logoImages } from './lib/logo-context.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -302,24 +304,18 @@ function extractHtmlCandidates(html, baseUrl) {
     }
   }
 
-  const imgRe = /<img\s+([^>]*?)\/?>/gi;
-  while ((m = imgRe.exec(html)) !== null) {
-    const a = parseAttrs(m[1]);
-    const src = a.src || a['data-src'] || a['data-lazy-src'];
-    if (!src) continue;
-    const hay = [
-      a.class,
-      a.id,
-      a.alt,
-      a.title,
-      a['aria-label'],
-      src,
-    ].filter(Boolean).join(' ').toLowerCase();
-    if (!/(^|[\s_-])(tdb-logo-img|custom-logo|site-logo|header-logo|logo)([\s_.-]|$)/i.test(hay)) continue;
+  // Images: the logo a site shows in its header, linked to its front page,
+  // outranks one that is merely called a logo; an image with "logo" only in
+  // its file name is a tile (another channel, a partner) more often than not.
+  // Four or more logo images outside the header are a wall of them.
+  const imgs = logoImages(html, baseUrl);
+  const placed = (img) => (img.inHeader || img.homeLink) && !img.srcOnly && (img.named || (img.inHeader && img.homeLink));
+  const wall = imgs.filter((img) => !placed(img)).length >= 4;
+  for (const img of imgs) {
     out.push({
-      rel: /header|tdb-logo|site-logo|custom-logo/.test(hay) ? 'header-logo' : 'html-logo',
-      url: src,
-      size: Math.max(Number(a.width) || 0, Number(a.height) || 0, parseIconSize(a.sizes)),
+      rel: placed(img) ? 'header-logo' : img.named && !wall ? 'html-logo' : 'content-logo',
+      url: img.url,
+      size: Math.max(img.width, img.height),
       discoveredOn: baseUrl,
     });
   }
