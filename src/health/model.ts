@@ -29,6 +29,13 @@ export interface HealthRow {
   logo: Verdict;
   logoDetail: string;
   home: Verdict;
+  /** Programme schedule: ok = the app can show it, warn = a now-playing
+   *  source without one, na = no source to ask, '' = not derived yet. */
+  program: Verdict;
+  /** Plays in the stats window (dash.plays.days); 0 when none or unknown. */
+  plays: number;
+  /** Listener countries, busiest first. Only the most-played stations have them. */
+  listeners: [string, number][];
   /** Lower-cased search haystack, built once. */
   haystack: string;
 }
@@ -89,6 +96,21 @@ export interface LogoFillSummary {
   oldestPending?: string | null;
 }
 
+/** Play counts from the stats Worker (tools/lib/health-dashboard.mjs, joinPlays). */
+export interface PlaysSummary {
+  /** Length of the window, in days. */
+  days: number;
+  at: string | null;
+  /** Every play in the window, and the part on a station of this catalog. */
+  total: number;
+  matched: number;
+  unmatched: number;
+  /** The Worker could not read every station; counts are a lower bound. */
+  capped: boolean;
+  /** Site-wide listener countries (visits and plays), busiest first. */
+  countries: [string, number][];
+}
+
 export interface Dashboard {
   version: number;
   generatedAt: string;
@@ -98,6 +120,8 @@ export interface Dashboard {
   history: HistoryPoint[];
   automation: AutomationPoint[];
   logoFill: LogoFillSummary | null;
+  /** Null when the build had no play data. */
+  plays: PlaysSummary | null;
   rows: HealthRow[];
 }
 
@@ -110,12 +134,24 @@ interface RawDashboard {
   history?: HistoryPoint[];
   automation?: AutomationPoint[];
   logoFill?: LogoFillSummary | null;
+  plays?: (Partial<Omit<PlaysSummary, 'countries'>> & { countries?: unknown; listeners?: Record<string, unknown> }) | null;
   cols?: string[];
   rows?: unknown[][];
 }
 
 function str(v: unknown): string {
   return typeof v === 'string' ? v : '';
+}
+/** [["DE", 12], …] with anything malformed dropped. */
+function countryPairs(v: unknown): [string, number][] {
+  if (!Array.isArray(v)) return [];
+  const out: [string, number][] = [];
+  for (const pair of v) {
+    if (Array.isArray(pair) && typeof pair[0] === 'string' && typeof pair[1] === 'number' && pair[1] > 0) {
+      out.push([pair[0].toUpperCase(), pair[1]]);
+    }
+  }
+  return out;
 }
 function verdict(v: unknown): Verdict {
   return v === 'ok' || v === 'warn' || v === 'bad' || v === 'na' ? v : '';
@@ -131,9 +167,10 @@ export function parseDashboard(raw: RawDashboard): Dashboard {
     id: at('id'), name: at('name'), cc: at('cc'), tier: at('tier'), status: at('status'),
     stream: at('stream'), streamDetail: at('streamDetail'), streamSince: at('streamSince'),
     streakDays: at('streakDays'), streakClass: at('streakClass'), checked: at('checked'),
-    np: at('np'), logo: at('logo'), logoDetail: at('logoDetail'), home: at('home'),
+    np: at('np'), logo: at('logo'), logoDetail: at('logoDetail'), home: at('home'), plays: at('plays'), program: at('program'),
   };
   const get = (r: unknown[], i: number): unknown => (i < 0 ? undefined : r[i]);
+  const listeners = raw.plays?.listeners ?? {};
   const rows: HealthRow[] = [];
   for (const r of raw.rows ?? []) {
     if (!Array.isArray(r)) continue;
@@ -145,6 +182,7 @@ export function parseDashboard(raw: RawDashboard): Dashboard {
     const npRaw = get(r, ix.np);
     const streakRaw = get(r, ix.streakClass);
     const days = get(r, ix.streakDays);
+    const plays = get(r, ix.plays);
     rows.push({
       id,
       name,
@@ -161,6 +199,9 @@ export function parseDashboard(raw: RawDashboard): Dashboard {
       logo: verdict(get(r, ix.logo)),
       logoDetail: str(get(r, ix.logoDetail)),
       home: verdict(get(r, ix.home)),
+      program: verdict(get(r, ix.program)),
+      plays: typeof plays === 'number' && plays > 0 ? plays : 0,
+      listeners: countryPairs(listeners[id]),
       haystack: `${name} ${id} ${cc}`.toLowerCase(),
     });
   }
@@ -178,6 +219,17 @@ export function parseDashboard(raw: RawDashboard): Dashboard {
     history: Array.isArray(raw.history) ? raw.history : [],
     automation: Array.isArray(raw.automation) ? raw.automation : [],
     logoFill: raw.logoFill ?? null,
+    plays: raw.plays
+      ? {
+          days: raw.plays.days ?? 30,
+          at: raw.plays.at ?? null,
+          total: raw.plays.total ?? 0,
+          matched: raw.plays.matched ?? 0,
+          unmatched: raw.plays.unmatched ?? 0,
+          capped: raw.plays.capped === true,
+          countries: countryPairs(raw.plays.countries),
+        }
+      : null,
     rows,
   };
 }
@@ -218,7 +270,7 @@ export function logoDetailLabel(row: HealthRow): string {
     remote: 'Remote',
     'poor-quality': 'Low quality',
     weak: 'Weak',
-    'third-party': 'Third-party',
+    'third-party': '3rd party',
     'unknown-quality': 'Unverified',
     'non-free-wiki': 'Non-free',
     missing: 'Missing',
@@ -243,4 +295,70 @@ export function logoDetailLabel(row: HealthRow): string {
   };
   if (row.logo === '') return 'Not checked';
   return map[row.logoDetail] ?? row.logoDetail ?? row.logo;
+}
+
+/* ── Station details (the lazy second file) ──────────────────────── */
+
+/** tools/lib/health-dashboard.mjs, buildStationDetails. */
+export interface StationDetail {
+  /** https or site-relative address; '' when the station has no logo. */
+  logo: string;
+  home: string;
+  stream: string;
+  codec: string;
+  /** kbps; 0 when unknown. */
+  bitrate: number;
+}
+
+interface RawStationDetails {
+  cols?: string[];
+  stations?: Record<string, unknown>;
+}
+
+/** Read by column name, like the rows of the main artifact. */
+export function parseStationDetails(raw: RawStationDetails | null | undefined): Map<string, StationDetail> {
+  const out = new Map<string, StationDetail>();
+  if (!raw || typeof raw !== 'object' || !raw.stations) return out;
+  const cols = raw.cols ?? [];
+  const at = (name: string): number => cols.indexOf(name);
+  const ix = { logo: at('logo'), home: at('home'), stream: at('stream'), codec: at('codec'), bitrate: at('bitrate') };
+  for (const [id, row] of Object.entries(raw.stations)) {
+    if (!Array.isArray(row)) continue;
+    const get = (i: number): unknown => (i < 0 ? undefined : row[i]);
+    const bitrate = get(ix.bitrate);
+    out.set(id, {
+      logo: str(get(ix.logo)),
+      home: str(get(ix.home)),
+      stream: str(get(ix.stream)),
+      codec: str(get(ix.codec)),
+      bitrate: typeof bitrate === 'number' && bitrate > 0 ? bitrate : 0,
+    });
+  }
+  return out;
+}
+
+/** The address if it is a web link, else null: catalog data is never
+ *  trusted as an href (no javascript:, no data:). */
+export function webLink(url: string | undefined): string | null {
+  if (!url) return null;
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
+/** "www.fip.fr" → "fip.fr". */
+export function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
+
+/** "AAC · 128 kbps", as the app's station info shows it. */
+export function formatLabel(d: StationDetail): string {
+  return [d.codec, d.bitrate ? `${d.bitrate} kbps` : ''].filter(Boolean).join(' · ');
 }

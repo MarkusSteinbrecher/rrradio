@@ -1,25 +1,21 @@
 /**
- * Counts behind the dashboard's tiles and charts. Pure — no DOM.
+ * Counts behind the dashboard's key figures and panels. Pure — no DOM.
  * Each takes already-filtered rows (filters.ts decides which).
  */
 
-import type { HealthRow, NowPlaying } from './model';
-import { failReason, logoIssue, LOGO_ISSUES, NP_KINDS, REASONS, type LogoIssue, type Reason } from './filters';
-import { grade } from './score';
+import type { HealthRow } from './model';
+import { grade, needsAttention } from './score';
 
-export interface Split {
+export interface CountryCount {
+  cc: string;
+  total: number;
   good: number;
   weak: number;
   bad: number;
 }
 
-export interface CountryCount extends Split {
-  cc: string;
-  total: number;
-}
-
-/** Stream verdicts per country, biggest first. Unchecked rows count in
- *  `total` only, so total ≥ good + weak + bad. */
+/** Stream verdicts per station country, biggest first. Unchecked rows
+ *  count in `total` only, so total ≥ good + weak + bad. */
 export function byCountry(rows: readonly HealthRow[]): CountryCount[] {
   const map = new Map<string, CountryCount>();
   for (const r of rows) {
@@ -33,36 +29,37 @@ export function byCountry(rows: readonly HealthRow[]): CountryCount[] {
   return [...map.values()].sort((a, b) => b.total - a.total || a.cc.localeCompare(b.cc));
 }
 
-/** Countries ranked by failing streams (failing + odd), then share. */
-export function byCountryFailing(rows: readonly HealthRow[]): CountryCount[] {
-  return byCountry(rows)
-    .filter((c) => c.bad + c.weak > 0)
-    .sort((a, b) => b.bad + b.weak - (a.bad + a.weak) || b.total - a.total);
+export interface PlayFigures {
+  /** Plays on these stations in the stats window. */
+  plays: number;
+  /** Stations with at least one play. */
+  played: number;
+  /** Plays on stations whose stream was checked, and on those that play. */
+  playsChecked: number;
+  playsOnPlaying: number;
+  /** Played stations whose stream fails today, and their plays. */
+  playedFailing: number;
+  playsOnFailing: number;
+  /** Played stations with anything weak or bad. */
+  playedNeedingWork: number;
 }
 
-export interface Count<K extends string> {
-  key: K;
-  value: number;
-}
-
-function tally<K extends string>(rows: readonly HealthRow[], keys: readonly K[], of: (r: HealthRow) => K | ''): Count<K>[] {
-  const counts = new Map<K, number>(keys.map((k) => [k, 0]));
+/** How listening meets station health: the figures that say where a fix
+ *  reaches the most listeners. */
+export function playFigures(rows: readonly HealthRow[]): PlayFigures {
+  const out: PlayFigures = { plays: 0, played: 0, playsChecked: 0, playsOnPlaying: 0, playedFailing: 0, playsOnFailing: 0, playedNeedingWork: 0 };
   for (const r of rows) {
-    const k = of(r);
-    if (k) counts.set(k, (counts.get(k) ?? 0) + 1);
+    if (r.plays <= 0) continue;
+    out.plays += r.plays;
+    out.played += 1;
+    const g = grade(r, 'stream');
+    if (g !== 'skip') out.playsChecked += r.plays;
+    if (g === 'good') out.playsOnPlaying += r.plays;
+    if (g === 'bad') {
+      out.playedFailing += 1;
+      out.playsOnFailing += r.plays;
+    }
+    if (needsAttention(r)) out.playedNeedingWork += 1;
   }
-  return keys.map((key) => ({ key, value: counts.get(key) ?? 0 }));
-}
-
-export function byReason(rows: readonly HealthRow[]): Count<Reason>[] {
-  return tally(rows, REASONS, failReason).filter((c) => c.value > 0).sort((a, b) => b.value - a.value);
-}
-
-export function byLogoIssue(rows: readonly HealthRow[]): Count<LogoIssue>[] {
-  return tally(rows, LOGO_ISSUES, logoIssue).filter((c) => c.value > 0).sort((a, b) => b.value - a.value);
-}
-
-/** Fixed order (good kinds first) so bars don't jump as filters change. */
-export function byNowPlaying(rows: readonly HealthRow[]): Count<Exclude<NowPlaying, ''>>[] {
-  return tally(rows, NP_KINDS, (r) => r.np);
+  return out;
 }

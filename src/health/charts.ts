@@ -9,7 +9,6 @@
  * carries its number as text, so nothing depends on colour alone.
  */
 
-import type { Split } from './aggregate';
 import { el, fmtInt } from './ui';
 
 /* ── Tooltip ─────────────────────────────────────────────────────── */
@@ -52,6 +51,13 @@ function hover(target: HTMLElement, lines: () => (string | Node)[]): void {
 /** A swatch + text, for tooltips and legends: identity is never colour alone. */
 export function keyed(grade: 'good' | 'weak' | 'bad' | 'plain', text: string): HTMLElement {
   return el('span', { class: 'keyed' }, el('i', { class: `swatch swatch--${grade}`, 'aria-hidden': 'true' }), text);
+}
+
+/** Good / weak / bad parts of one bar. */
+export interface Split {
+  good: number;
+  weak: number;
+  bad: number;
 }
 
 /* ── Ranked horizontal bars ──────────────────────────────────────── */

@@ -121,3 +121,37 @@ export function worstIssue(row: HealthRow): { dim: Dimension; grade: 'weak' | 'b
   }
   return null;
 }
+
+/* ── Features (shown per station, never a fault) ─────────────────── */
+
+/** What the app can offer on a station beyond playing it. Unlike the
+ *  checks above these are not graded good / weak / bad and never put a
+ *  station on the work list: a talk station without lyrics is fine. */
+export type Feature = 'lyrics' | 'program';
+export type FeatureState = 'yes' | 'no' | 'unknown';
+
+export const FEATURE_LABEL: Record<Feature, string> = { lyrics: 'Lyrics', program: 'Program' };
+export const FEATURE_TEXT: Record<Feature, Record<FeatureState, string>> = {
+  lyrics: {
+    yes: 'Lyrics can be looked up: artist and title arrive',
+    no: 'No lyrics: no artist and title to look up',
+    unknown: 'Not checked',
+  },
+  program: {
+    yes: 'Programme schedule available',
+    no: 'No programme schedule',
+    unknown: 'Not checked',
+  },
+};
+
+/** Lyrics are looked up per track from the artist and title, so they work
+ *  exactly where titles arrive. The programme comes from the broadcaster's
+ *  own API where a fetcher for it exists. */
+export function feature(row: HealthRow, f: Feature): FeatureState {
+  if (f === 'lyrics') {
+    if (row.np === 'api' || row.np === 'icy') return 'yes';
+    return row.np === '' ? 'unknown' : 'no';
+  }
+  if (row.program === 'ok') return 'yes';
+  return row.program === '' ? 'unknown' : 'no';
+}
