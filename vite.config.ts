@@ -295,6 +295,19 @@ export default defineConfig({
   define: {
     __BUILD_VERSION__: JSON.stringify(BUILD_VERSION),
   },
+  server: {
+    // A locally running copy of the Worker (`wrangler dev` in worker/),
+    // reached through this dev server so the page's connect-src 'self'
+    // covers it and a phone on the LAN reaches it too. Used only when
+    // `.env.local` sets VITE_STATS_WORKER_BASE=/__stats; see src/config.ts.
+    proxy: {
+      '/__stats': {
+        target: process.env.RRRADIO_STATS_DEV_TARGET ?? 'http://127.0.0.1:8788',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/__stats/, ''),
+      },
+    },
+  },
   build: {
     target: 'es2022',
     sourcemap: true,

@@ -11,7 +11,13 @@ import {
   normaliseTags,
   buildPrTitle,
   buildPrBody,
-  buildResearchComment,
+  buildProposalComment,
+  summariseFixes,
+  proposalKind,
+  normaliseStreamUrl,
+  streamsOfOtherStations,
+  fixPrsWithoutChecks,
+  gateFailureLine,
   applyFixes,
 } from './propose-station-fix.mjs';
 
@@ -79,6 +85,92 @@ describe('buildPrTitle', () => {
   it('names the station and id', () => {
     expect(buildPrTitle('One FM', 'a-one')).toBe('Fix broken station: One FM (a-one)');
   });
+  it('leads with the proposed action when the fixes are known', () => {
+    expect(buildPrTitle('One FM', 'a-one', [{ action: 'stream-swap' }])).toBe(
+      'Report: One FM — replace the stream URL (a-one)',
+    );
+  });
+});
+
+describe('summariseFixes', () => {
+  it('names each action once, in order', () => {
+    expect(summariseFixes([{ action: 'mark-broken' }, { action: 'favicon-clear' }, { action: 'mark-broken' }])).toBe(
+      'remove the station, clear the dead logo',
+    );
+    expect(summariseFixes([])).toBe('');
+  });
+});
+
+describe('proposalKind', () => {
+  const works = { categories: ['no-audio'], reason: 'ok now', suggest: 'resolved:not-reproducible' };
+  const unsure = { categories: ['wrong-logo'], reason: 'favicon loads', suggest: 'curate-logos' };
+  it('is a change as soon as there is one fix', () => {
+    expect(proposalKind([{ action: 'favicon-clear' }], [works])).toBe('change');
+  });
+  it('is no-change only when every finding says the station works', () => {
+    expect(proposalKind([], [works])).toBe('no-change');
+    expect(proposalKind([], [works, unsure])).toBe('decide');
+  });
+  it('is decide when automation cannot judge, or found nothing', () => {
+    expect(proposalKind([], [unsure])).toBe('decide');
+    expect(proposalKind([], [])).toBe('decide');
+  });
+});
+
+describe('fixPrsWithoutChecks', () => {
+  const fix = [{ name: 'broken-station-fix' }];
+  it('lists open fix PRs that have no check at all', () => {
+    expect(
+      fixPrsWithoutChecks([
+        { headRefName: 'bot/broken-fix/a-one', labels: fix, statusCheckRollup: [] },
+        { headRefName: 'bot/broken-fix/a-two', labels: fix, statusCheckRollup: [{ name: 'web' }] },
+        { headRefName: 'bot/broken-fix/a-three', labels: fix },
+      ]),
+    ).toEqual(['bot/broken-fix/a-one', 'bot/broken-fix/a-three']);
+  });
+  it('ignores other PRs, whatever their checks', () => {
+    expect(
+      fixPrsWithoutChecks([
+        { headRefName: 'feat/something', labels: [], statusCheckRollup: [] },
+        { headRefName: 'feat/labelled', labels: fix, statusCheckRollup: [] },
+        { headRefName: 'bot/broken-fix/a-one', labels: [], statusCheckRollup: [] },
+      ]),
+    ).toEqual([]);
+    expect(fixPrsWithoutChecks(null)).toEqual([]);
+  });
+});
+
+describe('gateFailureLine', () => {
+  it('returns the line that names the problem, not the count header', () => {
+    const out =
+      'check-highlights: 1 validation error(s):\n  highlights[10]: station "a-one" is not a published catalog station\n';
+    expect(gateFailureLine(out)).toBe('highlights[10]: station "a-one" is not a published catalog station');
+  });
+  it('falls back to the first line, and to empty', () => {
+    expect(gateFailureLine('boom')).toBe('boom');
+    expect(gateFailureLine('')).toBe('');
+  });
+});
+
+describe('streams of other stations', () => {
+  it('compares stream URLs without scheme, case or trailing slash', () => {
+    expect(normaliseStreamUrl('http://A.b/Live/')).toBe('a.b/live');
+    expect(normaliseStreamUrl('https://a.b/live')).toBe('a.b/live');
+    expect(normaliseStreamUrl(null)).toBe('');
+  });
+  it('lists every other station, never the station itself', () => {
+    const taken = streamsOfOtherStations(
+      [
+        { id: 'a-one', streamUrl: 'https://one.test/s' },
+        { id: 'a-one-barcelona', streamUrl: 'http://One.test/bcn/' },
+        { id: 'no-stream' },
+      ],
+      'a-one',
+    );
+    expect([...taken]).toEqual(['one.test/bcn']);
+    // A sibling's stream is taken whatever the scheme.
+    expect(taken.has(normaliseStreamUrl('https://one.test/bcn'))).toBe(true);
+  });
 });
 
 const station = { id: 'a-one', name: 'One FM' };
@@ -95,27 +187,46 @@ describe('buildPrBody', () => {
       { issue: 42, generatedAt: '2026-06-13T00:00:00Z' },
     );
     expect(body).toMatch(/^Closes #42/);
+    expect(body).toContain('**replace the stream URL, clear the dead logo**');
+    expect(body).toContain('## To approve');
+    expect(body).toContain('closes #42');
     expect(body).toContain('swap dead stream → `https://x/s.aac` (AAC 128kbps)');
     expect(body).toContain('clear dead favicon');
     expect(body).toContain('## Needs human follow-up');
     expect(body).toContain('needs human');
   });
-  it('adds the removed-label tip when a station is marked broken', () => {
+  it('says the report issue is labelled removed when a station is marked broken', () => {
     const body = buildPrBody(station, [{ categories: ['no-audio'], action: 'mark-broken', evidence: 'dead, no replacement' }], [], { issue: 7 });
     expect(body).toContain('status: broken');
     expect(body).toContain('resolved:removed');
   });
 });
 
-describe('buildResearchComment', () => {
-  it('carries the idempotency marker and the findings', () => {
-    const c = buildResearchComment(station, [
-      { categories: ['no-audio'], reason: 'probes OK now', evidence: 'verdict ok', suggest: 'resolved:not-reproducible' },
-    ]);
-    expect(c).toMatch(/^<!-- rrradio:fix-bot -->/);
-    expect(c).toContain('no confident automated fix');
+describe('buildProposalComment', () => {
+  const works = [
+    { categories: ['no-audio'], reason: 'probes OK now', evidence: 'verdict ok', suggest: 'resolved:not-reproducible' },
+  ];
+  it('proposes closing as not reproducible and mentions the approver first', () => {
+    const c = buildProposalComment(station, works, { kind: 'no-change', approver: 'octocat' });
+    expect(c).toMatch(/^<!-- rrradio:fix-bot -->\n\n@octocat \*\*Proposed: close as not reproducible\*\*/);
     expect(c).toContain('probes OK now');
-    expect(c).toContain('`resolved:not-reproducible`');
+    expect(c).toContain('verdict ok');
+    expect(c).toContain('Close this issue as **not planned**');
+  });
+  it('asks for a decision when automation cannot judge', () => {
+    const c = buildProposalComment(
+      station,
+      [{ categories: ['wrong-logo'], reason: 'favicon loads', evidence: 'HTTP 200' }],
+      { kind: 'decide', approver: 'octocat' },
+    );
+    expect(c).toContain('@octocat **No automatic proposal');
+    expect(c).toContain('favicon loads');
+    expect(c).not.toContain('Proposed: close');
+  });
+  it('mentions nobody when no approver is known', () => {
+    const c = buildProposalComment(station, works, { kind: 'no-change' });
+    expect(c).not.toContain('@');
+    expect(c).toMatch(/^<!-- rrradio:fix-bot -->/);
   });
 });
 

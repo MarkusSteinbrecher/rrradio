@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { composeBrowseFilter, looseSearchQuery, type BrowseInputs } from './stations';
+import { composeBrowseFilter, hideCuratedCollisions, looseSearchQuery, type BrowseInputs } from './stations';
+import type { Station } from './types';
 
 const NO_FILTER: BrowseInputs = {
   query: '',
@@ -175,5 +176,28 @@ describe('composeBrowseFilter', () => {
     });
     expect(filter.query).toBeUndefined();
     expect(hasAnyFilter).toBe(false);
+  });
+});
+
+describe('hideCuratedCollisions', () => {
+  const st = (id: string, streamUrl: string, extra: Partial<Station> = {}): Station => ({ id, name: id, streamUrl, ...extra }) as Station;
+  const curated = [
+    st('es-alex-wolf-radio', 'https://alexwolfradio.com/listen/stream', {
+      streams: [{ url: 'https://alexwolfradio.com/listen/stream' }, { url: 'https://alexwolfradio.com:1040/stream' }],
+    }),
+  ];
+
+  it("hides rows on a curated station's address or any of its stream variants", () => {
+    const rows = [
+      st('rb-1', 'https://alexwolfradio.com/listen/stream'),
+      st('rb-2', 'https://alexwolfradio.com:1040/stream'),
+      st('rb-3', 'https://example.com/other'),
+    ];
+    expect(hideCuratedCollisions(rows, curated).map((s) => s.id)).toEqual(['rb-3']);
+  });
+
+  it('leaves the rows alone while the catalog has not loaded', () => {
+    const rows = [st('rb-1', 'https://alexwolfradio.com/listen/stream')];
+    expect(hideCuratedCollisions(rows, [])).toEqual(rows);
   });
 });

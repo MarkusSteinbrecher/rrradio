@@ -18,6 +18,16 @@ routes = [
 [vars]
 GOATCOUNTER_SITE = "markussteinbrecher.goatcounter.com"
 ALLOWED_ORIGIN  = "https://rrradio.org"
+# The iOS app's App Store id (public: it is in the store link). Used to
+# pick the app's rows out of Apple's sales report (src/appstore.ts).
+IOS_APP_ID = "6767256355"
+
+# Hourly: fetch the App Store download counts that are not stored yet.
+# Apple publishes a day's report the next day, so most runs find
+# nothing missing and make no request. Does nothing until the ASC_*
+# secrets are set.
+[triggers]
+crons = ["17 * * * *"]
 
 # Broken-station reports (issue #507). Schema lives in migrations/;
 # CI applies pending migrations before every deploy, and `wrangler dev`

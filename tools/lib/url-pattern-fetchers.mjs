@@ -22,6 +22,24 @@ export function tritonMount(streamUrl) {
   return /^[A-Za-z0-9_]+$/.test(mount) ? mount : null;
 }
 
+/** Same rule as `radiokingRef()` in src/radioking.ts: true when the
+ *  stream address names a RadioKing radio by id or slug. */
+export function isRadiokingStream(streamUrl) {
+  let url;
+  try {
+    url = new URL(streamUrl);
+  } catch {
+    return false;
+  }
+  const host = url.hostname.toLowerCase();
+  const parts = url.pathname.split('/').filter(Boolean);
+  const slug = (s) => typeof s === 'string' && /^[a-z0-9][a-z0-9_-]*$/i.test(s);
+  if (host === 'listen.radioking.com') return parts[0] === 'radio' && /^\d+$/.test(parts[1] ?? '');
+  if (host === 'play.radioking.io') return slug(parts[0]);
+  if (host === 'www.radioking.com' || host === 'radioking.com') return parts[0] === 'play' && slug(parts[1]);
+  return false;
+}
+
 /** Fetcher key the web app resolves for a station: its own `metadata`
  *  key first (as findFetcher does), else a URL-pattern rule, else null. */
 export function effectiveMetadataKey(station) {
@@ -29,5 +47,6 @@ export function effectiveMetadataKey(station) {
   if (key) return key;
   const streamUrl = typeof station?.streamUrl === 'string' ? station.streamUrl : '';
   if (tritonMount(streamUrl) !== null) return 'triton';
+  if (isRadiokingStream(streamUrl)) return 'radioking';
   return null;
 }

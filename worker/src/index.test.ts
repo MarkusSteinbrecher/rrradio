@@ -496,6 +496,17 @@ describe('proxy allowlist', () => {
   });
 });
 
+describe('live sport guides through the proxy', () => {
+  it('lets the NRK Sport and Rai Radio 1 guides through, and nothing else on those hosts', async () => {
+    stubFetch(async () => new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    const via = (target: string) => call(`/api/public/proxy?url=${encodeURIComponent(target)}`);
+    expect((await via('https://psapi.nrk.no/epg/sport?date=2026-12-05')).status).toBe(200);
+    expect((await via('https://www.raiplaysound.it/palinsesto/app/rai-radio-1/05-12-2026.json')).status).toBe(200);
+    expect((await via('https://psapi.nrk.no/playback/manifest/channel/sport')).status).toBe(403);
+    expect((await via('https://www.raiplaysound.it/palinsesto/app/rai-radio-2/05-12-2026.json')).status).toBe(403);
+  });
+});
+
 describe('BBC proxy routing', () => {
   it('matches /api/public/bbc/schedule/<service> and spoofs origin', async () => {
     let observedUrl: string | undefined;
@@ -514,6 +525,19 @@ describe('BBC proxy routing', () => {
       'https://rms.api.bbc.co.uk/v2/experience/inline/schedules/bbc_world_service',
     );
     expect(observedOrigin).toBe('https://www.bbc.co.uk');
+  });
+
+  it('passes a schedule date on, and refuses one on play', async () => {
+    let observedUrl: string | undefined;
+    stubFetch(async (c) => {
+      observedUrl = c.url;
+      return new Response('{"data":[]}', { status: 200, headers: { 'Content-Type': 'application/json' } });
+    });
+    const res = await call('/api/public/bbc/schedule/bbc_radio_scotland_fm/2026-12-05');
+    expect(res.status).toBe(200);
+    expect(observedUrl).toBe('https://rms.api.bbc.co.uk/v2/experience/inline/schedules/bbc_radio_scotland_fm/2026-12-05');
+    expect((await call('/api/public/bbc/play/bbc_radio_scotland_fm/2026-12-05')).status).toBe(404);
+    expect((await call('/api/public/bbc/schedule/bbc_radio_scotland_fm/tomorrow')).status).toBe(404);
   });
 
   it('matches /api/public/bbc/play/<service>', async () => {
@@ -681,7 +705,15 @@ describe('unified public dashboard', () => {
         // The same call narrowed to the iOS play paths.
         locationFilters.push(u.searchParams.get('include_paths') ?? '');
         return new Response(
-          JSON.stringify({ stats: [{ id: 'AT', name: 'Austria', count: 3 }, { id: 'ch', name: 'Switzerland', count: 1 }], total: 4 }),
+          JSON.stringify({
+            stats: [
+              // Plays from before the country was recorded: left out.
+              { id: '(unknown)', name: '(unknown)', count: 13 },
+              { id: 'AT', name: 'Austria', count: 3 },
+              { id: 'ch', name: 'Switzerland', count: 1 },
+            ],
+            total: 17,
+          }),
           { status: 200, headers: { 'Content-Type': 'application/json' } },
         );
       }
@@ -765,7 +797,8 @@ describe('unified public dashboard', () => {
     expect(body.locations.total).toBe(19);
 
     // Countries of the iOS plays: the locations call again, narrowed to
-    // the `play-ios:` path ids found in the hits.
+    // the `play-ios:` path ids found in the hits. The "(unknown)" row
+    // GC returns is not passed on, and the total counts known rows only.
     expect(locationFilters).toEqual(['77']);
     expect(body.locations_ios).toEqual({
       items: [
@@ -956,5 +989,164 @@ describe('stats hits paging (rrradio-ios#226)', () => {
     });
     expect((await call('/api/public/top-stations?days=7')).status).toBe(200);
     expect(hitCalls).toBe(2);
+  });
+});
+
+describe('dashboard: incomplete reads and the cache', () => {
+  const ok = (body: unknown): Response =>
+    new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
+
+  /** In-memory stand-in for `caches.default`. */
+  function stubCache(): Map<string, string> {
+    const store = new Map<string, string>();
+    vi.stubGlobal('caches', {
+      default: {
+        async match(key: Request) {
+          const body = store.get(key.url);
+          return body === undefined ? undefined : new Response(body, { status: 200 });
+        },
+        async put(key: Request, res: Response) {
+          store.set(key.url, await res.text());
+        },
+      },
+    });
+    return store;
+  }
+
+  /** A healthy GoatCounter, counting its calls; `fail` names the
+   *  endpoints that answer 500 for now. */
+  function gc(state: { calls: number; fail: Set<string>; plays: number }): void {
+    stubFetch(async ({ url }) => {
+      state.calls++;
+      const u = new URL(url);
+      const name = u.pathname.split('/').pop() ?? '';
+      if (state.fail.has(name)) return new Response('down', { status: 500 });
+      if (name === 'hits') return ok({ hits: [{ path_id: 1, path: 'play: Alpha FM', count: state.plays, event: true }], total: state.plays, more: false });
+      if (name === 'total') return ok({ total: 9, total_events: 9 });
+      return ok({ stats: [{ id: 'ch', name: 'Switzerland', count: 3 }], total: 3 });
+    });
+  }
+  type Body = { partial?: string[]; totals: { total: number }; platforms: { totals: { all: number } } };
+
+  it('names the failed parts and is not cacheable when there is no earlier read', async () => {
+    const state = { calls: 0, fail: new Set(['total']), plays: 5 };
+    gc(state);
+    const res = await call('/api/public/dashboard?days=7');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
+    const body = (await res.json()) as Body;
+    expect(body.partial).toEqual(['visits']);
+    expect(body.platforms.totals.all).toBe(5);
+  });
+
+  it('a complete read carries no partial flag', async () => {
+    gc({ calls: 0, fail: new Set(), plays: 5 });
+    const body = (await (await call('/api/public/dashboard?days=7')).json()) as Body;
+    expect(body.partial).toBeUndefined();
+  });
+
+  it('answers from the cache without calling GoatCounter again', async () => {
+    stubCache();
+    const state = { calls: 0, fail: new Set<string>(), plays: 5 };
+    gc(state);
+    await call('/api/public/dashboard?days=7');
+    const after = state.calls;
+    state.plays = 99;
+    const body = (await (await call('/api/public/dashboard?days=7')).json()) as Body;
+    expect(state.calls).toBe(after);
+    expect(body.platforms.totals.all).toBe(5);
+  });
+
+  it('keeps a separate cache entry per window', async () => {
+    stubCache();
+    const state = { calls: 0, fail: new Set<string>(), plays: 5 };
+    gc(state);
+    await call('/api/public/dashboard?days=7');
+    const after = state.calls;
+    await call('/api/public/dashboard?days=30');
+    expect(state.calls).toBeGreaterThan(after);
+  });
+
+  it('serves the last complete read when GoatCounter cannot be read in full', async () => {
+    const store = stubCache();
+    const state = { calls: 0, fail: new Set<string>(), plays: 5 };
+    gc(state);
+    await call('/api/public/dashboard?days=7');
+    // The five-minute entry runs out; the last complete read stays.
+    for (const key of [...store.keys()]) if (key.includes('/fresh')) store.delete(key);
+    state.fail = new Set(['hits', 'total']);
+    state.plays = 0;
+    const res = await call('/api/public/dashboard?days=7');
+    const body = (await res.json()) as Body;
+    expect(body.partial).toBeUndefined();
+    expect(body.platforms.totals.all).toBe(5);
+    expect(body.totals.total).toBe(9);
+    expect(res.headers.get('X-Stats-Stale')).toBe('plays,visits');
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
+    // An incomplete read is never stored as the current one.
+    expect([...store.keys()].some((k) => k.includes('/fresh'))).toBe(false);
+  });
+
+  it('flags plays when a later page of hits fails', async () => {
+    const firstPage = Array.from({ length: 100 }, (_, i) => ({ path_id: i + 1, path: `play: S ${i}`, count: 2, event: true }));
+    stubFetch(async ({ url }) => {
+      const u = new URL(url);
+      if (!u.pathname.endsWith('/stats/hits')) return ok({ stats: [], total: 0 });
+      return u.searchParams.has('exclude_paths')
+        ? new Response('down', { status: 500 })
+        : ok({ hits: firstPage, total: 200, more: true });
+    });
+    const body = (await (await call('/api/public/dashboard?days=7')).json()) as Body;
+    expect(body.partial).toEqual(['plays']);
+    expect(body.platforms.totals.all).toBe(200);
+  });
+
+  it('stops at the URL limit without a failed call, and says the plays are capped', async () => {
+    // Nine-digit ids, like production: 100 ids are about 1.3 KB encoded.
+    const pageOf = (n: number) =>
+      Array.from({ length: 100 }, (_, i) => ({ path_id: 130000000 + n * 100 + i, path: `play: S ${n}-${i}`, count: 1, event: true }));
+    let hitCalls = 0;
+    let longest = 0;
+    stubFetch(async ({ url }) => {
+      const u = new URL(url);
+      if (!u.pathname.endsWith('/stats/hits')) return ok({ stats: [], total: 0 });
+      longest = Math.max(longest, encodeURIComponent(u.searchParams.get('exclude_paths') ?? '').length);
+      return ok({ hits: pageOf(hitCalls++), total: 100, more: true });
+    });
+    const res = await call('/api/public/dashboard?days=7');
+    const body = (await res.json()) as Body & { plays_capped?: boolean };
+    expect(longest).toBeLessThanOrEqual(7400);
+    // Every call made was answered: no page was sent past the limit.
+    expect(body.platforms.totals.all).toBe(hitCalls * 100);
+    expect(hitCalls).toBeGreaterThanOrEqual(5);
+    expect(hitCalls).toBeLessThan(10);
+    expect(body.plays_capped).toBe(true);
+    // A capped read is the normal case for a busy window: complete as far as it goes.
+    expect(body.partial).toBeUndefined();
+    expect(res.headers.get('Cache-Control')).toBe('public, max-age=300');
+  });
+
+  it('a read that reaches the end is not capped', async () => {
+    gc({ calls: 0, fail: new Set(), plays: 5 });
+    const body = (await (await call('/api/public/dashboard?days=7')).json()) as Body & { plays_capped?: boolean };
+    expect(body.plays_capped).toBeUndefined();
+  });
+
+  it('retries once when GoatCounter answers 429', async () => {
+    let limited = 0;
+    stubFetch(async ({ url }) => {
+      const u = new URL(url);
+      const name = u.pathname.split('/').pop() ?? '';
+      if (name === 'total' && limited++ === 0) {
+        return new Response('rate limited', { status: 429, headers: { 'X-Rate-Limit-Reset': '1' } });
+      }
+      if (name === 'hits') return ok({ hits: [{ path_id: 1, path: 'play: Alpha FM', count: 5, event: true }], total: 5, more: false });
+      if (name === 'total') return ok({ total: 9, total_events: 9 });
+      return ok({ stats: [], total: 0 });
+    });
+    const body = (await (await call('/api/public/dashboard?days=7')).json()) as Body;
+    expect(limited).toBe(2);
+    expect(body.partial).toBeUndefined();
+    expect(body.totals.total).toBe(9);
   });
 });

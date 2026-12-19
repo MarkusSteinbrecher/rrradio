@@ -38,9 +38,11 @@ Routing lives in `src/index.ts`; the report pipeline in
 | `/api/public/region` | — | `{ country }` — visitor's ISO 3166-1 alpha-2 country code from `CF-IPCountry`, or `null` when unknown (Tor, anycast, etc.). Used by the apps to surface geo-restricted-station badges. | no-store |
 | `/api/public/locations` | `days`, `limit` | `{ items: [{ code, name, count }], total, range_days }` — visitor country breakdown | 1 h |
 | `/api/public/proxy` | `url=<encoded>` | Forwarded JSON body of the upstream URL, **only** if the URL matches the allowlist (else 403) | 1 m |
-| `/api/public/bbc/schedule/<service>` | `service` is the BBC station slug (e.g. `bbc_world_service`) | Forwarded `rms.api.bbc.co.uk` schedule JSON | 10 m |
+| `/api/public/sportschau` | — | `{ events: [{ channel, title, subtitle?, start, end }] }` — the games on Sportschau's 20 event channels (`liga1spiel1`…`liga2konferenz`: Bundesliga, 2. Bundesliga, DFB-Pokal), today and the coming days. Read off four sportschau.de pages (`src/sportschau.ts`); a page that fails or changes shape contributes nothing, so the list can be short or empty but the route does not error. | 5 m (edge cache; an empty list is not cached) |
+| `/api/public/rac1` | — | `{ events: [{ station, title, subtitle?, start, end }] }` — the football commentaries of the week on RAC1 (`station: "rac1"`) and RAC1 +1 (`"rac1plus"`): every Barça and Espanyol game. Read off `rac1.cat/graella` (`src/rac1.ts`); a page that fails or changes shape gives an empty list, not an error. | 5 m (edge cache; an empty list is not cached) |
+| `/api/public/bbc/schedule/<service>[/<YYYY-MM-DD>]` | `service` is the BBC station slug (e.g. `bbc_world_service`); the optional date picks the day, today without it | Forwarded `rms.api.bbc.co.uk` schedule JSON | 10 m |
 | `/api/public/bbc/play/<service>` | same | Forwarded `rms.api.bbc.co.uk` now-playing JSON | 1 m |
-| `/api/public/play` (POST) | body: `stationName` (required, ≤90 chars), `stationId`, `platform` | `202 { ok }` — forwarded to GoatCounter as a `play: <stationName>` event (title `station=… · platform=…`), with the caller's country (`CF-IPCountry`, two letters) as the hit's `location`, so native-app plays count in `top-stations` like web plays. Sent through GoatCounter's `POST /api/v0/count` with a random session per ping, so every ping counts as one play. No other storage. Rate-limited 300/IP/day (same daily-salted hash table as reports, separate budget). Used by the iOS app (rrradio-ios#166). | no-store A play with `platform: ios` is recorded a second time as `play-ios: <stationName>`; `/api/public/dashboard` reports the split in its `platforms` block, and the countries of the iOS plays alone in `locations_ios` (GoatCounter `/stats/locations` with `include_paths` set to the `play-ios:` path ids; `null` when the window has no iOS plays or the call fails). |
+| `/api/public/play` (POST) | body: `stationName` (required, ≤90 chars), `stationId`, `platform` | `202 { ok }` — forwarded to GoatCounter as a `play: <stationName>` event (title `station=… · platform=…`), with the caller's country (`CF-IPCountry`, two letters) as the hit's `location`, so native-app plays count in `top-stations` like web plays. Sent through GoatCounter's `POST /api/v0/count` with a random session per ping, so every ping counts as one play. No other storage. Rate-limited 300/IP/day (same daily-salted hash table as reports, separate budget). Used by the iOS app (rrradio-ios#166). | no-store A play with `platform: ios` is recorded a second time as `play-ios: <stationName>`; `/api/public/dashboard` reports the split in its `platforms` block, and the countries of the iOS plays alone in `locations_ios` (GoatCounter `/stats/locations` with `include_paths` set to the `play-ios:` path ids; rows without a two-letter country, such as GoatCounter's `(unknown)`, are left out; `null` when the window has no iOS plays or the call fails). |
 | `/api/public/report-broken` (POST) | body: `stationId` (required), `stationName`, `streamHost`, `platform`, `appVersion`, `reason`, `source`, `category` (`no-audio\|interruptions\|wrong-station\|wrong-logo\|wrong-info\|other`, else `unspecified`), `comment` (≤500 chars) | `202 { ok, reportId }` — row in D1 `broken_reports`; `reportId` is the anonymous receipt token. Rate-limited 20/IP/day (daily-salted hash, purged next day). Old payloads without category/comment stay valid. | no-store |
 | `/api/public/report-status` | `ids=<receipt,receipt,…>` (≤50) | `{ reports: [{ id, status, resolution?, resolvedAt? }] }` — `status` ∈ received/confirmed/resolved. Unknown ids omitted (client treats as expired). | no-store |
 
@@ -334,10 +336,13 @@ worker/
                           Allowlist: const ALLOW = [...]
   src/reports.ts        — broken-station report pipeline (D1 ingest,
                           receipt polling, resolve, triage list)
+  src/appstore.ts       — iOS download count from Apple's daily sales
+                          reports (hourly cron → D1 → dashboard)
   src/env.ts            — Env bindings interface
   src/respond.ts        — shared JSON response helpers
   src/test-d1.ts        — in-memory D1 stand-in for tests
-  migrations/           — D1 schema migrations (broken_reports)
+  migrations/           — D1 schema migrations (broken_reports,
+                          app_store_downloads)
   wrangler.toml         — non-secret config (GC site, allowed origin,
                           D1 binding)
   .dev.vars             — local-dev secrets (gitignored)
@@ -363,3 +368,34 @@ Two secrets, set via `wrangler secret put`:
   GoatCounter then sees one sender for all of them and counts a station
   once per session, so plays by different listeners can merge into one.
 - `ADMIN_TOKEN` — bearer for the admin endpoints.
+
+Four more, optional, for the iOS download count on the stats sheet
+(`src/appstore.ts`). Without them the hourly run does nothing and the
+dashboard answers `app_store: null`:
+
+- `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY` — an App Store
+  Connect API key (Users and Access → Integrations → App Store Connect
+  API) with the **Sales** role: the issuer id, the key id, and the whole
+  text of the downloaded `.p8` file.
+- `ASC_VENDOR_NUMBER` — the vendor number shown in Sales and Trends.
+
+`IOS_APP_ID` in `wrangler.toml` `[vars]` is the app's public App Store id.
+
+## App Store downloads
+
+Apple has no "total downloads" figure in its API, only one sales report
+per day, published about a day late. The cron trigger in `wrangler.toml`
+(hourly) fetches the days that are not stored yet, counts the app's
+first downloads (product types `1`, `1F`, `1T`, `F1`, `1E*`; updates and
+redownloads are left out) and keeps one row per day in the D1 table
+`app_store_downloads` (migration `0004`). `/api/public/dashboard` sums
+that table into `app_store: { downloads, through }`; opening the stats
+sheet never calls Apple.
+
+- A first run backfills up to a year (Apple keeps daily reports that
+  long), 20 days per run.
+- Apple answers 404 both for "report not ready" and "no downloads that
+  day". A day without a report is retried for five days, then stored
+  as zero.
+- Check a run: `npx wrangler tail` shows `[app-store] {"stored":…}`;
+  `npx wrangler d1 execute rrradio-reports --remote --command "SELECT COUNT(*), SUM(units), MAX(day) FROM app_store_downloads"`.

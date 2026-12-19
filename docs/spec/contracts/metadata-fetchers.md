@@ -49,8 +49,11 @@ ORF and ICY special cases.
    is on a `*.streamtheworld.com` host and yields a mount (see *Triton
    Digital* below). No catalog field is needed; the mount comes off the
    stream URL.
-5. **ICY fallback** — `status == "icy-only"` → generic ICY `StreamTitle` scrape.
-6. No match → no fetcher (`nil`); now-playing stays blank for that station.
+5. **RadioKing URL pattern** — `metadata == "radioking"`, **or** `streamUrl`
+   is a RadioKing address that names a radio by id or slug (see the key
+   table). No catalog field is needed, and there is no ICY fallback.
+6. **ICY fallback** — `status == "icy-only"` → generic ICY `StreamTitle` scrape.
+7. No match → no fetcher (`nil`); now-playing stays blank for that station.
 
 ### Full now-playing resolution (combined pipeline)
 
@@ -130,6 +133,7 @@ upper-cased (see *Known deviations* M6).
 | `rb-bremen` | Radio Bremen | `metadataUrl` via Worker proxy | JSON | program-only: `programName`=`currentBroadcast.title`, `programSubtitle`=`.titleAddon` | empty title |
 | `sr` | SR (Saarländischer Rundfunk) | `metadataUrl` via Worker proxy | JSON | program-only: first `"now playing"` value → `programName`=`titel`, `programSubtitle`=`moderator` | empty titel |
 | `triton` (also any `*.streamtheworld.com` stream, no key needed) | Triton Digital | fixed `https://np.tritondigital.com/public/nowplaying?mountName={mount}&numberToFetch=1&eventType=track`; mount = `metadataUrl` when it is `^[A-Za-z0-9_]+$`, else derived from `streamUrl` | XML | first `<nowplaying-info>`: title=`cue_title`, artist=`track_artist_name` (no artist → split title on ` - `), cover=`track_cover_url` when https; whitespace collapsed, trailing `.mp3`/`.wav`/`.m4a` stripped; title-cased **only** when artist and title are both ALL CAPS | empty list, cue `timestamp` older than 30 min, title is a clock time (`^\d{1,2}:\d{2}$`), or no artist and title equals the station name (letters/digits only, caseless). Foreground: on `nil`/error falls back to generic ICY; background: `nil` |
+| `radioking` (also any RadioKing stream address, no key needed) | RadioKing | `https://api.radioking.io/widgets/api/v1/radio/{id}/track/current` when `streamUrl` is `listen.radioking.com/radio/{id}/…`; `https://api.radioking.io/widget/radio/{slug}/track/current` when it is `play.radioking.io/{slug}[/…]` or `www.radioking.com/play/{slug}[/…]`; a `metadataUrl` matching `^[a-z0-9][a-z0-9_-]*$` is a slug and wins | JSON | title=`title`, artist=`artist` (no artist → split title on ` - `), cover=`cover` when https and `default_cover` is not true; whitespace collapsed, trailing `.mp3`/`.wav`/`.m4a` stripped; title-cased **only** when artist and title are both ALL CAPS | empty title, `end_at` more than 30 min in the past, or no artist and the title contains the station name (letters/digits only, case-insensitive) |
 | *(none)* + `status=="icy-only"` | Generic ICY | `streamUrl` with `Icy-MetaData: 1` | binary | `StreamTitle='…'` → split on ` - ` → artist/title | no `StreamTitle` found within scan budget |
 
 ### Triton Digital mount derivation
@@ -322,7 +326,8 @@ iTunes high-res upgrade:
 | Behavior | Web | iOS | Android |
 |---|---|---|---|
 | Triton Digital (`*.streamtheworld.com` → np.tritondigital.com, ICY fallback in foreground, Triton-only in background) | MUST (shipped, rrradio#233) | MUST (shipped, rrradio-ios `TritonMetadataFetcher.swift`) | Planned |
-| Same routing order (ORF → FM4 rewrite → keyed → Triton → ICY) | MUST | MUST | Supported (ORF by `metadata=="orf"` / FM4 stream-regex / `audioapi.orf.at` metadataUrl host, then the keyed broadcaster table, `icy-only` → generic ICY, `.m3u8` → HLS ID3) |
+| RadioKing (RadioKing stream address → api.radioking.io current track; same fetcher in foreground and background) | MUST (shipped) | Planned | Planned |
+| Same routing order (ORF → FM4 rewrite → keyed → Triton → RadioKing → ICY) | MUST | MUST | Supported (ORF by `metadata=="orf"` / FM4 stream-regex / `audioapi.orf.at` metadataUrl host, then the keyed broadcaster table, `icy-only` → generic ICY, `.m3u8` → HLS ID3) |
 | Same per-source field mapping & null-vs-error | MUST | MUST | Supported (the full keyed broadcaster set incl. the Worker-proxied hosts; null on no-track, error keeps last-good) |
 | Generic ICY `StreamTitle` via `icy-metaint` | MUST (where CORS/proxy allows) | MUST | Supported (`icy-metaint` in (0, 96 KiB] block read + ` - ` split + UTF-8/ISO-8859-1 decode; no-metaint scan capped at 96 KiB). Since 2026-07-04 the playing station reads ICY cues live from the player (`Player.Listener.onMetadata` → the shared apply/enrichment path); the fetch stays as the fallback for streams that never emit a cue and for row previews. |
 | HLS ID3 timed-metadata scrape | Planned (not implemented) | MUST | Supported (2026-07-04) — the 96 KiB segment scrape (`TIT2`/`TPE1`, bare-title re-split) plus the live path: the playing station consumes the player's demuxed ID3 frames via `onMetadata`; the scrape remains the no-cue fallback and the row-preview transport. |

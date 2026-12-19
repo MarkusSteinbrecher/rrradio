@@ -67,18 +67,25 @@ describe('apple-app-site-association', () => {
     expect(aasa.applinks.details[0].appIDs).toEqual(['AMWM3DHJSG.ios.rrradio.org']);
   });
 
-  it('hands off only ?play= and ?list= links, scoped to the root path', () => {
+  it('hands off ?play=, ?list=, and /station/<id>/ links without hijacking the rest of the site', () => {
     const components = aasa.applinks.details[0].components;
-    // One component per recognised query key — and nothing else, so a
-    // plain https://rrradio.org/ (or any other query) stays in the
-    // browser and the web player isn't hijacked.
-    const queryKeys = components.map((c) => Object.keys(c['?'] ?? {}).join(','));
+    const rootComponents = components.filter((c) => c['/'] === '/');
+    const pathComponents = components.filter((c) => c['/'] !== '/');
+
+    // Root path: only ?play= and ?list=, so plain https://rrradio.org/
+    // (or any other query) stays in the browser.
+    const queryKeys = rootComponents.map((c) => Object.keys(c['?'] ?? {}).join(','));
     expect(queryKeys.sort()).toEqual(['list', 'play']);
-    for (const c of components) {
-      expect(c['/']).toBe('/');
+    for (const c of rootComponents) {
       const constraint = c['?'] ?? {};
       // `?*` = "key present with any value".
       expect(Object.values(constraint)).toEqual(['?*']);
     }
+
+    // Station landing pages: /station/?* requires at least one char after
+    // /station/ so bare /station/, /genre/*, /country/*, and /ios/ stay
+    // in the browser.
+    expect(pathComponents.map((c) => c['/'])).toEqual(['/station/?*']);
+    expect(pathComponents[0]['?']).toBeUndefined();
   });
 });

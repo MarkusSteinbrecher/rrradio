@@ -219,3 +219,63 @@ export function playsView(input: PlaysInput, platform: StatsPlatform, limit = 25
     stations,
   };
 }
+
+// ─── Day axis of the plays chart ────────────────────────────
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export interface MonthGroup<T extends { day: string }> {
+  /** `YYYY-MM`. */
+  key: string;
+  /** Short month name, shown under the group's days. */
+  label: string;
+  days: T[];
+}
+
+/** Consecutive days (`YYYY-MM-DD`, oldest first) gathered by month, so
+ *  the chart can name each month once and draw a line where it turns. */
+export function monthGroups<T extends { day: string }>(perDay: T[]): Array<MonthGroup<T>> {
+  const groups: Array<MonthGroup<T>> = [];
+  for (const d of perDay) {
+    const key = d.day.slice(0, 7);
+    let group = groups[groups.length - 1];
+    if (!group || group.key !== key) {
+      group = { key, label: MONTHS[Number(d.day.slice(5, 7)) - 1] ?? key, days: [] };
+      groups.push(group);
+    }
+    group.days.push(d);
+  }
+  return groups;
+}
+
+/** Day-of-month under a bar. A short window labels every day; a long
+ *  one labels the 1st and every fifth day, since thirty labels do not
+ *  fit a phone. */
+export function dayLabel(day: string, windowDays: number): string {
+  const n = Number(day.slice(8, 10));
+  if (!Number.isInteger(n) || n < 1) return '';
+  if (windowDays <= 10) return String(n);
+  return n === 1 || n % 5 === 0 ? String(n) : '';
+}
+
+// ─── Links out of the sheet ─────────────────────────────────
+
+export interface SheetLinks<S> {
+  /** Catalog station for a played name, lower-cased and trimmed. */
+  stationByName: Map<string, S>;
+  /** Countries that have at least one station to browse. */
+  countries: Set<string>;
+}
+
+/** What the sheet's rows can link to. A played name the catalog no
+ *  longer carries, or a country with no stations, stays plain text. */
+export function sheetLinks<S extends { name: string; country?: string }>(stations: S[]): SheetLinks<S> {
+  const stationByName = new Map<string, S>();
+  const countries = new Set<string>();
+  for (const s of stations) {
+    const key = s.name.trim().toLowerCase();
+    if (key && !stationByName.has(key)) stationByName.set(key, s);
+    if (s.country) countries.add(s.country.toUpperCase());
+  }
+  return { stationByName, countries };
+}

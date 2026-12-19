@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { STATS_BBC_PROXY, STATS_PROXY } from './config';
+import { STATS_BBC_PROXY, STATS_PROXY, STATS_RAC1, STATS_SPORTSCHAU } from './config';
 import { reportCatalogError } from './errors';
 import { titleCase, parseLooseJSON } from './format';
 import { icyFetcher } from './metadata';
@@ -14,6 +14,12 @@ import {
   type ChMediaResponse,
 } from './chFetchers';
 import { mediaOneUrl, parseMediaOne, type MediaOneResponse } from './mediaOne';
+import { bbcSportLaterDates, bbcSportStations, mergeBbcSchedules, type BbcSchedule } from './bbcSport';
+import type { Rac1Response } from './rac1Sport';
+import { NRK_SPORT_EPG, nrkSportDates, type NrkEpgDay } from './nrkSport';
+import { RAI_RADIO1_GUIDE, raiSportDates, type RaiGuideDay } from './raiSport';
+import { parseRadioking, radiokingOverride, radiokingRef, radiokingUrl, type RadiokingTrack } from './radioking';
+import { parseSportschau, sportschauChannel, sportschauSchedule, type SportschauResponse } from './sportschau';
 import { parseTriton, tritonMount, tritonUrl } from './triton';
 import type { MetadataFetcher, ScheduleBroadcast, ScheduleDay, ScheduleFetcher } from './metadata';
 import type { Station, StreamVariant } from './types';
@@ -888,6 +894,60 @@ const fetchEnergyMetadata: MetadataFetcher = async (station, signal) => {
 };
 
 // ============================================================
+// Sportschau event channels (Bundesliga, 2. Bundesliga, DFB-Pokal).
+// Permanent stream addresses, changing games. The Worker reads
+// sportschau.de and lists the games per channel; the channel comes off
+// the stream address. The answer is the same for all 20 channels and
+// cached for five minutes, so the browser's HTTP cache is left on.
+// ============================================================
+
+export async function fetchSportschauEvents(signal?: AbortSignal): Promise<SportschauResponse> {
+  const res = await fetch(STATS_SPORTSCHAU, { signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return (await res.json()) as SportschauResponse;
+}
+
+/** NRK Sport's guide for the coming days, one call per day, through the
+ *  Worker's proxy: the guide allows cross-origin reads, but a listener
+ *  who only opened Browse should not show up at NRK. A day that fails is
+ *  left out. */
+export async function fetchNrkSportDays(signal?: AbortSignal): Promise<NrkEpgDay[]> {
+  const days = await Promise.all(
+    nrkSportDates().map(async (date): Promise<NrkEpgDay[]> => {
+      try {
+        const res = await fetch(`${PROXY}?url=${encodeURIComponent(`${NRK_SPORT_EPG}?date=${date}`)}`, { signal });
+        if (!res.ok) return [];
+        const data = (await res.json()) as NrkEpgDay | NrkEpgDay[];
+        return Array.isArray(data) ? data : [data];
+      } catch {
+        return [];
+      }
+    }),
+  );
+  return days.flat();
+}
+
+const fetchSportschauMetadata: MetadataFetcher = async (station, signal) => {
+  const channel = sportschauChannel(station.streamUrl);
+  if (!channel) return null;
+  try {
+    return parseSportschau(await fetchSportschauEvents(signal), channel);
+  } catch {
+    return null;
+  }
+};
+
+const fetchSportschauSchedule: ScheduleFetcher = async (station, signal) => {
+  const channel = sportschauChannel(station.streamUrl);
+  if (!channel) return null;
+  try {
+    return sportschauSchedule(await fetchSportschauEvents(signal), channel);
+  } catch {
+    return null;
+  }
+};
+
+// ============================================================
 // Media One Group (Geneva / Vaud commercial) — One FM, Radio Lac, LFM,
 // Rouge, Yes FM + webradios. Shared now-playing platform, CORS-open;
 // metadataUrl carries the slug. Parse lives in src/mediaOne.ts.
@@ -935,6 +995,57 @@ function bbcService(station: Station): string | null {
   // Accept either a bare slug or a full proxy URL.
   const m = url.match(/([a-z0-9_]+)$/i);
   return m ? m[1] : null;
+}
+
+/** Rai Radio 1's guide for the coming days, one call per day, through
+ *  the Worker's proxy for the same reason as NRK's. A day that fails, or
+ *  lies past the guide's reach, is left out. */
+export async function fetchRaiSportDays(signal?: AbortSignal): Promise<RaiGuideDay[]> {
+  const days = await Promise.all(
+    raiSportDates().map(async (date): Promise<RaiGuideDay[]> => {
+      try {
+        const res = await fetch(`${PROXY}?url=${encodeURIComponent(`${RAI_RADIO1_GUIDE}/${date}.json`)}`, { signal });
+        return res.ok ? [(await res.json()) as RaiGuideDay] : [];
+      } catch {
+        return [];
+      }
+    }),
+  );
+  return days.flat();
+}
+
+/** The schedules of the BBC sport services the catalog carries, by
+ *  service slug: today's and the next days', joined. A day or service
+ *  that fails is left out (a Worker without the dated route answers
+ *  today only). */
+export async function fetchBbcSportSchedules(
+  stations: readonly Station[],
+  signal?: AbortSignal,
+): Promise<Map<string, BbcSchedule>> {
+  const out = new Map<string, BbcSchedule>();
+  const day = async (service: string, date?: string): Promise<BbcSchedule> => {
+    try {
+      const res = await fetch(`${BBC_PROXY}/schedule/${service}${date ? `/${date}` : ''}`, { signal });
+      return res.ok ? ((await res.json()) as BbcSchedule) : {};
+    } catch {
+      return {};
+    }
+  };
+  await Promise.all(
+    [...bbcSportStations(stations).keys()].map(async (service) => {
+      const days = await Promise.all([day(service), ...bbcSportLaterDates().map((d) => day(service, d))]);
+      const merged = mergeBbcSchedules(days);
+      if ((merged.data ?? []).length > 0) out.set(service, merged);
+    }),
+  );
+  return out;
+}
+
+/** RAC1's games of the week, from the Worker. */
+export async function fetchRac1Events(signal?: AbortSignal): Promise<Rac1Response> {
+  const res = await fetch(STATS_RAC1, { signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return (await res.json()) as Rac1Response;
 }
 
 const fetchBbcMetadata: MetadataFetcher = async (station, signal) => {
@@ -1735,6 +1846,26 @@ const fetchTritonMetadata: MetadataFetcher = async (station, signal) =>
   (await fetchTritonNowplaying(station, signal)) ?? icyFetcher(station, signal);
 
 // ============================================================
+// RadioKing: generic now-playing for every stream on RadioKing's
+// hosts. Public JSON feed (the one RadioKing's own player reads), CORS
+// *, no auth. Parsing lives in src/radioking.ts. The fetcher never
+// opens the audio stream, so background polls use it as it is.
+// ============================================================
+
+const fetchRadiokingMetadata: MetadataFetcher = async (station, signal) => {
+  const ref = radiokingOverride(station.metadataUrl) ?? radiokingRef(station.streamUrl);
+  if (!ref) return null;
+  try {
+    const res = await fetch(radiokingUrl(ref), { signal, cache: 'no-store' });
+    if (!res.ok) return null;
+    return parseRadioking((await res.json()) as RadiokingTrack, { stationName: station.name });
+  } catch (err) {
+    if (signal.aborted) throw err;
+    return null;
+  }
+};
+
+// ============================================================
 // Fetcher registry
 // ============================================================
 
@@ -1771,6 +1902,8 @@ const FETCHERS_BY_KEY: Record<string, MetadataFetcher> = {
   'soma-fm': fetchSomaFmMetadata,
   kexp: fetchKexpMetadata,
   triton: fetchTritonMetadata,
+  radioking: fetchRadiokingMetadata,
+  sportschau: fetchSportschauMetadata,
 };
 
 /** Schedule fetchers — keyed the same as MetadataFetchers. Optional —
@@ -1782,6 +1915,7 @@ const SCHEDULE_FETCHERS_BY_KEY: Record<string, ScheduleFetcher> = {
   hr: fetchHrSchedule,
   cro: fetchCroSchedule,
   mr: fetchMrSchedule,
+  sportschau: fetchSportschauSchedule,
 };
 
 /** URL-pattern fallback rules. Used when a Station object doesn't
@@ -1798,6 +1932,8 @@ interface UrlPatternRule {
   /** Variant for background polls that must not open the audio stream
    *  (the main fetcher may fall back to ICY-over-fetch). */
   backgroundFetcher?: MetadataFetcher;
+  /** Schedule fetcher for stations matched by this rule. */
+  schedule?: ScheduleFetcher;
 }
 const URL_PATTERN_RULES: UrlPatternRule[] = [
   {
@@ -1809,6 +1945,17 @@ const URL_PATTERN_RULES: UrlPatternRule[] = [
     match: (s) => tritonMount(s.streamUrl) !== null,
     fetcher: fetchTritonMetadata,
     backgroundFetcher: fetchTritonNowplaying,
+  },
+  {
+    match: (s) => radiokingRef(s.streamUrl) !== null,
+    fetcher: fetchRadiokingMetadata,
+  },
+  {
+    // The 20 catalog entries are plain Radio Browser imports with no
+    // `metadata` key; the stream address alone identifies the channel.
+    match: (s) => sportschauChannel(s.streamUrl) !== null,
+    fetcher: fetchSportschauMetadata,
+    schedule: fetchSportschauSchedule,
   },
 ];
 
@@ -1852,7 +1999,7 @@ export function findScheduleFetcher(
         rule.fetcher === fetchOrfMetadata ? 'orf' :
         rule.fetcher === fetchBrMetadata ? 'br-radioplayer' :
         null;
-      const sf = ruleKey ? SCHEDULE_FETCHERS_BY_KEY[ruleKey] : null;
+      const sf = rule.schedule ?? (ruleKey ? SCHEDULE_FETCHERS_BY_KEY[ruleKey] : null);
       if (sf) return { fetcher: sf, station: withRuleUrl(station, rule) };
     }
   }

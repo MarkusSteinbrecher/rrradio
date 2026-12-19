@@ -3,6 +3,11 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
   BUILTIN_STATIONS,
+  fetchBbcSportSchedules,
+  fetchNrkSportDays,
+  fetchRac1Events,
+  fetchRaiSportDays,
+  fetchSportschauEvents,
   findFetcher,
   findScheduleFetcher,
   loadBuiltinStations,
@@ -34,7 +39,13 @@ import {
 } from './discovery';
 import { loadDiscoverySummary, getDiscoverySummary } from './discovery-summary';
 import { coversForRail, currentCovers, getGenreArt, loadGenreArt } from './genre-art';
-import { countryCard, genreCard, highlightCard } from './discovery-cards';
+import { countryCard, genreCard, highlightCard, sportCard } from './discovery-cards';
+import { liveSportItems, searchSportItems, whenLabel, type LiveSportItem, type SportGame } from './sport-events';
+import { rac1Games, type Rac1Response } from './rac1Sport';
+import { RAI_RADIO1_STATION_ID, raiSportGames, type RaiGuideDay } from './raiSport';
+import { sportschauGames, type SportschauResponse } from './sportschau';
+import { bbcSportGames, type BbcSchedule } from './bbcSport';
+import { NRK_SPORT_STATION_ID, nrkSportGames, type NrkEpgDay } from './nrkSport';
 import {
   getSurpriseExclude,
   loadSurpriseExclude,
@@ -101,13 +112,17 @@ import {
 import { playbackErrorView, REGION_LOCK_SUFFIX } from './playback-error';
 import {
   aggregateDashboard,
+  dayLabel,
   geoView,
+  monthGroups,
   playsView,
+  sheetLinks,
   type DashboardData,
   type PlatformsPayload,
   type PlaysView,
   type PublicLocationItem,
   type PublicTotals,
+  type SheetLinks,
   type StatsPlatform,
   type TopStationItem,
 } from './dashboard';import { emptyState, statusLine } from './empty';
@@ -424,9 +439,88 @@ const $stationLandingPlay = document.getElementById('station-landing-play') as H
 const $stationLandingBrowse = document.getElementById('station-landing-browse') as HTMLButtonElement | null;
 let pendingStationLandingPlay = false;
 let stationLandingPlayLabelDefault = '';
+let browseSurfaceBooted = false;
+let bbcSportFetched = false;
 
-function dismissStationLanding(): void {
+function isStationLandingVisible(): boolean {
+  return !!$stationLanding && !$stationLanding.hidden;
+}
+
+function maybeFetchBbcSportSchedules(): void {
+  if (bbcSportFetched || !browseSurfaceBooted || BUILTIN_STATIONS.length === 0) return;
+  bbcSportFetched = true;
+  // The BBC's sport schedules need the catalog first: only services with
+  // a station in it are read.
+  void fetchBbcSportSchedules(BUILTIN_STATIONS).then((schedules) => {
+    bbcSportSchedules = schedules;
+    if (schedules.size > 0 && activeTab === 'browse') renderContent();
+  });
+}
+
+/** Hydrate the Browse discovery view and its supporting feeds. Called at boot
+ *  on '/', and lazily on pre-rendered /station/<id>/ pages once the visitor
+ *  leaves the static landing — avoiding ~150 hidden logo requests and worker
+ *  region/sport XHRs on initial station-page paint. */
+function bootBrowseSurface(renderNow = true): void {
+  if (browseSurfaceBooted) return;
+  browseSurfaceBooted = true;
+  // Paint the discovery landing from the few-KB summary first (genre/country
+  // chips + the "Browse all N" count) so Browse is usable immediately instead
+  // of waiting on the 21 MB catalog. Cheap re-render; no-op off-Browse.
+  void loadDiscoverySummary().then(() => {
+    if (inDiscovery()) renderContent();
+  });
+  // Editorial Featured rail on the discovery landing — load once, then
+  // re-render if we're still on the discovery view when it lands.
+  void loadHighlights().then((list) => {
+    highlightsRaw = list;
+    if (inDiscovery()) renderContent();
+  });
+  // Games for the "Live sport" rail. A failed read leaves the rail out.
+  maybeFetchBbcSportSchedules();
+  void fetchSportschauEvents()
+    .then((data) => {
+      sportEvents = data;
+      if (activeTab === 'browse') renderContent();
+    })
+    .catch(() => undefined);
+  void fetchNrkSportDays().then((days) => {
+    nrkSportDays = days;
+    if (activeTab === 'browse') renderContent();
+  });
+  void fetchRac1Events()
+    .then((data) => {
+      rac1Events = data;
+      if (activeTab === 'browse') renderContent();
+    })
+    .catch(() => undefined);
+  void fetchRaiSportDays().then((days) => {
+    raiSportDays = days;
+    if (activeTab === 'browse') renderContent();
+  });
+  // Pictures for the genre and featured cards. The cached copy already
+  // painted; re-render only when the fetched file differs from it.
+  {
+    const before = getGenreArt();
+    void loadGenreArt().then((art) => {
+      if (art !== before && inDiscovery()) renderContent();
+    });
+  }
+  // Fetch the visitor's country from the worker so geo-restricted station
+  // rows can show a "<Country> only" badge instead of failing silently at
+  // play time. Fire-and-forget; cached in localStorage for 24h.
+  void fetchUserRegion().then(() => {
+    renderContent();
+  });
+  // Preload the Surprise me exclusions (~19 KB gz) so the shuffle tap plays
+  // synchronously inside the user gesture.
+  void loadSurpriseExclude();
+  if (renderNow) void runQuery();
+}
+
+function dismissStationLanding(renderBrowse = true): void {
   if ($stationLanding) $stationLanding.hidden = true;
+  if (!browseSurfaceBooted) bootBrowseSurface(renderBrowse);
 }
 
 // iOS-style top toolbar: filter funnel + settings gear, each opening a
@@ -458,7 +552,10 @@ const $dashMap = document.getElementById('dash-map') as HTMLElement;
 const $dashStations = document.getElementById('dash-stations') as HTMLElement;
 const $dashPlaysLabel = document.getElementById('dash-plays-label') as HTMLElement;
 const $dashVisitsKpi = document.getElementById('dash-visits-kpi') as HTMLElement;
+const $dashDownloads = document.getElementById('dash-downloads') as HTMLElement;
+const $dashDownloadsKpi = document.getElementById('dash-downloads-kpi') as HTMLElement;
 const $dashPlatform = document.getElementById('dash-platform') as HTMLElement;
+const $dashPartial = document.getElementById('dash-partial') as HTMLElement;
 const $dashShare = document.getElementById('dash-share') as HTMLElement;
 const $dashShareBar = document.getElementById('dash-share-bar') as HTMLElement;
 const $dashShareWebBar = document.getElementById('dash-share-web-bar') as HTMLElement;
@@ -557,6 +654,27 @@ let browseAll = false;
 // Raw editorial highlights feed (loaded once at boot); resolved against
 // the catalog at render time for the discovery Featured rail.
 let highlightsRaw: Highlight[] = [];
+// Schedules behind the "Live sport" rail and the game search, as each
+// source answered: Sportschau's event channels, the guides of NRK Sport
+// and Rai Radio 1, the BBC's schedules, RAC1's games of the week.
+let sportEvents: SportschauResponse = {};
+let nrkSportDays: NrkEpgDay[] = [];
+let raiSportDays: RaiGuideDay[] = [];
+let bbcSportSchedules = new Map<string, BbcSchedule>();
+let rac1Events: Rac1Response = {};
+
+/** Every known game with its catalog station, all sources merged. */
+function sportGames(): SportGame[] {
+  const nrk = stationById(NRK_SPORT_STATION_ID);
+  const rai = stationById(RAI_RADIO1_STATION_ID);
+  return [
+    ...sportschauGames(sportEvents, BUILTIN_STATIONS),
+    ...(nrk ? nrkSportGames(nrkSportDays, nrk) : []),
+    ...(rai ? raiSportGames(raiSportDays, rai) : []),
+    ...bbcSportGames(bbcSportSchedules, BUILTIN_STATIONS),
+    ...rac1Games(rac1Events, stationById),
+  ];
+}
 // Memoised discovery counts, recomputed when the catalog size changes.
 let discoveryCountsCache: DiscoveryCounts | null = null;
 let discoveryCountsForLen = -1;
@@ -1117,8 +1235,10 @@ function isLibraryTab(tab: Tab): boolean {
   return tab === 'library' || tab === 'recent';
 }
 
-// Default to a 7-day window to match the admin dashboard's headline
-// numbers.
+// 7 days, matching the admin dashboard's headline numbers. A 30-day
+// window holds more GoatCounter paths than the Worker's paged hits read
+// covers (1000), so low-count play paths, and with them most iOS plays
+// and their countries, drop out. Go back to 30 once that read is whole.
 const STATS_DAYS = 7;
 // Public stats sheet uses a single batched endpoint so totals + top
 // stations + locations all come from the same in-Worker snapshot.
@@ -1900,6 +2020,22 @@ function discoveryRail(className: string): HTMLDivElement {
   return rail;
 }
 
+/** The "Live sport" rail: one card per game, a tap plays its channel.
+ *  Nothing is added for an empty list. */
+function appendSportRail(games: LiveSportItem[]): void {
+  if (games.length === 0) return;
+  const label = discoverySection('Live sport');
+  // New and still growing: sources and sports are being added.
+  const beta = document.createElement('span');
+  beta.className = 'disc-beta';
+  beta.textContent = 'Beta';
+  label.append(beta);
+  $content.append(label);
+  const rail = discoveryRail('feat-rail');
+  for (const g of games) rail.append(sportCard(g, whenLabel(g.from), () => onRowPlay(g.station)));
+  $content.append(rail);
+}
+
 function renderDiscovery(): void {
   const featured = resolveHighlights(
     highlightsRaw,
@@ -1956,6 +2092,9 @@ function renderDiscovery(): void {
     }
     $content.append(rail);
   }
+
+  // Games on air or starting within a day. No game near, no rail.
+  appendSportRail(liveSportItems(sportGames()));
 
   if (featured.length > 0) {
     $content.append(discoverySection('Featured'));
@@ -2277,6 +2416,9 @@ function renderContent(): void {
       });
       const results = refine(lastBrowseStations, { textQuery: query, featuredFirst: false });
       $content.append(resultsRow(myFiltered.length + results.length));
+      // Games whose teams or competition match ("DFB-Pokal", "Bayern").
+      const games = searchSportItems(sportGames(), query);
+      appendSportRail(games);
       const searchQueue: QueueSource = { kind: 'results', stations: [...myFiltered, ...results] };
       if (myFiltered.length > 0) {
         $content.append(sectionLabel('My stations', myFiltered.length));
@@ -2292,7 +2434,7 @@ function renderContent(): void {
           $content.append(loadMoreButton());
           pendingLoadMore = (): void => void loadMore();
         }
-      } else if (myFiltered.length === 0) {
+      } else if (myFiltered.length === 0 && games.length === 0) {
         $content.append(
           emptyState(ICON_EMPTY, 'No stations match', 'Try a different search'),
         );
@@ -3459,7 +3601,17 @@ function goHome(): void {
 }
 
 function setTab(tab: Tab): void {
-  dismissStationLanding();
+  if (isStationLandingVisible()) {
+    if (tab === 'playing') {
+      // Mobile Play opens Now Playing over the stage; keep Browse lazy until
+      // the visitor actually returns to a list tab.
+      $stationLanding!.hidden = true;
+    } else {
+      dismissStationLanding(activeTab === tab);
+    }
+  } else if (tab !== 'playing' && !browseSurfaceBooted) {
+    bootBrowseSurface(false);
+  }
   // No-op when already there. Playing-tab tap with no station also no-ops.
   if (activeTab === tab) return;
   if (tab === 'playing' && !currentNP.station.id) return;
@@ -3598,6 +3750,13 @@ interface DashboardPayload {
   locations_ios?: { items: PublicLocationItem[]; total: number } | null;
   /** Web / iOS split of the plays. Missing from older Worker builds. */
   platforms?: PlatformsPayload | null;
+  /** iOS app first downloads, all time (Apple's daily reports, up to
+   *  `through`). Null until the Worker has a count; missing from older
+   *  Worker builds. */
+  app_store?: { downloads: number; through: string } | null;
+  /** Parts the Worker could not read from GoatCounter this time. Set
+   *  only when it had no earlier complete read to send instead. */
+  partial?: string[];
 }
 
 // `cache: 'no-store'` so the browser's HTTP cache never serves a stale
@@ -3628,12 +3787,21 @@ const PLAYS_LABEL: Record<StatsPlatform, string> = {
  *  are shown, the bar with each side's share. Visits is a web-only
  *  number (the iOS app sends plays, nothing else), so it steps aside
  *  when iOS is selected. */
-function renderDashHero(view: PlaysView, totals: PublicTotals | null, rangeDays: number): void {
+function renderDashHero(
+  view: PlaysView,
+  totals: PublicTotals | null,
+  rangeDays: number,
+  downloads: number | null,
+): void {
   $dashPlays.textContent = view.plays > 0 ? view.plays.toLocaleString() : '—';
   $dashPlaysLabel.textContent = `${PLAYS_LABEL[view.platform]} · last ${rangeDays} days`;
   $dashStations.textContent = view.stationsPlayed > 0 ? view.stationsPlayed.toLocaleString() : '—';
   $dashVisits.textContent = totals?.total != null ? totals.total.toLocaleString() : '—';
   $dashVisitsKpi.hidden = view.platform === 'ios';
+  // All-time App Store downloads: an iOS figure, so it steps aside
+  // when Web is selected, and stays hidden until the Worker has one.
+  $dashDownloadsKpi.hidden = downloads == null || view.platform === 'web';
+  if (downloads != null) $dashDownloads.textContent = downloads.toLocaleString();
 
   const showShare = view.hasSplit && view.platform === 'all' && view.plays > 0;
   $dashShare.hidden = !showShare;
@@ -3655,35 +3823,82 @@ function renderDashHero(view: PlaysView, totals: PublicTotals | null, rangeDays:
 function renderDashDaily(view: PlaysView): void {
   $dashDaily.replaceChildren();
   const max = Math.max(1, ...view.perDay.map((d) => d.web + d.ios));
-  for (const d of view.perDay) {
-    const total = d.web + d.ios;
-    const col = document.createElement('div');
-    col.className = 'dash-daily__col';
-    col.title = view.hasSplit && view.platform === 'all'
-      ? `${d.day}: ${total} (web ${d.web}, iOS ${d.ios})`
-      : `${d.day}: ${total}`;
-    col.setAttribute('role', 'img');
-    col.setAttribute('aria-label', col.title);
-    const stack = document.createElement('div');
-    stack.className = 'dash-daily__stack';
-    if (total === 0) stack.classList.add('is-empty');
-    else stack.style.height = `${Math.max(3, (total / max) * 100)}%`;
-    const ios = document.createElement('div');
-    ios.className = 'dash-daily__ios';
-    ios.style.flexGrow = String(d.ios);
-    const web = document.createElement('div');
-    web.className = 'dash-daily__web';
-    web.style.flexGrow = String(d.web);
-    stack.append(ios, web);
-    const label = document.createElement('span');
-    label.className = 'dash-daily__day';
-    label.textContent = d.day.slice(5);
-    col.append(stack, label);
-    $dashDaily.append(col);
+  // One block per month: its days, the month's name under them, and a
+  // line where the next month starts.
+  for (const group of monthGroups(view.perDay)) {
+    const month = document.createElement('div');
+    month.className = 'dash-daily__month';
+    month.style.flexGrow = String(group.days.length);
+    const cols = document.createElement('div');
+    cols.className = 'dash-daily__cols';
+    for (const d of group.days) {
+      const total = d.web + d.ios;
+      const col = document.createElement('div');
+      col.className = 'dash-daily__col';
+      col.title = view.hasSplit && view.platform === 'all'
+        ? `${d.day}: ${total} (web ${d.web}, iOS ${d.ios})`
+        : `${d.day}: ${total}`;
+      col.setAttribute('role', 'img');
+      col.setAttribute('aria-label', col.title);
+      // The plot is the column less its day label; the bar's height is
+      // a share of it, with room kept above for the day's number.
+      const plot = document.createElement('div');
+      plot.className = 'dash-daily__plot';
+      const bar = document.createElement('div');
+      bar.className = 'dash-daily__bar';
+      if (total > 0) {
+        bar.style.height = `${Math.max(3, (total / max) * 100)}%`;
+        const num = document.createElement('span');
+        num.className = 'dash-daily__num';
+        num.textContent = total.toLocaleString();
+        num.setAttribute('aria-hidden', 'true'); // the column's label says it
+        bar.append(num);
+      }
+      const stack = document.createElement('div');
+      stack.className = 'dash-daily__stack';
+      if (total === 0) stack.classList.add('is-empty');
+      const ios = document.createElement('div');
+      ios.className = 'dash-daily__ios';
+      ios.style.flexGrow = String(d.ios);
+      const web = document.createElement('div');
+      web.className = 'dash-daily__web';
+      web.style.flexGrow = String(d.web);
+      stack.append(ios, web);
+      bar.append(stack);
+      plot.append(bar);
+      const label = document.createElement('span');
+      label.className = 'dash-daily__day';
+      label.textContent = dayLabel(d.day, view.perDay.length);
+      col.append(plot, label);
+      cols.append(col);
+    }
+    const name = document.createElement('span');
+    name.className = 'dash-daily__month-name';
+    name.textContent = group.label;
+    month.append(cols, name);
+    $dashDaily.append(month);
   }
 }
 
-function renderDashCountryTable(d: DashboardData): void {
+/** A row's label as a button when the row leads somewhere, plain text
+ *  when it does not. The row carries the target; one listener per
+ *  table acts on it (`onDashRowClick`). */
+function dashRowLabel(tr: HTMLTableRowElement, cell: HTMLTableCellElement, text: string, hint: string | null): void {
+  cell.title = text;
+  if (hint === null) {
+    cell.textContent = text;
+    return;
+  }
+  tr.classList.add('is-link');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'dash-row-link';
+  btn.textContent = text;
+  btn.setAttribute('aria-label', hint);
+  cell.append(btn);
+}
+
+function renderDashCountryTable(d: DashboardData, links: SheetLinks<Station>): void {
   $dashCountryTable.replaceChildren();
   const sorted = [...d.byListenerCountry.entries()].sort((a, b) => b[1] - a[1]);
   const max = sorted[0]?.[1] ?? 1;
@@ -3695,7 +3910,9 @@ function renderDashCountryTable(d: DashboardData): void {
     rank.textContent = String(i + 1).padStart(2, '0');
     const country = document.createElement('td');
     country.className = 'country';
-    country.textContent = countryName(cc);
+    const browsable = links.countries.has(cc);
+    if (browsable) tr.dataset.country = cc;
+    dashRowLabel(tr, country, countryName(cc), browsable ? `Browse stations from ${countryName(cc)}` : null);
     const bar = document.createElement('td');
     bar.className = 'bar';
     bar.innerHTML = `<div class="bar__track"><div class="bar__fill" style="width:${(count / max) * 100}%"></div></div>`;
@@ -3712,7 +3929,7 @@ function renderDashCountryTable(d: DashboardData): void {
 
 /** Top stations for the selected platform. The bar is the station's
  *  plays against the list's leader, divided into its web and iOS parts. */
-function renderDashStationTable(view: PlaysView): void {
+function renderDashStationTable(view: PlaysView, links: SheetLinks<Station>): void {
   $dashStationTable.replaceChildren();
   $dashStationsEmpty.hidden = view.stations.length > 0;
   if (view.stations.length === 0) return;
@@ -3725,8 +3942,9 @@ function renderDashStationTable(view: PlaysView): void {
     rank.textContent = String(i + 1).padStart(2, '0');
     const name = document.createElement('td');
     name.className = 'country'; // reuse existing column class for the auto-width name slot
-    name.textContent = it.name;
-    name.title = it.name;
+    const station = links.stationByName.get(it.name.trim().toLowerCase());
+    if (station) tr.dataset.stationId = station.id;
+    dashRowLabel(tr, name, it.name, station ? `Play ${it.name}` : null);
     const bar = document.createElement('td');
     bar.className = 'bar';
     const split = document.createElement('div');
@@ -3849,8 +4067,10 @@ function renderDashMap(d: DashboardData): void {
 
     // Resolve the theme accent at render time so the markers track
     // theme switches (Warm/Cool/Yellow × light/dark).
+    // The iOS view uses the iOS colour (ink), like its bars.
+    const accentVar = $dashboardSheet.dataset.platform === 'ios' ? '--ink' : '--accent';
     const accent =
-      getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#ffff00';
+      getComputedStyle(document.documentElement).getPropertyValue(accentVar).trim() || '#ffff00';
 
     const max = Math.max(...data.values());
     for (const [cc, count] of data) {
@@ -3886,6 +4106,7 @@ let dashPayload: DashboardPayload | null = null;
 
 function renderDashboard(): void {
   const payload = dashPayload;
+  $dashPartial.hidden = !(payload?.partial && payload.partial.length > 0);
   const days = payload?.days ?? [];
   const items = (payload?.top_stations.items ?? []).filter(
     (i) => typeof i.name === 'string' && i.name.length > 0,
@@ -3904,15 +4125,24 @@ function renderDashboard(): void {
   );
 
   $dashPlatform.hidden = !view.hasSplit;
+  // The sheet knows which platform it shows, so everything that stands
+  // for iOS alone (figure, bars, map) takes the iOS colour.
+  $dashboardSheet.dataset.platform = view.platform;
   for (const tab of $dashPlatform.querySelectorAll<HTMLButtonElement>('[data-platform]')) {
     const active = tab.dataset.platform === view.platform;
     tab.classList.toggle('is-active', active);
     tab.setAttribute('aria-pressed', String(active));
   }
 
-  renderDashHero(view, payload?.totals ?? null, payload?.range_days ?? STATS_DAYS);
+  renderDashHero(
+    view,
+    payload?.totals ?? null,
+    payload?.range_days ?? STATS_DAYS,
+    payload?.app_store?.downloads ?? null,
+  );
   renderDashDaily(view);
-  renderDashStationTable(view);
+  const links = sheetLinks(BUILTIN_STATIONS);
+  renderDashStationTable(view, links);
 
   // Countries for the selected platform. The iOS list exists only for
   // plays that carried a country; without one the section says so
@@ -3931,10 +4161,35 @@ function renderDashboard(): void {
     teardownDashMap();
   } else {
     const data = aggregateDashboard(geo.locations, playsTotal, distinct, days);
-    renderDashCountryTable(data);
+    renderDashCountryTable(data, links);
     void renderDashMap(data);
   }
 }
+
+/** A click on a stats row: a station row plays that station, a country
+ *  row opens Browse narrowed to that country. Either way the sheet
+ *  closes, since the result is behind it. */
+function onDashRowClick(event: Event): void {
+  const tr = (event.target as HTMLElement).closest<HTMLTableRowElement>('tr.is-link');
+  if (!tr) return;
+  const stationId = tr.dataset.stationId;
+  const country = tr.dataset.country;
+  if (stationId) {
+    const station = BUILTIN_STATIONS.find((s) => s.id === stationId);
+    if (!station) return;
+    void openDashboardSheet(false);
+    if (currentNP.station.id !== station.id) onRowPlay(station);
+  } else if (country) {
+    void openDashboardSheet(false);
+    if ($np.classList.contains('open')) openNp(false);
+    dismissStationLanding();
+    clearSearch(false);
+    setTab('browse');
+    selectCountryChip(country);
+  }
+}
+$dashStationTable.addEventListener('click', onDashRowClick);
+$dashCountryTable.addEventListener('click', onDashRowClick);
 
 async function openDashboardSheet(open: boolean): Promise<void> {
   $dashboardSheet.classList.toggle('open', open);
@@ -4196,7 +4451,7 @@ $topnavNav.addEventListener('click', handleNavClick);
 $npClose.addEventListener('click', () => miniClose());
 
 $search.addEventListener('input', () => {
-  if ($search.value.trim()) dismissStationLanding();
+  if ($search.value.trim()) dismissStationLanding(false);
   // Typing while the Now Playing destination is open jumps back to Browse:
   // the results belong on a list, so we leave NP (which reveals the
   // mini-player) and let Browse run the query. setTab('browse') re-runs
@@ -6018,46 +6273,14 @@ if (inboundCountry) {
   const hasQuery = !!inboundParams.get('q');
   if (!$stationLanding && !hasQuery && !inboundGenre && !inboundCountry && (landing === 'fav' || landing === 'recent')) setTab(landing);
 }
-// Paint the discovery landing from the few-KB summary first (genre/country
-// chips + the "Browse all N" count) so Browse is usable immediately instead
-// of waiting on the 21 MB catalog below. Cheap re-render; no-op off-Browse.
-void loadDiscoverySummary().then(() => {
-  if (inDiscovery()) renderContent();
-});
 // Stations.json defines the built-in catalog (Featured strip + per-station
-// metadata fetcher overrides). It loads in the background; re-render once it
-// lands so the Featured tiles + exact counts replace the summary view.
+// metadata fetcher overrides). It loads in the background so tapping Play on
+// a /station/<id>/ landing page can start audio synchronously inside the user
+// gesture; on station pages we skip rendering #content until dismissed.
 void loadBuiltinStations().then(() => {
-  if (activeTab === 'browse') renderContent();
+  if (browseSurfaceBooted && activeTab === 'browse') renderContent();
   autoLoadStationFromUrl();
-  // Preload the Surprise me exclusions (~19 KB gz) once the catalog is in,
-  // so the shuffle tap plays synchronously inside the user gesture.
-  void loadSurpriseExclude();
-});
-// Editorial Featured rail on the discovery landing — load once, then
-// re-render if we're still on the discovery view when it lands.
-void loadHighlights().then((list) => {
-  highlightsRaw = list;
-  if (inDiscovery()) renderContent();
-});
-// Pictures for the genre and featured cards. The cached copy already
-// painted; re-render only when the fetched file differs from it.
-{
-  const before = getGenreArt();
-  void loadGenreArt().then((art) => {
-    if (art !== before && inDiscovery()) renderContent();
-  });
-}
-// Fetch the visitor's country from the worker so geo-restricted
-// station rows can show a "<Country> only" badge instead of failing
-// silently at play time. Fire-and-forget — the result is cached in
-// localStorage for 24h, and the rerender on resolve is cheap when
-// nothing geo-restricted is visible. We re-render unconditionally
-// because the answer could just as easily be "unknown" (in which
-// case we already render correctly), but a single extra renderContent
-// pass on page load is harmless.
-void fetchUserRegion().then(() => {
-  renderContent();
+  maybeFetchBbcSportSchedules();
 });
 // Sitelinks search box (Google / Bing) and any inbound link with
 // `?q=...` lands on '/' with a query — prefill the search input so
@@ -6070,7 +6293,9 @@ void fetchUserRegion().then(() => {
     syncSearchClear();
   }
 }
-void runQuery();
+if (!isStationLandingVisible()) {
+  bootBrowseSurface(true);
+}
 // Wake-to-radio left the web app (iOS-only now) — drop its stale keys.
 clearLegacyWakeKeys();
 
@@ -6117,6 +6342,7 @@ if ($stationLandingPlay) {
   $stationLandingPlay.addEventListener('click', () => {
     const id = $stationLandingPlay.dataset.stationId || resolveStationIdFromUrl();
     if (!id) return;
+    void fetchUserRegion();
     const station = BUILTIN_STATIONS.find((s) => s.id === id);
     if (station) {
       pendingStationLandingPlay = false;

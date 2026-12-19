@@ -777,6 +777,9 @@
               </div>
             </div>
 
+            <!-- Shown when the Worker could not read every figure. -->
+            <p class="dash-na dash-partial" id="dash-partial" role="status" hidden>Some figures could not be loaded just now, so the numbers below are incomplete. Try again in a minute.</p>
+
             <div class="dash-hero">
               <div class="dash-hero__main">
                 <div class="dash-hero__num" id="dash-plays">—</div>
@@ -800,6 +803,12 @@
                 <div class="dash-kpi">
                   <div class="dash-kpi__num" id="dash-stations">—</div>
                   <div class="dash-kpi__label">Stations played</div>
+                </div>
+                <!-- All time, from Apple's daily reports. Shown once the
+                     Worker has a count. -->
+                <div class="dash-kpi" id="dash-downloads-kpi" hidden>
+                  <div class="dash-kpi__num" id="dash-downloads">—</div>
+                  <div class="dash-kpi__label">iOS downloads · all time</div>
                 </div>
               </div>
             </div>

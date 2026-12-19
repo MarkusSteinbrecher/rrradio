@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { countryCard, genreCard, highlightCard } from './discovery-cards';
+import { countryCard, genreCard, highlightCard, sportCard } from './discovery-cards';
 import type { ResolvedHighlight } from './highlights';
 import type { Station } from './types';
 
@@ -94,5 +94,38 @@ describe('highlightCard', () => {
     const card = highlightCard(item, [], () => {});
     expect(card.querySelectorAll('.feat-card__cover')).toHaveLength(3);
     expect(card.querySelectorAll('.feat-card__cover img')).toHaveLength(0);
+  });
+});
+
+describe('sportCard', () => {
+  const carrier = station('spiel1', { shortName: 'FB Spiel 1' });
+  const item = { title: 'A gegen B', subtitle: 'DFB-Pokal', sport: 'football' as const, station: carrier, from: 0, to: 1, live: false };
+
+  it('shows the start time, the game, sport and competition, and the station', () => {
+    const onPlay = vi.fn();
+    const card = sportCard(item, 'Tue 17:45', onPlay);
+    expect(card.classList.contains('is-live')).toBe(false);
+    expect(card.querySelector('.sport-card__when')?.textContent).toBe('Tue 17:45');
+    expect(card.querySelector('.sport-card__title')?.textContent).toBe('A gegen B');
+    expect(card.querySelector('.sport-card__sub')?.textContent).toBe('Football · DFB-Pokal');
+    expect(card.querySelector('.sport-card__station-name')?.textContent).toBe('FB Spiel 1');
+    expect(card.dataset.sport).toBe('football');
+    expect(card.querySelector('.sport-card__icon svg')).not.toBeNull();
+    expect(card.querySelector('.sport-card__flag')).toBeNull();
+    expect(card.getAttribute('aria-label')).toBe('Tue 17:45, A gegen B, Football · DFB-Pokal, FB Spiel 1');
+    card.click();
+    expect(onPlay).toHaveBeenCalledOnce();
+  });
+
+  it('closes the foot with the flag of the station\'s country', () => {
+    const card = sportCard({ ...item, station: station('nrk', { country: 'NO' }) }, 'Tue 17:45', () => {});
+    expect(card.querySelector('.sport-card__flag')?.textContent).toBe('🇳🇴');
+  });
+
+  it('marks a game on air as live and copes without a competition', () => {
+    const card = sportCard({ ...item, subtitle: undefined, live: true }, 'Tue 17:45', () => {});
+    expect(card.classList.contains('is-live')).toBe(true);
+    expect(card.querySelector('.sport-card__when')?.textContent).toBe('Live');
+    expect(card.querySelector('.sport-card__sub')?.textContent).toBe('Football');
   });
 });

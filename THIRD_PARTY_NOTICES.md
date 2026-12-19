@@ -99,6 +99,7 @@ Current bundled logo provenance, reconstructed from commit history:
 | `public/stations/fm4.png` | FM4 | ORF/FM4 `touch-icon-android.png` on tubestatic, upgraded from 120px to 192px. | `44e1202`, upgraded in `49faa90` |
 | `public/stations/br-bayern1.png` | Bayern 1 | Broadcaster native source found on the BR site; exact source URL not captured in the original commit. | `44e1202` |
 | `public/stations/frisky.png` | Frisky channels | Frisky S3-hosted favicon, 212 x 222 PNG. | `261a60a` |
+| `public/stations/fr-radio-good-news.png` | Radio Good News | Official logo (V3) sent by the station on 2026-12-06, resized from 1024 px to 512 px. | this change |
 
 Before adding a new bundled station logo:
 
