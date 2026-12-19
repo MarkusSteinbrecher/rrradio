@@ -765,27 +765,31 @@ let infoAnchor: HTMLElement | null = null;
 
 function initInfoCard(): void {
   const card = must('station-info');
-  let openedAt = 0;
   // Popovers open at the viewport origin; pin this one beside its button, kept on screen.
-  card.addEventListener('toggle', (e) => {
-    if ((e as ToggleEvent).newState !== 'open' || !infoAnchor) return;
-    openedAt = window.scrollY;
+  const place = (): void => {
+    if (!infoAnchor) return;
     const a = infoAnchor.getBoundingClientRect();
     const box = card.getBoundingClientRect();
     const left = Math.min(a.left, window.innerWidth - box.width - 8);
     const below = a.bottom + 6 + box.height <= window.innerHeight;
     card.style.left = `${Math.max(8, left)}px`;
     card.style.top = `${Math.max(8, below ? a.bottom + 6 : a.top - 6 - box.height)}px`;
+  };
+  card.addEventListener('toggle', (e) => {
+    if ((e as ToggleEvent).newState === 'open') place();
   });
-  // The card is pinned to the viewport, so it leaves once the page has
-  // really moved under it; a scroll that only settles after the click does not count.
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (card.matches(':popover-open') && Math.abs(window.scrollY - openedAt) > 24) card.hidePopover();
-    },
-    { passive: true },
-  );
+  // The card follows its button when the page moves (a scroll, or the
+  // layout settling as fonts arrive), and leaves once the button is gone
+  // from view. Closing on any movement made it vanish under a slow load.
+  const follow = (): void => {
+    if (!card.matches(':popover-open') || !infoAnchor) return;
+    const a = infoAnchor.getBoundingClientRect();
+    const gone = !infoAnchor.isConnected || a.bottom < 0 || a.top > window.innerHeight;
+    if (gone) card.hidePopover();
+    else place();
+  };
+  window.addEventListener('scroll', follow, { passive: true });
+  window.addEventListener('resize', follow);
 }
 
 /** Info button (the full card) and, where the station has one, a direct
