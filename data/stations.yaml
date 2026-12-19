@@ -33453,6 +33453,10 @@
   changeuuid: 37f2094a-cf2e-481a-8cdc-47a775fb08fb
   reviewedAt: 2026-05-04
 - id: de-54-house-fm
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: refused ×3 · 2026-12-17→2026-12-19
   broadcaster: independent
   name: 54 House fm
   streamUrl: https://54house.fm:9013/stream
@@ -33462,7 +33466,7 @@
   faviconSource: broadcaster-site
   homepage: https://www.54house.fm/
   country: DE
-  status: stream-only
+  status: broken
   stationuuid: 28c8598a-5b06-4a1e-a397-e43d9dff7c7b
   changeuuid: 570b13b2-4a81-4167-9977-46fdf266d54d
   reviewedAt: 2026-05-04
@@ -39559,7 +39563,11 @@
   changeuuid: 28baf8c3-9f85-4f54-95a3-39adbf16d755
   reviewedAt: 2026-05-04
 - id: de-waldhaus-fm
-  faviconBlocked: true
+  favicon: https://waldhaus.fm/assets/favicon/favicon-waldhaus.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://waldhaus.fm/de
+  faviconLicense: broadcaster-implicit
   broadcaster: independent
   name: Waldhaus.fm
   streamUrl: https://c21.radioboss.fm:8122/stream
@@ -45357,9 +45365,11 @@
   changeuuid: d41d7f6d-6bf2-4822-aed4-077860fc2ee5
   reviewedAt: 2026-05-04
 - id: us-funky-corner-radio-usa
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×7 · 2026-10-01→2026-11-12
+  favicon: https://www.funkycorner.it/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.funkycorner.it/
+  faviconLicense: broadcaster-implicit
   tags: [70s, 70s disco, 80s, black, black music, disco, funk, funky]
   broadcaster: independent
   name: _Funky Corner Radio (USA)
@@ -45925,9 +45935,11 @@
   changeuuid: 5e34c9bc-05dc-46c6-b6c2-ae882d0adc8c
   reviewedAt: 2026-05-04
 - id: us-begoodradio-com-80s-metal
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×7 · 2026-09-08→2026-10-20
+  favicon: https://begoodradio.com/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://begoodradio.com/
+  faviconLicense: broadcaster-implicit
   tags: [metal, rock]
   broadcaster: independent
   name: Begoodradio.com 80s metal
@@ -54359,6 +54371,10 @@
   changeuuid: 504365de-1836-44c3-91a3-7d067ad5b41c
   reviewedAt: 2026-05-04
 - id: us-sports-talk-97-7
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 403 ×5 · 2026-12-14→2026-12-19 · edge agrees
   tags: [sports]
   broadcaster: independent
   name: Sports Talk 97.7
@@ -54369,7 +54385,7 @@
   faviconSource: radio-browser
   homepage: https://www.sportstalk977.com/
   country: US
-  status: stream-only
+  status: broken
   stationuuid: 54c946b2-51b6-492c-becb-7c5ce43e8e30
   changeuuid: 220d7a5e-a62f-49e5-bac6-ff17e91cadc5
   reviewedAt: 2026-05-04
@@ -78987,8 +79003,9 @@
   changeuuid: 985f9083-0fe5-4fe0-94bf-be8019f921ac
   reviewedAt: 2026-05-04
 - id: us-99-7-da-heat-miami
-  favicon: "https://musichypebeast.com/wp-content/uploads/2021/06/cropped-musichypebeast-logo-bg-180x180.jpg"
-  faviconSource: broadcaster-site
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: HTTP 404 ×3 · 2026-12-05→2026-12-19
   broadcaster: independent
   name: 99.7 DA HEAT MIAMI
   streamUrl: https://streaming.live365.com/a26701
@@ -89532,9 +89549,11 @@
   changeuuid: e1aae2c0-dd1f-487e-bb30-dc188d23ca04
   reviewedAt: 2026-05-04
 - id: us-cubandjspro-radio
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: not-image ×7 · 2026-09-11→2026-10-23
+  favicon: https://platform-upload.cdn-brlogic.com/247079/mobileicon/ee96a82a83338b37fdeed046e258d9e1.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://cubandjsproradio.com/
+  faviconLicense: broadcaster-implicit
   broadcaster: independent
   name: CubanDjsPro Radio
   streamUrl: https://servidor21.brlogic.com:7114/live
@@ -102424,8 +102443,8 @@
   changeuuid: 5236ca28-30ae-4ed9-95b5-3b772937c270
   reviewedAt: 2026-05-04
 - id: gb-arena-radio
-  favicon: "https://playarenaradio.com/assets/uploads/seo/69df573713b8d6.26267093.png"
-  faviconSource: broadcaster-site
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: HTTP 404 ×3 · 2026-12-05→2026-12-19
   faviconBlocked: true
   broadcaster: independent
   name: Arena Radio
@@ -109855,9 +109874,10 @@
   changeuuid: 885e1db7-a035-4c1a-a508-2b81cd6838a6
   reviewedAt: 2026-05-04
 - id: fr-nova-soul
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: HTTP 404 ×3 · 2026-12-05→2026-12-19
   tags: [soul]
-  favicon: "https://www.nova.fr/wp-content/thumbnails/uploads/sites/2/2024/04/Nova-Soul-t-4400x4400.jpg"
-  faviconSource: broadcaster-site
   broadcaster: independent
   name: Nova Soul
   streamUrl: https://nova-soul.ice.infomaniak.ch/nova-soul-256.aac
@@ -123521,9 +123541,11 @@
   changeuuid: b064fba2-2988-41c7-bcdc-de6585ee2c45
   reviewedAt: 2026-05-04
 - id: it-radio-soffio
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×3 · 2026-11-19→2026-12-03
+  favicon: https://www.radiosoffio.it/assets/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.radiosoffio.it/
+  faviconLicense: broadcaster-implicit
   tags: [classic italian pop, italian oldies, italian pop, musica italiana, pop, top 40, top hits]
   broadcaster: independent
   name: Radio Soffio
@@ -126038,6 +126060,10 @@
   changeuuid: 1ae8846a-d8be-47b7-aaad-a59c702c2386
   reviewedAt: 2026-05-04
 - id: es-cadena-ser-2
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 403 ×5 · 2026-12-14→2026-12-19 · edge agrees
   faviconBlocked: true
   tags: [debates y deportes, noticias]
   broadcaster: independent
@@ -126047,7 +126073,7 @@
   codec: AAC+
   homepage: https://cadenaser.com/
   country: ES
-  status: stream-only
+  status: broken
   stationuuid: 3ca6ceb6-c394-4b44-b151-6f5add5cd100
   changeuuid: b482d2b2-d9c2-4bd4-9d39-242e2f6bd6a6
   reviewedAt: 2026-05-04
@@ -133451,9 +133477,11 @@
   changeuuid: 5b8d5e94-045b-4b24-8472-46402d01e422
   reviewedAt: 2026-05-04
 - id: es-scotlander-radio
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×3 · 2026-11-26→2026-12-10
+  favicon: https://scotlander.es/wp-content/uploads/2026/11/cropped-scotlander-favicon-512-180x180.webp
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://scotlander.es/
+  faviconLicense: broadcaster-implicit
   broadcaster: independent
   name: Scotlander Radio
   streamUrl: https://play.lallans.media/listen/scotlander_radio/radio.mp3
@@ -145351,9 +145379,11 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: pl-dubstep24h
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×3 · 2026-11-18→2026-12-09
+  favicon: https://dubstep24h.com/images/DUBSTEP24H.gif
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://dubstep24h.com/
+  faviconLicense: broadcaster-implicit
   broadcaster: independent
   name: Dubstep24h
   streamUrl: https://stream.24dubstep.pl/listen/dubstep24h/live
@@ -153019,6 +153049,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ar-radio-comunitaria-cuyum
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 404 ×3 · 2026-12-17→2026-12-19
   tags: [community radio, foclore argentino, local news]
   favicon: "https://comecuco.org/wp-content/uploads/2024/06/cropped-favicon-180x180.png"
   faviconSource: radio-browser
@@ -153029,7 +153063,7 @@
   codec: MP3
   homepage: https://radiocuyum.org/
   country: AR
-  status: stream-only
+  status: broken
   stationuuid: aa5e7738-9c2e-4d14-bc23-ae1d16d64c02
   changeuuid: d428acff-d018-4787-ae12-2860d9a7c6f9
   reviewedAt: "2026-05-04"
@@ -163718,12 +163752,13 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: tr-moral-fm
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: dns ×3 · 2026-12-05→2026-12-19
   broadcaster: independent
   name: Moral FM
   streamUrl: https://stream-157.zeno.fm/0cfiqwdkobavv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiIwY2ZpcXdka29iYXZ2IiwiaG9zdCI6InN0cmVhbS0xNTcuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6Ik1kcEtfTUtQUm5xS3N4Mk8yXzl5YnciLCJpYXQiOjE3MzEyNzQ1ODIsImV4cCI6MTczMTI3NDY0Mn0.0eDtTzJb2qydtHkWls4Op4nmAZvg_Q9AyObMw0XOy50
   codec: MP3
-  favicon: "https://moralfm.com.tr/yonetim/uploads/image/logo-base-1.png"
-  faviconSource: http-upgraded
   homepage: http://moralfm.com.tr/
   country: TR
   status: stream-only
@@ -167407,10 +167442,6 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: id-gema-surya-fm-ponorogo
-  brokenSince: 2026-12-10
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 404 ×3 · 2026-12-08→2026-12-10
   favicon: "https://gemasuryafm.com/wp-content/uploads/2019/05/cropped-512icon-180x180.png"
   faviconSource: broadcaster-site
   broadcaster: independent
@@ -167420,7 +167451,7 @@
   codec: AAC
   homepage: https://gemasuryafm.com/
   country: ID
-  status: broken
+  status: stream-only
   stationuuid: ddcab850-471f-45ea-831f-da82b9ff4675
   changeuuid: e3bad1d9-e4d4-43da-b288-90fdf53e35ba
   reviewedAt: "2026-05-04"
@@ -172916,9 +172947,11 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: co-brisas-del-san-juan-106-3
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×7 · 2026-09-30→2026-11-11
+  favicon: https://brisasdelsanjuan.com/img/logo_brisas_512.jpg
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://brisasdelsanjuan.com/
+  faviconLicense: broadcaster-implicit
   tags: [baladas música popular colombiana nacional varios, crossover, cumbia, entretenimiento, música variada, noticias, radio hablada, reggaeton]
   broadcaster: independent
   name: Brisas del San Juan 106.3
@@ -173038,13 +173071,14 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: co-charala-estereo-103-2-fm
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: HTTP 404 ×3 · 2026-12-05→2026-12-19
   tags: [crossover, cumbia, entretenimiento, merengue, popular, radio comunitaria, radio hablada, salsa]
   broadcaster: independent
   name: Charalá Estéreo 103.2 FM
   streamUrl: https://stream-158.zeno.fm/4ili1p9hiyktv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiI0aWxpMXA5aGl5a3R2IiwiaG9zdCI6InN0cmVhbS0xNTguemVuby5mbSIsInRtIjpmYWxzZSwicnR0bCI6NSwianRpIjoienJfamZzVExRX1diRVk4bUg3ZUI2QSIsImlhdCI6MTc2ODQ1NDIzNywiZXhwIjoxNzY4NDU0Mjk3fQ.R0grH45LsBUN7Oo3cJvogUoN_ogNKINknfShxfvfZGI
   codec: MP3
-  favicon: "https://image.jimcdn.com/app/cms/image/transf/none/path/s47a43802377b24a4/image/i6d318b0a0bf4d6c2/version/1778637349/image.png"
-  faviconSource: radio-browser
   homepage: https://www.charalaestereo.com/
   country: CO
   status: stream-only
@@ -177057,10 +177091,6 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ph-star-fm-zamboanga
-  brokenSince: 2026-12-13
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 503 ×5 · 2026-12-09→2026-12-13 · edge agrees
   favicon: "https://img.bomboradyo.com/newscenter/2024/01/Default-Banner-nEWSCenter.jpg"
   faviconSource: broadcaster-site
   broadcaster: independent
@@ -177069,7 +177099,7 @@
   codec: AAC
   homepage: https://www.bomboradyo.com/
   country: PH
-  status: broken
+  status: stream-only
   stationuuid: 1404fd1e-f322-412b-bb8e-91b5ea00dc11
   changeuuid: 762dc541-9c95-4e5d-bcb3-58eb0596f867
   reviewedAt: "2026-05-04"
@@ -178404,10 +178434,6 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ph-spirit-fm-legazpi
-  brokenSince: 2026-11-30
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 503 ×5 · 2026-11-26→2026-11-30 · edge agrees
   broadcaster: independent
   name: Spirit FM Legazpi
   streamUrl: https://stream.zeno.fm/dkeieomtv0ruv
@@ -178416,17 +178442,13 @@
   faviconSource: broadcaster-site
   homepage: https://radyoph.com/station/spirit-fm-legazpi
   country: PH
-  status: broken
+  status: stream-only
   stationuuid: df20f8a5-5c1f-4796-958f-66e5ae5c3cb6
   changeuuid: 9e21b86d-8647-4075-895a-88b33d96f2f9
   reviewedAt: "2026-05-04"
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ph-star-fm-cotabato
-  brokenSince: 2026-12-13
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 503 ×5 · 2026-12-09→2026-12-13 · edge agrees
   broadcaster: independent
   name: Star FM Cotabato
   streamUrl: https://stream.zeno.fm/hf1yubc29heuv
@@ -178435,17 +178457,13 @@
   faviconSource: broadcaster-site
   homepage: https://cotabato.bomboradyo.com/
   country: PH
-  status: broken
+  status: stream-only
   stationuuid: 1dea5324-92d4-4a5c-b54b-40302826b6f0
   changeuuid: a506322a-a89b-460e-8921-384a75491f67
   reviewedAt: "2026-05-04"
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ph-star-fm-dagupan
-  brokenSince: 2026-12-08
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 503 ×5 · 2026-12-04→2026-12-08 · edge agrees
   favicon: "https://img.bomboradyo.com/newscenter/2022/03/bombo-logo-new.png"
   faviconSource: broadcaster-site
   faviconBlocked: true
@@ -178455,7 +178473,7 @@
   codec: AAC
   homepage: https://www.bomboradyo.com/
   country: PH
-  status: broken
+  status: stream-only
   stationuuid: b9c72990-c137-482a-85d5-4db098adccca
   changeuuid: 49cc0149-63e6-447f-a57e-178b377d2efd
   reviewedAt: "2026-05-04"
@@ -181124,9 +181142,11 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ro-aripi-spre-cer-worship
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×7 · 2026-09-12→2026-10-24
+  favicon: https://www.aripisprecer.ro/upd/2020/11/cropped-logo-aripi-bg-rosu-logo-alb-192x192.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.aripisprecer.ro/
+  faviconLicense: broadcaster-implicit
   broadcaster: independent
   name: Aripi Spre Cer Worship
   streamUrl: https://worship.aac.aripisprecer.ro/radio.mp3;
@@ -182469,6 +182489,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ro-radio-gmusic-trap
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: timeout ×5 · 2026-12-14→2026-12-19 · edge agrees
   tags: [trap]
   favicon: "https://sp-ao.shortpixel.ai/client/to_auto,q_glossy,ret_img,w_180,h_180/https://radiogmusic.com/wp-content/uploads/2020/04/cropped-fav-icon-180x180.png"
   faviconSource: radio-browser
@@ -182479,7 +182503,7 @@
   codec: MP3
   homepage: https://radiogmusic.com/
   country: RO
-  status: stream-only
+  status: broken
   stationuuid: d7aabb31-6928-4ef3-82e6-885635dd2209
   changeuuid: aba3a59b-07c2-498f-838c-cea6e684c561
   reviewedAt: "2026-05-04"
@@ -182906,6 +182930,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ro-radio-gmusic-retro
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: timeout ×5 · 2026-12-14→2026-12-19 · edge agrees
   tags: [retro hits]
   favicon: "https://sp-ao.shortpixel.ai/client/to_auto,q_glossy,ret_img,w_180,h_180/https://radiogmusic.com/wp-content/uploads/2020/04/cropped-fav-icon-180x180.png"
   faviconSource: radio-browser
@@ -182916,7 +182944,7 @@
   codec: MP3
   homepage: https://radiogmusic.com/
   country: RO
-  status: stream-only
+  status: broken
   stationuuid: f062a978-cb09-46b6-b76f-33a7a3425f13
   changeuuid: bd1c38a4-dbe0-428c-a656-47b85d6e28a2
   reviewedAt: "2026-05-04"
@@ -193683,6 +193711,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ie-off-the-ball
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 521 ×5 · 2026-12-14→2026-12-19 · edge agrees
   tags: [ireland, sport, sports news, sports talk]
   broadcaster: independent
   name: Off The Ball
@@ -193694,7 +193726,7 @@
   faviconSource: broadcaster-site
   homepage: https://www.offtheball.com/
   country: IE
-  status: stream-only
+  status: broken
   stationuuid: 8207a7a8-9644-4088-9949-05a98709f159
   changeuuid: 7ede5b7d-d227-48a1-9e3c-92aca2387aaf
   reviewedAt: "2026-05-04"
@@ -202054,10 +202086,6 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: br-radio-maquina-no-rock
-  brokenSince: 2026-12-07
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: refused ×3 · 2026-12-05→2026-12-07
   tags: [rock]
   broadcaster: independent
   name: Radio Maquina no Rock
@@ -202066,7 +202094,7 @@
   codec: MP3
   homepage: "https://maquinarock.webradiosite.com/"
   country: BR
-  status: broken
+  status: stream-only
   stationuuid: f0bf6f91-1a6c-4bff-9739-0f578eede6f3
   changeuuid: c280b3ef-875d-4da5-ae18-71c1f6545bba
   reviewedAt: "2026-05-04"
@@ -238863,9 +238891,11 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ve-radio-mix-retro
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: not-image ×10 · 2026-09-17→2026-11-12
+  favicon: https://stream.produccionesstereoshow.com/imgs/img-center-rmr.webp
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.produccionesstereoshow.com/
+  faviconLicense: broadcaster-implicit
   tags: [2000s, 70s, 80s, 90s, latino, salsa]
   broadcaster: independent
   name: Radio Mix Retro
@@ -249866,6 +249896,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ca-thugzone
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 404 ×3 · 2026-12-17→2026-12-19
   faviconBlocked: true
   faviconBlockedBy: station-probe
   faviconBlockedReason: HTTP 404 ×9 · 2026-09-17→2026-11-05
@@ -249876,7 +249910,7 @@
   codec: MP3
   homepage: "https://thugzone.ca/"
   country: CA
-  status: stream-only
+  status: broken
   stationuuid: 2869d990-f598-4ca5-b0e6-7de9c9749de0
   changeuuid: 8a2cc137-fdff-4c19-92d7-9f86b2bd10df
   reviewedAt: "2026-05-04"
@@ -253313,9 +253347,11 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ca-absoluut-fm
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: refused ×7 · 2026-09-13→2026-10-25
+  favicon: https://www.absoluutfm.com/wp-content/uploads/2026/05/cropped-AFM-Logo-vierkant-basis-180x180.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.absoluutfm.com/
+  faviconLicense: broadcaster-implicit
   tags: [community radio, dutch, music]
   broadcaster: independent
   name: Absoluut FM
@@ -259778,10 +259814,6 @@
   reviewedAt: "2026-05-11"
 
 - id: hn-stereo-dimension-la-96
-  brokenSince: 2026-12-05
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 404 ×3 · 2026-12-03→2026-12-05
   faviconBlockedBy: station-probe
   faviconBlockedReason: HTTP 404 ×8 · 2026-09-17→2026-11-05
   faviconBlocked: true
@@ -259792,7 +259824,7 @@
   codec: MP3
   homepage: "https://crh.hn/"
   country: HN
-  status: broken
+  status: stream-only
   stationuuid: 02f71899-4f63-4768-8d79-36da4556251c
   changeuuid: ccb688d3-cd28-4050-8d17-03267cba8fbc
   reviewedAt: "2026-05-11"
@@ -262756,9 +262788,11 @@
 
 # Auto-imported from Radio Browser (2026-05-11)
 - id: ma-chada-fm
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×7 · 2026-09-12→2026-10-24
+  favicon: https://chada.ma/wp-content/themes/chada-theme-v1/assets/images/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://chada.ma/fr/
+  faviconLicense: broadcaster-implicit
   broadcaster: independent
   name: "Chada FM"
   streamUrl: https://stream.bodkas.com/playlist?id=chadafmradio
@@ -263133,10 +263167,6 @@
 
 # Auto-imported from Radio Browser (2026-05-11)
 - id: ng-fad-fm
-  brokenSince: 2026-12-12
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 502 ×5 · 2026-12-08→2026-12-12 · edge agrees
   stationuuid: 6a9bc3b3-dc02-4d48-8926-e6a2ff8af42c
   changeuuid: 547de876-9450-4ff4-af9a-b93fa21e5c46
   reviewedAt: 2026-05-11
@@ -263149,7 +263179,7 @@
   faviconSource: broadcaster-site
   homepage: https://fadfm.com/
   country: NG
-  status: broken
+  status: stream-only
 
 # Auto-imported from Radio Browser (2026-05-11)
 - id: ng-godfrey-okoye-university-radio-106-9fm
@@ -278126,9 +278156,11 @@
 
 # Auto-imported from Radio Browser (2026-05-14)
 - id: de-radio-leipzig-80-er-kulthits
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: not-image ×7 · 2026-09-13→2026-10-25
+  favicon: https://assets.bcs-systems.de/img/favicons/radio-leipzig-favicon.svg
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://webradio.radioleipzig.de/80er
+  faviconLicense: broadcaster-implicit
   tags: [80er, 80s]
   broadcaster: independent
   name: Radio Leipzig - 80 er Kulthits
@@ -279619,6 +279651,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: in-tamil-80-s-radio
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: timeout ×5 · 2026-12-14→2026-12-19 · edge agrees
   source: radio-browser
   broadcaster: independent
   name: "Tamil 80's Radio"
@@ -279631,7 +279667,7 @@
   homepage: "https://www.tamilradios.com/tamil-80s-radio"
   country: IN
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: c1437982-06c6-4af7-90c0-24aa688bea13
   changeuuid: ca4a53ac-4356-43ca-bc75-df076a3f737c
   reviewedAt: 2026-05-21
@@ -287435,6 +287471,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: hk-rthk-radio-5-140cbc06
+  favicon: https://webstatic.rthk.hk/img/apple-icon-144x144.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.rthk.hk/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: RTHK Radio 5
@@ -308172,6 +308213,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, byte-ok)
 - id: de-r-sa-disco
+  favicon: https://upload.rsa-sachsen.de/production/static/1796906303140/icons/icon_512.dBo94pC88y8.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.rsa-sachsen.de/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "R.SA - Disco"
@@ -309367,9 +309413,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: pm-la-1ere-saint-pierre-et-miquelon-975
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: not-image ×8 · 2026-09-14→2026-11-02
+  favicon: https://la1ere.franceinfo.fr/statics/img/favicons/default/android-chrome-512x512.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://la1ere.franceinfo.fr/saintpierremiquelon/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: La 1ere Saint Pierre et Miquelon (975)
@@ -310019,6 +310067,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: tw-am873
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: timeout ×5 · 2026-12-14→2026-12-19 · edge agrees
   source: radio-browser
   broadcaster: independent
   name: 中國華藝廣播公司 AM873
@@ -310030,7 +310082,7 @@
   homepage: "https://www.vos.com.cn/"
   country: TW
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: e4c1345b-a989-40d7-9401-19f7da9d3d48
   changeuuid: b8c25762-8a76-4349-b91f-259f7834057d
   reviewedAt: 2026-05-21
@@ -319836,9 +319888,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, byte-ok)
 - id: de-radio-leipzig-top-hits
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×8 · 2026-09-17→2026-11-05
+  favicon: https://static.radioleipzig.de/_assets/b064a890bbf9c9aa23cf2441594fe780/tpl/slp/favicon/radioleipzig_favicon.png?1797444048
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.radioleipzig.de/empfang/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "Radio Leipzig - Top Hits"
@@ -323800,6 +323854,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: cn-986
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: timeout ×5 · 2026-12-14→2026-12-19 · edge agrees
   source: radio-browser
   broadcaster: independent
   name: 张家口986音乐广播
@@ -323809,7 +323867,7 @@
   homepage: "https://superradio.cc/"
   country: CN
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: ba5a3192-12bb-4aff-944b-92e2704955bb
   changeuuid: 46a8c396-b574-47fb-be15-029f98ae50e6
   reviewedAt: 2026-05-21
@@ -324371,9 +324429,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: ru-station-9294369c
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: not-image ×9 · 2026-09-13→2026-11-01
+  favicon: https://rusradio.ru/apple-icon.png?cdc4099e9b48f995
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://rusradio.ru/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Русские Каверы
@@ -328905,9 +328965,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: tr-radyo-nida
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: not-image ×8 · 2026-09-17→2026-11-05
+  favicon: https://www.radyonida.com.tr/logo.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.radyonida.com.tr/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Radyo Nida
@@ -333564,6 +333626,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: us-g-praise-106-3
+  favicon: https://gpraise.com/wp-content/uploads/2024/08/cropped-GPraise-Icon-180x180.jpg
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://gpraise.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: G Praise 106.3
@@ -336711,6 +336778,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: de-swr4-koblenz-5d9fc3b3
+  favicon: https://www.swr.de/assets/swr/swr4/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.swr.de/swr4/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: swr4 Koblenz
@@ -344130,6 +344202,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, byte-ok)
 - id: de-big-fm-lower-saxony
+  favicon: https://file.atsw.de/production/static/1796905783100/icons/icon_512.cWprpqopSeo.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.bigfm.de/webradio/niedersachsen
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Big FM (Lower Saxony)
@@ -355118,6 +355195,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: us-92-1-the-ticket
+  favicon: https://media-cdn.socastsrm.com/uploads/station/3131/squareIcon.png?r=94377
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.921theticket.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: 92.1 The Ticket
@@ -358407,9 +358489,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: us-w-d-o-p-e-dopetrackz-radio
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×10 · 2026-09-20→2026-11-10
+  favicon: https://i0.wp.com/dopetrackz.com/wp-content/uploads/2024/09/wdope_2k24_ProfilePic_A.png?fit=192%2C192&#038;ssl=1
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://dopetrackz.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: W.D.O.P.E. Dopetrackz Radio
@@ -362217,9 +362301,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, byte-ok)
 - id: de-bigfm-ses
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×7 · 2026-09-14→2026-10-26
+  favicon: https://file.atsw.de/production/static/1796905783100/icons/icon_512.cWprpqopSeo.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.bigfm.de/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: bigFM SES
@@ -372573,9 +372659,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, byte-ok)
 - id: de-rpr1-schlager
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×6 · 2026-09-11→2026-10-16
+  favicon: https://file.atsw.de/production/static/1796905810284/icons/icon_512.8O8cUwC83ch.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.rpr1.de/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: RPR1. Schlager
@@ -375122,9 +375210,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, byte-ok)
 - id: de-rpr1-country
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×8 · 2026-09-17→2026-11-05
+  favicon: https://file.atsw.de/production/static/1796905810284/icons/icon_512.8O8cUwC83ch.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.rpr1.de/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: RPR1. Country
@@ -379818,6 +379908,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, byte-ok)
 - id: de-radio-bob-harte-saite
+  favicon: https://upload.radiobob.de/production/static/1796906073142/icons/icon_512.8WpccMNcjjc.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.radiobob.de/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "Radio BOB! Harte Saite"
@@ -382041,9 +382136,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: vi-from-the-heart-radio
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: not-image ×6 · 2026-10-05→2026-11-09
+  favicon: https://img1.wsimg.com/isteam/ip/8376a04a-b7fe-4e0f-8df2-ea7a665eab11/blob-b71fd7a.png/:/rs=w:180,h:180,m
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://fromtheheartradio.net/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: From The Heart Radio
@@ -382496,6 +382593,9 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: ru-nevermind
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: not-image ×3 · 2026-12-05→2026-12-19
   source: radio-browser
   broadcaster: independent
   name: Nevermind
@@ -382503,8 +382603,6 @@
   bitrate: 128
   codec: MP3
   tags: [рок]
-  favicon: "https://nevermind-radio.ru/images/n-l.png"
-  faviconSource: radio-browser
   homepage: "https://nevermind-radio.ru/"
   country: RU
   geo: [0, 0]
@@ -392619,6 +392717,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: gr-world-music
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 404 ×3 · 2026-12-17→2026-12-19
   source: radio-browser
   broadcaster: independent
   name: Εν Λευκώ World Music
@@ -392629,7 +392731,7 @@
   homepage: "https://www.enlefko.fm/player/en-lefko-world-music/"
   country: GR
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: da5c6381-6835-4912-91d2-be8475520dce
   changeuuid: b623d78c-b8ca-4641-9231-eeab25a1e87c
   reviewedAt: 2026-05-21
@@ -400838,10 +400940,6 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, byte-ok)
 - id: cn-station-ea4080c4
-  brokenSince: 2026-12-12
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 404 ×3 · 2026-12-10→2026-12-12
   favicon: https://pic.qingting.fm/2015/1216/20151216141201263.jpg
   source: radio-browser
   broadcaster: independent
@@ -400852,7 +400950,7 @@
   homepage: "https://www.cditv.cn/"
   country: CN
   geo: [0, 0]
-  status: broken
+  status: stream-only
   stationuuid: ea4080c4-ba71-46f2-baa2-7e88fc1502ea
   changeuuid: 36cb3cd2-3d25-466d-b447-64e11e8ea36b
   reviewedAt: 2026-05-21
@@ -405459,9 +405557,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: de-osna-fm-wave-of-osnabrueck
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: not-image ×8 · 2026-09-17→2026-11-05
+  favicon: https://osna.fm/assets/img/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://osna.fm/?live
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "Osna.FM - Wave of Osnabrueck"
@@ -406167,6 +406267,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: br-radio-arauto-95-7-fm
+  favicon: https://cdn-images-site-arauto.portalarauto.com.br/2025/10/favicon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://portalarauto.com.br/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Rádio Arauto 95.7 FM
@@ -409857,6 +409962,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: ru-station-4ca7c3e4
+  favicon: https://www.radiorecord.ru/icons/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.radiorecord.ru/station/nashashlyki
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "На шашлыки!"
@@ -414632,6 +414742,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: gb-classic-fm-at-the-movies
+  favicon: https://www.classicfm.com/assets_v4r/classic/img/apple-touch-icon-152x152.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.classicfm.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Classic FM at the Movies
@@ -415220,9 +415335,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: at-austrian-rock-radio
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×3 · 2026-11-27→2026-12-11
+  favicon: https://www.austrianrockradio.at/wp-content/themes/radio-austrian-rock-radio/assets/icon-512.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.austrianrockradio.at/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Austrian Rock Radio
@@ -420890,6 +421007,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: cz-signal-radio
+  favicon: https://www.signalradio.cz/assets/favicon/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.signalradio.cz/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Signál Rádio
@@ -420974,6 +421096,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: us-wwwq-99-7-q100-atlanta-ga
+  favicon: https://media-cdn.socastsrm.com/uploads/station/3357/squareIcon.png?r=98598
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.q997atlanta.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "WWWQ 99.7 \"Q100\" Atlanta, GA"
@@ -421495,9 +421622,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: de-hit-radio-ffh-80er-aac
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: not-image ×7 · 2026-09-14→2026-10-26
+  favicon: https://www.ffh.de/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.ffh.de/musik/webradio/11-ffh-die-80er-das-80er-hits-radio-von-ndw-bis-pop.html
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "Hit Radio FFH - 80er (AAC+)"
@@ -421551,6 +421680,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: de-pure-fm-hamburgs-electronic-radio
+  favicon: https://pure-fm.de/wp-content/uploads/cropped-cover-logo-pu-106-8-scaled-1-180x180.jpg
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://pure-fm.de/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "pure fm - hamburgs electronic radio"
@@ -430177,6 +430311,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: de-hit-radio-ffh-schlagerkult
+  favicon: https://www.ffh.de/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.ffh.de/index.html
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "Hit Radio FFH - Schlagerkult"
@@ -435542,9 +435681,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: fr-france-bleu-normandie-calvados-orne
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×7 · 2026-09-14→2026-10-26
+  favicon: https://www.ici.fr/images/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.ici.fr/radio/normandie-caen
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "France Bleu Normandie (Calvados - Orne)"
@@ -450902,6 +451043,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: vc-bds-nice-radio-svg
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: tls ×5 · 2026-12-14→2026-12-19 · edge agrees
   source: radio-browser
   broadcaster: independent
   name: BDS NICE RADIO SVG
@@ -450911,7 +451056,7 @@
   homepage: "http://www.niceradio.info/"
   country: VC
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: 6631dff8-fb82-4337-a12d-fff0c4347402
   changeuuid: 0c0cef1c-966c-466c-ad78-8a2337278f9c
   reviewedAt: 2026-06-10
@@ -455634,6 +455779,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: us-kiyx-106-1-super-hits-sageville-ia
+  favicon: https://media-cdn.socastsrm.com/uploads/station/2063/squareIcon.png?r=57183
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.superhits106.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "KIYX 106.1 \"Super Hits\" Sageville, IA"
@@ -457354,6 +457504,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: gr-ellinikos-90-3
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 404 ×3 · 2026-12-17→2026-12-19
   favicon: https://www.ellinikos.gr/favicon.ico
   source: radio-browser
   broadcaster: independent
@@ -457364,7 +457518,7 @@
   homepage: "http://www.ellinikos.gr/"
   country: GR
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: f8f5c95f-a67f-11e9-a787-52543be04c81
   changeuuid: 90576eb1-f061-4542-8551-8936904ded8f
   reviewedAt: 2026-06-10
@@ -463257,6 +463411,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: ca-cjpr-94-9-real-country-southwest-blairmore-ab
+  favicon: https://media-cdn.socastsrm.com/uploads/station/1954/home_screen_logo-65e7577a8ce39.jpg
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://newcountrysouthwest.ca/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "CJPR 94.9 \"Real Country Southwest\" Blairmore, AB"
@@ -464234,6 +464393,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: kr-ebs-tv-i
+  favicon: https://static.ebs.co.kr/www/favicon/favicon_144.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.ebs.co.kr/main?NaPm=ctDhf2bviewCciD0Gy1001FZzHfpCO600-MCtrDsaCetDhf3rbd2wCbaD1E0CaaD1E0ChkDb03c9555b13
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: EBS TV-i
@@ -465150,6 +465314,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: az-azerbaycan-radiosu-105-0-fm
+  favicon: https://www.aztv.az/theme/apple-icon-144x144.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.aztv.az/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Azerbaycan Radiosu 105.0 FM
@@ -468809,9 +468978,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: co-supajamz-radio
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×6 · 2026-10-16→2026-11-20
+  favicon: https://supajamzradio.com/wp-content/uploads/2026/10/cropped-SUPAJAMZ-3000X3000PX-180x180.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://supajamzradio.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: SupaJamz Radio
@@ -470419,6 +470590,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: de-antenne-sauerland
+  favicon: https://antenne-sauerland.de/wp-content/uploads/2024/03/cropped-AN-Logo-Webseite-20012023-512-512-300x300.jpg
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://antenne-sauerland.de/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Antenne Sauerland
@@ -471478,6 +471654,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: ph-bombo-radyo-legazpi
+  favicon: https://img.bomboradyo.com/legazpi/2022/07/cropped-AMP-Logo-Legazpi-180x180.jpg
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://legazpi.bomboradyo.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Bombo Radyo Legazpi
@@ -473712,6 +473893,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: at-antennevorarlberg-coffee
+  favicon: https://www.antennevorarlberg.at/static/base/img/apple-touch-icon.168e05c8048c.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.antennevorarlberg.at/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: antennevorarlberg coffee
@@ -473747,6 +473933,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: ca-cizl-98-9-z99-regina-sk
+  favicon: https://media-cdn.socastsrm.com/uploads/station/674/squareIcon.png?r=93537
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.z99.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "CIZL 98.9 \"Z99\" Regina, SK"
@@ -481840,6 +482031,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: us-kusc-the-classical-california
+  favicon: https://www.classicalcalifornia.org/icons/cc/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.classicalcalifornia.org/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: KUSC The Classical California
@@ -485824,6 +486020,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: us-kbnd
+  favicon: https://kbnd.com/images/favicon/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://kbnd.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: KBND
@@ -489296,9 +489497,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: us-wlrh-89-3-fm-hd1-huntsville-al
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×8 · 2026-09-14→2026-11-02
+  favicon: https://wlrh.s3.amazonaws.com/2025/09/cropped-wlrh-site-icon-180x180.webp
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://wlrh.org/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "WLRH 89.3 FM HD1 Huntsville, AL"
@@ -496031,6 +496234,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: us-village-radio-net-hilton-ny
+  favicon: https://www.villageradio.net/wp-content/uploads/2017/06/cropped-Logo-red-hi-res-180x180.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.villageradio.net/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "Village Radio.net Hilton, NY"
@@ -511607,10 +511815,6 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: ph-90-7-radyo-oragon-legazpi
-  brokenSince: 2026-12-09
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 404 ×3 · 2026-12-07→2026-12-09
   source: radio-browser
   broadcaster: independent
   name: 90.7 Radyo Oragon Legazpi
@@ -511622,7 +511826,7 @@
   homepage: "https://www.facebook.com/p/Radyo-Oragon-907-News-Fm-100084331060993/"
   country: PH
   geo: [0, 0]
-  status: broken
+  status: stream-only
   stationuuid: a520fa1d-ec10-4f66-b16e-631bb701f784
   changeuuid: 81d71d0d-11c0-4a08-b765-146f9bf9a92c
   reviewedAt: 2026-06-10
@@ -511849,6 +512053,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: us-crs-radio
+  favicon: https://crsradio.com/wp-content/uploads/2026/06/cropped-crs-180x180.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://crsradio.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Crs Radio
@@ -511990,6 +512199,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: pl-eska-bydgoszcz-b4cb99ec
+  favicon: https://www.eska.pl/web-app-manifest-512x512.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.eska.pl/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Eska Bydgoszcz
@@ -512546,6 +512760,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: au-qram-black-star-radio
+  favicon: https://www.qram.com.au/wp-content/uploads/2026/08/QRAM-APPLE-LOGO-WEB.png#637
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.qram.com.au/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: QRAM Black Star Radio
@@ -516969,6 +517188,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: us-klth
+  favicon: https://i.iheart.com/v3/re/assets.brands/65bcfec6eca11164a0f52856?ops=new(),flood(%22white%22),swap(),merge(%22over%22),gravity(%22center%22),contain(167,167),quality(80),format(%22png%22)
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://1067theeagle.iheart.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: KLTH
@@ -517534,6 +517758,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: us-rockfile-radio
+  favicon: https://rockfileradio.com/gallery/favicons/favicon-180x180.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://rockfileradio.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Rockfile Radio
@@ -518251,6 +518480,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: fr-ellebore
+  favicon: https://www.radio-ellebore.com/wp-content/themes/ellebore/img/favicon/apple-touch-icon-180x180.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.radio-ellebore.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Ellebore
@@ -518951,6 +519185,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: ch-redline-radio
+  favicon: https://redlineradio.ch/wp-content/uploads/2024/12/cropped-REDLINE-favicon-512x512px-180x180.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://redlineradio.ch/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Redline Radio
@@ -520393,6 +520632,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: tr-joy-fm
+  brokenSince: 2026-12-19
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 403 ×5 · 2026-12-14→2026-12-19 · edge agrees
   source: radio-browser
   broadcaster: independent
   name: Joy Fm
@@ -520402,7 +520645,7 @@
   tags: [international]
   country: TR
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: c7dadc87-3c43-46f5-aa24-91e0fa9a7643
   changeuuid: 5c0a0e82-d8a8-45b3-8fab-e018ab5a2835
   reviewedAt: 2026-06-11
@@ -521478,6 +521721,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: dk-partyfm
+  favicon: https://www.partyfm.dk/Favicon/apple-icon-180x180.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.partyfm.dk/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: PartyFM
@@ -522954,6 +523202,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: us-wkqx-101-1-chicago-il
+  favicon: https://media-cdn.socastsrm.com/uploads/station/2979/squareIcon.png?r=80010
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.q101.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "WKQX 101.1 Chicago, IL"
@@ -523098,6 +523351,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: de-sunshine-live-summer-beats
+  favicon: https://upload.sunshine-live.de/production/static/1796906357007/icons/icon_512.fmRwc30M41g.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.sunshine-live.de/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "Sunshine Live - Summer Beats"
@@ -523132,6 +523390,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, byte-ok)
 - id: de-radio-bob-bobs-kuschelrock
+  favicon: https://upload.radiobob.de/production/static/1796906073142/icons/icon_512.8WpccMNcjjc.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.radiobob.de/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "RADIO BOB! BOBs Kuschelrock"
@@ -524208,6 +524471,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: de-sunshine-live-remix
+  favicon: https://upload.sunshine-live.de/production/static/1796906357007/icons/icon_512.fmRwc30M41g.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.sunshine-live.de/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "Sunshine Live - Remix"
@@ -524295,6 +524563,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: de-bigfm-latin-beats
+  favicon: https://file.atsw.de/production/static/1796905783100/icons/icon_512.cWprpqopSeo.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.bigfm.de/webradio/latin-beats
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: bigFM Latin Beats
@@ -525076,6 +525349,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: us-whur-96-3-howard-university-radio-washington-dc
+  favicon: https://whur.com/wp-content/uploads/sites/25/2023/10/cropped-whur-favicon.jpg?w=180
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://whur.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "WHUR 96.3 \"Howard University Radio\" Washington, DC"
@@ -525927,6 +526205,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: us-kvox-froggy-99-9-moorhead-mn
+  favicon: https://media-cdn.socastsrm.com/uploads/station/2112/squareIcon.png?r=57893
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://froggyweb.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "KVOX \"Froggy 99.9\" Moorhead, MN"
@@ -526267,14 +526550,15 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: de-best-of-rock-fm-party-rock
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: HTTP 404 ×3 · 2026-12-05→2026-12-19
   source: radio-browser
   broadcaster: independent
   name: Best Of Rock.FM Party Rock
   streamUrl: "https://bestofrockfm.stream.vip/party/mp3-256/bestofrock.fm/"
   codec: MP3
   tags: [80s, party, pop, rock]
-  favicon: "https://www.best-of-rock.fm/favicons/apple-touch-icon.png"
-  faviconSource: radio-browser
   homepage: "https://www.best-of-rock.fm/"
   country: DE
   geo: [0, 0]
@@ -526451,6 +526735,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: ch-radio-srf-1-regionaljournal-zurich-schaffhausen
+  favicon: https://www.srf.ch/build/assets/srf-apple-touch-icon-BRxTgjQQ.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.srf.ch/radio-srf-1
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "Radio SRF 1 Regionaljournal Zürich, Schaffhausen"
@@ -527428,6 +527717,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: de-radio-21-braunschweig
+  favicon: https://www.radio21.de/typo3conf/ext/ch_radio21/Resources/Public/icons/radio21/apple-touch-icon.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.radio21.de/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: RADIO 21 Braunschweig
@@ -532069,6 +532363,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: de-radiobob-singer-songwriter-64-kbps-aac
+  favicon: https://upload.radiobob.de/production/static/1796906073142/icons/icon_512.8WpccMNcjjc.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.radiobob.de/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "RadioBOB Singer & Songwriter (64 kbps AAC)"
@@ -533394,9 +533693,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: it-giornale-radio-piemonte-tre
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×8 · 2026-09-16→2026-11-04
+  favicon: https://www.radiogrp.it/wp-content/uploads/2022/11/cropped-Favicon-180x180.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.radiogrp.it/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Giornale Radio Piemonte Tre
@@ -535103,9 +535404,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: de-freies-burgerradio-slubfurt
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×6 · 2026-09-08→2026-10-13
+  favicon: https://radioslubfurt.de/wp-content/uploads/2020/11/cropped-RSF-Quadrat-Zweizeilig-Klein-MQ-180x180.png
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://radioslubfurt.de/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: Freies BürgerRadio Slubfurt
@@ -537250,6 +537553,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: us-wtyb-magic-103-9-bluffton-sc
+  favicon: https://media-cdn.socastsrm.com/uploads/station/3337/squareIcon.png?r=96117
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://www.magic1039fm.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "WTYB \"Magic 103.9\" Bluffton, SC"
@@ -538426,6 +538734,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: us-kzzu-92-9-zzu-spokane-wa
+  favicon: https://media-cdn.socastsrm.com/uploads/station/2934/squareIcon.png?r=78940
+  faviconSource: broadcaster-site
+  faviconSourceType: cdn
+  faviconSourceUrl: https://929zzu.com/
+  faviconLicense: broadcaster-implicit
   source: radio-browser
   broadcaster: independent
   name: "KZZU 92.9 \"ZZU\" Spokane, WA"
