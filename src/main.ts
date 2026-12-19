@@ -5040,6 +5040,9 @@ let stopSnow: Array<() => void> = [];
 function syncSnow(): void {
   const on = snowSeason && snowEnabled() && !prefersReducedMotion();
   $snowToggle.setAttribute('aria-pressed', String(snowEnabled()));
+  // The Santa hat and sleigh in the top nav follow the same switch; the
+  // stylesheet keeps the sleigh still-free under Reduce Motion.
+  document.body.classList.toggle('xmas', snowSeason && snowEnabled());
   if (on === stopSnow.length > 0) return;
   for (const stop of stopSnow) stop();
   stopSnow = [];

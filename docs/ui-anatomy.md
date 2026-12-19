@@ -19,7 +19,8 @@ Behaviour lives in the spec (`docs/spec/features/*.md`, "Layout" sections). Writ
 | mini player | Pinned bar above the tab bar while a station is loaded; opens Now Playing | `#mini`, `src/render-mini.ts` |
 | tab bar | Bottom switcher between Browse, Favorites and Library, below 1024px | `nav#tabbar`, `renderTabBar()` |
 | Now Playing | The player screen; covers the content on a phone, sits beside it on desktop | `section#np`, `src/render-np.ts` |
-| snow | Seasonal decoration, 1 December to 6 January: slow flakes behind the content and behind Now Playing, and across the mini player. Off with Reduce Motion or the Snow switch in Settings (section "Season", shown only in season) | `canvas.snow` (`#snow-page`, `#snow-np`, `#snow-mini`), `src/snow.ts` |
+| snow | Seasonal decoration, 1 December to 6 January: slow flakes behind the content and behind Now Playing, and across the mini player. Off with Reduce Motion or the "Christmas decorations" switch in Settings (section "Season", shown only in season) | `canvas.snow` (`#snow-page`, `#snow-np`, `#snow-mini`), `src/snow.ts` |
+| Santa hat, sleigh | Seasonal, same window and switch as the snow: a pixel-art hat on the wordmark, and a sleigh that crosses the top nav once a minute (no sleigh under Reduce Motion) | `.xmas-hat`, `.xmas-sleigh`, shown by `body.xmas`; styles next to the snow in `src/style.css` |
 
 Screens are tabs of one page, not routes: `browse`, `fav`, `library` (`Tab` in `src/main.ts`). From 1024px the layout changes: the tab bar goes, the section nav appears in the top nav, and Now Playing opens next to the content.
 
