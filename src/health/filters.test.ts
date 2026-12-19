@@ -191,3 +191,17 @@ describe('station details', () => {
     expect(parseStationDetails(null).size).toBe(0);
   });
 });
+
+describe('3rd-party logos', () => {
+  it('are listed on their own, never under weak', () => {
+    const rows = parseDashboard({
+      cols: ['id', 'name', 'stream', 'np', 'logo', 'logoDetail', 'home'],
+      rows: [
+        ['small', 'Small', 'ok', 'api', 'warn', 'poor', 'ok'],
+        ['dir', 'Directory', 'ok', 'api', 'warn', 'third-party', 'ok'],
+      ],
+    }).rows;
+    expect(filterRows(rows, { ...DEFAULT_FILTERS, logo: 'weak' }).map((r) => r.id)).toEqual(['small']);
+    expect(filterRows(rows, { ...DEFAULT_FILTERS, logoWhy: 'third-party' }).map((r) => r.id)).toEqual(['dir']);
+  });
+});

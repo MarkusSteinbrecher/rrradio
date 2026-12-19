@@ -123,7 +123,10 @@ export function logoIssue(row: HealthRow): LogoIssue | '' {
 }
 
 function pickGrade(row: HealthRow, dim: Dimension, pick: GradePick): boolean {
-  return pick === 'all' || grade(row, dim) === pick;
+  if (pick === 'all') return true;
+  // A 3rd-party logo is counted and listed on its own (logoWhy), never as "weak".
+  if (dim === 'logo' && pick === 'weak' && logoIssue(row) === 'third-party') return false;
+  return grade(row, dim) === pick;
 }
 
 /** Whitespace-insensitive contains ("WDR5" finds "WDR 5"), like the app. */
