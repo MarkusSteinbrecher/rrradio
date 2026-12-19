@@ -55,6 +55,17 @@ const GOOD_PATH_HINTS = [
 const SMALL_SIZE_RE = /(?:^|[^\d])(?:16|24|32|48|64)x(?:16|24|32|48|64)(?:[^\d]|$)/i;
 const GOOD_SIZE_RE = /(?:^|[^\d])(?:128|144|150|180|192|256|288|300|400|500|512|600|768|800|1000|1024)x(?:128|144|150|180|192|256|288|300|400|500|512|600|768|800|1000|1024)(?:[^\d]|$)/i;
 
+/**
+ * A favicon-set file that names a size of 192 px or more
+ * (`android-chrome-512x512.png`) is the site's app icon at full size, not a
+ * tab favicon: on rockantenne.de it is the best square logo there is. The
+ * name is no reason to distrust it; its real dimensions are checked later.
+ */
+function namesLargeIcon(path) {
+  const m = /(\d{3,4})x(\d{3,4})\.[a-z]+$/i.exec(path);
+  return !!m && Math.min(Number(m[1]), Number(m[2])) >= 192;
+}
+
 function matchAny(patterns, value) {
   return patterns.some((pattern) => pattern.test(value));
 }
@@ -188,7 +199,7 @@ export function classifyLogoUrl(favicon) {
     };
   }
 
-  if (path === '/favicon.ico' || matchAny(GENERIC_PATH_PATTERNS, path)) {
+  if (path === '/favicon.ico' || (matchAny(GENERIC_PATH_PATTERNS, path) && !namesLargeIcon(path))) {
     return {
       state: 'warn',
       tier: 'weak',
@@ -260,9 +271,16 @@ export function scoreLogoCandidate(candidate) {
     case 'jsonld-logo':
       base = 1250;
       break;
-    case 'html-logo':
     case 'header-logo':
+      // In the page header, linked to the front page: the site's own mark.
+      base = 1300;
+      break;
+    case 'html-logo':
       base = 1150;
+      break;
+    case 'content-logo':
+      // "logo" only in the file name, or one of a wall of logos.
+      base = 700;
       break;
     case 'manifest-icon':
       base = 1100;
@@ -295,7 +313,8 @@ export function scoreLogoCandidate(candidate) {
       base = 100;
   }
 
-  const size = Number(candidate.size) || 0;
+  // A vector has no size; it ranks with the largest raster.
+  const size = Number(candidate.size) || (/\.svg(?:[?#]|$)/i.test(candidate.url ?? '') ? 512 : 0);
   base += Math.min(size, 512);
 
   const classified = classifyLogoUrl(candidate.url);

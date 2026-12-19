@@ -14,6 +14,7 @@
  */
 
 import { DENY_HOSTS } from './logo-candidates.mjs';
+import { siteLogoImages } from './logo-context.mjs';
 
 /** A station whose homepage search came up empty is not asked again for this long. */
 export const FILL_RETRY_DAYS = 30;
@@ -121,9 +122,17 @@ function jsonLdLogos(html) {
   return out;
 }
 
-/** Order of trust: what a site declares as its own icon first, images that
- *  merely describe the page last. */
-const KIND_ORDER = ['apple-touch-icon', 'manifest-icon', 'icon', 'jsonld-logo', 'og:image'];
+/** Order of trust: what a site declares as its own icon first, then the
+ *  logo it shows in its header, images that merely describe the page last. */
+const KIND_ORDER = ['manifest-icon', 'apple-touch-icon', 'icon', 'header-logo', 'jsonld-logo', 'og:image'];
+/** The declared icons are one tier: among them the sharpest wins, whatever
+ *  its kind. A site with a 180 px touch icon and a 512 px manifest icon
+ *  (rockantenne.de) should give us the 512. */
+const ICON_KINDS = new Set(['manifest-icon', 'apple-touch-icon', 'icon']);
+const tier = (kind) => (ICON_KINDS.has(kind) ? 0 : KIND_ORDER.indexOf(kind));
+/** A vector has no size; it ranks with the largest raster. */
+const VECTOR_SIZE = 512;
+const isSvg = (url) => /\.svg(?:[?#]|$)/i.test(url);
 
 /**
  * Logo candidates a homepage declares, most trusted first.
@@ -147,9 +156,14 @@ export function extractLogoCandidates(html, baseUrl) {
     const declared = declaredSize(attr(tag, 'sizes'));
     if (rel.includes('apple-touch-icon')) found.push({ url, kind: 'apple-touch-icon', declared: declared || 180 });
     else if (rel === 'manifest') manifestUrl ??= url;
-    else if (/(^|\s)icon(\s|$)/.test(rel) && (declared >= MIN_SIDE || /\.svg(?:[?#]|$)/i.test(url))) {
-      found.push({ url, kind: 'icon', declared: declared || 512 });
+    else if (/(^|\s)icon(\s|$)/.test(rel) && (declared >= MIN_SIDE || isSvg(url))) {
+      found.push({ url, kind: 'icon', declared: declared || VECTOR_SIZE });
     }
+  }
+  // The logo in the page header, linked to the front page. Often the best
+  // picture a site has of its mark, and declared nowhere in <head>.
+  for (const img of siteLogoImages(head, baseUrl)) {
+    found.push({ url: img.url, kind: 'header-logo', declared: isSvg(img.url) ? VECTOR_SIZE : Math.min(img.width, img.height) });
   }
   for (const logo of jsonLdLogos(head)) {
     const url = absolute(logo, base);
@@ -178,12 +192,18 @@ export function manifestIcons(manifest, manifestUrl) {
   return out;
 }
 
-/** Admissible, deduped, most trusted kind first and the largest declared size within a kind. */
+/**
+ * Admissible, deduped, most trusted first: the declared icons by size (the
+ * kind only breaks a tie), then the header logo, then JSON-LD and og:image.
+ * A URL found twice keeps its most trusted kind.
+ */
 export function orderCandidates(candidates) {
+  const rank = (a, b) => tier(a.kind) - tier(b.kind) || b.declared - a.declared || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind);
   const seen = new Set();
   return candidates
-    .filter((c) => c?.url && candidateUrlAllowed(c.url) && !seen.has(c.url) && seen.add(c.url))
-    .sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || b.declared - a.declared);
+    .filter((c) => c?.url && candidateUrlAllowed(c.url))
+    .sort(rank)
+    .filter((c) => !seen.has(c.url) && seen.add(c.url));
 }
 
 /**
@@ -193,6 +213,9 @@ export function orderCandidates(candidates) {
  * @returns {string|null} a rejection reason, null when acceptable
  */
 export function rejectDimensions(kind, width, height, format) {
+  // A header logo is usually a wordmark; the app's round tile fills and
+  // crops, so only a roughly square one is worth offering (vector or not).
+  if (kind === 'header-logo' && width > 0 && height > 0 && (width / height < 0.8 || width / height > 1.25)) return 'not-square';
   if (format === 'svg') return null;
   if (!width || !height) return 'undecodable';
   const min = Math.min(width, height);

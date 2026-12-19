@@ -150,3 +150,30 @@ describe('shouldReplaceLogo', () => {
     expect(shouldReplaceLogo('https://example.com/current-logo-512x512.png', candidate, { replaceGood: true })).toBe(true);
   });
 });
+
+describe('where an image sits on the page (rockantenne.de, 2026-12-19)', () => {
+  const header = { rel: 'header-logo', url: 'https://www.rock.example/logos/ra/station.svg', size: 0 };
+  const tile = { rel: 'content-logo', url: 'https://www.rock.example/media/80er90er-oldie-logo-2000x2000.jpg', size: 300 };
+  const named = { rel: 'html-logo', url: 'https://www.rock.example/media/partner.png', size: 300 };
+  const touch = { rel: 'apple-touch-icon', url: 'https://www.rock.example/logos/ra/apple-touch-icon.png', size: 180 };
+
+  it('ranks the vector header logo above a tile that only has logo in its file name', () => {
+    expect(scoreLogoCandidate(header)).toBeGreaterThan(scoreLogoCandidate(tile));
+    expect(scoreLogoCandidate(header)).toBeGreaterThan(scoreLogoCandidate(named));
+    expect(scoreLogoCandidate(header)).toBeGreaterThan(scoreLogoCandidate(touch));
+  });
+
+  it('counts a vector as large', () => {
+    expect(scoreLogoCandidate(header)).toBe(scoreLogoCandidate({ ...header, size: 512 }));
+  });
+});
+
+describe('favicon-set names', () => {
+  it('distrusts a tab favicon but not the full-size app icon', () => {
+    expect(classifyLogoUrl('https://www.rock.example/logos/ra/android-chrome-512x512.png').state).toBe('ok');
+    expect(classifyLogoUrl('https://www.rock.example/logos/ra/android-chrome-192x192.png').state).toBe('ok');
+    expect(classifyLogoUrl('https://www.rock.example/logos/ra/favicon-96x96.png').tier).toBe('weak');
+    expect(classifyLogoUrl('https://www.rock.example/logos/ra/apple-touch-icon.png').tier).toBe('weak');
+    expect(classifyLogoUrl('https://www.rock.example/favicon-32x32.png').tier).toBe('weak');
+  });
+});

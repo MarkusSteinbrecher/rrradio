@@ -17,7 +17,8 @@
  * Per station:
  *   1. GET the station homepage HTML (8s timeout, 256 KB cap).
  *   2. Parse icons, apple-touch-icon, og/twitter images, itemprop logo,
- *      JSON-LD logo/image fields, and web app manifest icons.
+ *      JSON-LD logo/image fields, web app manifest icons, and the logo
+ *      image in the page header (tools/lib/logo-context.mjs).
  *   3. Resolve relative URLs against the homepage.
  *   4. Drop non-HTTPS candidates.
  *   5. Score candidates and verify the best few return usable image bytes.
@@ -40,6 +41,7 @@ import {
   shouldReplaceLogo,
 } from './logo-quality.mjs';
 import { bucketForNp, parseImageHeader } from './lib/image-header.mjs';
+import { logoImages } from './lib/logo-context.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -302,24 +304,18 @@ function extractHtmlCandidates(html, baseUrl) {
     }
   }
 
-  const imgRe = /<img\s+([^>]*?)\/?>/gi;
-  while ((m = imgRe.exec(html)) !== null) {
-    const a = parseAttrs(m[1]);
-    const src = a.src || a['data-src'] || a['data-lazy-src'];
-    if (!src) continue;
-    const hay = [
-      a.class,
-      a.id,
-      a.alt,
-      a.title,
-      a['aria-label'],
-      src,
-    ].filter(Boolean).join(' ').toLowerCase();
-    if (!/(^|[\s_-])(tdb-logo-img|custom-logo|site-logo|header-logo|logo)([\s_.-]|$)/i.test(hay)) continue;
+  // Images: the logo a site shows in its header, linked to its front page,
+  // outranks one that is merely called a logo; an image with "logo" only in
+  // its file name is a tile (another channel, a partner) more often than not.
+  // Four or more logo images outside the header are a wall of them.
+  const imgs = logoImages(html, baseUrl);
+  const placed = (img) => (img.inHeader || img.homeLink) && !img.srcOnly && (img.named || (img.inHeader && img.homeLink));
+  const wall = imgs.filter((img) => !placed(img)).length >= 4;
+  for (const img of imgs) {
     out.push({
-      rel: /header|tdb-logo|site-logo|custom-logo/.test(hay) ? 'header-logo' : 'html-logo',
-      url: src,
-      size: Math.max(Number(a.width) || 0, Number(a.height) || 0, parseIconSize(a.sizes)),
+      rel: placed(img) ? 'header-logo' : img.named && !wall ? 'html-logo' : 'content-logo',
+      url: img.url,
+      size: Math.max(img.width, img.height),
       discoveredOn: baseUrl,
     });
   }
@@ -379,6 +375,7 @@ function collectJsonLdImages(value, out, depth = 0) {
   if (value['@graph']) collectJsonLdImages(value['@graph'], out, depth + 1);
 }
 
+const manifestsOnce = new Map();
 async function fetchManifestCandidates(manifestCandidates, baseUrl) {
   const out = [];
   for (const manifest of manifestCandidates.slice(0, 2)) {
@@ -481,7 +478,16 @@ async function fetchWithTimeout(url, opts = {}) {
   }
 }
 
-async function fetchHomepage(url) {
+/** One fetch per URL per run: the stations of one broadcaster share a
+ *  homepage and its images, and thirty-five requests for the same page in
+ *  four seconds got this machine blocked by rockantenne.de (2026-12-19). */
+const fetchHomepageOnce = new Map();
+function fetchHomepage(url) {
+  if (!fetchHomepageOnce.has(url)) fetchHomepageOnce.set(url, fetchHomepageUncached(url));
+  return fetchHomepageOnce.get(url);
+}
+
+async function fetchHomepageUncached(url) {
   const res = await fetchWithTimeout(url, {
     headers: { Accept: 'text/html,application/xhtml+xml' },
   });
@@ -539,7 +545,16 @@ function contentLengthOf(res) {
   return Number(res.headers.get('content-length')) || null;
 }
 
-async function verifyImage(url) {
+/** One fetch per URL per run: the stations of one broadcaster share a
+ *  homepage and its images, and thirty-five requests for the same page in
+ *  four seconds got this machine blocked by rockantenne.de (2026-12-19). */
+const verifyImageOnce = new Map();
+function verifyImage(url) {
+  if (!verifyImageOnce.has(url)) verifyImageOnce.set(url, verifyImageUncached(url));
+  return verifyImageOnce.get(url);
+}
+
+async function verifyImageUncached(url) {
   let headContentType = '';
   let headContentLength = null;
   try {
@@ -578,6 +593,24 @@ async function verifyImage(url) {
         contentLength: headContentLength ?? contentLengthOf(get),
         rejectReason: 'not-image-content',
       };
+    }
+    // The app shows a logo in a round tile and fills it: a wide vector
+    // wordmark (rockantenne.de's header logo is 500×275) loses both ends.
+    // A raster that wide is already `poor`; a vector must say so itself.
+    if (header?.format === 'svg' && header.width > 0 && header.height > 0) {
+      const ratio = header.width / header.height;
+      if (ratio < 0.8 || ratio > 1.25) {
+        return {
+          ok: false,
+          contentType,
+          contentLength: headContentLength ?? contentLengthOf(get),
+          format: 'svg',
+          width: header.width,
+          height: header.height,
+          bucket,
+          rejectReason: 'wide-vector',
+        };
+      }
     }
     if (bucket === 'poor' || bucket === 'unknown') {
       return {
@@ -641,7 +674,9 @@ async function discover(station) {
       }
       const htmlCandidates = extractHtmlCandidates(html, homepage);
       const manifests = htmlCandidates.filter((c) => c.rel === 'manifest');
-      const manifestCandidates = await fetchManifestCandidates(manifests, homepage);
+      const manifestKey = manifests.map((m) => m.url).join(' ');
+      if (!manifestsOnce.has(manifestKey)) manifestsOnce.set(manifestKey, fetchManifestCandidates(manifests, homepage));
+      const manifestCandidates = await manifestsOnce.get(manifestKey);
       const all = uniqueCandidates([
         ...htmlCandidates.filter((c) => c.rel !== 'manifest'),
         ...manifestCandidates,

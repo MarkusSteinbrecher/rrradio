@@ -160,7 +160,10 @@ Modes:
 The scraper reads the generated `station-logo-status.json` queue when present,
 then station homepages from YAML and the generated catalog. It also derives
 some homepages from stream URLs, suppresses generic catalog pages like Radio
-Browser, discovers HTML meta images, JSON-LD images, and manifest icons, probes
+Browser, discovers HTML meta images, JSON-LD images, manifest icons, and the
+logo image in the page header (`header-logo`: in `<header>` or linked to the
+front page, and called a logo — ranked above an image that merely has "logo"
+in its file name, `content-logo`; `tools/lib/logo-context.mjs`), probes
 image headers for real format and dimensions, rejects poor or unknown Now
 Playing quality, and writes a provenance-rich report to
 `.cache/logo-scrape-report.json`.

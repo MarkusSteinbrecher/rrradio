@@ -420,10 +420,15 @@ coverage sat at 40 % from September to November 2026 while the loop cleared
 about 150 dead logos a day. Rule 9 is the adding half. `decide-actions` runs
 three steps for published stations whose logo verdict is `missing`:
 
-1. **Find** (free) — fetch the station's own homepage and read the icons it
-   declares: `apple-touch-icon`, web-manifest icons, large `rel=icon`,
-   JSON-LD `logo`, `og:image`, in that order of trust
-   (`tools/lib/logo-fill.mjs`). Aggregator and social homepages are skipped.
+1. **Find** (free) — fetch the station's own homepage and read, in order of
+   trust: the icons it declares (web-manifest icons, `apple-touch-icon`,
+   large or vector `rel=icon` — one tier, the largest first whatever its
+   kind, so a 512 px manifest icon beats a 180 px touch icon), then the logo
+   image in the page header linked to the front page
+   (`tools/lib/logo-context.mjs`), then JSON-LD `logo` and `og:image`
+   (`tools/lib/logo-fill.mjs`). An image with "logo" only in its file name is
+   never a candidate: on rockantenne.de those are other channels' tiles.
+   Aggregator and social homepages are skipped.
 2. **Guard** (free) — the image must load with the app as Referer, decode,
    be at least 120 px (`og:image` / JSON-LD also near-square), be visible on
    the dark theme, be the same picture the site's own page gets (hotlink
