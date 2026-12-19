@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byCountry, byCountryFailing, byLogoIssue, byNowPlaying, byReason } from './aggregate';
+import { byCountry, playFigures } from './aggregate';
 import {
   DEFAULT_FILTERS,
   activeFilters,
@@ -7,7 +7,9 @@ import {
   filterRows,
   filtersFromParams,
   filtersToParams,
+  hasIssue,
   logoIssue,
+  scopeRows,
   sortRows,
   toggle,
   type Filters,
@@ -110,21 +112,64 @@ describe('aggregates', () => {
     const c = byCountry(rows);
     expect(c[0]).toEqual({ cc: 'DE', total: 2, good: 1, weak: 0, bad: 1 });
     expect(c.find((x) => x.cc === '')).toEqual({ cc: '', total: 1, good: 0, weak: 0, bad: 0 });
-    expect(byCountryFailing(rows).map((x) => x.cc)).toEqual(['DE', 'GB', 'FR']);
   });
-  it('tallies reasons, logo issues and now playing', () => {
-    expect(byReason(rows)).toEqual([
-      { key: 'timeout', value: 1 },
-      { key: 'not-found', value: 1 },
-      { key: 'odd', value: 1 },
-    ]);
-    expect(byLogoIssue(rows).map((x) => x.key)).toEqual(['missing', 'small', 'dead']);
-    expect(byNowPlaying(rows)).toEqual([
-      { key: 'api', value: 1 },
-      { key: 'icy', value: 2 },
-      { key: 'silent', value: 1 },
-      { key: 'hls', value: 0 },
-      { key: 'none', value: 1 },
-    ]);
+});
+
+/* ── Plays ───────────────────────────────────────────────────────── */
+
+const PLAYED = parseDashboard({
+  cols: [...COLS, 'plays'],
+  rows: [
+    [...ROWS[0], 40], // de-dlf: plays, nothing to fix
+    [...ROWS[1], 25], // de-arabella: failing, 25 plays
+    [...ROWS[2], 5], // gb-heart: plays, logo and homepage bad
+    [...ROWS[3], 0],
+    [...ROWS[4], 0],
+    [...ROWS[5], 3], // xx-new: played, never checked
+  ],
+  plays: { days: 30, total: 80, matched: 73, unmatched: 7, countries: [['DE', 50], ['gb', 9], ['??']], listeners: { 'de-dlf': [['DE', 30], ['CH', 4]] } },
+}).rows;
+
+describe('plays', () => {
+  it('reads plays and listener countries from the artifact', () => {
+    const dash = parseDashboard({ cols: [...COLS, 'plays'], rows: [[...ROWS[0], 40]], plays: { days: 30, total: 80, countries: [['DE', 50], ['gb', 9], ['??']], listeners: { 'de-dlf': [['DE', 30]] } } });
+    expect(dash.rows[0].plays).toBe(40);
+    expect(dash.rows[0].listeners).toEqual([['DE', 30]]);
+    expect(dash.plays?.countries).toEqual([['DE', 50], ['GB', 9]]);
+    // An artifact built before plays existed still parses.
+    expect(parseDashboard({ cols: COLS, rows: ROWS }).plays).toBeNull();
+    expect(rows[0].plays).toBe(0);
+  });
+  it('lists the most played first by default', () => {
+    expect(ids(sortRows(PLAYED, 'default', 'asc')).slice(0, 4)).toEqual(['de-dlf', 'de-arabella', 'gb-heart', 'xx-new']);
+    expect(ids(sortRows(PLAYED, 'plays', 'desc'))[0]).not.toBe('de-dlf');
+  });
+  it('narrows to played stations and to one kind of issue', () => {
+    expect(ids(filterRows(PLAYED, f({ played: true })))).toEqual(['de-dlf', 'de-arabella', 'gb-heart', 'xx-new']);
+    expect(ids(filterRows(PLAYED, f({ played: true, issue: 'any' })))).toEqual(['de-arabella', 'gb-heart']);
+    expect(ids(filterRows(PLAYED, f({ issue: 'stream' })))).toEqual(['de-arabella', 'fr-x', 'gb-t']);
+    expect(ids(filterRows(PLAYED, f({ issue: 'logo' })))).toEqual(['de-arabella', 'gb-heart', 'fr-x']);
+    expect(hasIssue(PLAYED[0], 'all')).toBe(true);
+    // Each tab counts with its own filter left out.
+    expect(filterRows(PLAYED, f({ played: true, issue: 'logo' }), 'issue')).toHaveLength(4);
+  });
+  it('scopes the key figures to search, country and tier only', () => {
+    expect(ids(scopeRows(PLAYED, f({ cc: 'DE', stream: 'bad', issue: 'logo', played: true })))).toEqual(['de-dlf', 'de-arabella']);
+  });
+  it('weighs station health by plays', () => {
+    expect(playFigures(PLAYED)).toEqual({
+      plays: 73,
+      played: 4,
+      playsChecked: 70,
+      playsOnPlaying: 45,
+      playedFailing: 1,
+      playsOnFailing: 25,
+      playedNeedingWork: 2,
+    });
+  });
+  it('keeps played and issue in the URL', () => {
+    const state = f({ played: true, issue: 'any', sort: 'plays' });
+    expect(filtersToParams(state).toString()).toBe('issue=any&played=1&sort=plays');
+    expect(filtersFromParams(filtersToParams(state))).toEqual(state);
   });
 });

@@ -1,7 +1,7 @@
 import { expect, test } from 'playwright/test';
 
 /**
- * Public catalog-health dashboard (docs/station-health.md, "Public dashboard").
+ * Station dashboard at /catalog-health (docs/station-health.md, "Station dashboard").
  *
  * The data behind the page lives on the health-data branch and is fetched at
  * runtime, so this smoke deliberately asserts only what the built bundle
@@ -9,24 +9,25 @@ import { expect, test } from 'playwright/test';
  * style violations), and the boot module runs far enough to either draw the
  * dashboard or report a load error — never a blank page.
  */
-test.describe('catalog-health dashboard', () => {
+test.describe('station dashboard', () => {
   test('renders the shell and boots under its CSP', async ({ page }) => {
     const violations: string[] = [];
     page.on('console', (msg) => {
       if (msg.type() === 'error' && /Content Security Policy/i.test(msg.text())) violations.push(msg.text());
     });
     await page.goto('/catalog-health.html');
-    await expect(page).toHaveTitle(/Catalog health/);
+    await expect(page).toHaveTitle(/Station dashboard/);
     await expect(page.locator('#theme-toggle svg')).toBeVisible();
 
     const loaded = page.locator('#f-q');
     const failed = page.locator('#load-status.is-error');
     await expect(loaded.or(failed)).toBeVisible({ timeout: 20_000 });
     if (await loaded.isVisible()) {
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Catalog health/);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Station dashboard/);
       await expect(page.locator('#kpis .tile')).toHaveCount(4);
       await expect(page.locator('#kpis .tile__value').first()).toHaveText(/%$/);
-      await expect(page.locator('#cc-chart .hbar').first()).toBeVisible();
+      await expect(page.locator('#checks .check')).toHaveCount(4);
+      await expect(page.locator('#issue-tabs .sd-tab')).toHaveCount(6);
       await expect(page.locator('#table-body tr').first()).toBeVisible();
       await expect(page.locator('#result-line')).toContainText(/stations/);
     }
@@ -34,28 +35,43 @@ test.describe('catalog-health dashboard', () => {
   });
 
   test('filters round-trip through the URL', async ({ page }) => {
-    await page.goto('/catalog-health.html?tier=curated&sort=streak');
+    await page.goto('/catalog-health.html?tier=curated&sort=plays&issue=any');
     const loaded = page.locator('#f-tier-curated');
     const failed = page.locator('#load-status.is-error');
     await expect(loaded.or(failed)).toBeVisible({ timeout: 20_000 });
     test.skip(await failed.isVisible(), 'no dashboard data available in this build');
     await expect(loaded).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('th[data-sort="streak"]')).toHaveAttribute('aria-sort', 'ascending');
+    await expect(page.locator('th[data-sort="plays"]')).toHaveAttribute('aria-sort', 'ascending');
+    await expect(page.locator('#issue-tabs .sd-tab[aria-selected="true"]')).toContainText('Needs work');
     await page.locator('#f-tier-long-tail').click();
     await expect.poll(() => page.url()).toContain('tier=long-tail');
   });
 
-  test('clicking a chart bar filters everything and shows a chip', async ({ page }) => {
+  test('picking a count in a check lists those stations and shows a chip', async ({ page }) => {
     await page.goto('/catalog-health.html');
-    const bar = page.locator('#cc-chart .hbar').first();
+    const key = page.locator('#checks .check__key:not(:disabled):not(.check__key--static)').first();
     const failed = page.locator('#load-status.is-error');
-    await expect(bar.or(failed)).toBeVisible({ timeout: 20_000 });
+    await expect(key.or(failed)).toBeVisible({ timeout: 20_000 });
     test.skip(await failed.isVisible(), 'no dashboard data available in this build');
-    await bar.click();
-    await expect.poll(() => page.url()).toMatch(/cc=[A-Z]{2}/);
+    await key.click();
+    await expect.poll(() => page.url()).toMatch(/(stream|np|logo|home)=/);
     await expect(page.locator('#chips .chip')).toHaveCount(1);
-    await expect(page.locator('#cc-chart .hbar[aria-pressed="true"]')).toHaveCount(1);
+    await expect(page.locator('#checks .check__key[aria-pressed="true"]')).toHaveCount(1);
     await page.locator('#chips .chip').click();
     await expect(page.locator('#chips .chip')).toHaveCount(0);
+  });
+
+  test('picking a listener country scopes the page to its stations', async ({ page }) => {
+    await page.goto('/catalog-health.html');
+    const loaded = page.locator('#f-q');
+    const failed = page.locator('#load-status.is-error');
+    await expect(loaded.or(failed)).toBeVisible({ timeout: 20_000 });
+    test.skip(await failed.isVisible(), 'no dashboard data available in this build');
+    const bar = page.locator('#listeners-chart .hbar').first();
+    test.skip((await bar.count()) === 0, 'this build has no play data');
+    await bar.click();
+    await expect.poll(() => page.url()).toMatch(/cc=[A-Z]{2}/);
+    await expect(page.locator('#listeners-chart .hbar[aria-pressed="true"]')).toHaveCount(1);
+    await expect(page.locator('#result-line')).toContainText(/in view/);
   });
 });

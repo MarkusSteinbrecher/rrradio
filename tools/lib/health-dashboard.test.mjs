@@ -4,6 +4,7 @@ import {
   buildDashboard,
   buildRow,
   compactHistory,
+  joinPlays,
   nowPlayingKind,
   serialiseDashboard,
   summariseActions,
@@ -80,6 +81,7 @@ describe('buildRow', () => {
       logo: 'ok',
       logoDetail: 'curated',
       home: 'bad',
+      plays: 0,
     });
   });
 
@@ -215,5 +217,44 @@ describe('summariseActions', () => {
   it('keeps the last N days', () => {
     const files = Array.from({ length: 5 }, (_, i) => ({ day: `2026-10-0${i + 1}`, actions: [] }));
     expect(summariseActions(files, 2).map((p) => p.day)).toEqual(['2026-10-04', '2026-10-05']);
+  });
+});
+
+describe('joinPlays', () => {
+  const catalog = [
+    { id: 'de-dlf', name: 'Deutschlandfunk' },
+    { id: 'de-dlf-2', name: ' deutschlandfunk ' }, // same name, different entry
+    { id: 'gb-heart', name: 'Heart  90s' },
+  ];
+  const payload = {
+    range_days: 30,
+    generated_at: NOW,
+    total: 61,
+    stations: [
+      { name: 'Deutschlandfunk', count: 41, countries: [{ code: 'DE', count: 30 }, { code: 'xx', count: 9 }] },
+      { name: 'Heart 90s', count: 12, countries: [{ code: 'GB', count: 7 }] },
+      { name: 'My own stream', count: 8 }, // not in the catalog
+    ],
+    locations: [{ code: 'DE', count: 500 }, { code: '', count: 3 }],
+  };
+
+  it('credits plays by name, splits a shared name, and counts the rest as unmatched', () => {
+    const { byId, summary } = joinPlays(catalog, payload);
+    expect(byId).toEqual({ 'de-dlf': 21, 'de-dlf-2': 20, 'gb-heart': 12 });
+    expect(summary).toMatchObject({ days: 30, at: NOW, total: 61, matched: 53, unmatched: 8, capped: false });
+    expect(summary.countries).toEqual([['DE', 500]]);
+    expect(summary.listeners).toEqual({ 'gb-heart': [['GB', 7]] });
+  });
+
+  it('has no summary without play data', () => {
+    expect(joinPlays(catalog, null)).toEqual({ byId: {}, summary: null });
+  });
+
+  it('lands in the rows and the artifact head', () => {
+    const d = buildDashboard({ catalog, record: null, plays: payload, now: NOW });
+    const at = d.cols.indexOf('plays');
+    expect(d.rows.map((r) => r[at])).toEqual([21, 20, 12]);
+    expect(d.plays.matched).toBe(53);
+    expect(buildDashboard({ catalog, record: null, now: NOW }).plays).toBeNull();
   });
 });

@@ -29,6 +29,10 @@ export interface HealthRow {
   logo: Verdict;
   logoDetail: string;
   home: Verdict;
+  /** Plays in the stats window (dash.plays.days); 0 when none or unknown. */
+  plays: number;
+  /** Listener countries, busiest first. Only the most-played stations have them. */
+  listeners: [string, number][];
   /** Lower-cased search haystack, built once. */
   haystack: string;
 }
@@ -89,6 +93,21 @@ export interface LogoFillSummary {
   oldestPending?: string | null;
 }
 
+/** Play counts from the stats Worker (tools/lib/health-dashboard.mjs, joinPlays). */
+export interface PlaysSummary {
+  /** Length of the window, in days. */
+  days: number;
+  at: string | null;
+  /** Every play in the window, and the part on a station of this catalog. */
+  total: number;
+  matched: number;
+  unmatched: number;
+  /** The Worker could not read every station; counts are a lower bound. */
+  capped: boolean;
+  /** Site-wide listener countries (visits and plays), busiest first. */
+  countries: [string, number][];
+}
+
 export interface Dashboard {
   version: number;
   generatedAt: string;
@@ -98,6 +117,8 @@ export interface Dashboard {
   history: HistoryPoint[];
   automation: AutomationPoint[];
   logoFill: LogoFillSummary | null;
+  /** Null when the build had no play data. */
+  plays: PlaysSummary | null;
   rows: HealthRow[];
 }
 
@@ -110,12 +131,24 @@ interface RawDashboard {
   history?: HistoryPoint[];
   automation?: AutomationPoint[];
   logoFill?: LogoFillSummary | null;
+  plays?: (Partial<Omit<PlaysSummary, 'countries'>> & { countries?: unknown; listeners?: Record<string, unknown> }) | null;
   cols?: string[];
   rows?: unknown[][];
 }
 
 function str(v: unknown): string {
   return typeof v === 'string' ? v : '';
+}
+/** [["DE", 12], …] with anything malformed dropped. */
+function countryPairs(v: unknown): [string, number][] {
+  if (!Array.isArray(v)) return [];
+  const out: [string, number][] = [];
+  for (const pair of v) {
+    if (Array.isArray(pair) && typeof pair[0] === 'string' && typeof pair[1] === 'number' && pair[1] > 0) {
+      out.push([pair[0].toUpperCase(), pair[1]]);
+    }
+  }
+  return out;
 }
 function verdict(v: unknown): Verdict {
   return v === 'ok' || v === 'warn' || v === 'bad' || v === 'na' ? v : '';
@@ -131,9 +164,10 @@ export function parseDashboard(raw: RawDashboard): Dashboard {
     id: at('id'), name: at('name'), cc: at('cc'), tier: at('tier'), status: at('status'),
     stream: at('stream'), streamDetail: at('streamDetail'), streamSince: at('streamSince'),
     streakDays: at('streakDays'), streakClass: at('streakClass'), checked: at('checked'),
-    np: at('np'), logo: at('logo'), logoDetail: at('logoDetail'), home: at('home'),
+    np: at('np'), logo: at('logo'), logoDetail: at('logoDetail'), home: at('home'), plays: at('plays'),
   };
   const get = (r: unknown[], i: number): unknown => (i < 0 ? undefined : r[i]);
+  const listeners = raw.plays?.listeners ?? {};
   const rows: HealthRow[] = [];
   for (const r of raw.rows ?? []) {
     if (!Array.isArray(r)) continue;
@@ -145,6 +179,7 @@ export function parseDashboard(raw: RawDashboard): Dashboard {
     const npRaw = get(r, ix.np);
     const streakRaw = get(r, ix.streakClass);
     const days = get(r, ix.streakDays);
+    const plays = get(r, ix.plays);
     rows.push({
       id,
       name,
@@ -161,6 +196,8 @@ export function parseDashboard(raw: RawDashboard): Dashboard {
       logo: verdict(get(r, ix.logo)),
       logoDetail: str(get(r, ix.logoDetail)),
       home: verdict(get(r, ix.home)),
+      plays: typeof plays === 'number' && plays > 0 ? plays : 0,
+      listeners: countryPairs(listeners[id]),
       haystack: `${name} ${id} ${cc}`.toLowerCase(),
     });
   }
@@ -178,6 +215,17 @@ export function parseDashboard(raw: RawDashboard): Dashboard {
     history: Array.isArray(raw.history) ? raw.history : [],
     automation: Array.isArray(raw.automation) ? raw.automation : [],
     logoFill: raw.logoFill ?? null,
+    plays: raw.plays
+      ? {
+          days: raw.plays.days ?? 30,
+          at: raw.plays.at ?? null,
+          total: raw.plays.total ?? 0,
+          matched: raw.plays.matched ?? 0,
+          unmatched: raw.plays.unmatched ?? 0,
+          capped: raw.plays.capped === true,
+          countries: countryPairs(raw.plays.countries),
+        }
+      : null,
     rows,
   };
 }

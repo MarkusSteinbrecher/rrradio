@@ -615,31 +615,58 @@ PR labelled `catalog-review`. Snapshots and the actions audit trail go to
 - Verdict vocabulary is closed: `ok | warn | bad | na`. New quality
   dimensions are new facets, not new verdicts.
 
-## Public dashboard: `/catalog-health`
+## Station dashboard: `/catalog-health`
 
-The public read of the loop — <https://rrradio.org/catalog-health> — shows
-that the catalog is managed, not just accumulated. It reads top to bottom:
-the headline KPI, **stations that play** (share of checked stations whose
-stream answered with audio), failing streams at each morning's check, what
-the catalog-actions loop **fixed automatically** in its last 30 runs, the
-**extras on top of playing** (now playing, logo, homepage — each with when it
-was last checked, flagged when it is not on the daily check), what needs
-attention (curated stations first, then the longest-failing streams), and a
-station lookup. Everything above the lookup is catalog-wide; the lookup's
-filters (search, country, all / curated / needs attention, a grade picked
-from the extras, sort) are URL params, so any view is a shareable link.
+<https://rrradio.org/catalog-health> is the one page for station quality: how
+healthy the catalog is, and what to fix next. It is public. (The older
+`/dashboard` is a different page: the token-gated listener statistics, see
+[operations](operations.md#admin-dashboard).) It reads top to bottom:
+
+- **Key figures**: stations playing; plays in the last 30 days; the share of
+  those plays that went to a station whose stream works; and how many played
+  stations have something to fix, with a button that opens them as a work list.
+- **Quality by check**: stream, now playing, logo, homepage. Each row has the
+  share that passes, a meter, when the check last ran, and its weak and bad
+  counts as buttons that list those stations.
+- **Where listeners are**: listener countries (visits and plays, site-wide),
+  each with the number of catalog stations from that country and their share
+  playing. Picking one scopes the page to that country's stations.
+- **Stations**: one table, most played first, so a problem on a station people
+  listen to comes before the same problem on one nobody plays. Tabs narrow it
+  to Needs work / Stream / Now playing / Logo / Homepage / All, each with its
+  count. The Plays column shows the count and, for the most-played stations,
+  the top listener countries. The station id links to the tracker.
+- **Trend and automatic fixes**, folded away: failing streams, share playing
+  and good logos over time, and what the catalog-actions loop changed.
+
+Search, country and tier are the scope: the key figures and the quality rows
+follow them. Everything else (a picked count, a tab, "Played only") only
+narrows the table. All of it is URL params, so any view is a link, e.g.
+`?issue=any&played=1` is the work list.
 
 **Grades, not a score.** `src/health/score.ts` grades each station good /
-weak / bad per dimension (now playing: api/icy good, silent/hls weak, none
-bad); a check that doesn't apply or hasn't run is left out. The extras are
-reported next to the headline and never blended into it: whether a station
-plays is the KPI, everything else sits on top of that. "Problems first"
-sorts failing streams before any station that plays.
+weak / bad per check (now playing: api/icy good, silent/hls weak, none bad); a
+check that doesn't apply or hasn't run is left out. The checks are never
+blended into one number.
+
+**Plays.** The stats Worker's `GET /api/public/station-plays?days=30`
+(`worker/src/station-plays.ts`) returns every `play:` path of the window with
+its count and, for the 25 most played, listener countries (one path-filtered
+GoatCounter `/stats/locations` call each; countries with fewer than three
+listeners on a station are left out; cached for an hour). The artifact build
+calls it and joins by station name, the only key the Worker has
+(`joinPlays`): a name shared by several catalog entries splits its plays
+evenly, and plays on names that match nothing are counted as `unmatched`.
+While the route is unreachable the build falls back to `top-stations` (50
+stations, no per-station countries, `capped`); with neither, `plays` is null
+and the page says so.
 
 **Artifact.** `tools/build-health-dashboard.mjs` (`npm run health-dashboard
 -- --data health-data`) joins `stations.json` with the record, streaks, plan
 tiers and metrics history into `dashboard.json` — one array row per station
-under a `cols` header (`tools/lib/health-dashboard.mjs`, `COLS`), plus
+under a `cols` header (`tools/lib/health-dashboard.mjs`, `COLS`; the last
+column is the station's plays), a `plays` block (window, totals, site-wide
+listener countries, per-station listener countries by id), plus
 `automation` (per-day action counts from `actions/<day>.json`), ~4.7 MB
 raw / ~0.7 MB gzipped. No favicon URLs (they were 1.8 MB alone); the station
 page carries the image. The merge job of `station-probe.yml` builds it after
@@ -654,10 +681,11 @@ as the same-origin fallback. Locally: `npm run health-dashboard -- --data
 <health-data checkout> --out public/catalog-health.json` (gitignored) feeds
 `npm run dev` at <http://localhost:5173/catalog-health>.
 
-**Page.** `catalog-health.html` + `src/health/` (`model.ts` parse / filter /
-sort / URL state and `score.ts`, both unit-tested; `ui.ts` DOM, grade marks,
-stacked bars, trend chart; `theme.ts` shares the app's `rrradio.theme` key;
-`health.css` layout only). Styled with SteinerDesign, vendored at
+**Page.** `catalog-health.html` + `src/health/` (`model.ts` parse, `score.ts`
+grades, `filters.ts` filter / sort / URL state, `aggregate.ts` play figures,
+all unit-tested; `main.ts` boot and rendering; `ui.ts` and `charts.ts` DOM
+pieces; `theme.ts` shares the app's `rrradio.theme` key; `health.css` layout
+only). Styled with SteinerDesign, vendored at
 `public/vendor/steinerdesign/` (tag in its `VERSION`; re-copy `dist/` and
 `assets/` from a newer tag to upgrade). Strict CSP: no inline script or style,
 everything self-hosted (`style-src`/`font-src 'self'`), `connect-src` limited

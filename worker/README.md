@@ -34,6 +34,7 @@ Routing lives in `src/index.ts`; the report pipeline in
 | Path | Query | Returns | Cache |
 | --- | --- | --- | --- |
 | `/api/public/top-stations` | `days` (1–90, default 7), `limit` (1–50, default 5) | `{ items: [{ name, count, series }], total, range_days, days }` — top stations from `play: <name>` events. `series[i]` is the play count on `days[i]` (oldest → newest, zero-filled for empty days). | 1 h |
+| `/api/public/station-plays` | `days` (1–90, default 7) | `{ generated_at, range_days, total, stations: [{ name, count, countries? }], locations, capped?, partial? }`: every `play: <name>` path of the window, busiest first. The 25 most played carry `countries` (`[{ code, count }]`, top 5, at least 3 listeners each) from one path-filtered GoatCounter `/stats/locations` call per station. `locations` is the site-wide list. Read once a day by `tools/build-health-dashboard.mjs` for the station dashboard. | 1 h (an incomplete read is not cached) |
 | `/api/public/totals` | `days` | `{ total, total_events, range_days }` — site-wide pageview + event counts | 1 h |
 | `/api/public/region` | — | `{ country }` — visitor's ISO 3166-1 alpha-2 country code from `CF-IPCountry`, or `null` when unknown (Tor, anycast, etc.). Used by the apps to surface geo-restricted-station badges. | no-store |
 | `/api/public/locations` | `days`, `limit` | `{ items: [{ code, name, count }], total, range_days }` — visitor country breakdown | 1 h |
