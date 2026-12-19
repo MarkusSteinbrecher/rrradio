@@ -213,6 +213,9 @@ export function orderCandidates(candidates) {
  * @returns {string|null} a rejection reason, null when acceptable
  */
 export function rejectDimensions(kind, width, height, format) {
+  // A header logo is usually a wordmark; the app's round tile fills and
+  // crops, so only a roughly square one is worth offering (vector or not).
+  if (kind === 'header-logo' && width > 0 && height > 0 && (width / height < 0.8 || width / height > 1.25)) return 'not-square';
   if (format === 'svg') return null;
   if (!width || !height) return 'undecodable';
   const min = Math.min(width, height);

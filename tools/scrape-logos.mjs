@@ -375,6 +375,7 @@ function collectJsonLdImages(value, out, depth = 0) {
   if (value['@graph']) collectJsonLdImages(value['@graph'], out, depth + 1);
 }
 
+const manifestsOnce = new Map();
 async function fetchManifestCandidates(manifestCandidates, baseUrl) {
   const out = [];
   for (const manifest of manifestCandidates.slice(0, 2)) {
@@ -477,7 +478,16 @@ async function fetchWithTimeout(url, opts = {}) {
   }
 }
 
-async function fetchHomepage(url) {
+/** One fetch per URL per run: the stations of one broadcaster share a
+ *  homepage and its images, and thirty-five requests for the same page in
+ *  four seconds got this machine blocked by rockantenne.de (2026-12-19). */
+const fetchHomepageOnce = new Map();
+function fetchHomepage(url) {
+  if (!fetchHomepageOnce.has(url)) fetchHomepageOnce.set(url, fetchHomepageUncached(url));
+  return fetchHomepageOnce.get(url);
+}
+
+async function fetchHomepageUncached(url) {
   const res = await fetchWithTimeout(url, {
     headers: { Accept: 'text/html,application/xhtml+xml' },
   });
@@ -535,7 +545,16 @@ function contentLengthOf(res) {
   return Number(res.headers.get('content-length')) || null;
 }
 
-async function verifyImage(url) {
+/** One fetch per URL per run: the stations of one broadcaster share a
+ *  homepage and its images, and thirty-five requests for the same page in
+ *  four seconds got this machine blocked by rockantenne.de (2026-12-19). */
+const verifyImageOnce = new Map();
+function verifyImage(url) {
+  if (!verifyImageOnce.has(url)) verifyImageOnce.set(url, verifyImageUncached(url));
+  return verifyImageOnce.get(url);
+}
+
+async function verifyImageUncached(url) {
   let headContentType = '';
   let headContentLength = null;
   try {
@@ -574,6 +593,24 @@ async function verifyImage(url) {
         contentLength: headContentLength ?? contentLengthOf(get),
         rejectReason: 'not-image-content',
       };
+    }
+    // The app shows a logo in a round tile and fills it: a wide vector
+    // wordmark (rockantenne.de's header logo is 500×275) loses both ends.
+    // A raster that wide is already `poor`; a vector must say so itself.
+    if (header?.format === 'svg' && header.width > 0 && header.height > 0) {
+      const ratio = header.width / header.height;
+      if (ratio < 0.8 || ratio > 1.25) {
+        return {
+          ok: false,
+          contentType,
+          contentLength: headContentLength ?? contentLengthOf(get),
+          format: 'svg',
+          width: header.width,
+          height: header.height,
+          bucket,
+          rejectReason: 'wide-vector',
+        };
+      }
     }
     if (bucket === 'poor' || bucket === 'unknown') {
       return {
@@ -637,7 +674,9 @@ async function discover(station) {
       }
       const htmlCandidates = extractHtmlCandidates(html, homepage);
       const manifests = htmlCandidates.filter((c) => c.rel === 'manifest');
-      const manifestCandidates = await fetchManifestCandidates(manifests, homepage);
+      const manifestKey = manifests.map((m) => m.url).join(' ');
+      if (!manifestsOnce.has(manifestKey)) manifestsOnce.set(manifestKey, fetchManifestCandidates(manifests, homepage));
+      const manifestCandidates = await manifestsOnce.get(manifestKey);
       const all = uniqueCandidates([
         ...htmlCandidates.filter((c) => c.rel !== 'manifest'),
         ...manifestCandidates,

@@ -107,6 +107,9 @@ describe('guards', () => {
     expect(rejectDimensions('og:image', 150, 150, 'png')).toBe('too-small');
     expect(rejectDimensions('og:image', 512, 512, 'png')).toBeNull();
     expect(rejectDimensions('icon', 0, 0, 'svg')).toBeNull();
+    expect(rejectDimensions('header-logo', 500, 275, 'svg')).toBe('not-square'); // rockantenne.de's header wordmark
+    expect(rejectDimensions('header-logo', 300, 300, 'png')).toBeNull();
+    expect(rejectDimensions('header-logo', 0, 0, 'svg')).toBeNull();
     expect(rejectDimensions('icon', 0, 0, 'png')).toBe('undecodable');
   });
 

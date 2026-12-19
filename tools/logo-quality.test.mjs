@@ -167,3 +167,13 @@ describe('where an image sits on the page (rockantenne.de, 2026-12-19)', () => {
     expect(scoreLogoCandidate(header)).toBe(scoreLogoCandidate({ ...header, size: 512 }));
   });
 });
+
+describe('favicon-set names', () => {
+  it('distrusts a tab favicon but not the full-size app icon', () => {
+    expect(classifyLogoUrl('https://www.rock.example/logos/ra/android-chrome-512x512.png').state).toBe('ok');
+    expect(classifyLogoUrl('https://www.rock.example/logos/ra/android-chrome-192x192.png').state).toBe('ok');
+    expect(classifyLogoUrl('https://www.rock.example/logos/ra/favicon-96x96.png').tier).toBe('weak');
+    expect(classifyLogoUrl('https://www.rock.example/logos/ra/apple-touch-icon.png').tier).toBe('weak');
+    expect(classifyLogoUrl('https://www.rock.example/favicon-32x32.png').tier).toBe('weak');
+  });
+});

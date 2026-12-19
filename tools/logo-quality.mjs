@@ -55,6 +55,17 @@ const GOOD_PATH_HINTS = [
 const SMALL_SIZE_RE = /(?:^|[^\d])(?:16|24|32|48|64)x(?:16|24|32|48|64)(?:[^\d]|$)/i;
 const GOOD_SIZE_RE = /(?:^|[^\d])(?:128|144|150|180|192|256|288|300|400|500|512|600|768|800|1000|1024)x(?:128|144|150|180|192|256|288|300|400|500|512|600|768|800|1000|1024)(?:[^\d]|$)/i;
 
+/**
+ * A favicon-set file that names a size of 192 px or more
+ * (`android-chrome-512x512.png`) is the site's app icon at full size, not a
+ * tab favicon: on rockantenne.de it is the best square logo there is. The
+ * name is no reason to distrust it; its real dimensions are checked later.
+ */
+function namesLargeIcon(path) {
+  const m = /(\d{3,4})x(\d{3,4})\.[a-z]+$/i.exec(path);
+  return !!m && Math.min(Number(m[1]), Number(m[2])) >= 192;
+}
+
 function matchAny(patterns, value) {
   return patterns.some((pattern) => pattern.test(value));
 }
@@ -188,7 +199,7 @@ export function classifyLogoUrl(favicon) {
     };
   }
 
-  if (path === '/favicon.ico' || matchAny(GENERIC_PATH_PATTERNS, path)) {
+  if (path === '/favicon.ico' || (matchAny(GENERIC_PATH_PATTERNS, path) && !namesLargeIcon(path))) {
     return {
       state: 'warn',
       tier: 'weak',
