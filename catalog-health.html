@@ -10,13 +10,14 @@
          anywhere on this page, so no hashes and no 'unsafe-inline'.
          Fonts and styles are self-hosted (IBM Plex from /fonts, and
          SteinerDesign's base, vendored under public/vendor/steinerdesign). connect-src allows the live copy of
-         the dashboard artifact on the health-data branch
+         the dashboard artifact on the health-data branch, and img-src
+         allows https for the station logos, as the app does
          (docs/station-health.md, "Public dashboard"). -->
     <meta http-equiv="Content-Security-Policy" content="
       default-src 'self';
       script-src 'self';
       style-src 'self';
-      img-src 'self' data:;
+      img-src 'self' data: https:;
       connect-src 'self' https://raw.githubusercontent.com;
       font-src 'self';
       object-src 'none';
@@ -105,12 +106,14 @@
               <thead>
                 <tr>
                   <th scope="col" class="col-station" data-sort="name"></th>
-                  <th scope="col" class="col-cc" data-sort="country"></th>
-                  <th scope="col" class="col-plays" data-sort="plays"></th>
-                  <th scope="col" class="col-stream" data-sort="stream"></th>
-                  <th scope="col" class="col-dim">Now playing</th>
-                  <th scope="col" class="col-dim">Logo</th>
-                  <th scope="col" class="col-dim">Homepage</th>
+                  <th scope="col" class="col-cc" data-sort="country" data-head="country"></th>
+                  <th scope="col" class="col-plays" data-sort="plays" data-head="plays"></th>
+                  <th scope="col" class="col-stream" data-sort="stream" data-head="stream"></th>
+                  <th scope="col" class="col-dim" data-head="np"></th>
+                  <th scope="col" class="col-dim" data-head="lyrics"></th>
+                  <th scope="col" class="col-dim" data-head="program"></th>
+                  <th scope="col" class="col-dim" data-head="logo"></th>
+                  <th scope="col" class="col-dim" data-head="home"></th>
                 </tr>
               </thead>
               <tbody id="table-body"></tbody>
@@ -180,6 +183,11 @@
               matched to stations by name. Stations are listed most played first, so a problem on a station
               people listen to comes before the same problem on one nobody plays. Listener countries are
               shown for the 25 most-played stations, and only countries with at least three listeners.
+            </p>
+            <p>
+              Lyrics and Program say what the app can offer on a station, not whether something is
+              broken: lyrics are looked up per track, so they are there wherever artist and title arrive,
+              and the programme schedule is there where the broadcaster publishes one the app can read.
             </p>
             <p>
               The data lives on the

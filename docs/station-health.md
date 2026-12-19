@@ -634,8 +634,14 @@ healthy the catalog is, and what to fix next. It is public. (The older
 - **Stations**: one table, most played first, so a problem on a station people
   listen to comes before the same problem on one nobody plays. Tabs narrow it
   to Needs work / Stream / Now playing / Logo / Homepage / All, each with its
-  count. The Plays column shows the count and, for the most-played stations,
-  the top listener countries. The station id links to the tracker.
+  count. Each row starts with the station's logo (initials when it has none
+  or it fails to load). The Plays column shows the count and, for the
+  most-played stations, the top listener countries. The four checks are one
+  icon each (check, warning triangle, crossed circle, dash; the word is in the
+  tooltip and written out on a phone), next to two features that are never a
+  fault: Lyrics (there wherever artist and title arrive, since the app looks
+  them up per track) and Program (the `program` facet: a fetcher that knows
+  the schedule). The station id links to the tracker.
 - **Trend and automatic fixes**, folded away: failing streams, share playing
   and good logos over time, and what the catalog-actions loop changed.
 
@@ -665,13 +671,20 @@ and the page says so.
 -- --data health-data`) joins `stations.json` with the record, streaks, plan
 tiers and metrics history into `dashboard.json` — one array row per station
 under a `cols` header (`tools/lib/health-dashboard.mjs`, `COLS`; the last
-column is the station's plays), a `plays` block (window, totals, site-wide
+columns are the station's plays and its `program` verdict), a `plays` block (window, totals, site-wide
 listener countries, per-station listener countries by id), plus
 `automation` (per-day action counts from `actions/<day>.json`), ~4.7 MB
 raw / ~0.7 MB gzipped. No favicon URLs (they were 1.8 MB alone); the station
 page carries the image. The merge job of `station-probe.yml` builds it after
 `derive-health` and commits it onto `health-data` with the rest; `catalog-actions.yml` rebuilds
 it after its run so "Fixed automatically" includes the same morning.
+
+**Logos.** The same build writes `dashboard-logos.json` next to the artifact:
+logo address by station id (https and site-relative only), one per line,
+~2.2 MB raw / ~0.6 MB gzipped. The page fetches it after it has drawn, so the
+logos never delay the figures. `deploy.yml` overlays it as
+`dist/catalog-health-logos.json`; the page's CSP allows `img-src https:` for
+them, as the app's does.
 
 **Freshness without a deploy.** The page fetches the artifact from
 `raw.githubusercontent.com/…/health-data/dashboard.json` first (CORS `*`,
@@ -683,8 +696,8 @@ as the same-origin fallback. Locally: `npm run health-dashboard -- --data
 
 **Page.** `catalog-health.html` + `src/health/` (`model.ts` parse, `score.ts`
 grades, `filters.ts` filter / sort / URL state, `aggregate.ts` play figures,
-all unit-tested; `main.ts` boot and rendering; `ui.ts` and `charts.ts` DOM
-pieces; `theme.ts` shares the app's `rrradio.theme` key; `health.css` layout
+all unit-tested; `main.ts` boot and rendering; `ui.ts`, `charts.ts` and
+`icons.ts` DOM pieces; `theme.ts` shares the app's `rrradio.theme` key; `health.css` layout
 only). It looks like the rest of rrradio.org: `health.css` points SteinerDesign's
 role tokens at the app's palette (`src/style.css`), loads IBM Plex from
 `src/fonts.css`, and adds the app's cards, pill controls and mono-caps

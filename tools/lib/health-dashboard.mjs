@@ -40,6 +40,7 @@ export const COLS = Object.freeze([
   'logoDetail',
   'home',
   'plays',
+  'program',
 ]);
 
 const CURATED_STATUS = new Set(['working', 'icy-only']);
@@ -114,6 +115,7 @@ export function buildRow(station, facets, streak, tier, plays = 0) {
     facets.logo?.d ?? '',
     facets.homepage?.v ?? '',
     plays,
+    facets.program?.v ?? '',
   ];
 }
 
@@ -219,6 +221,30 @@ export function summariseLogoFills(files, catalog, record, queue = {}) {
   }
   if (out.graded > 0) out.survival = Number((out.ok / out.graded).toFixed(4));
   return out;
+}
+
+/**
+ * Logo address per station id, for the page's station column. A file of
+ * its own (dashboard-logos.json): the addresses are 1.6 MB, and the page
+ * loads them after it has drawn. Plain-http logos are left out, since the
+ * https page could not show them.
+ * @param {object[]} catalog published stations
+ * @returns {Record<string, string>}
+ */
+export function buildLogos(catalog) {
+  const out = {};
+  for (const s of [...catalog].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) {
+    const url = typeof s?.favicon === 'string' ? s.favicon.trim() : '';
+    if (!s?.id || !url || /^http:/i.test(url)) continue;
+    out[s.id] = url;
+  }
+  return out;
+}
+
+/** One logo per line, so the daily commit on health-data diffs per station. */
+export function serialiseLogos(logos) {
+  const lines = Object.entries(logos).map(([id, url]) => ` ${JSON.stringify(id)}: ${JSON.stringify(url)}`);
+  return `{\n${lines.join(',\n')}\n}\n`;
 }
 
 const playKey = (name) => cleanName(name).toLowerCase();

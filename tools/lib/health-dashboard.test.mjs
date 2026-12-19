@@ -2,11 +2,13 @@ import { describe, it, expect } from 'vitest';
 import {
   COLS,
   buildDashboard,
+  buildLogos,
   buildRow,
   compactHistory,
   joinPlays,
   nowPlayingKind,
   serialiseDashboard,
+  serialiseLogos,
   summariseActions,
   tierOf,
 } from './health-dashboard.mjs';
@@ -82,6 +84,7 @@ describe('buildRow', () => {
       logoDetail: 'curated',
       home: 'bad',
       plays: 0,
+      program: '',
     });
   });
 
@@ -256,5 +259,20 @@ describe('joinPlays', () => {
     expect(d.rows.map((r) => r[at])).toEqual([21, 20, 12]);
     expect(d.plays.matched).toBe(53);
     expect(buildDashboard({ catalog, record: null, now: NOW }).plays).toBeNull();
+  });
+});
+
+describe('buildLogos', () => {
+  it('keeps https and site-relative logos, by id, and drops plain http', () => {
+    const logos = buildLogos([
+      { id: 'b', favicon: 'https://example.org/b.png' },
+      { id: 'a', favicon: 'stations/a.png?v=1' },
+      { id: 'c', favicon: 'http://example.org/c.png' },
+      { id: 'd' },
+    ]);
+    expect(logos).toEqual({ a: 'stations/a.png?v=1', b: 'https://example.org/b.png' });
+    expect(Object.keys(logos)).toEqual(['a', 'b']);
+    expect(JSON.parse(serialiseLogos(logos))).toEqual(logos);
+    expect(serialiseLogos(logos).split('\n')).toHaveLength(5);
   });
 });

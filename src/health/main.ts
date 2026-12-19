@@ -41,10 +41,25 @@ import {
   type Issue,
   type SortKey,
 } from './filters';
+import { icon, type IconName } from './icons';
 import { NP_LABEL, logoDetailLabel, parseDashboard, streamDetailLabel, type Dashboard, type HealthRow } from './model';
-import { DIMENSIONS, DIMENSION_HINT, DIMENSION_LABEL, GRADE_LABEL, goodShare, grade, summarise, type Dimension } from './score';
+import {
+  DIMENSIONS,
+  DIMENSION_HINT,
+  DIMENSION_LABEL,
+  FEATURE_LABEL,
+  FEATURE_TEXT,
+  GRADE_LABEL,
+  feature,
+  goodShare,
+  grade,
+  summarise,
+  type Dimension,
+  type Feature,
+  type Grade,
+} from './score';
 import { bootstrapTheme, wireThemeToggle } from './theme';
-import { countryName, el, fmtDateTime, fmtDay, fmtInt, fmtPct, gradeMark, relDay, trendChart } from './ui';
+import { countryName, el, fmtDateTime, fmtDay, fmtInt, fmtPct, relDay, stateMark, trendChart, type MarkState } from './ui';
 
 const DAY_MS = 86_400_000;
 const STALE_DAYS = 8;
@@ -54,6 +69,9 @@ const LISTENER_COUNTRIES = 10;
 const BASE = import.meta.env.BASE_URL;
 const LIVE_URL = 'https://raw.githubusercontent.com/MarkusSteinbrecher/rrradio/health-data/dashboard.json';
 const LOCAL_URL = `${BASE}catalog-health.json`;
+// Station logos: a file of their own, loaded after the page has drawn.
+const LIVE_LOGOS_URL = 'https://raw.githubusercontent.com/MarkusSteinbrecher/rrradio/health-data/dashboard-logos.json';
+const LOCAL_LOGOS_URL = `${BASE}catalog-health-logos.json`;
 
 function must<T extends HTMLElement = HTMLElement>(id: string): T {
   const node = document.getElementById(id);
@@ -81,6 +99,32 @@ async function loadDashboard(): Promise<Dashboard> {
     raw = await fetchJson(second);
   }
   return parseDashboard(raw as Parameters<typeof parseDashboard>[0]);
+}
+
+/** Logo address by station id; empty until loaded, or when neither copy answers. */
+let logos: Record<string, string> = {};
+
+async function loadLogos(): Promise<void> {
+  const [first, second] = import.meta.env.DEV ? [LOCAL_LOGOS_URL, LIVE_LOGOS_URL] : [LIVE_LOGOS_URL, LOCAL_LOGOS_URL];
+  let raw: unknown;
+  try {
+    raw = await fetchJson(first);
+  } catch {
+    try {
+      raw = await fetchJson(second);
+    } catch {
+      return; // rows keep their initials
+    }
+  }
+  if (raw && typeof raw === 'object') logos = raw as Record<string, string>;
+}
+
+/** Site-relative logos (stations/…) resolve against the app's base. */
+function logoUrl(id: string): string | null {
+  const v = logos[id];
+  if (typeof v !== 'string' || !v) return null;
+  if (/^https:\/\//i.test(v)) return v;
+  return /^[a-z][a-z0-9+.-]*:/i.test(v) ? null : BASE + v.replace(/^\/+/, '');
 }
 
 /* ── State ───────────────────────────────────────────────────────── */
@@ -120,6 +164,8 @@ function playDays(): number {
 function gradePickLabel(dim: Dimension, g: GradePick): string {
   return g === 'all' ? 'All' : GRADE_LABEL[dim][g];
 }
+
+const ISSUE_ICON: Record<Issue, IconName> = { any: 'work', stream: 'stream', np: 'np', logo: 'logo', home: 'home', all: 'all' };
 
 const ISSUE_LABEL: Record<Issue, string> = {
   any: 'Needs work',
@@ -211,6 +257,7 @@ function renderFilterBar(): void {
 /* ── Key figures ─────────────────────────────────────────────────── */
 
 interface Figure {
+  icon: IconName;
   title: string;
   value: string;
   sub: string;
@@ -221,13 +268,13 @@ interface Figure {
 function figureTile(fig: Figure): HTMLElement {
   let action: HTMLElement | null = null;
   if (fig.action) {
-    action = el('button', { type: 'button', 'data-variant': 'ghost', 'data-size': 'sm', class: 'tile__action' }, fig.action.label);
+    action = el('button', { type: 'button', 'data-variant': 'ghost', 'data-size': 'sm', class: 'tile__action' }, fig.action.label, icon('chevron'));
     action.addEventListener('click', fig.action.run);
   }
   return el(
     'li',
     { class: 'tile' },
-    el('h2', { class: 'tile__title' }, fig.title),
+    el('h2', { class: 'tile__title' }, icon(fig.icon), fig.title),
     el('p', { class: 'tile__value sd-num' }, fig.value),
     el('p', { class: 'tile__sub sd-num' }, fig.sub),
     action,
@@ -246,6 +293,7 @@ function renderFigures(scope: HealthRow[]): void {
   const stream = summarise(scope).stream;
   const figures: Figure[] = [
     {
+      icon: 'stream',
       title: 'Stations playing',
       value: fmtPct(goodShare(stream)),
       sub: stream.checked ? `${fmtInt(stream.bad)} failing, ${fmtInt(stream.weak)} with an odd reply` : 'None checked',
@@ -264,19 +312,21 @@ function renderFigures(scope: HealthRow[]): void {
   if (!dash.plays) {
     const none = 'No play data in this build';
     figures.push(
-      { title: 'Plays', value: '—', sub: none },
-      { title: 'Plays on a working stream', value: '—', sub: none },
-      { title: 'Played stations needing work', value: '—', sub: none },
+      { icon: 'plays', title: 'Plays', value: '—', sub: none },
+      { icon: 'yes', title: 'Plays on a working stream', value: '—', sub: none },
+      { icon: 'work', title: 'Played stations needing work', value: '—', sub: none },
     );
   } else {
     const p = playFigures(scope);
     figures.push(
       {
+        icon: 'plays',
         title: `Plays, last ${playDays()} days`,
         value: fmtInt(p.plays),
         sub: `on ${plural(p.played, 'station')}${dash.plays.capped ? ' (most played only)' : ''}`,
       },
       {
+        icon: 'yes',
         title: 'Plays on a working stream',
         value: fmtPct(p.playsChecked ? p.playsOnPlaying / p.playsChecked : null),
         sub: p.playedFailing
@@ -284,6 +334,7 @@ function renderFigures(scope: HealthRow[]): void {
           : 'No played station is failing today',
       },
       {
+        icon: 'work',
         title: 'Played stations needing work',
         value: fmtInt(p.playedNeedingWork),
         sub: `of ${fmtInt(p.played)} played`,
@@ -368,7 +419,7 @@ function checkRow(dim: Dimension, scope: HealthRow[]): HTMLElement {
     el(
       'div',
       { class: 'check__head' },
-      el('h3', { class: 'check__title', title: DIMENSION_HINT[dim] }, DIMENSION_LABEL[dim]),
+      el('h3', { class: 'check__title', title: DIMENSION_HINT[dim] }, icon(dim), DIMENSION_LABEL[dim]),
       el('span', { class: 'check__value sd-num' }, fmtPct(goodShare(s), dim === 'stream' ? 1 : 0), el('span', { class: 'check__good' }, ` ${labels.good.toLowerCase()}`)),
     ),
     meter,
@@ -518,6 +569,18 @@ const SORT_HEAD: Record<Exclude<SortKey, 'default' | 'streak'>, string> = {
   stream: 'Stream',
 };
 
+/** Column heads that are an icon with its word: data-head on the <th>. */
+const HEAD: Record<string, { icon: IconName; label: string; hint: string }> = {
+  country: { icon: 'country', label: 'Country', hint: 'Where the station is from' },
+  plays: { icon: 'plays', label: 'Plays', hint: 'Plays in the last 30 days, and where the listeners are' },
+  stream: { icon: 'stream', label: 'Stream', hint: DIMENSION_HINT.stream },
+  np: { icon: 'np', label: 'Titles', hint: DIMENSION_HINT.np },
+  lyrics: { icon: 'lyrics', label: 'Lyrics', hint: 'Can the app look up lyrics for what is on air?' },
+  program: { icon: 'program', label: 'Program', hint: 'Does the app have the programme schedule?' },
+  logo: { icon: 'logo', label: 'Logo', hint: DIMENSION_HINT.logo },
+  home: { icon: 'home', label: 'Home', hint: DIMENSION_HINT.home },
+};
+
 const issueTabs = new Map<Issue, HTMLButtonElement>();
 
 function initTable(): void {
@@ -530,7 +593,9 @@ function initTable(): void {
   }
   for (const th of document.querySelectorAll<HTMLTableCellElement>('th[data-sort]')) {
     const key = th.dataset.sort as keyof typeof SORT_HEAD;
-    const btn = el('button', { type: 'button', class: 'sort' }, SORT_HEAD[key], el('span', { class: 'sort__arrow', 'aria-hidden': 'true' }));
+    const head = HEAD[th.dataset.head ?? ''];
+    const btn = el('button', { type: 'button', class: 'sort' }, head ? icon(head.icon) : null, SORT_HEAD[key], el('span', { class: 'sort__arrow', 'aria-hidden': 'true' }));
+    if (head) th.title = head.hint;
     btn.addEventListener('click', () => {
       const f = view.f;
       // First click: ascending (most plays / worst stream first), second flips, third resets.
@@ -539,6 +604,12 @@ function initTable(): void {
       setFilters({ ...f, ...next });
     });
     th.append(btn);
+  }
+  for (const th of document.querySelectorAll<HTMLTableCellElement>('th[data-head]:not([data-sort])')) {
+    const head = HEAD[th.dataset.head ?? ''];
+    if (!head) continue;
+    th.title = head.hint;
+    th.append(icon(head.icon), el('span', { class: 'th__label' }, head.label));
   }
   must('page-prev').addEventListener('click', () => {
     view.page = Math.max(0, view.page - 1);
@@ -555,15 +626,28 @@ function renderIssueTabs(): void {
   const base = filterRows(dash.rows, view.f, 'issue');
   for (const [issue, btn] of issueTabs) {
     const n = issue === 'all' ? base.length : base.filter((r) => hasIssue(r, issue)).length;
-    btn.replaceChildren(ISSUE_LABEL[issue], el('span', { class: 'tab__count sd-num' }, fmtInt(n)));
+    btn.replaceChildren(icon(ISSUE_ICON[issue]), ISSUE_LABEL[issue], el('span', { class: 'tab__count sd-num' }, fmtInt(n)));
     btn.setAttribute('aria-selected', String(view.f.issue === issue));
   }
 }
 
+const GRADE_STATE: Record<Grade, MarkState> = { good: 'good', weak: 'weak', bad: 'bad', skip: 'none' };
+
+/** A check as one icon; the word is in the tooltip and, on a phone, beside it. */
 function dimCell(row: HealthRow, dim: Dimension, title: string): HTMLElement {
   const g = grade(row, dim);
   const label = g === 'skip' ? 'Not checked' : GRADE_LABEL[dim][g];
-  return el('td', { class: 'col-dim', 'data-label': DIMENSION_LABEL[dim] }, gradeMark(g, label, title));
+  return el('td', { class: 'col-dim', 'data-label': DIMENSION_LABEL[dim] }, stateMark(GRADE_STATE[g], label, { title: `${DIMENSION_LABEL[dim]}: ${title}`, iconOnly: true }));
+}
+
+/** Lyrics and programme: there or not, never a fault. */
+function featureCell(row: HealthRow, f: Feature): HTMLElement {
+  const state = feature(row, f);
+  return el(
+    'td',
+    { class: 'col-dim', 'data-label': FEATURE_LABEL[f] },
+    stateMark(state === 'yes' ? 'yes' : 'none', state === 'yes' ? 'Yes' : state === 'no' ? 'No' : 'Not checked', { title: FEATURE_TEXT[f][state], iconOnly: true }),
+  );
 }
 
 /** Codec for playing streams; a plain reason (keeping HTTP codes) and how
@@ -594,6 +678,35 @@ function playsCell(row: HealthRow, max: number): HTMLElement {
   return td;
 }
 
+/** Up to two initials, as the app draws a station with no logo. */
+function initials(name: string): string {
+  const letters = name
+    .replace(/[^\p{L}\p{N} ]/gu, ' ')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => [...w][0])
+    .join('')
+    .toUpperCase();
+  return letters || '··';
+}
+
+/** The station's logo as the app shows it: a round tile, initials when
+ *  there is no logo or it fails to load. */
+function logoTile(row: HealthRow): HTMLElement {
+  const tile = el('span', { class: 'fav', 'aria-hidden': 'true' });
+  const drawInitials = (): void => tile.replaceChildren(el('span', {}, initials(row.name)));
+  const url = logoUrl(row.id);
+  if (!url) {
+    drawInitials();
+    return tile;
+  }
+  const img = el('img', { src: url, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+  img.addEventListener('error', drawInitials, { once: true });
+  tile.append(img);
+  return tile;
+}
+
 function stationRow(row: HealthRow, maxPlays: number): HTMLElement {
   const streamG = grade(row, 'stream');
   const homeG = grade(row, 'home');
@@ -603,12 +716,21 @@ function stationRow(row: HealthRow, maxPlays: number): HTMLElement {
     el(
       'td',
       { class: 'col-station' },
-      el('a', { class: 'station__name', href: `${BASE}station/${encodeURIComponent(row.id)}/` }, row.name),
       el(
-        'span',
-        { class: 'station__meta' },
-        el('a', { class: 'station__id', href: `${BASE}station-tracker.html#/station/${encodeURIComponent(row.id)}`, title: 'Open in the station tracker' }, row.id),
-        row.tier === 'curated' ? el('span', { class: 'sd-badge' }, 'Curated') : null,
+        'div',
+        { class: 'station' },
+        logoTile(row),
+        el(
+          'div',
+          { class: 'station__text' },
+          el('a', { class: 'station__name', href: `${BASE}station/${encodeURIComponent(row.id)}/` }, row.name),
+          el(
+            'span',
+            { class: 'station__meta' },
+            el('a', { class: 'station__id', href: `${BASE}station-tracker.html#/station/${encodeURIComponent(row.id)}`, title: 'Open in the station tracker' }, row.id),
+            row.tier === 'curated' ? el('span', { class: 'sd-badge' }, 'Curated') : null,
+          ),
+        ),
       ),
     ),
     el('td', { class: 'col-cc', 'data-label': 'Country' }, row.cc ? countryName(row.cc) : '—'),
@@ -616,9 +738,11 @@ function stationRow(row: HealthRow, maxPlays: number): HTMLElement {
     el(
       'td',
       { class: 'col-stream', 'data-label': 'Stream' },
-      gradeMark(streamG, streamLabel(row), streamG === 'skip' ? 'Not checked yet' : `${GRADE_LABEL.stream[streamG]}: ${row.streamDetail}`),
+      stateMark(GRADE_STATE[streamG], streamLabel(row), { title: streamG === 'skip' ? 'Not checked yet' : `${GRADE_LABEL.stream[streamG]}: ${row.streamDetail}` }),
     ),
     dimCell(row, 'np', NP_LABEL[row.np]),
+    featureCell(row, 'lyrics'),
+    featureCell(row, 'program'),
     dimCell(row, 'logo', logoDetailLabel(row)),
     dimCell(row, 'home', homeG === 'skip' ? 'Not checked' : GRADE_LABEL.home[homeG]),
   );
@@ -636,7 +760,7 @@ function renderTable(): void {
   must('table-body').replaceChildren(
     ...(slice.length
       ? slice.map((r) => stationRow(r, maxPlays))
-      : [el('tr', {}, el('td', { class: 'empty', colspan: '7' }, 'No station matches these filters.'))]),
+      : [el('tr', {}, el('td', { class: 'empty', colspan: '9' }, 'No station matches these filters.'))]),
   );
   must('page-info').textContent = total ? `${fmtInt(start + 1)}–${fmtInt(start + slice.length)} of ${fmtInt(total)}` : '';
   must<HTMLButtonElement>('page-prev').disabled = view.page === 0;
@@ -710,6 +834,9 @@ async function boot(): Promise<void> {
   renderTrend();
   renderAutomation();
   render();
+  // Logos arrive after the first paint; rows show initials until then.
+  await loadLogos();
+  renderTable();
 }
 
 void boot();

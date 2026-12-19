@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseDashboard, type HealthRow } from './model';
-import { goodShare, grade, needsAttention, problemRank, summarise, worstIssue } from './score';
+import { feature, goodShare, grade, needsAttention, problemRank, summarise, worstIssue } from './score';
 
 const COLS = ['id', 'name', 'tier', 'stream', 'np', 'logo', 'home'];
 const rows = parseDashboard({
@@ -52,5 +52,30 @@ describe('attention', () => {
     expect(worstIssue(byId('dead'))).toEqual({ dim: 'stream', grade: 'bad' });
     expect(worstIssue(byId('mixed'))).toEqual({ dim: 'np', grade: 'weak' });
     expect(worstIssue(byId('perfect'))).toBeNull();
+  });
+});
+
+describe('feature', () => {
+  it('offers lyrics wherever artist and title arrive', () => {
+    expect(feature(byId('perfect'), 'lyrics')).toBe('yes');
+    expect(feature(byId('mixed'), 'lyrics')).toBe('no');
+    expect(feature(byId('dead'), 'lyrics')).toBe('no');
+    expect(feature(byId('unchecked'), 'lyrics')).toBe('unknown');
+  });
+  it('reads the programme from its own column and never as a fault', () => {
+    const [has, none, old] = parseDashboard({
+      cols: ['id', 'name', 'stream', 'np', 'logo', 'home', 'program'],
+      rows: [
+        ['a', 'A', 'ok', 'api', 'ok', 'ok', 'ok'],
+        ['b', 'B', 'ok', 'icy', 'ok', 'ok', 'na'],
+        ['c', 'C', 'ok', 'api', 'ok', 'ok', 'warn'],
+      ],
+    }).rows;
+    expect(feature(has, 'program')).toBe('yes');
+    expect(feature(none, 'program')).toBe('no');
+    expect(feature(old, 'program')).toBe('no');
+    expect(needsAttention(none)).toBe(false);
+    // An artifact built before the column existed.
+    expect(feature(byId('perfect'), 'program')).toBe('unknown');
   });
 });

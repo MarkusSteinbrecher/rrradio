@@ -29,6 +29,9 @@ export interface HealthRow {
   logo: Verdict;
   logoDetail: string;
   home: Verdict;
+  /** Programme schedule: ok = the app can show it, warn = a now-playing
+   *  source without one, na = no source to ask, '' = not derived yet. */
+  program: Verdict;
   /** Plays in the stats window (dash.plays.days); 0 when none or unknown. */
   plays: number;
   /** Listener countries, busiest first. Only the most-played stations have them. */
@@ -164,7 +167,7 @@ export function parseDashboard(raw: RawDashboard): Dashboard {
     id: at('id'), name: at('name'), cc: at('cc'), tier: at('tier'), status: at('status'),
     stream: at('stream'), streamDetail: at('streamDetail'), streamSince: at('streamSince'),
     streakDays: at('streakDays'), streakClass: at('streakClass'), checked: at('checked'),
-    np: at('np'), logo: at('logo'), logoDetail: at('logoDetail'), home: at('home'), plays: at('plays'),
+    np: at('np'), logo: at('logo'), logoDetail: at('logoDetail'), home: at('home'), plays: at('plays'), program: at('program'),
   };
   const get = (r: unknown[], i: number): unknown => (i < 0 ? undefined : r[i]);
   const listeners = raw.plays?.listeners ?? {};
@@ -196,6 +199,7 @@ export function parseDashboard(raw: RawDashboard): Dashboard {
       logo: verdict(get(r, ix.logo)),
       logoDetail: str(get(r, ix.logoDetail)),
       home: verdict(get(r, ix.home)),
+      program: verdict(get(r, ix.program)),
       plays: typeof plays === 'number' && plays > 0 ? plays : 0,
       listeners: countryPairs(listeners[id]),
       haystack: `${name} ${id} ${cc}`.toLowerCase(),
