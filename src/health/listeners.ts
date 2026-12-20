@@ -1,6 +1,6 @@
 /**
  * Listener figures for the top of the station dashboard: the same
- * numbers as the app's Stats sheet, from the same Worker endpoint
+ * numbers as the iOS app's stats screen, from the same Worker endpoint
  * (`/api/public/dashboard`). Pure: the page fetches, this shapes.
  */
 
@@ -84,7 +84,7 @@ export interface ListenerCharts {
   stations: Array<{ name: string; web: number; ios: number }>;
 }
 
-/** Plays per day and the most-played stations, as the Stats sheet draws them. */
+/** Plays per day and the most-played stations, as the retired Stats sheet drew them. */
 export function listenerCharts(payload: ListenerPayload | null, topN = 10): ListenerCharts {
   const view = viewOf(payload, topN);
   return {
@@ -95,7 +95,7 @@ export function listenerCharts(payload: ListenerPayload | null, topN = 10): List
 }
 
 /** The figures in display order. iOS downloads appear only once the
- *  Worker has a count, as on the Stats sheet. */
+ *  Worker has a count, as on the iOS app's stats screen. */
 export function listenerFigures(
   payload: ListenerPayload | null,
   fallbackDays = 7,

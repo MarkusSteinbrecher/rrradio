@@ -31,14 +31,3 @@ export function parseLooseJSON(text: string): unknown {
 export function normalizeForSearch(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9äöüß]+/g, '');
 }
-
-/** Format a per-row share of total. Rounds to whole percent; non-zero
- *  values below 0.5% (which would round to 0) print as "<1%" so a
- *  long-tail row never reads as a misleading "0%". Empty string when
- *  total is zero/missing. */
-export function fmtSharePct(count: number, total: number): string {
-  if (!total) return '';
-  const pct = (count / total) * 100;
-  if (pct > 0 && pct < 0.5) return '<1%';
-  return Math.round(pct) + '%';
-}

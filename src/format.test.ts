@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fmtSharePct, normalizeForSearch, parseLooseJSON, titleCase } from './format';
+import { normalizeForSearch, parseLooseJSON, titleCase } from './format';
 
 describe('titleCase', () => {
   it('uppercases the first letter of every whitespace/hyphen segment', () => {
@@ -59,36 +59,5 @@ describe('normalizeForSearch', () => {
     expect(haystack.includes(normalizeForSearch('wdr5'))).toBe(true);
     expect(haystack.includes(normalizeForSearch('WDR5'))).toBe(true);
     expect(haystack.includes(normalizeForSearch('w-d-r-5'))).toBe(true);
-  });
-});
-
-describe('fmtSharePct', () => {
-  it('rounds to whole percent for normal shares', () => {
-    expect(fmtSharePct(589, 691)).toBe('85%');
-    expect(fmtSharePct(51, 691)).toBe('7%');
-    expect(fmtSharePct(28, 691)).toBe('4%');
-  });
-
-  it('shows <1% for non-zero shares that would round to 0', () => {
-    expect(fmtSharePct(1, 691)).toBe('<1%');   // ≈ 0.14%
-    expect(fmtSharePct(2, 691)).toBe('<1%');   // ≈ 0.29%
-    expect(fmtSharePct(3, 691)).toBe('<1%');   // ≈ 0.43%
-  });
-
-  it('shows 1% for shares that round up from below 1', () => {
-    expect(fmtSharePct(4, 691)).toBe('1%');   // ≈ 0.58% → rounds to 1
-  });
-
-  it('returns empty string for total=0 (avoids division-by-zero)', () => {
-    expect(fmtSharePct(0, 0)).toBe('');
-    expect(fmtSharePct(5, 0)).toBe('');
-  });
-
-  it('handles 100%', () => {
-    expect(fmtSharePct(50, 50)).toBe('100%');
-  });
-
-  it('handles count=0', () => {
-    expect(fmtSharePct(0, 100)).toBe('0%');
   });
 });
