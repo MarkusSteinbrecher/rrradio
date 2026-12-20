@@ -314,7 +314,8 @@ Nothing to wire. Any station whose stream URL is on a `*.streamtheworld.com` hos
 - Check a mount by hand: `curl -s 'https://np.tritondigital.com/public/nowplaying?mountName=KKMGFM&numberToFetch=5&eventType=track'`.
 - If the stream URL's mount carries no metadata but a sibling mount does, set `metadata: triton` and `metadataUrl: <MOUNT>` on the row to override.
 - Coverage on 2026-10-17: 802 of 1,619 streamtheworld stations returned a current track; 121 were stale and 696 empty (talk, AFN, several LatAm groups).
-- Status is not flipped automatically. Promote a row to `icy-only` or `working` per `docs/curation-checklist.md` after checking it.
+- Coverage on 2026-12-20: 844 of 1,581 returned a current track. 198 were promoted to `working` (#756): a current track with artist in two samples 20 minutes apart, a different track in the second, stream and logo verdicts `ok`, and a logo from the broadcaster, a wiki or a local file.
+- Status is not flipped automatically. Promote a row to `icy-only` or `working` per `docs/curation-checklist.md` after checking it. The rule above is the bar for a batch; a Radio Browser favicon does not count as a curated logo.
 
 ### Stations on RadioKing
 
