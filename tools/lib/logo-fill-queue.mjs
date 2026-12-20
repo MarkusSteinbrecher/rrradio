@@ -35,7 +35,7 @@
  */
 
 /** The finder stops queueing when this many candidates await a verdict. */
-export const PENDING_MAX = 400;
+export const PENDING_MAX = 900;
 /** An unjudged candidate older than this is dropped (the icon may have moved); the station is found again later. */
 export const CANDIDATE_TTL_DAYS = 21;
 export const VERDICTS = Object.freeze(['yes', 'no', 'unsure']);

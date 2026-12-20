@@ -76,7 +76,7 @@ export const FRESH_DAYS = 3;
  *  is the least risky edit the bot makes, and sharing the stream cap would
  *  starve it behind any unpublish backlog (live 2026-10-03: 3,149 auto
  *  candidates against a cap of 200). */
-export const DEFAULT_CAPS = Object.freeze({ auto: 200, upgrade: 200, fill: 100 });
+export const DEFAULT_CAPS = Object.freeze({ auto: 200, upgrade: 200, fill: 300 });
 /** The `brokenBy` marker that makes a YAML row bot-managed. */
 export const BOT = 'station-probe';
 /** Status restored by a republish when the row carries no `brokenFrom`. */

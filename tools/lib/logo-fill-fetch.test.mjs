@@ -28,6 +28,16 @@ function site(routes) {
 const okProbe = async () => ({ status: 200, contentType: 'image/png', header: { format: 'png', width: 180, height: 180 }, bytes: 4000, ms: 1 });
 const station = { id: 'x-test', homepage: 'https://radio.example/' };
 
+describe('findLogos budget', () => {
+  it('starts no station once the time is up and leaves the rest for the next run', async () => {
+    let clock = 0;
+    const finder = async (st) => { clock += 400; return { id: st.id, outcome: 'none' }; };
+    const list = ['a', 'b', 'c', 'd'].map((id) => ({ id, homepage: `https://${id}.example/` }));
+    const r = await findLogos(list, { concurrency: 1, finder, budget: 1000, now: () => clock });
+    expect(r.map((x) => x.id)).toEqual(['a', 'b', 'c']);
+  });
+});
+
 describe('findLogoOptions', () => {
   const head = '<link rel="apple-touch-icon" sizes="180x180" href="/touch.png"><link rel="icon" sizes="192x192" href="/touch-192.png"><meta property="og:image" content="https://radio.example/share.png">';
   it('returns every picture that passes, once each, for the judges to choose from', async () => {

@@ -192,12 +192,18 @@ export async function findLogo(station, opts = {}) {
   return { id: r.id, outcome: 'found', find: r.finds[0] };
 }
 
-/** Run `findLogo` (or another `finder`) over a batch with bounded concurrency and a hard per-station deadline. */
-export async function findLogos(stations, { concurrency = 8, deadline = 45_000, finder = findLogo, ...opts } = {}) {
+/**
+ * Run `findLogo` (or another `finder`) over a batch with bounded concurrency
+ * and a hard per-station deadline. With `budget` (ms) no station is started
+ * after that long: the list is in priority order, so what is left simply
+ * waits for the next run. Stations never started are absent from the result.
+ */
+export async function findLogos(stations, { concurrency = 8, deadline = 45_000, finder = findLogo, budget = Infinity, now = Date.now, ...opts } = {}) {
   const results = new Array(stations.length);
   let next = 0;
+  const started = now();
   const worker = async () => {
-    while (next < stations.length) {
+    while (next < stations.length && now() - started < budget) {
       const i = next++;
       const s = stations[i];
       let timer;
@@ -209,5 +215,5 @@ export async function findLogos(stations, { concurrency = 8, deadline = 45_000, 
     }
   };
   await Promise.all(Array.from({ length: Math.min(concurrency, stations.length) || 1 }, worker));
-  return results;
+  return results.filter(Boolean);
 }

@@ -7,7 +7,7 @@
  *        [--yaml data/stations.yaml] [--out actions.json] [--now ISO]
  *        [--no-edge] [--no-rb] [--max-edge 300] [--max-rb 100]
  *        [--no-logo-upgrade] [--max-logo 300]
- *        [--no-logo-fill] [--max-fill 150]
+ *        [--no-logo-fill] [--no-logo-replace] [--max-fill 600]
  *
  * Reads streaks / plan / metrics / record from the health-data checkout,
  * the published catalog, the YAML (lifecycle fields), the dedup report
@@ -63,7 +63,7 @@ function parseArgs(argv) {
     logoUpgrade: true,
     maxLogo: 300,
     logoFill: true,
-    maxFill: 150,
+    maxFill: 600,
     replaceWeak: true,
     cap: DEFAULT_CAPS.auto,
     edgeBase: undefined,
@@ -93,7 +93,7 @@ function parseArgs(argv) {
         'usage: decide-actions --data health-data/ [--catalog p] [--yaml p] [--out actions.json] [--now ISO]\n' +
           '                      [--no-edge] [--no-rb] [--max-edge 300] [--max-rb 100] [--cap 200]\n' +
           '                      [--no-logo-upgrade] [--max-logo 300]\n' +
-          '                      [--no-logo-fill] [--max-fill 150]\n' +
+          '                      [--no-logo-fill] [--no-logo-replace] [--max-fill 600]\n' +
           '                      [--dedup public/dedup-report.json] [--highlights data/highlights.yaml] [--edge-base URL]',
       );
       process.exit(0);
@@ -264,6 +264,8 @@ if (args.logoUpgrade) {
 // then finds and guards new candidates and queues them for it. Nothing here
 // calls a model.
 
+/** Longest the logo search may start new stations. */
+const FIND_BUDGET_MS = 10 * 60_000;
 const fillDir = join(dataDir, 'logo-fill');
 const fillPaths = {
   attempts: join(fillDir, 'attempts.json'),
@@ -292,10 +294,12 @@ if (args.logoFill) {
     // Queue new candidates while the judge keeps up.
     const room = Math.max(0, PENDING_MAX - settled.pending);
     const homepageVerdict = new Map(Object.entries(record?.stations ?? {}).map(([id, f]) => [id, f?.homepage?.v ?? '']));
+    const streamVerdict = new Map(Object.entries(record?.stations ?? {}).map(([id, f]) => [id, f?.stream?.v ?? '']));
     const targets = fillTargets({
       published: catalog.filter((s) => !candidates[s.id]),
       latestLogoDetail,
       homepageVerdict,
+      streamVerdict,
       tiers: plan.tiers ?? {},
       plays: plan.plays ?? {},
       hot: plan.hot ?? [],
@@ -307,7 +311,9 @@ if (args.logoFill) {
     // Every picture that passes the guards, not just the first: which of
     // them is the logo is the judges' call (an app icon may be a bare
     // initial while the share image is the full mark).
-    const results = await findLogos(targets, { concurrency: 8, finder: findLogoOptions });
+    // Bounded in time as well as in number: the job has 45 minutes for
+    // everything, and the targets are in priority order.
+    const results = await findLogos(targets, { concurrency: 12, finder: findLogoOptions, budget: FIND_BUDGET_MS });
     for (const r of results) if (r.outcome !== 'found') outcomes.set(r.id, { o: r.outcome, d: r.detail });
     const hits = results.filter((r) => r.outcome === 'found');
     const found = hits.flatMap((r) => r.finds);
@@ -331,7 +337,7 @@ if (args.logoFill) {
     }
     fill = { attempts, candidates, verdicts, settled, outcomes, generic, added };
     fillNote = `logo-fill: judged yes ${settled.fills.size} / no ${settled.outcomes.size}, expired ${settled.expired.length} · ` +
-      `tried ${targets.length}, found ${hits.length}, platform-default ${sifted.dropped.length}, queued ${Object.keys(added).length} · ` +
+      `tried ${results.length} of ${targets.length}, found ${hits.length}, platform-default ${sifted.dropped.length}, queued ${Object.keys(added).length} · ` +
       `${settled.pending + Object.keys(added).length} awaiting the judge` + (room === 0 ? ' (queue full — finder paused)' : '');
   } catch (err) {
     fillNote = `logo-fill: failed (${err.message}) — no fills this run`;

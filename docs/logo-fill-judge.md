@@ -36,7 +36,7 @@ Run from a checkout of this repository on an up-to-date `main`
    node tools/logo-fill-judge.mjs sheets --data "$WORK/hd" --out "$WORK/judge"
    ```
 
-   If it prints "nothing awaits a verdict", go to step 5.
+   If it prints "nothing awaits a verdict", go to step 6.
 
 2. Start two judges that do not see each other's answers: two subagents
    (Agent tool, model `sonnet`), one for `answers-a.json` and one for
@@ -79,7 +79,13 @@ Run from a checkout of this repository on an up-to-date `main`
    `--rebase` and push again (up to three times). Commit nothing but those
    two files.
 
-5. Clean up: `git worktree remove --force "$WORK/hd"`. Report how many were
+5. More may be waiting: one batch is at most 60 stations. Run step 1's
+   `sheets` command again (same `$WORK`, a fresh `--out "$WORK/judge-2"`,
+   `judge-3`, …) with two new judges, record and push, until it prints
+   "nothing awaits a verdict" or seven batches are done. Start new judges
+   for every batch; do not reuse one.
+
+6. Clean up: `git worktree remove --force "$WORK/hd"`. Report how many were
    yes / no / unsure, how many the judges disagreed on, and anything odd (a
    sheet that would not render, a judge that did not finish, a push that
    failed).
@@ -123,7 +129,7 @@ should show as the station's logo in a square frame.
   disagreed on is in `logo-fill/disagreements.json` on `health-data`, with
   both picks and reasons, for a person to settle by hand.
 - Not answered → stays in the queue. Unjudged candidates expire after 21
-  days; the finder stops queueing at 400 waiting.
+  days; the finder stops queueing at 900 waiting.
 
 The public dashboard (`/dashboard`, under "Logo issues") shows how many
 candidates are waiting and since when — a number that only grows means this

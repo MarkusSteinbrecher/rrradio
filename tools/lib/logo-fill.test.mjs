@@ -175,6 +175,11 @@ describe('fillTargets with weak logos', () => {
   ];
   const latestLogoDetail = { none: 'missing', small: 'poor', 'small-played': 'third-party', 'small-http': 'poor', 'small-bundled': 'poor', fine: 'good' };
   const base = { published, latestLogoDetail, plays: { 'small-played': 9 }, day: '2026-11-23', max: 10 };
+  it('takes stations whose stream plays before those whose stream fails', () => {
+    const t = fillTargets({ ...base, details: ['missing', 'poor', 'third-party'], streamVerdict: { 'small-played': 'bad', none: 'ok', small: 'warn' } });
+    expect(t.map((x) => x.id).at(-1)).toBe('small-played'); // played, but nobody can hear it
+    expect(t[0].dead).toBeUndefined();
+  });
   it('leaves them alone unless asked', () => {
     expect(fillTargets(base).map((t) => t.id)).toEqual(['none']);
   });

@@ -471,12 +471,17 @@ compared against (`favicon`) and is refused when the catalog shows any other
 logo by then (curated since, cleared, upgraded), or when the record no
 longer grades the station's logo weak.
 
-Budget and memory: `--max-fill` homepages a run (default 150, most-played
-stations first), `caps.fill` = 100 automatic fills a day, own cap like
-8b. `health-data/logo-fill/attempts.json` remembers who was tried and what
+Budget and memory: `--max-fill` homepages a run (default 600; stations whose
+stream plays before those whose stream fails, then most-played, then
+curated), and no homepage is started after ten minutes of searching — what
+is left waits for the next run. `caps.fill` = 300 automatic fills and
+replacements a day, own cap like 8b. The numbers are sized to work through
+the roughly 6,000 stations with a weak or missing logo, a working stream and
+a homepage of their own in about two weeks (December 2026); they can come
+down again once the backlog is gone. `health-data/logo-fill/attempts.json` remembers who was tried and what
 came of it — a station is not asked again for 30 days — and
 `generic-hashes.json` the pictures learned to be platform defaults. The
-finder pauses while 400 candidates await a verdict; an unjudged candidate
+finder pauses while 900 candidates await a verdict; an unjudged candidate
 expires after 21 days. If the judging session stops running, the queue
 fills, the finder pauses, and nothing else in the loop changes. Rule 1
 applies; the logo breaker does not (the image loaded this run).

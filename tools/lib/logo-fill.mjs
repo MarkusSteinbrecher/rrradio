@@ -310,18 +310,21 @@ export const WEAK_DETAILS = Object.freeze(['poor', 'third-party', 'generic']);
  * Which stations to look for today: published, logo verdict `missing` (or,
  * with `details`, one of the weak ones), a homepage that is the station's
  * own and not known dead, not tried within FILL_RETRY_DAYS. Most-played
- * first, then curated, then a stable spread. A weak-logo target carries its
+ * first, then curated, then a stable spread — and within all of that,
+ * stations whose stream plays before those whose stream fails (a logo on a
+ * station nobody can hear can wait). A weak-logo target carries its
  * `detail` and current `favicon`: that logo is only ever replaced, on the
  * judges' word, by a better one.
  *
  * @param {{published: Iterable<{id: string, homepage?: string}>,
  *          latestLogoDetail: Map<string, string|null>|Record<string, string|null>,
  *          homepageVerdict?: Map<string, string>|Record<string, string>,
+ *          streamVerdict?: Map<string, string>|Record<string, string>,
  *          tiers?: Record<string, string>, plays?: Record<string, number>, hot?: string[],
  *          attempts?: Record<string, {day: string}>, day: string, max: number, details?: string[]}} input
  * @returns {Array<{id: string, homepage: string, detail?: string, favicon?: string}>}
  */
-export function fillTargets({ published, latestLogoDetail, homepageVerdict, tiers = {}, plays = {}, hot = [], attempts = {}, day, max, details = ['missing'] }) {
+export function fillTargets({ published, latestLogoDetail, homepageVerdict, streamVerdict, tiers = {}, plays = {}, hot = [], attempts = {}, day, max, details = ['missing'] }) {
   const hotSet = new Set(hot);
   const wanted = new Set(details);
   const out = [];
@@ -338,8 +341,9 @@ export function fillTargets({ published, latestLogoDetail, homepageVerdict, tier
     const last = attempts?.[s.id]?.day;
     if (last && (Date.parse(day) - Date.parse(last)) / 86_400_000 < FILL_RETRY_DAYS) continue;
     const rank = hotSet.has(s.id) || plays[s.id] ? 0 : tiers[s.id] === 'curated' ? 1 : 2;
-    out.push({ id: s.id, homepage: s.homepage, rank, plays: plays[s.id] ?? 0, ...(detail === 'missing' ? {} : { detail, favicon: s.favicon }) });
+    const dead = get(streamVerdict, s.id) === 'bad' ? 1 : 0;
+    out.push({ id: s.id, homepage: s.homepage, dead, rank, plays: plays[s.id] ?? 0, ...(detail === 'missing' ? {} : { detail, favicon: s.favicon }) });
   }
-  out.sort((a, b) => a.rank - b.rank || b.plays - a.plays || spread(a.id) - spread(b.id) || a.id.localeCompare(b.id));
-  return out.slice(0, Math.max(0, max)).map(({ rank, plays: _plays, ...t }) => t);
+  out.sort((a, b) => a.dead - b.dead || a.rank - b.rank || b.plays - a.plays || spread(a.id) - spread(b.id) || a.id.localeCompare(b.id));
+  return out.slice(0, Math.max(0, max)).map(({ dead, rank, plays: _plays, ...t }) => t);
 }
