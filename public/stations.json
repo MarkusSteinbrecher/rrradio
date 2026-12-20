@@ -132043,7 +132043,7 @@
       "id": "it-radio-bias",
       "name": "Radio Bias",
       "broadcaster": "independent",
-      "streamUrl": "https://admin.biasradio.com/listen/bias_radio/live",
+      "streamUrl": "https://admin.biasradio.com/radio/8000/flac",
       "homepage": "https://biasradio.com/",
       "country": "IT",
       "favicon": "https://biasradio.com/assets/apple-touch-icon.png",
@@ -132053,7 +132053,21 @@
       "faviconLicense": "broadcaster-implicit",
       "bitrate": 320,
       "codec": "MP3",
-      "status": "stream-only"
+      "status": "stream-only",
+      "streams": [
+        {
+          "url": "https://admin.biasradio.com/radio/8000/flac",
+          "bitrate": 1700,
+          "codec": "FLAC",
+          "tier": "best"
+        },
+        {
+          "url": "https://admin.biasradio.com/listen/bias_radio/live",
+          "bitrate": 320,
+          "codec": "MP3",
+          "tier": "data"
+        }
+      ]
     },
     {
       "id": "it-radio-bruno",
@@ -268536,19 +268550,6 @@
       ],
       "bitrate": 70,
       "codec": "AAC",
-      "status": "stream-only"
-    },
-    {
-      "id": "af-bias-radio-flac",
-      "name": "BIAS radio flac",
-      "broadcaster": "independent",
-      "streamUrl": "https://admin.biasradio.com/radio/8000/flac",
-      "homepage": "https://www.radio-browser.info/",
-      "country": "AF",
-      "tags": [
-        "pop"
-      ],
-      "codec": "OGG",
       "status": "stream-only"
     },
     {

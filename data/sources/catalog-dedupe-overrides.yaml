@@ -27,5 +27,9 @@ force-merge:
   # One station on two addresses (path /listen/stream and port 1040).
   - canonical: es-alex-wolf-radio
     duplicates: [es-alex-wolf-radio-direct]
+  # Radio Bias: the lossless feed (Ogg FLAC, not playable on iOS) rides along
+  # as a second stream of the MP3 station instead of a separate row (#883).
+  - canonical: it-radio-bias
+    duplicates: [af-bias-radio-flac]
 
 not-duplicate: []
