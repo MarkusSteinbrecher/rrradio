@@ -312,7 +312,7 @@ sheet carrying the web-applicable subset of the above: **Theme**
 (System/Light/Dark), **Landing page** (Browse/Favorites/Recents), **Music
 services** (the three per-service deep-link toggles), **Your data** (add custom
 station + favorites/custom backup & restore — the JSON export/import covered in the
-Cloud-sync table below), and **About** (About / Privacy / Listener stats). iCloud
+Cloud-sync table below), and **About** (About / Privacy / Listener stats; on the web the Stats sheet is retired and the row opens the station dashboard at `/dashboard`). iCloud
 sync, accent, language, library views, timer defaults, car mode, listening history,
 Apple Intelligence, and local diagnostics are intentionally absent from the web
 settings (see the per-row statuses above and the tables below).

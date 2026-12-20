@@ -149,7 +149,7 @@ function renderListenerFigures(payload: ListenerPayload | null, failed = false):
   );
 }
 
-/** The Stats sheet's numbers. A failure leaves dashes: the health part
+/** The listener numbers. A failure leaves dashes: the health part
  *  of the page does not depend on the Worker. */
 async function loadListeners(): Promise<void> {
   renderListenerFigures(null);

@@ -1,6 +1,4 @@
 import './polyfills';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 import {
   BUILTIN_STATIONS,
   fetchBbcSportSchedules,
@@ -102,7 +100,6 @@ import {
   reorderListStations,
   setLists,
 } from './lists';
-import { STATS_WORKER_BASE } from './config';
 import { countryName } from './country';
 import {
   fetchUserRegion,
@@ -110,22 +107,7 @@ import {
   isAvailableInUserRegion,
 } from './region';
 import { playbackErrorView, REGION_LOCK_SUFFIX } from './playback-error';
-import {
-  aggregateDashboard,
-  dayLabel,
-  geoView,
-  monthGroups,
-  playsView,
-  sheetLinks,
-  type DashboardData,
-  type PlatformsPayload,
-  type PlaysView,
-  type PublicLocationItem,
-  type PublicTotals,
-  type SheetLinks,
-  type StatsPlatform,
-  type TopStationItem,
-} from './dashboard';import { emptyState, statusLine } from './empty';
+import { emptyState, statusLine } from './empty';
 import {
   installGlobalErrorHandlers,
   reportStreamError,
@@ -152,7 +134,7 @@ import {
 } from './brokenReports';
 import { fetchReportStatuses, reportBrokenStation } from './reportBroken';
 import { SHORTCUTS, shortcutFor, type ShortcutAction } from './shortcuts';
-import { fmtSharePct, normalizeForSearch } from './format';
+import { normalizeForSearch } from './format';
 import {
   type MiniRefs,
   renderMiniPlayer as renderMiniPlayerImpl,
@@ -430,7 +412,6 @@ const $listCancel = document.getElementById('list-cancel') as HTMLButtonElement;
 const $listSheetLabel = document.getElementById('list-sheet-label') as HTMLElement;
 const $listSheetBody = document.getElementById('list-sheet-body') as HTMLElement;
 
-const $dashboardSheet = document.getElementById('dashboard-sheet') as HTMLElement;
 
 // Pre-rendered /station/<id>/ landing overlay (absent on '/'). Dismissed as
 // soon as the visitor switches tabs, searches, filters, or clicks Browse.
@@ -543,33 +524,7 @@ const $msSpotify = document.getElementById('ms-spotify') as HTMLButtonElement;
 const $msYoutube = document.getElementById('ms-youtube') as HTMLButtonElement;
 const $settingsBackup = document.getElementById('settings-backup') as HTMLButtonElement;
 const $settingsRestore = document.getElementById('settings-restore') as HTMLButtonElement;
-const $settingsStats = document.getElementById('settings-stats') as HTMLButtonElement;
 const $settingsTabs = document.getElementById('settings-tabs') as HTMLElement;
-const $dashboardClose = document.getElementById('dashboard-close') as HTMLButtonElement;
-const $dashPlays = document.getElementById('dash-plays') as HTMLElement;
-const $dashVisits = document.getElementById('dash-visits') as HTMLElement;
-const $dashMap = document.getElementById('dash-map') as HTMLElement;
-const $dashStations = document.getElementById('dash-stations') as HTMLElement;
-const $dashPlaysLabel = document.getElementById('dash-plays-label') as HTMLElement;
-const $dashVisitsKpi = document.getElementById('dash-visits-kpi') as HTMLElement;
-const $dashDownloads = document.getElementById('dash-downloads') as HTMLElement;
-const $dashDownloadsKpi = document.getElementById('dash-downloads-kpi') as HTMLElement;
-const $dashPlatform = document.getElementById('dash-platform') as HTMLElement;
-const $dashPartial = document.getElementById('dash-partial') as HTMLElement;
-const $dashShare = document.getElementById('dash-share') as HTMLElement;
-const $dashShareBar = document.getElementById('dash-share-bar') as HTMLElement;
-const $dashShareWebBar = document.getElementById('dash-share-web-bar') as HTMLElement;
-const $dashShareIosBar = document.getElementById('dash-share-ios-bar') as HTMLElement;
-const $dashShareWeb = document.getElementById('dash-share-web') as HTMLElement;
-const $dashShareIos = document.getElementById('dash-share-ios') as HTMLElement;
-const $dashDaily = document.getElementById('dash-daily') as HTMLElement;
-const $dashStationsEmpty = document.getElementById('dash-stations-empty') as HTMLElement;
-const $dashGeo = document.getElementById('dash-geo') as HTMLElement;
-const $dashGeoTitle = document.getElementById('dash-geo-title') as HTMLElement;
-const $dashCountryUnit = document.getElementById('dash-country-unit') as HTMLElement;
-const $dashGeoNa = document.getElementById('dash-geo-na') as HTMLElement;
-const $dashCountryTable = document.querySelector('#dash-country-table tbody') as HTMLTableSectionElement;
-const $dashStationTable = document.querySelector('#dash-station-table tbody') as HTMLTableSectionElement;
 
 // ─────────────────────────────────────────────────────────────
 // State
@@ -1235,18 +1190,6 @@ function isLibraryTab(tab: Tab): boolean {
   return tab === 'library' || tab === 'recent';
 }
 
-// 7 days, matching the admin dashboard's headline numbers. A 30-day
-// window holds more GoatCounter paths than the Worker's paged hits read
-// covers (1000), so low-count play paths, and with them most iOS plays
-// and their countries, drop out. Go back to 30 once that read is whole.
-const STATS_DAYS = 7;
-// Public stats sheet uses a single batched endpoint so totals + top
-// stations + locations all come from the same in-Worker snapshot.
-// Splitting them across four endpoints with independent edge-cache
-// windows (and four browser HTTP cache entries) was the cause of
-// "huge differences between devices" — each device could be reading
-// any combination of four different points in time.
-const DASHBOARD_URL = `${STATS_WORKER_BASE}/api/public/dashboard?days=${STATS_DAYS}`;
 
 // Schedule (program guide) state for the currently-open Now Playing
 // station. Fetched once when NP opens for stations whose broadcaster
@@ -3728,514 +3671,6 @@ bootstrapAccent();
 // programmatic opener (openAddSheet) for the post-submit close + any future
 // "add station" affordance.
 
-// ─────────────────────────────────────────────────────────────
-// Dashboard sheet
-// ─────────────────────────────────────────────────────────────
-
-/** Rough country centroids — enough to place a circle on the map.
- *  Sourced from public-domain country-centroid data (truncated to the
- *  ~50 we'd plausibly have stations from). For a country we don't list
- *  here, we fall back to the geo of one of its curated stations. */
-const COUNTRY_CENTROIDS: Record<string, [number, number]> = {
-  AT: [47.5162, 14.5501], AU: [-25.2744, 133.7751], BE: [50.5039, 4.4699],
-  BR: [-14.235, -51.9253], CA: [56.1304, -106.3468], CH: [46.8182, 8.2275],
-  CN: [35.8617, 104.1954], CZ: [49.8175, 15.473], DE: [51.1657, 10.4515],
-  DK: [56.2639, 9.5018], ES: [40.4637, -3.7492], FI: [61.9241, 25.7482],
-  FR: [46.2276, 2.2137], GB: [55.3781, -3.436], GR: [39.0742, 21.8243],
-  HU: [47.1625, 19.5033], IE: [53.4129, -8.2439], IL: [31.0461, 34.8516],
-  IN: [20.5937, 78.9629], IT: [41.8719, 12.5674], JP: [36.2048, 138.2529],
-  KR: [35.9078, 127.7669], MX: [23.6345, -102.5528], NL: [52.1326, 5.2913],
-  NO: [60.472, 8.4689], NZ: [-40.9006, 174.886], PH: [12.8797, 121.774],
-  PL: [51.9194, 19.1451], PT: [39.3999, -8.2245], RO: [45.9432, 24.9668],
-  RU: [61.524, 105.3188], SE: [60.1282, 18.6435], TR: [38.9637, 35.2433],
-  UA: [48.3794, 31.1656], UK: [55.3781, -3.436], US: [37.0902, -95.7129],
-  ZA: [-30.5595, 22.9375], AR: [-38.4161, -63.6167], CO: [4.5709, -74.2973],
-  CL: [-35.6751, -71.543], PE: [-9.19, -75.0152], EC: [-1.8312, -78.1834],
-  AE: [23.4241, 53.8478], SK: [48.669, 19.699], BG: [42.7339, 25.4858],
-  HR: [45.1, 15.2], RS: [44.0165, 21.0059], BA: [43.9159, 17.6791],
-  ID: [-0.7893, 113.9213], TW: [23.6978, 120.9605], UY: [-32.5228, -55.7658],
-  VE: [6.4238, -66.5897], UG: [1.3733, 32.2903],
-};
-
-// Dashboard types + aggregation helpers live in ./dashboard.
-
-interface DashboardPayload {
-  range_days: number;
-  days: string[];
-  totals: PublicTotals;
-  top_stations: {
-    items: TopStationItem[];
-    total: number;
-    distinct_stations: number;
-  };
-  locations: { items: PublicLocationItem[]; total: number };
-  /** Countries of the iOS plays alone. Null when there are none in the
-   *  window; missing from older Worker builds. */
-  locations_ios?: { items: PublicLocationItem[]; total: number } | null;
-  /** Web / iOS split of the plays. Missing from older Worker builds. */
-  platforms?: PlatformsPayload | null;
-  /** iOS app first downloads, all time (Apple's daily reports, up to
-   *  `through`). Null until the Worker has a count; missing from older
-   *  Worker builds. */
-  app_store?: { downloads: number; through: string } | null;
-  /** Parts the Worker could not read from GoatCounter this time. Set
-   *  only when it had no earlier complete read to send instead. */
-  partial?: string[];
-}
-
-// `cache: 'no-store'` so the browser's HTTP cache never serves a stale
-// snapshot from an earlier visit. Cloudflare's edge cache still answers
-// (the response carries `Cache-Control: public, max-age=300`), so the
-// upstream GC load is one fetch per 5 min regardless of traffic.
-async function fetchDashboardPayload(): Promise<DashboardPayload | null> {
-  try {
-    const res = await fetch(DASHBOARD_URL, { cache: 'no-store' });
-    if (!res.ok) {
-      reportWorkerError(new Error(`HTTP ${res.status}`), '/api/public/dashboard', res.status);
-      return null;
-    }
-    return (await res.json()) as DashboardPayload;
-  } catch (err) {
-    reportWorkerError(err, '/api/public/dashboard');
-    return null;
-  }
-}
-
-const PLAYS_LABEL: Record<StatsPlatform, string> = {
-  all: 'Plays',
-  web: 'Web plays',
-  ios: 'iOS plays',
-};
-
-/** Headline: plays for the selected platform, and, when both sides
- *  are shown, the bar with each side's share. Visits is a web-only
- *  number (the iOS app sends plays, nothing else), so it steps aside
- *  when iOS is selected. */
-function renderDashHero(
-  view: PlaysView,
-  totals: PublicTotals | null,
-  rangeDays: number,
-  downloads: number | null,
-): void {
-  $dashPlays.textContent = view.plays > 0 ? view.plays.toLocaleString() : '—';
-  $dashPlaysLabel.textContent = `${PLAYS_LABEL[view.platform]} · last ${rangeDays} days`;
-  $dashStations.textContent = view.stationsPlayed > 0 ? view.stationsPlayed.toLocaleString() : '—';
-  $dashVisits.textContent = totals?.total != null ? totals.total.toLocaleString() : '—';
-  $dashVisitsKpi.hidden = view.platform === 'ios';
-  // All-time App Store downloads: an iOS figure, so it steps aside
-  // when Web is selected, and stays hidden until the Worker has one.
-  $dashDownloadsKpi.hidden = downloads == null || view.platform === 'web';
-  if (downloads != null) $dashDownloads.textContent = downloads.toLocaleString();
-
-  const showShare = view.hasSplit && view.platform === 'all' && view.plays > 0;
-  $dashShare.hidden = !showShare;
-  if (showShare) {
-    $dashShareWebBar.style.width = `${(view.web / view.plays) * 100}%`;
-    $dashShareIosBar.style.width = `${(view.ios / view.plays) * 100}%`;
-    $dashShareWeb.textContent = `Web ${view.web.toLocaleString()}`;
-    $dashShareIos.textContent = `iOS ${view.ios.toLocaleString()}`;
-    $dashShareBar.setAttribute('aria-label', `${view.web} plays on the web, ${view.ios} in the iOS app`);
-  }
-  const showLegend = view.hasSplit && view.platform === 'all';
-  for (const legend of $dashboardSheet.querySelectorAll<HTMLElement>('[data-dash-legend]')) {
-    legend.hidden = !showLegend;
-  }
-}
-
-/** One stacked column per day, web below and iOS on top, on a scale
- *  shared by the whole chart. The rightmost column is today. */
-function renderDashDaily(view: PlaysView): void {
-  $dashDaily.replaceChildren();
-  const max = Math.max(1, ...view.perDay.map((d) => d.web + d.ios));
-  // One block per month: its days, the month's name under them, and a
-  // line where the next month starts.
-  for (const group of monthGroups(view.perDay)) {
-    const month = document.createElement('div');
-    month.className = 'dash-daily__month';
-    month.style.flexGrow = String(group.days.length);
-    const cols = document.createElement('div');
-    cols.className = 'dash-daily__cols';
-    for (const d of group.days) {
-      const total = d.web + d.ios;
-      const col = document.createElement('div');
-      col.className = 'dash-daily__col';
-      col.title = view.hasSplit && view.platform === 'all'
-        ? `${d.day}: ${total} (web ${d.web}, iOS ${d.ios})`
-        : `${d.day}: ${total}`;
-      col.setAttribute('role', 'img');
-      col.setAttribute('aria-label', col.title);
-      // The plot is the column less its day label; the bar's height is
-      // a share of it, with room kept above for the day's number.
-      const plot = document.createElement('div');
-      plot.className = 'dash-daily__plot';
-      const bar = document.createElement('div');
-      bar.className = 'dash-daily__bar';
-      if (total > 0) {
-        bar.style.height = `${Math.max(3, (total / max) * 100)}%`;
-        const num = document.createElement('span');
-        num.className = 'dash-daily__num';
-        num.textContent = total.toLocaleString();
-        num.setAttribute('aria-hidden', 'true'); // the column's label says it
-        bar.append(num);
-      }
-      const stack = document.createElement('div');
-      stack.className = 'dash-daily__stack';
-      if (total === 0) stack.classList.add('is-empty');
-      const ios = document.createElement('div');
-      ios.className = 'dash-daily__ios';
-      ios.style.flexGrow = String(d.ios);
-      const web = document.createElement('div');
-      web.className = 'dash-daily__web';
-      web.style.flexGrow = String(d.web);
-      stack.append(ios, web);
-      bar.append(stack);
-      plot.append(bar);
-      const label = document.createElement('span');
-      label.className = 'dash-daily__day';
-      label.textContent = dayLabel(d.day, view.perDay.length);
-      col.append(plot, label);
-      cols.append(col);
-    }
-    const name = document.createElement('span');
-    name.className = 'dash-daily__month-name';
-    name.textContent = group.label;
-    month.append(cols, name);
-    $dashDaily.append(month);
-  }
-}
-
-/** A row's label as a button when the row leads somewhere, plain text
- *  when it does not. The row carries the target; one listener per
- *  table acts on it (`onDashRowClick`). */
-function dashRowLabel(tr: HTMLTableRowElement, cell: HTMLTableCellElement, text: string, hint: string | null): void {
-  cell.title = text;
-  if (hint === null) {
-    cell.textContent = text;
-    return;
-  }
-  tr.classList.add('is-link');
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'dash-row-link';
-  btn.textContent = text;
-  btn.setAttribute('aria-label', hint);
-  cell.append(btn);
-}
-
-function renderDashCountryTable(d: DashboardData, links: SheetLinks<Station>): void {
-  $dashCountryTable.replaceChildren();
-  const sorted = [...d.byListenerCountry.entries()].sort((a, b) => b[1] - a[1]);
-  const max = sorted[0]?.[1] ?? 1;
-  const total = sorted.reduce((s, [, c]) => s + c, 0);
-  sorted.forEach(([cc, count], i) => {
-    const tr = document.createElement('tr');
-    const rank = document.createElement('td');
-    rank.className = 'rank';
-    rank.textContent = String(i + 1).padStart(2, '0');
-    const country = document.createElement('td');
-    country.className = 'country';
-    const browsable = links.countries.has(cc);
-    if (browsable) tr.dataset.country = cc;
-    dashRowLabel(tr, country, countryName(cc), browsable ? `Browse stations from ${countryName(cc)}` : null);
-    const bar = document.createElement('td');
-    bar.className = 'bar';
-    bar.innerHTML = `<div class="bar__track"><div class="bar__fill" style="width:${(count / max) * 100}%"></div></div>`;
-    const num = document.createElement('td');
-    num.className = 'count';
-    num.textContent = String(count);
-    const pct = document.createElement('td');
-    pct.className = 'pct';
-    pct.textContent = fmtSharePct(count, total);
-    tr.append(rank, country, bar, num, pct);
-    $dashCountryTable.append(tr);
-  });
-}
-
-/** Top stations for the selected platform. The bar is the station's
- *  plays against the list's leader, divided into its web and iOS parts. */
-function renderDashStationTable(view: PlaysView, links: SheetLinks<Station>): void {
-  $dashStationTable.replaceChildren();
-  $dashStationsEmpty.hidden = view.stations.length > 0;
-  if (view.stations.length === 0) return;
-  const max = view.stations[0].plays;
-  const total = view.stations.reduce((s, it) => s + it.plays, 0);
-  view.stations.forEach((it, i) => {
-    const tr = document.createElement('tr');
-    const rank = document.createElement('td');
-    rank.className = 'rank';
-    rank.textContent = String(i + 1).padStart(2, '0');
-    const name = document.createElement('td');
-    name.className = 'country'; // reuse existing column class for the auto-width name slot
-    const station = links.stationByName.get(it.name.trim().toLowerCase());
-    if (station) tr.dataset.stationId = station.id;
-    dashRowLabel(tr, name, it.name, station ? `Play ${it.name}` : null);
-    const bar = document.createElement('td');
-    bar.className = 'bar';
-    const split = document.createElement('div');
-    split.className = 'bar__split';
-    split.style.width = `${(it.plays / max) * 100}%`;
-    const web = document.createElement('div');
-    web.className = 'bar__split-web';
-    web.style.flexGrow = String(it.web);
-    const ios = document.createElement('div');
-    ios.className = 'bar__split-ios';
-    ios.style.flexGrow = String(it.ios);
-    split.append(web, ios);
-    if (view.hasSplit && view.platform === 'all') split.title = `Web ${it.web} · iOS ${it.ios}`;
-    bar.append(split);
-    const num = document.createElement('td');
-    num.className = 'count';
-    num.textContent = String(it.plays);
-    const pct = document.createElement('td');
-    pct.className = 'pct';
-    pct.textContent = fmtSharePct(it.plays, total);
-    tr.append(rank, name, bar, num, pct);
-    $dashStationTable.append(tr);
-  });
-}
-
-function getCountryCentroid(cc: string): [number, number] | null {
-  if (COUNTRY_CENTROIDS[cc]) return COUNTRY_CENTROIDS[cc];
-  // Fallback: any curated station from that country
-  const s = BUILTIN_STATIONS.find((x) => x.country?.toUpperCase() === cc && x.geo);
-  return s?.geo ?? null;
-}
-
-// Dashboard map: Leaflet with one circle marker per country at the
-// centroid, over self-hosted Natural Earth 110m country outlines
-// (public/world-countries-110m.json, public domain). No tile CDN —
-// CARTO's basemaps started demanding an API key (2026-10), and dropping
-// tiles also keeps visitor IPs away from a third party. The outlines are
-// fetched once, on first open of the Stats sheet.
-let worldOutlines: Promise<GeoJSON.GeoJsonObject | null> | null = null;
-
-function loadWorldOutlines(): Promise<GeoJSON.GeoJsonObject | null> {
-  worldOutlines ??= fetch(`${import.meta.env.BASE_URL}world-countries-110m.json`)
-    .then((res) => (res.ok ? (res.json() as Promise<GeoJSON.GeoJsonObject>) : null))
-    .catch(() => null);
-  return worldOutlines;
-}
-
-let dashLeafletMap: L.Map | null = null;
-let dashMapResize: ResizeObserver | null = null;
-
-function teardownDashMap(): void {
-  dashMapResize?.disconnect();
-  dashMapResize = null;
-  dashLeafletMap?.remove();
-  dashLeafletMap = null;
-  $dashMap.replaceChildren();
-}
-
-function renderDashMap(d: DashboardData): void {
-  teardownDashMap();
-  const data = d.byListenerCountry;
-
-  if (data.size === 0) {
-    const empty = document.createElement('div');
-    empty.className = 'dash-map-empty';
-    empty.textContent = 'No listener-location data yet';
-    $dashMap.append(empty);
-    return;
-  }
-
-  const mapEl = document.createElement('div');
-  mapEl.className = 'dash-map-leaflet';
-  $dashMap.append(mapEl);
-
-  // Leaflet measures its container at init; the wrap has to be in
-  // the DOM and laid out first. queueMicrotask defers to the next
-  // tick after the synchronous append above.
-  queueMicrotask(() => {
-    if (!mapEl.isConnected) return;
-    const lmap = L.map(mapEl, {
-      zoomSnap: 0.25,
-      worldCopyJump: true,
-      zoomControl: false,
-      attributionControl: true,
-      scrollWheelZoom: false,
-      doubleClickZoom: false,
-      boxZoom: false,
-    });
-    dashLeafletMap = lmap;
-
-    lmap.attributionControl.setPrefix(false);
-    void loadWorldOutlines().then((outlines) => {
-      if (!outlines || dashLeafletMap !== lmap) return;
-      // Fill/stroke come from .dash-map-land in style.css so the land
-      // tracks theme switches; added behind the markers.
-      L.geoJSON(outlines, {
-        interactive: false,
-        style: { className: 'dash-map-land' },
-        attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a>',
-      })
-        .addTo(lmap)
-        .bringToBack();
-    });
-
-    // Show the inhabited band only — fitWorld zooms out enough to
-    // include Antarctica, leaving lots of empty space at the bottom.
-    // Refit whenever the box changes size: the first measure happens
-    // mid-way through the sheet's open animation, which used to leave
-    // the world at zoom 0 in a corner of a wide box.
-    const fit = (): void => {
-      lmap.invalidateSize();
-      lmap.fitBounds([
-        [-55, -170],
-        [70, 170],
-      ]);
-    };
-    fit();
-    dashMapResize = new ResizeObserver(fit);
-    dashMapResize.observe(mapEl);
-
-    // Resolve the theme accent at render time so the markers track
-    // theme switches (Warm/Cool/Yellow × light/dark).
-    // The iOS view uses the iOS colour (ink), like its bars.
-    const accentVar = $dashboardSheet.dataset.platform === 'ios' ? '--ink' : '--accent';
-    const accent =
-      getComputedStyle(document.documentElement).getPropertyValue(accentVar).trim() || '#ffff00';
-
-    const max = Math.max(...data.values());
-    for (const [cc, count] of data) {
-      const centroid = getCountryCentroid(cc);
-      if (!centroid) continue;
-      // sqrt(share) → area-proportional. Pixel radius is constant
-      // at every zoom level (circleMarker, not circle), so the dot
-      // sizes stay readable as the user pans/zooms.
-      const share = count / max;
-      const r = 4 + Math.sqrt(share) * 12;
-
-      const marker = L.circleMarker(centroid, {
-        radius: r,
-        color: accent,
-        weight: 1,
-        opacity: 0.85,
-        fillColor: accent,
-        fillOpacity: 0.45,
-      }).addTo(lmap);
-      marker.bindTooltip(`${countryName(cc)} · ${count} visitors`, {
-        direction: 'top',
-        offset: [0, -r],
-        opacity: 0.95,
-      });
-    }
-  });
-}
-
-/** Selector position; kept while the page is open. */
-let dashPlatform: StatsPlatform = 'all';
-/** Last payload, so the selector re-renders without another fetch. */
-let dashPayload: DashboardPayload | null = null;
-
-function renderDashboard(): void {
-  const payload = dashPayload;
-  $dashPartial.hidden = !(payload?.partial && payload.partial.length > 0);
-  const days = payload?.days ?? [];
-  const items = (payload?.top_stations.items ?? []).filter(
-    (i) => typeof i.name === 'string' && i.name.length > 0,
-  );
-  const playsTotal = payload?.top_stations.total ?? 0;
-  const distinct = payload?.top_stations.distinct_stations ?? 0;
-  const view = playsView(
-    {
-      platforms: payload?.platforms,
-      items,
-      total: playsTotal,
-      distinct,
-      days,
-    },
-    dashPlatform,
-  );
-
-  $dashPlatform.hidden = !view.hasSplit;
-  // The sheet knows which platform it shows, so everything that stands
-  // for iOS alone (figure, bars, map) takes the iOS colour.
-  $dashboardSheet.dataset.platform = view.platform;
-  for (const tab of $dashPlatform.querySelectorAll<HTMLButtonElement>('[data-platform]')) {
-    const active = tab.dataset.platform === view.platform;
-    tab.classList.toggle('is-active', active);
-    tab.setAttribute('aria-pressed', String(active));
-  }
-
-  renderDashHero(
-    view,
-    payload?.totals ?? null,
-    payload?.range_days ?? STATS_DAYS,
-    payload?.app_store?.downloads ?? null,
-  );
-  renderDashDaily(view);
-  const links = sheetLinks(BUILTIN_STATIONS);
-  renderDashStationTable(view, links);
-
-  // Countries for the selected platform. The iOS list exists only for
-  // plays that carried a country; without one the section says so
-  // instead of going blank.
-  const geo = geoView(
-    payload?.locations.items ?? [],
-    payload?.locations_ios?.items,
-    view.platform,
-    view.hasSplit,
-  );
-  $dashGeo.hidden = geo.locations === null;
-  $dashGeoNa.hidden = geo.locations !== null;
-  $dashGeoTitle.textContent = geo.title;
-  $dashCountryUnit.textContent = geo.unit;
-  if (geo.locations === null) {
-    teardownDashMap();
-  } else {
-    const data = aggregateDashboard(geo.locations, playsTotal, distinct, days);
-    renderDashCountryTable(data, links);
-    void renderDashMap(data);
-  }
-}
-
-/** A click on a stats row: a station row plays that station, a country
- *  row opens Browse narrowed to that country. Either way the sheet
- *  closes, since the result is behind it. */
-function onDashRowClick(event: Event): void {
-  const tr = (event.target as HTMLElement).closest<HTMLTableRowElement>('tr.is-link');
-  if (!tr) return;
-  const stationId = tr.dataset.stationId;
-  const country = tr.dataset.country;
-  if (stationId) {
-    const station = BUILTIN_STATIONS.find((s) => s.id === stationId);
-    if (!station) return;
-    void openDashboardSheet(false);
-    if (currentNP.station.id !== station.id) onRowPlay(station);
-  } else if (country) {
-    void openDashboardSheet(false);
-    if ($np.classList.contains('open')) openNp(false);
-    dismissStationLanding();
-    clearSearch(false);
-    setTab('browse');
-    selectCountryChip(country);
-  }
-}
-$dashStationTable.addEventListener('click', onDashRowClick);
-$dashCountryTable.addEventListener('click', onDashRowClick);
-
-async function openDashboardSheet(open: boolean): Promise<void> {
-  $dashboardSheet.classList.toggle('open', open);
-  $dashboardSheet.setAttribute('aria-hidden', String(!open));
-  if (!open) {
-    teardownDashMap();
-    return;
-  }
-  $dashVisits.textContent = '…';
-  $dashPlays.textContent = '…';
-  dashPayload = await fetchDashboardPayload();
-  renderDashboard();
-}
-
-$dashPlatform.addEventListener('click', (event) => {
-  const tab = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-platform]');
-  const platform = tab?.dataset.platform as StatsPlatform | undefined;
-  if (!platform || platform === dashPlatform) return;
-  dashPlatform = platform;
-  renderDashboard();
-});
-
 function openAddSheet(open: boolean): void {
   if (open) {
     openSettingsSheet(true);
@@ -5074,11 +4509,6 @@ $settingsRestore.addEventListener('click', () => {
   pickImportFile();
 });
 
-$settingsStats.addEventListener('click', () => {
-  openSettingsSheet(false);
-  void openDashboardSheet(true);
-});
-
 // ─── Backup & restore ──────────────────────────────────────────────
 // UI lives on the Favorites tab header (icons rendered by
 // renderFavoritesActions below). About sheet describes the feature
@@ -5464,7 +4894,6 @@ function decorateRowRemoval(
     row.prepend(rm);
   });
 }
-$dashboardClose.addEventListener('click', () => void openDashboardSheet(false));
 
 // Tapping anywhere on the mini-player bar opens the Now Playing destination
 // (iOS parity) — except the transport + volume controls, which keep their own
