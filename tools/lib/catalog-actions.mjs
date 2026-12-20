@@ -309,8 +309,19 @@ export function applyFillLogo({ yamlText, stations, action }) {
   if (block === null) throw new Error('not in data/stations.yaml');
   const row = findStation(stations, id);
   if (!row) throw new Error('not in public/stations.json');
-  if (row.favicon) throw new Error('has a favicon by now — a fill never replaces a logo');
-  if (field(block, id, 'favicon') !== undefined) throw new Error('YAML already sets a favicon — left alone');
+  const yamlFavicon = field(block, id, 'favicon');
+  if (action.action === 'replace-logo' || action.proposed === 'replace-logo') {
+    // Rule 9b: the judges picked this over one particular logo. Anything
+    // else there by now (curated since, cleared, upgraded) is left alone.
+    const old = action.favicon;
+    if (typeof old !== 'string' || !old) throw new Error('replace-logo without the logo it replaces');
+    if (row.favicon !== old) throw new Error(`published favicon ${JSON.stringify(row.favicon ?? null)} is not the one that was judged — left alone`);
+    if (yamlFavicon !== undefined && yamlFavicon !== old) throw new Error('YAML favicon differs from the published one — left alone');
+    if (old === url) throw new Error('already on that URL');
+  } else {
+    if (row.favicon) throw new Error('has a favicon by now — a fill never replaces a logo');
+    if (yamlFavicon !== undefined) throw new Error('YAML already sets a favicon — left alone');
+  }
 
   const fields = { favicon: url, faviconSource: FILL_PROVENANCE.faviconSource, faviconSourceType: FILL_PROVENANCE.faviconSourceType };
   if (typeof action.sourceUrl === 'string' && action.sourceUrl) fields.faviconSourceUrl = action.sourceUrl;
@@ -329,7 +340,8 @@ export function applyFillLogo({ yamlText, stations, action }) {
   const anchor = ['tags', 'country', 'homepage', 'streamUrl', 'name'].find((k) => k in row);
   const rebuilt = {};
   for (const [k, v] of Object.entries(row)) {
-    if (k in fields) continue;
+    // A replaced logo's provenance goes with it.
+    if (k in fields || FAVICON_FIELDS.includes(k)) continue;
     rebuilt[k] = v;
     if (k === anchor) Object.assign(rebuilt, fields);
   }
@@ -385,7 +397,7 @@ export function iosFaviconSyncs(applied, stations) {
   const byId = new Map((stations ?? []).map((s) => [s.id, s]));
   const out = [];
   for (const a of applied ?? []) {
-    if (a.action === 'upgrade-logo' || a.action === 'fill-logo') {
+    if (a.action === 'upgrade-logo' || a.action === 'fill-logo' || a.action === 'replace-logo') {
       out.push(a);
     } else if (a.action === 'republish') {
       const f = byId.get(a.id)?.favicon;
@@ -507,7 +519,7 @@ export function applyActions({ yamlText, stations, actions, snapshots = {}, day,
           favicon: r.favicon,
           newFavicon: action.newFavicon,
         });
-      } else if (kind === 'fill-logo') {
+      } else if (kind === 'fill-logo' || kind === 'replace-logo') {
         const row = findStation(stations, id);
         const r = applyFillLogo({ yamlText, stations, action });
         yamlText = r.yamlText;
@@ -516,6 +528,7 @@ export function applyActions({ yamlText, stations, actions, snapshots = {}, day,
           name: row?.name ?? id,
           streamUrl: row?.streamUrl ?? null,
           stationuuid: row?.stationuuid ?? null,
+          favicon: kind === 'replace-logo' ? action.favicon ?? null : null,
           newFavicon: action.newFavicon,
         });
       } else {
@@ -553,6 +566,9 @@ function whatToCheck(a) {
   if (a.action === 'upgrade-logo') {
     return `open ${a.newFavicon ?? 'the https logo URL'} in a browser and confirm it is the station's logo (the http listing ${a.favicon ?? ''} could never show under the app's CSP). Merge = ship the https URL, close = keep the http one.`;
   }
+  if (a.action === 'replace-logo') {
+    return `open ${a.newFavicon ?? 'the new logo URL'} and ${a.favicon ?? 'the current one'} in a browser and confirm the new one is this station's logo and the better of the two (found on its own site, picked by two judges). Merge = the station gets the new logo, close = it keeps the current one.`;
+  }
   if (a.action === 'fill-logo') {
     return `open ${a.newFavicon ?? 'the logo URL'} in a browser and confirm it is this station's logo (found on its own site, confirmed by the judging session). Merge = the station gets this logo, close = it keeps the placeholder.`;
   }
@@ -578,7 +594,7 @@ export function renderSummary({ applied = [], errors = [], mode, day }) {
       ? `${applied.length} curated-tier proposal(s) from station-probe, materialised as a diff so the PR is the review. Nothing here merges on its own (ADR 002).`
       : `${applied.length} automatic long-tail action(s) from station-probe (ADR 002).`,
     '',
-    `unpublish ${count('unpublish')} · republish ${count('republish')} · swap-url ${count('swap-url')} · clear-logo ${count('clear-logo')} · upgrade-logo ${count('upgrade-logo')} · fill-logo ${count('fill-logo')} · skipped ${errors.length}`,
+    `unpublish ${count('unpublish')} · republish ${count('republish')} · swap-url ${count('swap-url')} · clear-logo ${count('clear-logo')} · upgrade-logo ${count('upgrade-logo')} · fill-logo ${count('fill-logo')} · replace-logo ${count('replace-logo')} · skipped ${errors.length}`,
     '',
   ];
   for (const a of applied) {
@@ -587,7 +603,7 @@ export function renderSummary({ applied = [], errors = [], mode, day }) {
     if (review) lines.push(`  - What to check: ${whatToCheck(a)}`);
     // Indented, so it never counts as an action line: lets a reader spot-check
     // an automatic fill straight from the PR body.
-    else if (a.action === 'fill-logo' && a.newFavicon) lines.push(`  - logo: ${a.newFavicon}`);
+    else if ((a.action === 'fill-logo' || a.action === 'replace-logo') && a.newFavicon) lines.push(`  - logo: ${a.newFavicon}`);
   }
   if (errors.length > 0) {
     lines.push('', `### Skipped (${errors.length})`, '');

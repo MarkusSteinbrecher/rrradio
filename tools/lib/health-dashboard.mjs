@@ -161,6 +161,8 @@ const ACTION_KEYS = Object.freeze({
   'clear-logo': 'logoCleared',
   'upgrade-logo': 'logoUpgraded',
   'fill-logo': 'logoFilled',
+  // A weak logo swapped for a better one counts with the fills.
+  'replace-logo': 'logoFilled',
 });
 
 /**
@@ -206,16 +208,19 @@ export function summariseLogoFills(files, catalog, record, queue = {}) {
   const latest = new Map();
   for (const f of [...(files ?? [])].sort((a, b) => String(a?.day).localeCompare(String(b?.day)))) {
     for (const a of Array.isArray(f?.actions) ? f.actions : []) {
-      if (a?.auto && a.action === 'fill-logo' && a.id && a.newFavicon) latest.set(a.id, a.newFavicon);
+      if (a?.auto && (a.action === 'fill-logo' || a.action === 'replace-logo') && a.id && a.newFavicon) {
+        latest.set(a.id, { url: a.newFavicon, was: a.action === 'replace-logo' ? a.streak?.d ?? null : 'missing' });
+      }
     }
   }
   const waiting = pendingCandidates(queue.candidates ?? {}, queue.verdicts ?? {});
   const out = { proposed: latest.size, landed: 0, graded: 0, ok: 0, survival: null, pending: waiting.length, oldestPending: waiting[0]?.day ?? null };
-  for (const [id, url] of latest) {
+  for (const [id, { url, was }] of latest) {
     if (favicon.get(id) !== url) continue;
     out.landed += 1;
     const logo = record?.stations?.[id]?.logo;
-    if (!logo?.v || logo.d === 'missing') continue; // not probed since the fill
+    // Still the verdict of the logo before it: not probed since the fill.
+    if (!logo?.v || logo.d === 'missing' || logo.d === was) continue;
     out.graded += 1;
     if (logo.v === 'ok') out.ok += 1;
   }

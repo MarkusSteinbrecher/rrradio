@@ -302,32 +302,48 @@ function spread(id) {
 
 const get = (m, k) => (m instanceof Map ? m.get(k) : m?.[k]);
 
+/** Logo verdicts that mean "has a logo, but a weak one": worth replacing
+ *  when the station's own site offers a better picture. */
+export const WEAK_DETAILS = Object.freeze(['poor', 'third-party', 'generic']);
+
 /**
- * Which stations to look for today: published, logo verdict `missing`, a
- * homepage that is the station's own and not known dead, not tried within
- * FILL_RETRY_DAYS. Most-played first, then curated, then a stable spread.
+ * Which stations to look for today: published, logo verdict `missing` (or,
+ * with `details`, one of the weak ones), a homepage that is the station's
+ * own and not known dead, not tried within FILL_RETRY_DAYS. Most-played
+ * first, then curated, then a stable spread — and within all of that,
+ * stations whose stream plays before those whose stream fails (a logo on a
+ * station nobody can hear can wait). A weak-logo target carries its
+ * `detail` and current `favicon`: that logo is only ever replaced, on the
+ * judges' word, by a better one.
  *
  * @param {{published: Iterable<{id: string, homepage?: string}>,
  *          latestLogoDetail: Map<string, string|null>|Record<string, string|null>,
  *          homepageVerdict?: Map<string, string>|Record<string, string>,
+ *          streamVerdict?: Map<string, string>|Record<string, string>,
  *          tiers?: Record<string, string>, plays?: Record<string, number>, hot?: string[],
- *          attempts?: Record<string, {day: string}>, day: string, max: number}} input
- * @returns {Array<{id: string, homepage: string}>}
+ *          attempts?: Record<string, {day: string}>, day: string, max: number, details?: string[]}} input
+ * @returns {Array<{id: string, homepage: string, detail?: string, favicon?: string}>}
  */
-export function fillTargets({ published, latestLogoDetail, homepageVerdict, tiers = {}, plays = {}, hot = [], attempts = {}, day, max }) {
+export function fillTargets({ published, latestLogoDetail, homepageVerdict, streamVerdict, tiers = {}, plays = {}, hot = [], attempts = {}, day, max, details = ['missing'] }) {
   const hotSet = new Set(hot);
+  const wanted = new Set(details);
   const out = [];
   for (const s of published) {
-    if (!s?.id || get(latestLogoDetail, s.id) !== 'missing') continue;
-    if (typeof s.favicon === 'string' && s.favicon.trim()) continue; // filled since the last probe
+    const detail = s?.id ? get(latestLogoDetail, s.id) : null;
+    if (!detail || !wanted.has(detail)) continue;
+    const has = typeof s.favicon === 'string' && s.favicon.trim() !== '';
+    if (detail === 'missing' && has) continue; // filled since the last probe
+    // A weak logo is replaced only where the app shows a remote https one.
+    if (detail !== 'missing' && !(has && /^https:\/\//i.test(s.favicon))) continue;
     if (typeof s.homepage !== 'string' || !/^https?:\/\//i.test(s.homepage)) continue;
     if (isAggregatorHomepage(s.homepage)) continue;
     if (get(homepageVerdict, s.id) === 'bad') continue;
     const last = attempts?.[s.id]?.day;
     if (last && (Date.parse(day) - Date.parse(last)) / 86_400_000 < FILL_RETRY_DAYS) continue;
     const rank = hotSet.has(s.id) || plays[s.id] ? 0 : tiers[s.id] === 'curated' ? 1 : 2;
-    out.push({ id: s.id, homepage: s.homepage, rank, plays: plays[s.id] ?? 0 });
+    const dead = get(streamVerdict, s.id) === 'bad' ? 1 : 0;
+    out.push({ id: s.id, homepage: s.homepage, dead, rank, plays: plays[s.id] ?? 0, ...(detail === 'missing' ? {} : { detail, favicon: s.favicon }) });
   }
-  out.sort((a, b) => a.rank - b.rank || b.plays - a.plays || spread(a.id) - spread(b.id) || a.id.localeCompare(b.id));
-  return out.slice(0, Math.max(0, max)).map(({ id, homepage }) => ({ id, homepage }));
+  out.sort((a, b) => a.dead - b.dead || a.rank - b.rank || b.plays - a.plays || spread(a.id) - spread(b.id) || a.id.localeCompare(b.id));
+  return out.slice(0, Math.max(0, max)).map(({ dead, rank, plays: _plays, ...t }) => t);
 }

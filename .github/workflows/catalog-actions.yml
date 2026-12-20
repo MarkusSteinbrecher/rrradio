@@ -58,7 +58,7 @@ concurrency:
 jobs:
   act:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
       GH_REPO: ${{ github.repository }}

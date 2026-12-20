@@ -76,7 +76,7 @@ export const FRESH_DAYS = 3;
  *  is the least risky edit the bot makes, and sharing the stream cap would
  *  starve it behind any unpublish backlog (live 2026-10-03: 3,149 auto
  *  candidates against a cap of 200). */
-export const DEFAULT_CAPS = Object.freeze({ auto: 200, upgrade: 200, fill: 100 });
+export const DEFAULT_CAPS = Object.freeze({ auto: 200, upgrade: 200, fill: 300 });
 /** The `brokenBy` marker that makes a YAML row bot-managed. */
 export const BOT = 'station-probe';
 /** Status restored by a republish when the row carries no `brokenFrom`. */
@@ -241,11 +241,14 @@ export function logoCircuitBreakerReason(metrics) {
   return null;
 }
 
+/** Logo verdicts a judged pick may replace (rule 9b): it has a logo, a weak one. */
+const REPLACEABLE = new Set(['poor', 'third-party', 'generic']);
+
 /** Worst first: hard, then soft, then republish, then logo clears, then logo
  *  upgrades, then logo fills; older streaks first; id last. */
 function rank(a) {
   const kind = a.action === 'review' ? a.proposed : a.action;
-  const cls = kind === 'fill-logo' ? 5 : kind === 'upgrade-logo' ? 4 : kind === 'clear-logo' ? 3 : kind === 'republish' ? 2 : a.streak.c === 'hard' ? 0 : 1;
+  const cls = kind === 'fill-logo' || kind === 'replace-logo' ? 5 : kind === 'upgrade-logo' ? 4 : kind === 'clear-logo' ? 3 : kind === 'republish' ? 2 : a.streak.c === 'hard' ? 0 : 1;
   return [cls, a.streak.first, a.id];
 }
 function byRank(a, b) {
@@ -263,7 +266,7 @@ function byRank(a, b) {
  *          publishedIds: Set<string>, foldCanonicals?: Set<string>, highlightIds?: Set<string>,
  *          edge?: Map<string, EdgeAnswer|null>,
  *          logoUpgrades?: Map<string, {favicon: string, newFavicon: string}>,
- *          logoFills?: Map<string, {newFavicon: string, sourceUrl: string, kind: string, judge: {verdict: string, why?: string}|null}>,
+ *          logoFills?: Map<string, {newFavicon: string, sourceUrl: string, kind: string, replaces?: string, judge: {verdict: string, why?: string}|null}>,
  *          metrics?: object|null, now: string,
  *          caps?: {auto?: number, upgrade?: number, fill?: number}}} input
  * @returns {{generatedAt: string, day: string, circuitBreaker: boolean,
@@ -350,19 +353,22 @@ export function decide({
   }
 
   // ─── rule 9 candidates — the CLI already found and vetted the logo ──
-  // A fill only ever lands on a station the record says has no logo: it
-  // never replaces one, so the worst case is the placeholder it started with.
+  // A fill lands on a station the record says has no logo. With `replaces`
+  // (rule 9b) it swaps a weak logo for the picture two judges picked over
+  // it, and only while the record still grades the old one weak.
   const fillCandidates = [];
   for (const id of [...keysOf(logoFills)].sort()) {
     const fill = get(logoFills, id);
     if (!fill || typeof fill.newFavicon !== 'string' || !/^https:\/\//i.test(fill.newFavicon)) continue;
-    if (!publishedIds.has(id) || (get(latestLogoDetail, id) ?? null) !== 'missing') continue;
+    const detail = get(latestLogoDetail, id) ?? null;
+    if (!publishedIds.has(id)) continue;
+    if (fill.replaces ? !REPLACEABLE.has(detail) || fill.replaces === fill.newFavicon : detail !== 'missing') continue;
     const y = get(yamlById, id) ?? null;
     if (isBotUnpublished(y)) continue;
     const l = streaks[id]?.logo;
     const streak = l
-      ? { o: l.o, c: l.c ?? null, n: l.n, first: l.first, last: l.last, d: 'missing' }
-      : { o: 'bad', c: 'hard', n: 0, first: day, last: day, d: 'missing' };
+      ? { o: l.o, c: l.c ?? null, n: l.n, first: l.first, last: l.last, d: detail }
+      : { o: fill.replaces ? 'warn' : 'bad', c: fill.replaces ? null : 'hard', n: 0, first: day, last: day, d: detail };
     fillCandidates.push({ id, fill, streak, tier: tierFor(id, tiers, y, highlightIds) });
   }
 
@@ -472,29 +478,32 @@ export function decide({
       skipped.push({ id, why: fill.judge ? `fill-judge-${fill.judge.verdict}` : 'fill-unjudged' });
       continue;
     }
+    const kind = fill.replaces ? 'replace-logo' : 'fill-logo';
     const base = {
       id,
       tier,
+      ...(fill.replaces ? { favicon: fill.replaces } : {}),
       newFavicon: fill.newFavicon,
       sourceUrl: fill.sourceUrl ?? null,
       kind: fill.kind ?? null,
       streak,
       judge: fill.judge.why ?? '',
-      reason: `no logo · ${fill.kind ?? 'icon'} on the station's site · judge yes`,
+      reason: `${fill.replaces ? `weak logo (${streak.d})` : 'no logo'} · ${fill.kind ?? 'icon'} on the station's site · judge yes`,
     };
     if (tier === 'curated' || highlightIds.has(id)) {
-      review.push({ ...base, action: 'review', auto: false, proposed: 'fill-logo' });
+      review.push({ ...base, action: 'review', auto: false, proposed: kind });
     } else {
-      auto.push({ ...base, action: 'fill-logo', auto: true });
+      auto.push({ ...base, action: kind, auto: true });
     }
   }
 
   // ─── rule 7 ───────────────────────────────────────────────────────
   auto.sort(byRank);
   review.sort(byRank);
-  const flips = auto.filter((a) => a.action !== 'upgrade-logo' && a.action !== 'fill-logo');
+  const isFill = (a) => a.action === 'fill-logo' || a.action === 'replace-logo';
+  const flips = auto.filter((a) => a.action !== 'upgrade-logo' && !isFill(a));
   const upgrades = auto.filter((a) => a.action === 'upgrade-logo');
-  const fills = auto.filter((a) => a.action === 'fill-logo');
+  const fills = auto.filter(isFill);
   const kept = [...flips.slice(0, autoCap), ...upgrades.slice(0, upgradeCap), ...fills.slice(0, fillCap)];
   for (const a of [...flips.slice(autoCap), ...upgrades.slice(upgradeCap), ...fills.slice(fillCap)]) skipped.push({ id: a.id, why: 'cap' });
   skipped.sort((a, b) => a.id.localeCompare(b.id) || a.why.localeCompare(b.why));

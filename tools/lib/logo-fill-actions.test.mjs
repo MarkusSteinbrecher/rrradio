@@ -49,6 +49,20 @@ describe('rule 9 — fill-logo', () => {
     ]);
   });
 
+  it('replaces a weak logo with the judged pick (rule 9b), and only a weak one', () => {
+    const swap = (extra = {}) => fill('yes', { newFavicon: 'https://radio.example/share.jpg', kind: 'og:image', replaces: 'https://radio.example/strip.png', ...extra });
+    const r = run(new Map([['tail-poor', swap()], ['cur-poor', swap()], ['tail-good', swap()], ['tail-gone', swap()], ['tail-same', swap({ newFavicon: 'https://radio.example/strip.png' })]]), {
+      latestLogoDetail: new Map([['tail-poor', 'poor'], ['cur-poor', 'third-party'], ['tail-good', 'good'], ['tail-gone', 'missing'], ['tail-same', 'poor']]),
+      streaks: {},
+    });
+    expect(r.actions.map((a) => [a.id, a.action, a.proposed ?? null])).toEqual([
+      ['tail-poor', 'replace-logo', null],
+      ['cur-poor', 'review', 'replace-logo'],
+    ]);
+    expect(r.actions[0]).toMatchObject({ favicon: 'https://radio.example/strip.png', newFavicon: 'https://radio.example/share.jpg', streak: { o: 'warn', d: 'poor' } });
+    expect(r.actions[0].reason).toBe("weak logo (poor) · og:image on the station's site · judge yes");
+  });
+
   it('never fills a station that has a logo verdict other than missing, is unpublished, or gets an http URL', () => {
     const fills = new Map([['a', fill('yes')], ['b', fill('yes')], ['c', fill('yes', { newFavicon: 'http://radio.example/x.png' })]]);
     const r = run(fills, {
@@ -97,6 +111,30 @@ const stations = () => [
   { id: 'de-has', name: 'Has', streamUrl: 'https://has.example/s', favicon: 'https://has.example/logo.png', status: 'stream-only' },
 ];
 const action = (id) => ({ id, action: 'fill-logo', auto: true, tier: 'long-tail', newFavicon: `https://${id}.example/icon.png`, sourceUrl: `https://${id}.example/`, reason: 'no logo' });
+
+describe('applyFillLogo as replace-logo', () => {
+  const swap = (over = {}) => ({ id: 'de-has', action: 'replace-logo', auto: true, favicon: 'https://has.example/logo.png', newFavicon: 'https://has.example/share.jpg', sourceUrl: 'https://has.example/', ...over });
+  it('swaps the judged logo and its provenance', () => {
+    const list = stations();
+    list[2].faviconSource = 'radio-browser';
+    const { yamlText } = applyFillLogo({ yamlText: YAML, stations: list, action: swap() });
+    const y = parseYaml(yamlText).find((s) => s.id === 'de-has');
+    expect(y).toMatchObject({ favicon: 'https://has.example/share.jpg', faviconSource: 'broadcaster-site', faviconSourceUrl: 'https://has.example/', faviconLicense: 'broadcaster-implicit' });
+    expect(list[2]).toMatchObject({ favicon: 'https://has.example/share.jpg', faviconSource: 'broadcaster-site' });
+  });
+  it('leaves a logo alone that is not the one the judges saw', () => {
+    expect(() => applyFillLogo({ yamlText: YAML, stations: stations(), action: swap({ favicon: 'https://has.example/older.png' }) })).toThrow(/not the one that was judged/);
+    expect(() => applyFillLogo({ yamlText: YAML, stations: stations(), action: swap({ favicon: undefined }) })).toThrow(/without the logo it replaces/);
+    expect(() => applyFillLogo({ yamlText: YAML, stations: stations(), action: swap({ id: 'de-plain' }) })).toThrow(/not the one that was judged/);
+  });
+  it('is dispatched by applyActions and reaches the iOS list', () => {
+    const r = applyActions({ yamlText: YAML, stations: stations(), actions: [swap()], day: '2026-11-23', mode: 'auto' });
+    expect(r.errors).toEqual([]);
+    expect(r.applied[0]).toMatchObject({ id: 'de-has', action: 'replace-logo', favicon: 'https://has.example/logo.png', newFavicon: 'https://has.example/share.jpg' });
+    expect(iosFaviconSyncs(r.applied, r.stations)).toHaveLength(1);
+    expect(renderSummary({ ...r, mode: 'auto', day: '2026-11-23' })).toContain('replace-logo 1');
+  });
+});
 
 describe('applyFillLogo', () => {
   it('writes favicon + provenance, lifts the bot block, and puts the JSON fields where the builder would', () => {

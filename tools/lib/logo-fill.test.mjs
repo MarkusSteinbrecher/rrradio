@@ -164,6 +164,33 @@ describe('dropPlatformDefaults', () => {
   });
 });
 
+describe('fillTargets with weak logos', () => {
+  const published = [
+    { id: 'none', homepage: 'https://a.example/' },
+    { id: 'small', homepage: 'https://b.example/', favicon: 'https://b.example/strip.png' },
+    { id: 'small-played', homepage: 'https://c.example/', favicon: 'https://c.example/strip.png' },
+    { id: 'small-http', homepage: 'https://d.example/', favicon: 'http://d.example/strip.png' },
+    { id: 'small-bundled', homepage: 'https://e.example/', favicon: 'stations/e.png' },
+    { id: 'fine', homepage: 'https://f.example/', favicon: 'https://f.example/logo.png' },
+  ];
+  const latestLogoDetail = { none: 'missing', small: 'poor', 'small-played': 'third-party', 'small-http': 'poor', 'small-bundled': 'poor', fine: 'good' };
+  const base = { published, latestLogoDetail, plays: { 'small-played': 9 }, day: '2026-11-23', max: 10 };
+  it('takes stations whose stream plays before those whose stream fails', () => {
+    const t = fillTargets({ ...base, details: ['missing', 'poor', 'third-party'], streamVerdict: { 'small-played': 'bad', none: 'ok', small: 'warn' } });
+    expect(t.map((x) => x.id).at(-1)).toBe('small-played'); // played, but nobody can hear it
+    expect(t[0].dead).toBeUndefined();
+  });
+  it('leaves them alone unless asked', () => {
+    expect(fillTargets(base).map((t) => t.id)).toEqual(['none']);
+  });
+  it('offers the ones the app shows from a remote https URL, with what is wrong with them', () => {
+    const t = fillTargets({ ...base, details: ['missing', 'poor', 'third-party', 'generic'] });
+    expect(t[0]).toEqual({ id: 'small-played', homepage: 'https://c.example/', detail: 'third-party', favicon: 'https://c.example/strip.png' });
+    expect(t.map((x) => x.id).sort()).toEqual(['none', 'small', 'small-played']);
+    expect(t.find((x) => x.id === 'none')).toEqual({ id: 'none', homepage: 'https://a.example/' });
+  });
+});
+
 describe('fillTargets', () => {
   const published = [
     { id: 'tail-a', homepage: 'https://a.example/' },
