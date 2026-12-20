@@ -39,6 +39,15 @@ test.describe('cold-boot UI', () => {
     // + "Curated" — makes a row-delta brittle).
     const fm4 = page.locator('#content .row .row-name', { hasText: /fm4/i });
     await expect(fm4.first()).toBeVisible({ timeout: 5_000 });
+
+    // The row is a named button (#964), and the buttons inside it keep
+    // their own names.
+    const row = page.locator('#content .row[data-id="builtin-fm4"]').first();
+    await expect(row).toHaveAccessibleName('Play FM4, Austria');
+    await expect(row.getByRole('button', { name: 'Add to list' })).toBeVisible();
+    await expect(row.getByRole('button', { name: 'Add favorite' })).toBeVisible();
+    // Nothing plays yet, so the tab keeps the page's own title.
+    await expect(page).toHaveTitle(/^rrradio/);
   });
 
   test('whitespace-insensitive search ("WDR5" finds "WDR 5")', async ({ page }) => {

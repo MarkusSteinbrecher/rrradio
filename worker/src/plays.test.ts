@@ -6,6 +6,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from './index';
 import type { Env } from './index';
+import { isCatalogShapedId } from './plays';
 import { FakeD1 } from './test-d1';
 
 let env: Env;
@@ -98,8 +99,8 @@ describe('POST /api/public/play', () => {
   });
 
   it('records other platforms once, in the combined count only', async () => {
-    await play({ stationName: 'FM4', platform: 'android' });
-    await play({ stationName: 'FM4' });
+    await play({ stationName: 'FM4', stationId: 'fm4', platform: 'android' });
+    await play({ stationName: 'FM4', stationId: 'fm4' });
     expect(hits().map((h) => h.path)).toEqual(['play: FM4', 'play: FM4']);
   });
 
@@ -107,8 +108,8 @@ describe('POST /api/public/play', () => {
   // would all share one, so each ping brings its own (#856).
   it('gives every ping its own session, shared by its two events', async () => {
     const ip = { 'CF-Connecting-IP': '203.0.113.7' };
-    await play({ stationName: 'FM4', platform: 'ios' }, ip);
-    await play({ stationName: 'FM4', platform: 'ios' }, ip);
+    await play({ stationName: 'FM4', stationId: 'fm4', platform: 'ios' }, ip);
+    await play({ stationName: 'FM4', stationId: 'fm4', platform: 'ios' }, ip);
     const [a, b] = gcCalls;
     expect(a.hits[0].session).toMatch(/^[0-9a-f-]{36}$/);
     expect(a.hits[1].session).toBe(a.hits[0].session);
@@ -121,7 +122,7 @@ describe('POST /api/public/play', () => {
   // the Worker, so native plays were missing from listener locations.
   it('sends the country Cloudflare read at the edge, and nothing finer', async () => {
     await play(
-      { stationName: 'FM4', platform: 'ios' },
+      { stationName: 'FM4', stationId: 'fm4', platform: 'ios' },
       { 'CF-IPCountry': 'ch', 'CF-Connecting-IP': '203.0.113.7' },
     );
     expect(hits().map((h) => h.location)).toEqual(['CH', 'CH']);
@@ -129,10 +130,10 @@ describe('POST /api/public/play', () => {
   });
 
   it('sends no location when the country is unknown', async () => {
-    await play({ stationName: 'FM4' });
-    await play({ stationName: 'FM4' }, { 'CF-IPCountry': 'XX' });
-    await play({ stationName: 'FM4' }, { 'CF-IPCountry': 'T1' });
-    await play({ stationName: 'FM4' }, { 'CF-IPCountry': 'Switzerland' });
+    await play({ stationName: 'FM4', stationId: 'fm4' });
+    await play({ stationName: 'FM4', stationId: 'fm4' }, { 'CF-IPCountry': 'XX' });
+    await play({ stationName: 'FM4', stationId: 'fm4' }, { 'CF-IPCountry': 'T1' });
+    await play({ stationName: 'FM4', stationId: 'fm4' }, { 'CF-IPCountry': 'Switzerland' });
     expect(hits()).toHaveLength(4);
     for (const hit of hits()) expect(hit).not.toHaveProperty('location');
   });
@@ -161,12 +162,47 @@ describe('POST /api/public/play', () => {
   });
 
   it('cleans the name and caps it at 90 chars', async () => {
-    await play({ stationName: '  Radio\u0007  X\n' + 'y'.repeat(200) });
+    await play({ stationName: '  Radio\u0007  X\n' + 'y'.repeat(200), stationId: 'radio-x' });
     const p = hits()[0].path;
     expect(p.startsWith('play: Radio X y')).toBe(true);
     expect(p).not.toContain('\u0007');
     expect(p.length).toBeLessThanOrEqual('play: '.length + 90);
-    expect(hits()[0].title).toBe('platform=unknown');
+    expect(hits()[0].title).toBe('station=radio-x · platform=unknown');
+  });
+
+  // Second line of defence behind the apps' own check (#892): a name
+  // the user typed must never reach the count.
+  it('refuses a ping without a catalog station id, and stores nothing', async () => {
+    const refused: unknown[] = [
+      { stationName: 'My own station' },
+      { stationName: 'My own station', stationId: '' },
+      { stationName: 'My own station', stationId: 42 },
+      { stationName: 'My own station', stationId: 'custom-3f2b8c1e-aaaa-4bbb-8ccc-123456789abc' },
+      { stationName: 'My own station', stationId: 'custom-lx2k9a-4f7h2k1p', platform: 'web' },
+      { stationName: 'My own station', stationId: 'Custom-test-1', platform: 'ios' },
+      { stationName: 'A search result', stationId: '9617a958-0601-11e8-ae97-52543be04c81' },
+      { stationName: 'A search result', stationId: '9617A958-0601-11E8-AE97-52543BE04C81', platform: 'android' },
+    ];
+    for (const body of refused) {
+      const res = await play(body);
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual({ error: 'catalog stationId required' });
+    }
+    expect(gcCalls).toHaveLength(0);
+  });
+
+  it('refuses a non-catalog ping before it uses the rate-limit budget', async () => {
+    const ip = { 'CF-Connecting-IP': '203.0.113.9' };
+    for (let i = 0; i < 301; i++) {
+      await play({ stationName: 'Mine', stationId: `custom-${i}` }, ip);
+    }
+    expect((await play({ stationName: 'FM4', stationId: 'fm4' }, ip)).status).toBe(202);
+  });
+
+  it('accepts catalog-shaped ids', () => {
+    for (const id of ['fm4', 'builtin-fm4', 'ch-radio-maria-schweiz', 'de-radio-1-90-5', 'customs-radio']) {
+      expect(isCatalogShapedId(id)).toBe(true);
+    }
   });
 
   it('rejects a missing name, bad json, oversized bodies and GET', async () => {
@@ -181,9 +217,9 @@ describe('POST /api/public/play', () => {
   it('rate-limits the 301st play per IP without touching the report budget', async () => {
     const ip = { 'CF-Connecting-IP': '203.0.113.7' };
     for (let i = 0; i < 300; i++) {
-      expect((await play({ stationName: `S${i}` }, ip)).status).toBe(202);
+      expect((await play({ stationName: `S${i}`, stationId: `s-${i}` }, ip)).status).toBe(202);
     }
-    expect((await play({ stationName: 'too many' }, ip)).status).toBe(429);
+    expect((await play({ stationName: 'too many', stationId: 'too-many' }, ip)).status).toBe(429);
     const report = await worker.fetch(
       new Request('https://worker.test/api/public/report-broken', {
         method: 'POST',
@@ -198,8 +234,8 @@ describe('POST /api/public/play', () => {
   it('returns 502 when GoatCounter is down or rejects the hit, so the app may drop it', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     stubGoatCounter(() => new Response(null, { status: 500 }));
-    expect((await play({ stationName: 'FM4' })).status).toBe(502);
+    expect((await play({ stationName: 'FM4', stationId: 'fm4' })).status).toBe(502);
     stubGoatCounter(() => new Response('{"errors":{"0":"bad"}}', { status: 400 }));
-    expect((await play({ stationName: 'FM4' })).status).toBe(502);
+    expect((await play({ stationName: 'FM4', stationId: 'fm4' })).status).toBe(502);
   });
 });

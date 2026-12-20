@@ -8,6 +8,7 @@ import {
   fetchSportschauEvents,
   findFetcher,
   findScheduleFetcher,
+  isBuiltin,
   loadBuiltinStations,
 } from './builtins';
 import type { ScheduleDay } from './metadata';
@@ -146,7 +147,13 @@ import {
   renderLyricsPane as renderLyricsPaneImpl,
   renderNowPlaying as renderNowPlayingImpl,
 } from './render-np';
-import { faviconClass, flagEmoji, stationInitials } from './station-display';
+import {
+  documentTitle,
+  faviconClass,
+  flagEmoji,
+  stationInitials,
+  stationRowLabel,
+} from './station-display';
 import {
   ICON_BACK,
   ICON_CHECK,
@@ -180,6 +187,7 @@ import { safeUrl, urlDisplay } from './url';
 import { SLEEP_FADE_MS, SleepFade } from './sleepFade';
 import { isSnowSeason, prefersReducedMotion, setSnowEnabled, snowEnabled, startSnow } from './snow';
 import type { NowPlaying, Station } from './types';
+import { statsStationName } from './statsStation';
 
 // ─────────────────────────────────────────────────────────────
 // Constants
@@ -287,6 +295,9 @@ const meta = new MetadataPoller((parsed) => {
   }
 });
 const $body = document.body;
+/** The title the page was served with (homepage or a /station/<id>/ landing
+ *  page's SEO title) — restored whenever nothing is playing. */
+const PAGE_TITLE = document.title;
 
 const $wordmark = document.getElementById('wordmark') as HTMLButtonElement;
 const $surpriseBtn = document.getElementById('surprise-btn') as HTMLButtonElement;
@@ -802,6 +813,11 @@ interface RowOptions {
   queue?: QueueSource;
 }
 
+/** Station name + country of each row a tap plays, so the accessible name
+ *  can follow the play state ("Play FM4, Austria" ⇄ "Pause FM4, Austria")
+ *  without a re-render. Rows in multi-select mode are not in here. */
+const rowSubjects = new WeakMap<HTMLElement, { name: string; country: string | undefined }>();
+
 function buildRow(
   station: Station,
   currentId: string,
@@ -826,6 +842,9 @@ function buildRow(
   row.setAttribute('role', 'button');
   row.tabIndex = 0;
   row.dataset.id = station.id;
+  // Accessible name: without one the row is an anonymous button holding
+  // the nested "Add to list" / "Add favorite" buttons (#964).
+  const place = station.country ? countryName(station.country) : undefined;
 
   const fav = buildFavicon(station, 38);
 
@@ -884,7 +903,13 @@ function buildRow(
     const tick = document.createElement('span');
     tick.className = 'row-tick' + (already ? ' is-added' : picked ? ' is-picked' : '');
     if (already || picked) tick.innerHTML = ICON_CHECK;
-    if (already) row.classList.add('is-added');
+    if (already) {
+      row.classList.add('is-added');
+      row.setAttribute('aria-disabled', 'true');
+    } else {
+      row.setAttribute('aria-pressed', String(picked));
+    }
+    row.setAttribute('aria-label', stationRowLabel(station.name, place, 'select'));
     row.append(fav, info, tick);
     if (!already) {
       row.addEventListener('click', () => toggleSelectPick(station, tick));
@@ -927,6 +952,11 @@ function buildRow(
     row.append(fav, info, right);
   }
 
+  rowSubjects.set(row, { name: station.name, country: place });
+  row.setAttribute(
+    'aria-label',
+    stationRowLabel(station.name, place, isCurrent && !isPaused ? 'pause' : 'play'),
+  );
   row.addEventListener('click', () => onRowPlay(station, opts.queue));
   row.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -3463,6 +3493,15 @@ function homeShowMoreButton(remaining: number): HTMLButtonElement {
 // Actions
 // ─────────────────────────────────────────────────────────────
 
+/** A statistics event that names its station. Sent only for stations in
+ *  the published catalog: the name of a station the user added, or of a
+ *  Radio Browser result outside the catalog, never leaves the browser
+ *  (#892, ./statsStation). */
+function trackStation(event: string, station: Station, title?: string): void {
+  const name = statsStationName(station, isBuiltin);
+  if (name) track(`${event}: ${name}`, title);
+}
+
 function onRowPlay(station: Station, queue?: QueueSource): void {
   // The context this tap came from becomes the active queue for
   // previous/next (no context → Favorites fallback).
@@ -3475,7 +3514,7 @@ function onRowPlay(station: Station, queue?: QueueSource): void {
   }
   pushRecent(station);
   void player.play(station);
-  track(`play: ${station.name}`);
+  trackStation('play', station);
   // Keep the Recents sub-view and the Library home's Recents count fresh.
   if (activeTab === 'recent' || activeTab === 'library') renderContent();
   // On desktop, playing keeps you on the list and pops the mini-player —
@@ -3498,7 +3537,7 @@ function syncUrlForStation(station: Station): void {
 
 function onToggleFav(station: Station): void {
   const added = toggleFavorite(station);
-  track(`${added ? 'favorite' : 'unfavorite'}: ${station.name}`);
+  trackStation(added ? 'favorite' : 'unfavorite', station);
   // Refresh affected UI bits
   if (activeTab === 'fav' || activeTab === 'browse') {
     if (activeTab === 'fav') renderContent();
@@ -3529,6 +3568,13 @@ function syncRowPlayingState(): void {
     row.classList.toggle('is-playing', isCurrent);
     const eq = row.querySelector<HTMLElement>('.eq');
     if (eq) eq.classList.toggle('paused', isCurrent && isPaused);
+    const subject = rowSubjects.get(row);
+    if (subject) {
+      row.setAttribute(
+        'aria-label',
+        stationRowLabel(subject.name, subject.country, isCurrent && !isPaused ? 'pause' : 'play'),
+      );
+    }
   });
 }
 
@@ -4783,6 +4829,7 @@ function toggleSelectPick(station: Station, tick: HTMLElement): void {
     tick.classList.add('is-picked');
     tick.innerHTML = ICON_CHECK;
   }
+  tick.parentElement?.setAttribute('aria-pressed', String(selectMode.picked.has(station.id)));
   syncSelectDock();
 }
 
@@ -5631,6 +5678,9 @@ player.subscribe((np) => {
   }
   $body.classList.toggle('is-playing', np.state === 'playing');
   $body.classList.toggle('has-station', !!np.station.id);
+  // Tab title names the station while it plays; otherwise the page's own.
+  const nextTitle = documentTitle(np, PAGE_TITLE);
+  if (document.title !== nextTitle) document.title = nextTitle;
   // If the station was unloaded while the Playing tab was active,
   // bounce back to the last list tab so the user isn't stranded.
   if (stationLost) setTab(lastListTab);
@@ -5645,9 +5695,9 @@ player.subscribe((np) => {
   // the row click already covers them).
   if (np.station.id && np.station.id === prevStationId) {
     if (prevState === 'playing' && np.state === 'paused') {
-      track(`pause: ${np.station.name}`);
+      trackStation('pause', np.station);
     } else if (prevState === 'paused' && np.state === 'loading') {
-      track(`resume: ${np.station.name}`);
+      trackStation('resume', np.station);
     }
   }
   // Offline failures are the listener's connection, not the station: no
@@ -5662,7 +5712,7 @@ player.subscribe((np) => {
       // in the global error feed alongside catalog/worker/runtime
       // errors. Audit #76.
       const sanitizedReason = truncateErrorMessage(reason);
-      track(`error: ${np.station.name || 'unknown'}`, sanitizedReason);
+      trackStation('error', np.station, sanitizedReason);
       reportStreamError(sanitizedReason, np.station.id);
     }
   } else if (np.state !== 'error') {
@@ -5779,7 +5829,12 @@ function skipStation(direction: 1 | -1): void {
   if (!next) return;
   void player.play(next);
   pushRecent(next);
-  track(direction === 1 ? 'lock-skip-next' : 'lock-skip-prev', next.name);
+  // The skip itself always counts; the station is named only when it is
+  // a catalog station (#892).
+  track(
+    direction === 1 ? 'lock-skip-next' : 'lock-skip-prev',
+    statsStationName(next, isBuiltin) ?? undefined,
+  );
   // Keep the Recents sub-view and the Library home's Recents strip fresh.
   if (activeTab === 'recent' || activeTab === 'library') renderContent();
 }

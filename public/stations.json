@@ -16219,28 +16219,6 @@
       "status": "stream-only"
     },
     {
-      "id": "ba-srce-krajine",
-      "name": "Srce Krajine",
-      "broadcaster": "independent",
-      "streamUrl": "https://srv.mediastriming.com/8330/stream",
-      "homepage": "https://www.srce-krajine.com/",
-      "country": "BA",
-      "tags": [
-        "folk",
-        "regional",
-        "bosnian"
-      ],
-      "favicon": "https://srce-krajine.com/wp-content/uploads/2018/11/logo-rsk.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 128,
-      "codec": "MP3",
-      "geo": [
-        44.7717,
-        17.1903
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "ba-antena-radio",
       "name": "Antena Radio Jelah",
       "broadcaster": "independent",
@@ -16390,29 +16368,6 @@
       "favicon": "https://bigbradio.net/sites/default/files/favicon.ico",
       "faviconSource": "broadcaster-site",
       "bitrate": 192,
-      "codec": "MP3",
-      "geo": [
-        35.6762,
-        139.6503
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "jp-free-fm-tokyo",
-      "name": "Free FM Tokyo",
-      "shortName": "Tokyo",
-      "broadcaster": "independent",
-      "streamUrl": "https://rocafmadrid.radioca.st/",
-      "homepage": "https://freefm.tokyo/",
-      "country": "JP",
-      "tags": [
-        "pop",
-        "community",
-        "japanese"
-      ],
-      "favicon": "https://cdn.onlineradiobox.com/img/l/5/79635.v9.png",
-      "faviconSource": "radio-browser",
-      "bitrate": 320,
       "codec": "MP3",
       "geo": [
         35.6762,
@@ -17553,29 +17508,6 @@
       "status": "stream-only"
     },
     {
-      "id": "uy-concierto-fm-95",
-      "name": "Concierto FM 95.1",
-      "broadcaster": "independent",
-      "streamUrl": "https://conectperu.com/8012/stream",
-      "homepage": "https://www.conciertofm.com.uy/",
-      "country": "UY",
-      "tags": [
-        "pop",
-        "classical",
-        "spanish",
-        "uruguayan"
-      ],
-      "favicon": "https://cdn-profiles.tunein.com/s149403/images/logod.jpg",
-      "faviconSource": "radio-browser",
-      "bitrate": 256,
-      "codec": "MP3",
-      "geo": [
-        -34.9011,
-        -56.1645
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "uy-azul-fm-1019",
       "name": "Azul FM 101.9",
       "broadcaster": "independent",
@@ -18524,29 +18456,6 @@
       "faviconLicense": "broadcaster-implicit",
       "bitrate": 49,
       "codec": "AAC",
-      "geo": [
-        -34.6037,
-        -58.3816
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "ar-el-destape",
-      "name": "El Destape Radio",
-      "broadcaster": "independent",
-      "streamUrl": "https://ipanel.instream.audio/8004/stream",
-      "homepage": "https://www.eldestapeweb.com/",
-      "country": "AR",
-      "tags": [
-        "news",
-        "talk",
-        "spanish",
-        "argentinian"
-      ],
-      "favicon": "https://www.eldestapeweb.com/img/favicons/android-icon-192x192.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 48,
-      "codec": "MP3",
       "geo": [
         -34.6037,
         -58.3816
@@ -19594,28 +19503,6 @@
       "status": "stream-only"
     },
     {
-      "id": "ug-akaboozi-fm",
-      "name": "Akaboozi FM 87.9",
-      "broadcaster": "independent",
-      "streamUrl": "http://162.244.80.52:8732/stream.mp3",
-      "homepage": "https://www.akaboozifm.com/",
-      "country": "UG",
-      "tags": [
-        "luganda",
-        "talk",
-        "ugandan"
-      ],
-      "favicon": "https://cdn.instant.audio/images/logos/radio-co-ug/akaboozi-fm.png",
-      "faviconSource": "radio-browser",
-      "bitrate": 64,
-      "codec": "MP3",
-      "geo": [
-        0.3476,
-        32.5825
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "ug-sanyu-fm",
       "name": "Sanyu FM",
       "broadcaster": "independent",
@@ -20235,7 +20122,7 @@
       "id": "tr-damar-turk-fm",
       "name": "Damar Türk FM",
       "broadcaster": "independent",
-      "streamUrl": "https://live.radyositesihazir.com:10997/",
+      "streamUrl": "https://live.radyositesihazir.com:10997/stream",
       "homepage": "https://www.damarturkfm.com.tr/",
       "country": "TR",
       "tags": [
@@ -20589,77 +20476,40 @@
       "status": "stream-only"
     },
     {
-      "id": "in-mirchi-top-20",
-      "name": "Mirchi Top 20",
-      "broadcaster": "independent",
-      "streamUrl": "https://drive.uber.radio/uber/bollywoodnow/icecast.audio",
-      "homepage": "https://www.mirchionline.com/",
-      "country": "IN",
-      "tags": [
-        "bollywood",
-        "hits",
-        "hindi",
-        "indian"
-      ],
-      "favicon": "https://mirchi.in/static/media/mirchi.c5ec601c.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceUrl": "https://www.mirchionline.com/",
-      "faviconLicense": "broadcaster-implicit",
-      "bitrate": 128,
-      "codec": "AAC",
-      "geo": [
-        19.076,
-        72.8777
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "in-mirchi-love",
-      "name": "Mirchi Love",
+      "id": "in-ishq-fm",
+      "name": "Ishq Fm",
       "broadcaster": "independent",
       "streamUrl": "https://drive.uber.radio/uber/bollywoodlove/icecast.audio",
-      "homepage": "https://www.mirchionline.com/",
+      "homepage": "https://ishq.com/",
       "country": "IN",
       "tags": [
-        "romantic",
         "bollywood",
-        "hindi",
-        "indian"
+        "love",
+        "love songs"
       ],
-      "favicon": "https://mirchi.in/static/media/mirchi.c5ec601c.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceUrl": "https://www.mirchionline.com/",
-      "faviconLicense": "broadcaster-implicit",
-      "bitrate": 128,
-      "codec": "AAC",
+      "favicon": "https://akm-img-a-in.tosshub.com/sites/ishq/favicon.ico",
+      "faviconSource": "radio-browser",
+      "codec": "MP3",
       "geo": [
-        19.076,
-        72.8777
+        0,
+        0
       ],
       "status": "stream-only"
     },
     {
-      "id": "in-big-fm",
-      "name": "Big FM",
+      "id": "in-big-fm-tamil",
+      "name": "big-fm-tamil",
       "broadcaster": "independent",
       "streamUrl": "https://stream.zeno.fm/r2gn1pgm4qruv",
-      "homepage": "https://www.bigfmindia.com/",
+      "homepage": "https://www.radio-browser.info/",
       "country": "IN",
-      "tags": [
-        "bollywood",
-        "hindi",
-        "indian"
-      ],
-      "favicon": "https://bigfmindia.com/wp-content/themes/big-fm/assets/images/logo.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://www.bigfmindia.com/",
-      "faviconLicense": "broadcaster-implicit",
-      "bitrate": 128,
+      "favicon": "https://liveradios.in/wp-content/uploads/bigfm.jpg",
+      "faviconSource": "radio-browser",
+      "bitrate": 64,
       "codec": "MP3",
       "geo": [
-        19.076,
-        72.8777
+        0,
+        0
       ],
       "status": "stream-only"
     },
@@ -332101,7 +331951,7 @@
       "name": "90.7 FM KWMU-1",
       "shortName": "KWMU-1",
       "broadcaster": "independent",
-      "streamUrl": "https://kwmu1-ice.streamguys1.com/kwmu1.m3u",
+      "streamUrl": "https://kwmu1-ice.streamguys1.com/kwmu1",
       "homepage": "https://www.stlpr.org/",
       "country": "US",
       "favicon": "https://www.stlpr.org/favicon-512x512.png",
@@ -357611,7 +357461,7 @@
       "id": "us-kwmu3-classical",
       "name": "KWMU3 classical",
       "broadcaster": "independent",
-      "streamUrl": "https://kwmu1-ice.streamguys1.com/kwmu3.m3u",
+      "streamUrl": "https://kwmu1-ice.streamguys1.com/kwmu3",
       "homepage": "https://news.stlpublicradio.org/",
       "country": "US",
       "tags": [

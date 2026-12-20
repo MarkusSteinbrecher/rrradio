@@ -148,6 +148,16 @@ describe('gateFailureLine', () => {
   });
   it('falls back to the first line, and to empty', () => {
     expect(gateFailureLine('boom')).toBe('boom');
+  });
+  it('names the blocking collision in check-duplicates output', () => {
+    const out = [
+      'check-duplicates: scanning 3 publishable station(s) (of 3 total in YAML)…',
+      'check-duplicates: 2 collision group(s) (0 uuid, 1 streamUrl)',
+      '  [stream-fingerprint] AT|//a.example/x|x',
+      '  [streamUrl] //cast2.example/proxy/venture/stream',
+      '    · gb-venture-radio   Venture Radio',
+    ].join('\n');
+    expect(gateFailureLine(out)).toBe('duplicate [streamUrl] //cast2.example/proxy/venture/stream');
     expect(gateFailureLine('')).toBe('');
   });
 });
