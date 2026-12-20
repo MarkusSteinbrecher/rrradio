@@ -423,6 +423,8 @@ Privacy-friendly pageview + event analytics. No cookies, no consent banner, no u
 | `map-view/<on\|off>` | user toggles the station map |
 | `theme/<system\|light\|dark>` | user changes theme |
 | `backup-export` / `backup-import` | user exports/imports local favorites/custom stations; title carries counts only |
+
+Events that name a station (`play:`, `pause:`, `resume:`, `error:`, `favorite:`, `unfavorite:`, and the title of `lock-skip-next` / `lock-skip-prev`) are sent only for stations in the published catalog. For a custom station or a Radio Browser result outside the catalog they are skipped (the lock-skip event is sent without a title), so a name the user typed or searched for stays in the browser (#892, `src/statsStation.ts`). The Worker's `POST /api/public/play` refuses pings without a catalog-shaped `stationId` for the same reason.
 | `open-in/show` / `open-spotify` / `open-apple-music` / `open-youtube-music` | user opens a music-service search from Now Playing; no track title is sent |
 | `lock-skip-next` / `lock-skip-prev` | user skips via Now Playing, mini-player or Media Session prev/next; title carries the target station name |
 | `np-details/open` / `np-details/close` | user toggles the details panel on Now Playing |

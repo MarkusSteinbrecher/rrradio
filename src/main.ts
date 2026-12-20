@@ -8,6 +8,7 @@ import {
   fetchSportschauEvents,
   findFetcher,
   findScheduleFetcher,
+  isBuiltin,
   loadBuiltinStations,
 } from './builtins';
 import type { ScheduleDay } from './metadata';
@@ -179,6 +180,7 @@ import { safeUrl, urlDisplay } from './url';
 import { SLEEP_FADE_MS, SleepFade } from './sleepFade';
 import { isSnowSeason, prefersReducedMotion, setSnowEnabled, snowEnabled, startSnow } from './snow';
 import type { NowPlaying, Station } from './types';
+import { statsStationName } from './statsStation';
 
 // ─────────────────────────────────────────────────────────────
 // Constants
@@ -3457,6 +3459,15 @@ function homeShowMoreButton(remaining: number): HTMLButtonElement {
 // Actions
 // ─────────────────────────────────────────────────────────────
 
+/** A statistics event that names its station. Sent only for stations in
+ *  the published catalog: the name of a station the user added, or of a
+ *  Radio Browser result outside the catalog, never leaves the browser
+ *  (#892, ./statsStation). */
+function trackStation(event: string, station: Station, title?: string): void {
+  const name = statsStationName(station, isBuiltin);
+  if (name) track(`${event}: ${name}`, title);
+}
+
 function onRowPlay(station: Station, queue?: QueueSource): void {
   // The context this tap came from becomes the active queue for
   // previous/next (no context → Favorites fallback).
@@ -3469,7 +3480,7 @@ function onRowPlay(station: Station, queue?: QueueSource): void {
   }
   pushRecent(station);
   void player.play(station);
-  track(`play: ${station.name}`);
+  trackStation('play', station);
   // Keep the Recents sub-view and the Library home's Recents count fresh.
   if (activeTab === 'recent' || activeTab === 'library') renderContent();
   // On desktop, playing keeps you on the list and pops the mini-player —
@@ -3492,7 +3503,7 @@ function syncUrlForStation(station: Station): void {
 
 function onToggleFav(station: Station): void {
   const added = toggleFavorite(station);
-  track(`${added ? 'favorite' : 'unfavorite'}: ${station.name}`);
+  trackStation(added ? 'favorite' : 'unfavorite', station);
   // Refresh affected UI bits
   if (activeTab === 'fav' || activeTab === 'browse') {
     if (activeTab === 'fav') renderContent();
@@ -5639,9 +5650,9 @@ player.subscribe((np) => {
   // the row click already covers them).
   if (np.station.id && np.station.id === prevStationId) {
     if (prevState === 'playing' && np.state === 'paused') {
-      track(`pause: ${np.station.name}`);
+      trackStation('pause', np.station);
     } else if (prevState === 'paused' && np.state === 'loading') {
-      track(`resume: ${np.station.name}`);
+      trackStation('resume', np.station);
     }
   }
   // Offline failures are the listener's connection, not the station: no
@@ -5656,7 +5667,7 @@ player.subscribe((np) => {
       // in the global error feed alongside catalog/worker/runtime
       // errors. Audit #76.
       const sanitizedReason = truncateErrorMessage(reason);
-      track(`error: ${np.station.name || 'unknown'}`, sanitizedReason);
+      trackStation('error', np.station, sanitizedReason);
       reportStreamError(sanitizedReason, np.station.id);
     }
   } else if (np.state !== 'error') {
@@ -5773,7 +5784,12 @@ function skipStation(direction: 1 | -1): void {
   if (!next) return;
   void player.play(next);
   pushRecent(next);
-  track(direction === 1 ? 'lock-skip-next' : 'lock-skip-prev', next.name);
+  // The skip itself always counts; the station is named only when it is
+  // a catalog station (#892).
+  track(
+    direction === 1 ? 'lock-skip-next' : 'lock-skip-prev',
+    statsStationName(next, isBuiltin) ?? undefined,
+  );
   // Keep the Recents sub-view and the Library home's Recents strip fresh.
   if (activeTab === 'recent' || activeTab === 'library') renderContent();
 }

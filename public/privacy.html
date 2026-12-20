@@ -125,8 +125,8 @@
     <ul>
       <li>Page visits.</li>
       <li>Tab switches (e.g. "Browse", "Favorites").</li>
-      <li>Station plays — by station name only, never tied to a person.</li>
-      <li>Errors when a stream fails to load — used to find broken stations.</li>
+      <li>Station plays — by station name only, never tied to a person, and only for stations from the rrradio catalog. Stations you added yourself are never sent, and neither are search results from outside the catalog: their names stay in your browser.</li>
+      <li>Errors when a stream fails to load — used to find broken stations. The station is named only when it is a catalog station.</li>
       <li>Broken-station reports you submit manually. The report includes the station id/name, stream host (not full URL query strings), app platform/version, the category you picked, an optional comment you type, and the current playback error message when available. The server returns a random receipt token that is kept in your browser so the page can show whether that report was resolved; checking status sends only those tokens.</li>
       <li>Runtime errors in the app itself (caught JavaScript exceptions, unhandled promise rejections, catalog or worker fetch failures). For each we record the error class (e.g. <code>TypeError</code>), a short message with URLs redacted (capped at 120 characters), the build version, the page path (e.g. <code>/</code> or <code>/station/grrif/</code>), and the station id when relevant. No stack traces, no user agent, no personal data. Used to detect regressions in production.</li>
       <li>Visitor country, derived from your IP at request time and immediately discarded; we only see the aggregate count per country.</li>
