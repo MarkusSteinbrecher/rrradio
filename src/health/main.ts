@@ -1058,6 +1058,22 @@ function stickyHeight(): number {
   return must('masthead').offsetHeight + (pinned ? bar.offsetHeight : 0);
 }
 
+/** On phones the filter bar belongs with the list it filters, not above
+ *  the page title: it moves into the Stations section, and back under
+ *  the masthead on wider screens. */
+function placeFilterBar(): void {
+  const bar = must('filterbar');
+  const mast = must('masthead');
+  const tabs = must('issue-tabs');
+  const phone = window.matchMedia('(max-width: 760px)');
+  const place = (): void => {
+    if (phone.matches) tabs.before(bar);
+    else mast.after(bar);
+  };
+  phone.addEventListener('change', place);
+  place();
+}
+
 function trackStickyTop(): void {
   const mast = must('masthead');
   const bar = must('filterbar');
@@ -1118,6 +1134,7 @@ async function boot(): Promise<void> {
   status.hidden = true;
   must('dash').hidden = false;
   must('filterbar').hidden = false;
+  placeFilterBar();
   renderMeta();
   void loadListeners();
   initFilterBar();
