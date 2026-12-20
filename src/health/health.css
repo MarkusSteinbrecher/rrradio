@@ -903,8 +903,6 @@ html { scroll-behavior: smooth; }
 /* Same gap above the chart cards as between any two cards. */
 .kpis--listeners .kpis__list { padding-bottom: 0; }
 .panels--listeners { margin-top: var(--space-3); }
-/* The day chart takes the full row; the two ranked lists sit under it. */
-.panel--wide { grid-column: 1 / -1; }
 .panels--listeners .panel__title { font-size: 0.9375rem; }
 .hbar--station { grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr) minmax(2.5rem, auto); }
 .pcols {
@@ -985,3 +983,25 @@ html { scroll-behavior: smooth; }
 
 .th__head { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
 .th__head .icon { flex: none; margin: 0; }
+
+/* ── Listeners: figures beside the day chart ─────────────────────── */
+
+.listeners-top { display: grid; gap: var(--space-3); padding-top: var(--space-2); }
+.listeners-top .kpis__list { padding-block: 0; }
+.listeners-top .panel {
+  padding: var(--space-5);
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--card-fill);
+  box-shadow: var(--card-shadow);
+}
+.listeners-top .panel__title { font-size: 0.9375rem; }
+.panel--fill { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+.panel--fill .pcols { height: 100%; min-height: 13rem; }
+@media (min-width: 1024px) {
+  .listeners-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Two figures a row; with an odd number the first takes the full row. */
+  .listeners-top .kpis__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .listeners-top .tile:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .panel--fill .pcols { min-height: 0; }
+}

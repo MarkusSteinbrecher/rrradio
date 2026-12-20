@@ -640,7 +640,7 @@ healthy the catalog is, and what to fix next. It is public. (The older
   last 7 days, and iOS downloads once known. The same figures as the app's
   Stats sheet, read live from the stats Worker (`/api/public/dashboard`);
   site-wide, not narrowed by the filters. Dashes when the Worker is unreachable.
-  Under the figures: plays per day (web and iOS stacked) across the row, then
+  Beside the figures on desktop: plays per day (web and iOS stacked). Under them:
   the ten most-played stations (picking one searches the table for it) beside
   **Where listeners are**.
 - **Station health** figures: stations playing; plays in the last 30 days; the share of
