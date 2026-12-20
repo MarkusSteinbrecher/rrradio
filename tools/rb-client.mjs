@@ -17,7 +17,17 @@
  *     offline?: boolean,     // never hit the network; cache-only
  *     allowMissing?: boolean,// offline cache misses return partial records
  *     maxAgeMs?: number,     // cache freshness; default 7d
+ *     server?: string,       // mirror to use; default pickServer()
+ *     includeGone?: boolean, // also return the last known record of a
+ *                            // uuid Radio Browser deleted, marked
+ *                            // `_goneSince` (ms); default false
  *   }
+ *
+ * Deleted uuids (#815): Radio Browser drops records, and a deleted uuid
+ * is simply absent from a byuuid response. The cache remembers those in
+ * `gone` ({ since, record? }), so a fresh cache counts them as resolved
+ * instead of refetching everything, and their last known record survives
+ * a refresh.
  */
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
@@ -75,12 +85,19 @@ export async function pickServer({ force = false, exclude } = {}) {
 }
 
 function loadCache(path) {
-  if (!existsSync(path)) return { entries: {}, fetchedAt: 0 };
+  const empty = { entries: {}, gone: {}, fetchedAt: 0 };
+  if (!existsSync(path)) return empty;
   try {
-    return JSON.parse(readFileSync(path, 'utf8'));
+    const cache = JSON.parse(readFileSync(path, 'utf8'));
+    return { ...empty, ...cache, entries: cache.entries ?? {}, gone: cache.gone ?? {} };
   } catch {
-    return { entries: {}, fetchedAt: 0 };
+    return empty;
   }
+}
+
+/** The last known record of a deleted uuid, marked so callers can tell. */
+function goneRecord(gone) {
+  return gone?.record ? { ...gone.record, _goneSince: gone.since } : null;
 }
 
 function saveCache(path, cache) {
@@ -103,7 +120,7 @@ async function fetchChunk(server, uuids) {
 /**
  * Fetch RB records for the given uuids. Returns an array in the same
  * order as the input; uuids RB doesn't recognise are dropped (logged
- * by the caller).
+ * by the caller) unless `includeGone` asks for their last known record.
  *
  * Cache strategy:
  *   - Reads .cache/rb-byuuid.json if present.
@@ -111,13 +128,15 @@ async function fetchChunk(server, uuids) {
  *     is missing from cache).
  *   - When online and cache is fresh enough (default 7d): use cache.
  *   - When online and stale: re-fetches everything in one pass,
- *     overwrites the cache.
+ *     overwrites the cache. Uuids the response lacks move to `gone`
+ *     with the record the cache last had for them.
  */
 export async function fetchByUuid(uuids, opts = {}) {
   const cacheFile = opts.cacheFile ?? DEFAULT_CACHE;
   const offline = opts.offline === true;
   const allowMissing = opts.allowMissing === true;
   const maxAgeMs = opts.maxAgeMs ?? SEVEN_DAYS;
+  const includeGone = opts.includeGone === true;
 
   if (uuids.length === 0) return [];
   const unique = [...new Set(uuids)];
@@ -131,7 +150,11 @@ export async function fetchByUuid(uuids, opts = {}) {
     for (const uuid of unique) {
       const hit = cache.entries[uuid];
       if (hit) out.push(hit);
-      else missing.push(uuid);
+      else if (cache.gone[uuid]) {
+        // Known deleted upstream: resolved, nothing to refetch.
+        const last = includeGone ? goneRecord(cache.gone[uuid]) : null;
+        if (last) out.push(last);
+      } else missing.push(uuid);
     }
     if (missing.length === 0) return reorder(unique, out);
     if (offline && !allowMissing) {
@@ -145,7 +168,7 @@ export async function fetchByUuid(uuids, opts = {}) {
     // Online + cache fresh but missing some uuids → fall through to refetch.
   }
 
-  let server = await pickServer();
+  let server = opts.server ?? (await pickServer());
   const collected = [];
   for (let i = 0; i < unique.length; i += CHUNK_SIZE) {
     const chunk = unique.slice(i, i + CHUNK_SIZE);
@@ -169,16 +192,29 @@ export async function fetchByUuid(uuids, opts = {}) {
     collected.push(...list);
   }
 
-  // Rebuild cache from the fresh response. Old uuids that no longer
-  // resolve are silently dropped from cache; the caller decides what
-  // to do about them via the returned array's missing entries.
-  const next = { fetchedAt: Date.now(), server, entries: {} };
+  // Rebuild cache from the fresh response. A requested uuid the response
+  // lacks was deleted upstream: remember it in `gone`, with the record the
+  // cache last had, so the next run neither refetches nor loses it. The
+  // caller still sees it as missing unless it passes `includeGone`.
+  const now = Date.now();
+  const next = { fetchedAt: now, server, entries: {}, gone: { ...cache.gone } };
   for (const s of collected) {
-    if (s?.stationuuid) next.entries[s.stationuuid] = s;
+    if (s?.stationuuid) {
+      next.entries[s.stationuuid] = s;
+      delete next.gone[s.stationuuid]; // back upstream
+    }
+  }
+  for (const uuid of unique) {
+    if (next.entries[uuid]) continue;
+    const before = cache.gone[uuid];
+    const record = cache.entries[uuid] ?? before?.record;
+    next.gone[uuid] = { since: before?.since ?? now, ...(record ? { record } : {}) };
   }
   saveCache(cacheFile, next);
 
-  return reorder(unique, collected);
+  if (!includeGone) return reorder(unique, collected);
+  const lastKnown = unique.map((uuid) => goneRecord(next.gone[uuid])).filter(Boolean);
+  return reorder(unique, [...collected, ...lastKnown]);
 }
 
 function errText(err) {

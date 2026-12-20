@@ -127,10 +127,23 @@ if (uuidsNeeded.length > 0) {
   const records = await fetchByUuid(uuidsNeeded, {
     offline: OFFLINE,
     allowMissing: OFFLINE && ALLOW_MISSING_RB,
+    includeGone: true,
   });
-  for (const r of records) rbByUuid.set(r.stationuuid, r);
+  const lastKnown = [];
+  for (const r of records) {
+    if (r._goneSince) lastKnown.push(r);
+    else rbByUuid.set(r.stationuuid, r);
+  }
   const missing = uuidsNeeded.filter((u) => !rbByUuid.has(u));
   missingUpstream = new Set(missing);
+  // A deleted record's last known copy still supplies favicon, tags,
+  // codec, bitrate and geo (#815), but never the stream: a station whose
+  // only stream came from a record that no longer exists must still fail
+  // the guard below until someone confirms the URL (#896).
+  for (const r of lastKnown) {
+    const { url: _url, url_resolved: _resolved, ...baseline } = r;
+    rbByUuid.set(r.stationuuid, baseline);
+  }
   if (missing.length > 0) {
     // Missing upstream is non-fatal — local fields may still cover it,
     // but the operator should know.
