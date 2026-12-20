@@ -264710,7 +264710,11 @@
   broadcaster: independent
   status: stream-only
   streamUrl: "https://admin.biasradio.com/radio/8000/flac"
-  codec: OGG
+  # FLAC in an Ogg container (checked 2026-12-20). Folded into it-radio-bias
+  # as a second stream via catalog-dedupe-overrides.yaml (#883). Bitrate is
+  # measured (about 1.7 Mbit/s), so the lossless feed ranks as the best variant.
+  codec: FLAC
+  bitrate: 1700
   tags: [pop]
   stationuuid: fc31c05f-5858-47fa-9861-660cbfa8ead3
   changeuuid: 90aefee8-9118-401b-b986-e478eef20d48
