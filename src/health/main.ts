@@ -20,7 +20,7 @@
  */
 
 import { byCountry, playFigures } from './aggregate';
-import { columnChart, hbarChart, hideTip, keyed, type HBarItem } from './charts';
+import { columnChart, hbarChart, hideTip, keyed, platformBars, platformColumns, platformKey, type HBarItem } from './charts';
 import {
   DEFAULT_FILTERS,
   ISSUES,
@@ -72,7 +72,7 @@ import {
   type Grade,
 } from './score';
 import { STATS_WORKER_BASE } from '../config';
-import { listenerFigures, type ListenerFigure, type ListenerPayload } from './listeners';
+import { listenerCharts, listenerFigures, type ListenerFigure, type ListenerPayload } from './listeners';
 import { bootstrapTheme, wireThemeToggle } from './theme';
 import { countryName, el, fmtDateTime, fmtDay, fmtInt, fmtPct, relDay, stateMark, trendChart, type MarkState } from './ui';
 
@@ -124,6 +124,17 @@ function renderListenerFigures(payload: ListenerPayload | null, failed = false):
         sub: failed ? 'Could not be loaded just now' : f.sub,
       }),
     ),
+  );
+  const charts = listenerCharts(payload);
+  const legend = must('listener-legend');
+  legend.hidden = !charts.split;
+  legend.replaceChildren(platformKey('web', 'Web'), platformKey('ios', 'iOS'));
+  must('daily-chart').replaceChildren(platformColumns(charts.days, charts.split));
+  must('top-chart').replaceChildren(
+    platformBars(charts.stations, charts.split, (name) => {
+      setFilters({ ...view.f, q: name });
+      toTable();
+    }),
   );
 }
 

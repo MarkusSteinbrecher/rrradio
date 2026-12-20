@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { listenerFigures } from './listeners';
+import { listenerCharts, listenerFigures } from './listeners';
 
 describe('listenerFigures', () => {
   it('shows dashes worth of nulls when the Worker gave nothing', () => {
@@ -37,5 +37,34 @@ describe('listenerFigures', () => {
     expect(f[0].value).toBe(50);
     expect(f[0].sub).toBe('Web and iOS app');
     expect(f[2].value).toBe(9);
+  });
+
+  it('shapes the per-day and top-station charts', () => {
+    const c = listenerCharts({
+      days: ['2026-12-19', '2026-12-20'],
+      top_stations: { items: [], total: 30, distinct_stations: 2 },
+      platforms: {
+        totals: { all: 30, ios: 10 },
+        distinct: { all: 2, ios: 1, web: 2 },
+        plays_per_day: { all: [20, 10], ios: [4, 6] },
+        stations: [
+          { name: 'B', count: 10, ios: 10 },
+          { name: 'A', count: 20, ios: 0 },
+        ],
+      },
+    });
+    expect(c.split).toBe(true);
+    expect(c.days).toEqual([
+      { day: '2026-12-19', label: '19', web: 16, ios: 4 },
+      { day: '2026-12-20', label: '20', web: 4, ios: 6 },
+    ]);
+    expect(c.stations).toEqual([
+      { name: 'A', web: 20, ios: 0 },
+      { name: 'B', web: 0, ios: 10 },
+    ]);
+  });
+
+  it('gives empty charts when the Worker gave nothing', () => {
+    expect(listenerCharts(null)).toEqual({ split: false, days: [], stations: [] });
   });
 });

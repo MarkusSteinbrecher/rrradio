@@ -895,3 +895,43 @@ td.col-info { padding-inline: 0 var(--space-3); }
 [id^="sec-"], #stations { scroll-margin-top: calc(var(--sticky-top, 0px) + var(--space-4)); }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ── Listener charts ─────────────────────────────────────────────── */
+
+:root { --plat-web: var(--accent-solid); --plat-ios: var(--fg-default); }
+.swatch--web, .hbar__seg--web, .pcol__seg--web { background: var(--plat-web); }
+.swatch--ios, .hbar__seg--ios, .pcol__seg--ios { background: var(--plat-ios); }
+.panels--listeners { margin-top: 0; }
+/* The day chart grows to the height of the station list beside it. */
+.panel--fill { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+.panel--fill .pcols { height: 100%; min-height: 13rem; }
+.panels--listeners .panel__title { font-size: 0.9375rem; }
+.hbar--station { grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr) minmax(2.5rem, auto); }
+.pcols {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  height: 13rem;
+}
+.pcol { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); cursor: default; }
+.pcol__plot {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-1);
+  border-bottom: var(--border-hairline) solid var(--border-default);
+}
+.pcol__num { font: var(--font-caption); letter-spacing: var(--tracking-xs); color: var(--fg-muted); font-family: var(--font-mono); }
+.pcol__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+  width: min(100%, 3.5rem);
+  flex: none;
+}
+.pcol__seg { min-height: var(--space-half); }
+.pcol__seg:first-child { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.pcol__day { text-align: center; font: var(--font-caption); letter-spacing: var(--tracking-xs); color: var(--fg-subtle); font-family: var(--font-mono); }

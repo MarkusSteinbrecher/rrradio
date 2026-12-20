@@ -4,7 +4,7 @@
  * (`/api/public/dashboard`). Pure: the page fetches, this shapes.
  */
 
-import { playsView, type PlatformsPayload, type PublicTotals, type TopStationItem } from '../dashboard';
+import { dayLabel, playsView, type PlatformsPayload, type PlaysView, type PublicTotals, type TopStationItem } from '../dashboard';
 
 /** The parts of the Worker's dashboard payload this page reads. */
 export interface ListenerPayload {
@@ -24,11 +24,8 @@ export interface ListenerFigure {
   sub: string;
 }
 
-/** The figures in display order. iOS downloads appear only once the
- *  Worker has a count, as on the Stats sheet. */
-export function listenerFigures(payload: ListenerPayload | null, fallbackDays = 7): ListenerFigure[] {
-  const days = payload?.range_days ?? fallbackDays;
-  const view = playsView(
+function viewOf(payload: ListenerPayload | null, limit: number): PlaysView {
+  return playsView(
     {
       platforms: payload?.platforms,
       items: payload?.top_stations?.items ?? [],
@@ -37,7 +34,32 @@ export function listenerFigures(payload: ListenerPayload | null, fallbackDays = 
       days: payload?.days ?? [],
     },
     'all',
+    limit,
   );
+}
+
+export interface ListenerCharts {
+  /** Whether the Worker split the plays into web and iOS. */
+  split: boolean;
+  days: Array<{ day: string; label: string; web: number; ios: number }>;
+  stations: Array<{ name: string; web: number; ios: number }>;
+}
+
+/** Plays per day and the most-played stations, as the Stats sheet draws them. */
+export function listenerCharts(payload: ListenerPayload | null, topN = 10): ListenerCharts {
+  const view = viewOf(payload, topN);
+  return {
+    split: view.hasSplit,
+    days: view.perDay.map((d) => ({ ...d, label: dayLabel(d.day, view.perDay.length) })),
+    stations: view.stations.map((s) => ({ name: s.name, web: s.web, ios: s.ios })),
+  };
+}
+
+/** The figures in display order. iOS downloads appear only once the
+ *  Worker has a count, as on the Stats sheet. */
+export function listenerFigures(payload: ListenerPayload | null, fallbackDays = 7): ListenerFigure[] {
+  const days = payload?.range_days ?? fallbackDays;
+  const view = viewOf(payload, 0);
   const n = (v: number): string => v.toLocaleString('en-US');
   const figures: ListenerFigure[] = [
     {
