@@ -8091,8 +8091,6 @@
   country: DE
   status: working
 - id: de-0n-classic-rock
-  stationuuid: d7f5a497-40ec-11e9-aa55-52543be04c81
-  changeuuid: 5a13233a-1694-4bae-93b0-82391be72528
   reviewedAt: 2026-05-02
   geo:
     - 50.11
@@ -8108,6 +8106,9 @@
     - rock
     - germany
   country: DE
+  streamUrl: https://0n-classicrock.radionetz.de/0n-classicrock.mp3
+  homepage: https://www.radio-browser.info/
+  favicon: https://www.0nradio.com/logos/0n-classic-rock_600x600.jpg
   status: icy-only
 - id: de-0n-70s
   stationuuid: 6cddaca1-f2c1-11e8-a471-52543be04c81
@@ -8128,8 +8129,6 @@
   country: DE
   status: icy-only
 - id: de-0n-80s
-  stationuuid: 8a41b60c-f115-11e8-a471-52543be04c81
-  changeuuid: ac8d7536-6cd9-489b-9cce-d3d8cc5e5aeb
   reviewedAt: 2026-05-02
   geo:
     - 50.11
@@ -8144,6 +8143,9 @@
     - pop
     - germany
   country: DE
+  streamUrl: https://0n-80s.radionetz.de/0n-80s.mp3
+  homepage: https://www.radio-browser.info/
+  favicon: https://www.0nradio.com/logos/0n-80s_600x600.jpg
   status: icy-only
 - id: de-0n-90s
   stationuuid: 6217a525-f2c2-11e8-a471-52543be04c81
@@ -8221,8 +8223,6 @@
   status: icy-only
 - id: de-0nlineradio-soft-rock
   faviconBlocked: true
-  stationuuid: 143caaf5-1354-442b-bc83-3bae08aa45c7
-  changeuuid: c55fb3af-e193-4095-bd54-35c2f054bbaf
   reviewedAt: 2026-05-02
   geo:
     - 50.11
@@ -8238,6 +8238,8 @@
     - pop rock
     - germany
   country: DE
+  streamUrl: https://stream.0nlineradio.com/soft-rock?ref=radiobrowser
+  homepage: https://www.radio-browser.info/
   status: icy-only
 - id: de-reggae-rastamusic
   stationuuid: 960ebc25-0601-11e8-ae97-52543be04c81
@@ -13659,8 +13661,6 @@
 - id: cz-evropa-2
   favicon: "https://m.actve.net/e2/favicon/apple-touch-icon.png"
   faviconSource: radio-browser
-  stationuuid: 1b568695-9ce7-493d-ba72-d9b3d5e0a364
-  changeuuid: 16b907d9-9ae7-4e16-9326-3dcc00ac2e65
   reviewedAt: 2026-04-30
   geo:
     - 50.0755
@@ -13675,6 +13675,7 @@
     - czech
   homepage: https://www.evropa2.cz/
   country: CZ
+  streamUrl: https://ice.actve.net/fm-evropa2-128
   status: stream-only
 - id: cz-impuls
   favicon: "https://1gr.cz/u/favicon/apple-touch-icon/impuls.png"
@@ -13954,8 +13955,6 @@
   country: HR
   status: stream-only
 - id: hr-hkr
-  stationuuid: 5d429726-08ac-4785-8e12-292054d1d6cc
-  changeuuid: b924d6ae-5a25-4773-a604-e839a94d96b0
   reviewedAt: 2026-04-30
   geo:
     - 45.815
@@ -13972,6 +13971,7 @@
   faviconSource: radio-browser
   homepage: https://hkr.hr/
   country: HR
+  streamUrl: https://stream.hkr.hr/hkr.mp3
   status: stream-only
 - id: hr-radio101
   favicon: "https://radio101.hr/wp-content/uploads/2025/02/cropped-Untitled-design-2025-02-07T100038.410-180x180.png"
@@ -14140,8 +14140,6 @@
   country: RO
   status: stream-only
 - id: ro-europa-fm
-  stationuuid: c63f7402-f143-4f92-9cc9-e2d49f2a0bc5
-  changeuuid: c1808aee-d8f5-4951-b554-f9f409d5413b
   reviewedAt: 2026-04-30
   geo:
     - 44.4268
@@ -14160,6 +14158,8 @@
   faviconLicense: broadcaster-implicit
   homepage: https://www.europafm.ro/
   country: RO
+  streamUrl: https://astreaming.edi.ro:8443/EuropaFM_aac
+  bitrate: 64
   status: stream-only
 - id: ro-virgin-radio
   stationuuid: 961acccd-0601-11e8-ae97-52543be04c81
@@ -14202,8 +14202,6 @@
   country: RO
   status: stream-only
 - id: ro-magic-fm
-  stationuuid: 5e7667bc-98db-4772-be99-cf6e2e10d73f
-  changeuuid: eeb6eeeb-87ba-4046-a2ea-f5b3ee256d61
   reviewedAt: 2026-04-30
   geo:
     - 44.4268
@@ -14219,6 +14217,8 @@
   faviconSource: broadcaster-site
   homepage: https://www.magicfm.ro/
   country: RO
+  streamUrl: https://live.magicfm.ro/magicfm.aacp
+  bitrate: 80
   status: stream-only
 - id: ro-pro-fm
   stationuuid: 960ee76f-0601-11e8-ae97-52543be04c81
@@ -14346,8 +14346,6 @@
   country: SK
   status: stream-only
 - id: sk-radio-fm
-  stationuuid: 576e64fd-74ac-11ea-b1cf-52543be04c81
-  changeuuid: bcd51d56-89b3-42f7-8bb3-0953cbbe1325
   reviewedAt: 2026-04-30
   geo:
     - 48.1486
@@ -14366,6 +14364,7 @@
   faviconSource: radio-browser
   homepage: https://www.rtvs.sk/radio/fm
   country: SK
+  streamUrl: https://icecast.stv.livebox.sk/fm_128.mp3
   status: stream-only
 - id: sk-radio-devin
   stationuuid: 96252946-0601-11e8-ae97-52543be04c81
@@ -14484,8 +14483,6 @@
   faviconBlocked: true
   faviconBlockedBy: station-probe
   faviconBlockedReason: not-image ×8 · 2026-09-17→2026-11-05
-  stationuuid: cb61763d-d635-4983-82c1-4a6a1e8ad17b
-  changeuuid: dfcd876b-27e3-483a-a5da-4c01f3fbb653
   reviewedAt: 2026-04-30
   geo:
     - 48.1486
@@ -14499,13 +14496,13 @@
     - slovak
   homepage: https://www.europa2.sk/
   country: SK
+  streamUrl: https://stream.bauermedia.sk/europa2.mp3
+  bitrate: 128
   status: stream-only
 - id: sk-radio-melody
   favicon: stations/sk-radio-melody.png
   faviconSourceUrl: "https://www.radiomelody.sk/wp-content/themes/melody/assets/logo.svg"
   faviconSource: radio-browser
-  stationuuid: f75cc3d3-10eb-40e3-926a-a9030eae3bba
-  changeuuid: e00f2baa-5865-46cd-99ee-aa743cde6384
   reviewedAt: 2026-04-30
   geo:
     - 48.1486
@@ -14519,6 +14516,8 @@
     - slovak
   homepage: https://www.melody.sk/
   country: SK
+  streamUrl: https://stream.bauermedia.sk/melody-hi.mp3
+  bitrate: 128
   status: stream-only
 - id: sk-radio-expres
   stationuuid: 7759341b-7e8d-462b-885a-d6e974fc3816
@@ -14610,8 +14609,6 @@
 - id: bg-bg-estrada
   favicon: "https://media.metacast.eu/pictures/01_2021/DWbGdwO2ntMCels09JiL-63902.png"
   faviconSource: radio-browser
-  stationuuid: 96163d8b-0601-11e8-ae97-52543be04c81
-  changeuuid: 5b54e88f-5e3d-4292-9883-9aad3a99f2d5
   reviewedAt: 2026-04-30
   geo:
     - 42.6977
@@ -14626,6 +14623,7 @@
     - bulgarian
   homepage: https://play.global.audio/
   country: BG
+  streamUrl: https://play.global.audio/bgestrada
   status: stream-only
 - id: bg-energy-nrj
   favicon: "https://www.radioenergy.bg/theme_assets/commons/images/logos/nrj_footer.svg"
@@ -14654,8 +14652,6 @@
 - id: bg-radio-veselina
   favicon: "https://img1.wsimg.com/cdnassets/transform/bfa8cd58-2650-4746-bf80-4babd8cd4e55/android-chrome-192x192"
   faviconSource: radio-browser
-  stationuuid: f4f82780-1bcb-4f5f-9f58-b0db5af0d568
-  changeuuid: 37329c25-8416-48b3-9bc8-b171b7635983
   reviewedAt: 2026-04-30
   geo:
     - 42.6977
@@ -14669,6 +14665,8 @@
     - bulgarian
   homepage: https://www.radioveselina.com/
   country: BG
+  streamUrl: https://bss1.neterra.tv/veselina/veselina.m3u8
+  bitrate: 105
   status: stream-only
 - id: bg-bad-rock
   brokenSince: 2026-10-17
@@ -14697,8 +14695,6 @@
   country: BG
   status: broken
 - id: ua-radio-nv
-  stationuuid: 8c0a93e5-7e5a-499d-85eb-347e40445ad1
-  changeuuid: bd914661-8d4e-40b4-9486-b5c9acf8e868
   reviewedAt: 2026-04-30
   geo:
     - 50.4501
@@ -14715,6 +14711,7 @@
   faviconSource: broadcaster-site
   homepage: https://nv.ua/radio
   country: UA
+  streamUrl: https://online-radio.nv.ua/radionv.mp3
   status: stream-only
 - id: ua-yedyni-novyny
   stationuuid: 52be99a0-c223-4ddf-8e71-1eb0b43552f3
@@ -14909,8 +14906,6 @@
   country: UA
   status: stream-only
 - id: rs-radio-beograd-1
-  stationuuid: dd6ef396-b24c-46b6-af9a-05f4ef18ffe7
-  changeuuid: 2682d9da-bfa3-4546-9a79-6733dbed52e5
   reviewedAt: 2026-04-30
   geo:
     - 44.7866
@@ -14927,6 +14922,7 @@
   faviconSource: broadcaster-site
   homepage: https://www.rts.rs/page/radio/sr/program/1.html
   country: RS
+  streamUrl: https://rtsradio-live.morescreens.com/RTS_2_001/audio/chunklist.m3u8
   status: stream-only
 - id: rs-radio-beograd-2
   stationuuid: 484e20b7-b2f9-443d-b9a9-6a554efccff8
@@ -15088,8 +15084,6 @@
   country: RS
   status: stream-only
 - id: rs-play-radio
-  stationuuid: 83aee402-c381-458e-b471-16a806e8dd69
-  changeuuid: efc4656a-762d-43d1-8b6a-869bd8d623d0
   reviewedAt: 2026-04-30
   geo:
     - 44.7866
@@ -15105,10 +15099,10 @@
   faviconSource: broadcaster-site
   homepage: https://www.playradio.rs/
   country: RS
+  streamUrl: https://stream.playradio.rs:8443/play.mp3
+  bitrate: 128
   status: stream-only
 - id: rs-radio-lola
-  stationuuid: 0e0d15ed-2e2f-4b81-ac37-d20172966959
-  changeuuid: 22143880-9c99-4716-b105-94647e459252
   reviewedAt: 2026-04-30
   geo:
     - 44.7866
@@ -15127,6 +15121,7 @@
   faviconLicense: broadcaster-implicit
   homepage: https://www.tdiradio.com/
   country: RS
+  streamUrl: https://streaming.tdiradio.com/radiolola.mp3
   status: stream-only
 - id: rs-rock-radio-beograd
   brokenSince: 2026-11-10
@@ -15210,6 +15205,9 @@
   country: BA
   status: stream-only
 - id: ba-srce-krajine
+  brokenSince: 2026-12-20
+  brokenFrom: stream-only
+  brokenReason: same stream as rs-radio-srce-krajine, which stays published; RB record gone
   stationuuid: 9fcccba7-d1a2-4066-a337-0a1bbb788b11
   changeuuid: abafbd24-9200-4d88-9f53-4c0400cd226d
   reviewedAt: 2026-04-30
@@ -15227,7 +15225,7 @@
   faviconSource: broadcaster-site
   homepage: https://www.srce-krajine.com/
   country: BA
-  status: stream-only
+  status: broken
 - id: ba-antena-radio
   stationuuid: 08963e11-87c0-4a7b-8c05-4eb2321f29ef
   changeuuid: 7925e709-6d3d-4ab0-855d-370059e0b050
@@ -15292,8 +15290,6 @@
 - id: jp-listen-moe
   favicon: "https://listen.moe/images/apple-touch-icon.png"
   faviconSource: broadcaster-site
-  stationuuid: e4e4d123-0616-11ea-afd6-52543be04c81
-  changeuuid: 8362b009-fe46-45c4-86ab-d7c9f6993add
   reviewedAt: 2026-04-30
   geo:
     - 35.6762
@@ -15307,12 +15303,12 @@
     - japanese
   homepage: https://listen.moe/
   country: JP
+  streamUrl: https://listen.moe/stream
+  bitrate: 192
   status: stream-only
 - id: jp-anime-para-ti
   favicon: "https://cdn.onlineradiobox.com/img/l/8/104068.v2.png"
   faviconSource: radio-browser
-  stationuuid: 1adf1539-e647-44c3-85d8-b437b768fb8c
-  changeuuid: 0e26c2fc-4e3b-4c75-bd4b-5122c5efc129
   reviewedAt: 2026-04-30
   geo:
     - 35.6762
@@ -15328,12 +15324,11 @@
     - japanese
   homepage: https://www.animeparati.com/
   country: JP
+  streamUrl: https://stream.zeno.fm/qpn8mkt8c4duv
   status: stream-only
 - id: jp-box-japan-citypop
   favicon: "https://r2.streamafrica.net/radios/01J65CR99GVHS3A7CT7D53C415.jpg"
   faviconSource: radio-browser
-  stationuuid: 30b09043-9b67-43d7-b9c6-b4401e5cb636
-  changeuuid: 7bde6139-f287-4549-ab60-d65f600484bd
   reviewedAt: 2026-04-30
   geo:
     - 35.6762
@@ -15347,10 +15342,9 @@
     - japanese
   homepage: https://radiobox.fm/
   country: JP
+  streamUrl: https://play.streamafrica.net/japancitypop
   status: stream-only
 - id: jp-big-b-jpop
-  stationuuid: 37d1f4fb-0812-432d-af30-e91ca28ae05c
-  changeuuid: 92a06dfa-6351-4cdb-bb1a-246f48fe6540
   reviewedAt: 2026-04-30
   geo:
     - 35.6762
@@ -15366,8 +15360,13 @@
   faviconSource: broadcaster-site
   homepage: https://www.bigbradio.net/
   country: JP
+  streamUrl: https://antares.dribbcast.com/proxy/jpop?mp=/s
+  bitrate: 192
   status: stream-only
 - id: jp-free-fm-tokyo
+  brokenSince: 2026-12-20
+  brokenFrom: stream-only
+  brokenReason: stream plays another station (icy-name Free FM World, rocafmadrid.radioca.st); RB record gone
   favicon: "https://cdn.onlineradiobox.com/img/l/5/79635.v9.png"
   faviconSource: radio-browser
   stationuuid: af566e6b-3d2b-4b96-92ca-a9cb183e6fd8
@@ -15385,7 +15384,7 @@
     - japanese
   homepage: https://freefm.tokyo/
   country: JP
-  status: stream-only
+  status: broken
 - id: jp-free-fm-80
   favicon: "https://freefmradio.net/assets/img/freefmworld-icon-512.png"
   faviconSource: broadcaster-site
@@ -15537,8 +15536,6 @@
   country: JP
   status: stream-only
 - id: jp-radio
-  stationuuid: 7b85cb6b-ebb8-11e8-a471-52543be04c81
-  changeuuid: 3bdbf5af-b82d-48c3-935d-ab8244108b7d
   reviewedAt: 2026-04-30
   geo:
     - 35.6762
@@ -15555,12 +15552,11 @@
   faviconSource: broadcaster-site
   homepage: https://r-a-d.io/
   country: JP
+  streamUrl: https://relay0.r-a-d.io/main.mp3
   status: stream-only
 - id: jp-chofu-fm
   favicon: "https://www.chofu-fm.com/wpsys/wp-content/themes/chofu_fm/img/favicon.png"
   faviconSource: broadcaster-site
-  stationuuid: fb462bde-d4dc-4f05-8654-69350a6b3816
-  changeuuid: 48f5db9b-4030-4f48-9563-755e218362b9
   reviewedAt: 2026-04-30
   geo:
     - 35.6517
@@ -15574,6 +15570,7 @@
     - japanese
   homepage: https://www.chofu-fm.com/
   country: JP
+  streamUrl: https://mtist.as.smartstream.ne.jp/30039/livestream/chunklist.m3u8
   status: stream-only
 - id: jp-fred-film
   favicon: "https://www.fred.fm/wp-content/uploads/2014/12/Fred-Logo_trasp_-copia.png"
@@ -15616,8 +15613,6 @@
 - id: tw-rti-cbs
   favicon: "https://www.rti.org.tw/Static/tw/image/classifyLogo.png"
   faviconSource: broadcaster-site
-  stationuuid: b40c66c7-c7d1-498d-8a06-375fa94c03fc
-  changeuuid: 4e40ea96-7afb-422a-97f0-44495be7b9ec
   reviewedAt: 2026-04-30
   geo:
     - 25.033
@@ -15633,6 +15628,7 @@
     - taiwanese
   homepage: https://www.rti.org.tw/
   country: TW
+  streamUrl: https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti3/chunklist.m3u8
   status: stream-only
 - id: tw-rti-vot
   favicon: "https://www.rti.org.tw/Static/tw/image/classifyLogo.png"
@@ -15658,8 +15654,6 @@
 - id: tw-taipei-fm
   favicon: "https://www-ws.gov.taipei/001/Upload/FBsharelogo.jpg"
   faviconSource: radio-browser
-  stationuuid: 96b88cb2-76a4-43fb-9257-e791103f5fa8
-  changeuuid: 6716479d-9c27-44e5-bd07-0533dd9f67df
   reviewedAt: 2026-04-30
   geo:
     - 25.033
@@ -15675,6 +15669,8 @@
     - taiwanese
   homepage: https://www.radio.gov.taipei/
   country: TW
+  streamUrl: https://stream.ginnet.cloud/live0130lo-yfyo/_definst_/fm/playlist.m3u8
+  bitrate: 322
   status: stream-only
 - id: tw-cheng-sheng
   stationuuid: 44b20dae-1bbe-48d1-9f79-3c1f5396ef90
@@ -15718,8 +15714,6 @@
 - id: tw-good-news-fm909
   favicon: "https://cdn.instant.audio/images/logos/radios-tw/good-news-fm.png"
   faviconSource: radio-browser
-  stationuuid: bf3382fb-d8b8-448c-b69f-35e2e39a4904
-  changeuuid: c0aa3210-8906-4b6f-bfcb-49c0e53aa439
   reviewedAt: 2026-04-30
   geo:
     - 25.033
@@ -15734,6 +15728,8 @@
     - taiwanese
   homepage: https://www.goodnews.org.tw/
   country: TW
+  streamUrl: https://stream.ginnet.cloud/live0119lo-p4rb/_definst_/fm909/playlist.m3u8
+  bitrate: 65
   status: stream-only
 - id: tw-good-news-classic
   favicon: "https://cdn.instant.audio/images/logos/radios-tw/good-news-fm.png"
@@ -16101,8 +16097,6 @@
 - id: il-galey-yisrael
   favicon: "https://cdn.onlineradiobox.com/img/l/4/118774.v1.png"
   faviconSource: radio-browser
-  stationuuid: c7a3001d-f31b-4f7a-90fe-ea4b689150e9
-  changeuuid: 91ea6cc0-f36f-44c1-ac2f-c3a630bfb3cd
   reviewedAt: 2026-04-30
   geo:
     - 31.7683
@@ -16116,6 +16110,8 @@
     - israeli
   homepage: https://www.galyi.org.il/
   country: IL
+  streamUrl: https://cdn.cybercdn.live/Galei_Israel/Live/icecast.audio
+  bitrate: 128
   status: stream-only
 - id: ve-adulto-joven-881
   favicon: "https://88punto1fm.com/site/wp-content/uploads/2024/07/cropped-fnd-192x192.png"
@@ -16282,8 +16278,6 @@
   country: UY
   status: stream-only
 - id: uy-emisora-del-sur
-  stationuuid: f4319198-0aef-47b1-a95f-6c0df8e30871
-  changeuuid: 1a83f71b-e60c-488e-a47c-f905cbf2f6df
   reviewedAt: 2026-04-30
   geo:
     - -34.9011
@@ -16301,10 +16295,10 @@
   faviconSource: radio-browser
   homepage: https://emisoradelsur.uy/
   country: UY
+  streamUrl: https://radios.iwstreaming.uy/8034/stream
+  bitrate: 64
   status: stream-only
 - id: uy-babel
-  stationuuid: b88337cc-110c-45c9-a482-9138a393eaeb
-  changeuuid: acbe29a7-ff48-460a-ab46-ac7ec0a4f5f2
   reviewedAt: 2026-04-30
   geo:
     - -34.9011
@@ -16322,6 +16316,8 @@
   faviconSource: radio-browser
   homepage: https://radiobabel.uy/
   country: UY
+  streamUrl: https://radios.iwstreaming.uy/8030/stream
+  bitrate: 128
   status: stream-only
 - id: uy-fm-inolvidable
   favicon: "https://inolvidablefm.com.uy/wp-content/uploads/2023/09/cropped-Icono-LocationMesa-de-trabajo-1-1-270x270.png"
@@ -16329,8 +16325,6 @@
   faviconSourceUrl: "https://inolvidablefm.com.uy/"
   faviconSourceType: cdn
   faviconLicense: broadcaster-implicit
-  stationuuid: d920b239-2c22-4913-92f2-555973548dd5
-  changeuuid: 5710f3be-166b-4d6e-a4a2-2bcc3b3a9087
   reviewedAt: 2026-04-30
   geo:
     - -34.9011
@@ -16345,6 +16339,8 @@
     - uruguayan
   homepage: https://inolvidable.com.uy/
   country: UY
+  streamUrl: https://inolvidable-2.nty.uy/
+  bitrate: 128
   status: stream-only
 - id: uy-radio-pipi-cucu
   stationuuid: ee04add0-4028-49ca-b59d-57a74e5e4a77
@@ -16373,8 +16369,6 @@
   faviconSourceUrl: "https://commons.wikimedia.org/wiki/File:Elespectadoram850.png"
   faviconSourceType: cdn
   faviconLicense: cc-by-sa-4.0
-  stationuuid: 74cb6221-f1ad-45a3-99d1-34ecf7ad5a9b
-  changeuuid: 69df6380-8005-4212-a797-e6b78f6c532a
   reviewedAt: 2026-04-30
   geo:
     - -34.9011
@@ -16389,8 +16383,13 @@
     - uruguayan
   homepage: https://www.espectador.com/
   country: UY
+  streamUrl: https://espectador-1.nty.uy/
+  bitrate: 128
   status: stream-only
 - id: uy-concierto-fm-95
+  brokenSince: 2026-12-20
+  brokenFrom: stream-only
+  brokenReason: stream host conectperu.com times out; RB record gone
   favicon: "https://cdn-profiles.tunein.com/s149403/images/logod.jpg"
   faviconSource: radio-browser
   stationuuid: 42edf7a6-ed2d-4c02-ae9d-bca6f6809648
@@ -16409,10 +16408,8 @@
     - uruguayan
   homepage: https://www.conciertofm.com.uy/
   country: UY
-  status: stream-only
+  status: broken
 - id: uy-azul-fm-1019
-  stationuuid: f51dc707-4538-4f8d-8fd2-2933013c8389
-  changeuuid: a00a0c62-4607-4e77-b663-908683cf261a
   reviewedAt: 2026-04-30
   geo:
     - -34.9011
@@ -16432,6 +16429,8 @@
   faviconLicense: broadcaster-implicit
   homepage: https://azulfm.com.uy/
   country: UY
+  streamUrl: https://azul-2.nty.uy/
+  bitrate: 128
   status: stream-only
 - id: uy-970-universal
   faviconBlocked: true
@@ -16503,8 +16502,6 @@
   faviconSourceType: cdn
   faviconSourceUrl: https://www.canelaradio.com/
   faviconLicense: broadcaster-implicit
-  stationuuid: 2730de1b-dcd9-41aa-adcb-ff202d4cad22
-  changeuuid: 0268ff80-e04c-4a7f-95c7-ac329f73a92e
   reviewedAt: 2026-04-30
   geo:
     - -2.1894
@@ -16519,6 +16516,8 @@
     - ecuadorian
   homepage: https://www.canelaradio.com/
   country: EC
+  streamUrl: https://canelaradio.makrodigital.com/stream/canelaradioguayaquil
+  bitrate: 64
   status: stream-only
 - id: ec-la-otra-913
   favicon: "https://web.laotrafm.com/wp-content/uploads/2020/09/favicon.png"
@@ -16629,8 +16628,6 @@
   faviconSourceUrl: "https://diblu.ec/"
   faviconSourceType: cdn
   faviconLicense: broadcaster-implicit
-  stationuuid: 4eaf7c6f-8fb0-46a5-858f-2e9337aa2046
-  changeuuid: e1bd7c03-0509-443f-a3f7-b4b96bf3ffbd
   reviewedAt: 2026-04-30
   geo:
     - -0.1807
@@ -16644,6 +16641,8 @@
     - ecuadorian
   homepage: https://www.radiodiblu.com/
   country: EC
+  streamUrl: https://streamingecuador.net:9002/stream
+  bitrate: 24
   status: stream-only
 - id: ec-la-redonda-969
   brokenSince: 2026-10-06
@@ -16765,8 +16764,6 @@
   favicon: stations/pe-studio-92.png
   faviconSourceUrl: "https://sstudio92.radio-grpp.io/static/img/logo_studio92.svg"
   faviconSource: radio-browser
-  stationuuid: cfdebe47-26c0-442f-88d5-e6f63148c635
-  changeuuid: 789337cc-069e-4137-9dc7-84f8a1026502
   reviewedAt: 2026-04-30
   geo:
     - -12.0464
@@ -16781,6 +16778,8 @@
     - peruvian
   homepage: https://www.studio92.pe/
   country: PE
+  streamUrl: https://mdstrm.com/audio/5fada553978fe1080e3ac5ea/icecast.audio
+  bitrate: 192
   status: stream-only
 - id: pe-corazon
   favicon: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Logo_corazon2024.svg"
@@ -16808,8 +16807,6 @@
 - id: pe-la-mega
   favicon: "https://cdn.onlineradiobox.com/img/l/0/26640.v8.png"
   faviconSource: radio-browser
-  stationuuid: d104634a-7073-4e67-9d64-2e50398eb857
-  changeuuid: cfc5bc87-0f88-4029-9513-ec91dddd662a
   reviewedAt: 2026-04-30
   geo:
     - -12.0464
@@ -16824,13 +16821,13 @@
     - peruvian
   homepage: https://www.lamegaperu.com/
   country: PE
+  streamUrl: https://us-b4-p-e-pb13-audio.cdn.mdstrm.com/live-audio-aw/5fada56fe4e09508207a7951?
+  bitrate: 128
   status: stream-only
 - id: pe-la-zona
   favicon: stations/pe-la-zona.png
   faviconSourceUrl: "https://sstudio92.radio-grpp.io/static/img/logos/la_zona.svg"
   faviconSource: radio-browser
-  stationuuid: 97a514db-b31f-4bd7-97c7-d308195644d3
-  changeuuid: b46841b4-def8-4296-b3a2-0b1cdaf81c3c
   reviewedAt: 2026-04-30
   geo:
     - -12.0464
@@ -16845,6 +16842,8 @@
     - peruvian
   homepage: https://www.lazona.pe/
   country: PE
+  streamUrl: https://mdstrm.com/audio/5fada54116646e098d97e6a5/icecast.audio
+  bitrate: 128
   status: stream-only
 - id: pe-panamericana
   favicon: "https://cdn.onlineradiobox.com/img/l/0/133620.v4.png"
@@ -17250,8 +17249,6 @@
   faviconSourceUrl: "https://www.radio10.com.ar/"
   faviconSourceType: cdn
   faviconLicense: broadcaster-implicit
-  stationuuid: 7bc38611-e8d6-494d-9f71-2c1be5341f12
-  changeuuid: 00e6d13f-f4ef-4766-935b-dd7036aed4a5
   reviewedAt: 2026-04-30
   geo:
     - -34.6037
@@ -17266,6 +17263,8 @@
     - argentinian
   homepage: https://www.radio10.com.ar/
   country: AR
+  streamUrl: https://radio10.stweb.tv/radio10/live/playlist.m3u8
+  bitrate: 65
   status: stream-only
 - id: ar-con-vos
   favicon: "https://static.radioconvos.com.ar/uploads/2025/04/Favicon_RCV-460x460.jpg"
@@ -17291,6 +17290,9 @@
   country: AR
   status: stream-only
 - id: ar-el-destape
+  brokenSince: 2026-12-20
+  brokenFrom: stream-only
+  brokenReason: stream announces "transmision no disponible"; RB record gone
   favicon: "https://www.eldestapeweb.com/img/favicons/android-icon-192x192.png"
   faviconSource: broadcaster-site
   stationuuid: d76b99ea-c4bf-47e5-8a42-e336ee48c031
@@ -17309,7 +17311,7 @@
     - argentinian
   homepage: https://www.eldestapeweb.com/
   country: AR
-  status: stream-only
+  status: broken
 - id: ar-la-red
   favicon: "https://www.lared.am/css-custom/316/favicons/android-chrome-512x512.png"
   faviconSource: broadcaster-site
@@ -17782,8 +17784,6 @@
   faviconSourceUrl: "https://commons.wikimedia.org/wiki/File:R%C3%A1dio_Cidade_Rio_logo_2019.svg"
   faviconSourceType: cdn
   faviconLicense: public-domain
-  stationuuid: 06da0d92-28c2-11e9-a80b-52543be04c81
-  changeuuid: b486da18-3d06-4c27-9bd9-472dc7ce7c5d
   reviewedAt: 2026-04-30
   geo:
     - -22.9068
@@ -17798,13 +17798,13 @@
     - brazilian
   homepage: https://www.radiocidade.fm/
   country: BR
+  streamUrl: https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOCIDADEAAC.aac
+  bitrate: 48
   status: stream-only
 - id: br-mix-fm
   faviconBlocked: true
   faviconBlockedBy: station-probe
   faviconBlockedReason: HTTP 404 ×3 · 2026-11-16→2026-11-30
-  stationuuid: 61156199-ece3-413e-ac39-7b2483513ab2
-  changeuuid: aa1cd035-a83a-4df9-b5b6-1d80954e1252
   reviewedAt: 2026-04-30
   geo:
     - -23.5505
@@ -17819,6 +17819,8 @@
     - brazilian
   homepage: https://www.mixfm.com.br/
   country: BR
+  streamUrl: https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_SAOPAULOAAC.aac
+  bitrate: 64
   status: stream-only
 - id: br-89-rock
   favicon: "https://upload.wikimedia.org/wikipedia/commons/3/33/R%C3%A1dio_Rock_logo.svg"
@@ -17826,8 +17828,6 @@
   faviconSourceUrl: "https://commons.wikimedia.org/wiki/File:R%C3%A1dio_Rock_logo.svg"
   faviconSourceType: cdn
   faviconLicense: public-domain
-  stationuuid: 65908a60-3a4c-4d8c-b66c-d8eb96faefc6
-  changeuuid: 91b5647a-c103-4568-8c51-90ed4c8b0a60
   reviewedAt: 2026-04-30
   geo:
     - -23.5505
@@ -17841,6 +17841,8 @@
     - brazilian
   homepage: https://www.89fm.com.br/
   country: BR
+  streamUrl: https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_89FM_ADP.aac?dist=site-89fm
+  bitrate: 128
   status: stream-only
 - id: br-jb-fm
   favicon: "https://jb.fm/favicon.png"
@@ -17869,8 +17871,6 @@
 - id: br-saudade-fm
   favicon: "https://www.saudadefm.com.br/wp-content/uploads/2023/01/logo-web-saudadefm-menor-180x180.png"
   faviconSource: broadcaster-site
-  stationuuid: 5dcbb03d-423a-4f97-8af5-b95981094c69
-  changeuuid: 8f5ccb1f-0f6a-4df5-9860-564a4964e85c
   reviewedAt: 2026-04-30
   geo:
     - -23.5505
@@ -17885,12 +17885,12 @@
     - brazilian
   homepage: https://saudadefm.com.br/
   country: BR
+  streamUrl: https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac
+  bitrate: 64
   status: stream-only
 - id: br-bossa-jazz
   favicon: "https://bossajazzbrasil.com/wp-content/uploads/2020/12/cropped-bjs-app-180x180.png"
   faviconSource: broadcaster-site
-  stationuuid: 7ada8a81-5ae1-418c-8f18-51d2f38d86a4
-  changeuuid: 136d096f-a604-44c6-b8d1-7a9dee57a105
   reviewedAt: 2026-04-30
   geo:
     - -23.5505
@@ -17905,6 +17905,8 @@
     - brazilian
   homepage: https://www.bossajazzbrasil.com/
   country: BR
+  streamUrl: https://centova5.transmissaodigital.com:20104/live
+  bitrate: 64
   status: stream-only
 - id: br-bons-tempos
   favicon: "https://cdn.onlineradiobox.com/img/l/5/41465.v12.png"
@@ -17928,8 +17930,6 @@
   favicon: "https://gauchazh.clicrbs.com.br/static/images/share.jpg?w=1200&amp;h=675&amp;a=c&amp;version=1575255600"
   faviconSource: broadcaster-api
   faviconLicense: broadcaster-implicit
-  stationuuid: 46d02cdb-49a6-11e9-a4d7-52543be04c81
-  changeuuid: aaf1333e-34a4-4ceb-96e8-9de40283a2a8
   reviewedAt: 2026-04-30
   geo:
     - -30.0346
@@ -17945,13 +17945,13 @@
     - brazilian
   homepage: https://gaucha.clicrbs.com.br/
   country: BR
+  streamUrl: https://1132747t.ha.azioncdn.net/primary/gaucha_rbs.sdp/playlist.m3u8
+  bitrate: 1000
   status: stream-only
 - id: za-jacaranda-fm
   favicon: stations/za-jacaranda-fm.png
   faviconSourceUrl: "https://turntable.kagiso.io/core/images/jacaranda/logo_md.svg"
   faviconSource: radio-browser
-  stationuuid: 9614225b-0601-11e8-ae97-52543be04c81
-  changeuuid: 027a5582-4920-48c3-9bb3-c310ef41cc17
   reviewedAt: 2026-04-30
   geo:
     - -25.7461
@@ -17967,6 +17967,8 @@
     - south african
   homepage: https://www.jacarandafm.com/
   country: ZA
+  streamUrl: https://edge.iono.fm/xice/jacarandafm_live_medium.aac
+  bitrate: 48
   status: stream-only
 - id: za-kaya-fm
   stationuuid: 4520e100-0609-11ea-afd6-52543be04c81
@@ -18034,8 +18036,6 @@
   faviconSourceUrl: "https://www.ukhozifm.co.za/"
   faviconSourceType: cdn
   faviconLicense: broadcaster-implicit
-  stationuuid: ac81df15-039c-43df-b944-7462426b9db5
-  changeuuid: 30cf7409-716d-46c4-8b5c-7a50288222df
   reviewedAt: 2026-04-30
   geo:
     - -29.8587
@@ -18050,6 +18050,8 @@
     - south african
   homepage: https://www.ukhozifm.co.za/
   country: ZA
+  streamUrl: https://playerservices.streamtheworld.com/api/livestream-redirect/UKHOZIFMAAC_SC?dist=triton-widget&pname=tdwidgets
+  bitrate: 48
   status: stream-only
 - id: za-947
   stationuuid: ab05e667-14e1-11e8-ae97-52543be04c81
@@ -18157,8 +18159,6 @@
 - id: za-amapiano-fm
   favicon: "https://cdn.instant.audio/images/logos/radiosa-org/amapiano.png"
   faviconSource: radio-browser
-  stationuuid: bed37ad7-1542-4455-96ea-6b7608c7bc8f
-  changeuuid: b9f7efb8-4c12-46a4-9dad-34741780a5e5
   reviewedAt: 2026-04-30
   geo:
     - -26.2041
@@ -18173,11 +18173,11 @@
     - south african
   homepage: https://amapianofm.co.za/
   country: ZA
+  streamUrl: https://stream.zeno.fm/xs6zeac1ts8uv
+  bitrate: 128
   status: stream-only
 - id: za-joy-gospel
   faviconBlocked: true
-  stationuuid: 22a21e54-0c74-4c29-868c-8e8dd6ab8f22
-  changeuuid: 01bf86b2-a06c-4b7a-b686-df64c10931e1
   reviewedAt: 2026-04-30
   geo:
     - -26.2041
@@ -18192,6 +18192,8 @@
     - south african
   homepage: https://joygospelradio.co.za/
   country: ZA
+  streamUrl: https://servidor17.brlogic.com:7012/live
+  bitrate: 64
   status: stream-only
 - id: ug-mutundwe
   brokenSince: 2026-10-12
@@ -18220,8 +18222,6 @@
 - id: ug-pearl-fm
   favicon: "https://www.pearlfmuganda.com/pearlfmlogo.png"
   faviconSource: radio-browser
-  stationuuid: bf8d199f-e158-4205-bd1d-7cec0b8158aa
-  changeuuid: 113507af-8c46-4bf6-a4e0-279e2c503cda
   reviewedAt: 2026-04-30
   geo:
     - 0.3476
@@ -18236,12 +18236,12 @@
     - ugandan
   homepage: https://www.pearlfm.ug/
   country: UG
+  streamUrl: https://dc4.serverse.com/proxy/pearlfm/stream/1/
+  bitrate: 256
   status: stream-only
 - id: ug-radio-buddu
   favicon: "https://cdn.onlineradiobox.com/img/l/8/131138.v1.png"
   faviconSource: radio-browser
-  stationuuid: e2d2f120-6771-4e92-8fff-7e5ba1052414
-  changeuuid: cf8b038a-217b-40d7-868d-3351a8a468f7
   reviewedAt: 2026-04-30
   geo:
     - 0.0853
@@ -18255,8 +18255,13 @@
     - ugandan
   homepage: https://www.radiobuddu.com/
   country: UG
+  streamUrl: https://dc4.serverse.com/proxy/ccmxrgub/stream
+  bitrate: 64
   status: stream-only
 - id: ug-akaboozi-fm
+  brokenSince: 2026-12-20
+  brokenFrom: stream-only
+  brokenReason: last known stream is plain http on a bare IP with no https; RB record gone
   favicon: "https://cdn.instant.audio/images/logos/radio-co-ug/akaboozi-fm.png"
   faviconSource: radio-browser
   stationuuid: 9a8f7fb5-3159-11ea-afca-52543be04c81
@@ -18274,7 +18279,7 @@
     - ugandan
   homepage: https://www.akaboozifm.com/
   country: UG
-  status: stream-only
+  status: broken
   httpAllowed: true
 - id: ug-sanyu-fm
   stationuuid: 97ef6ea6-b8c1-40a4-894c-e38e87f29e46
@@ -18320,8 +18325,6 @@
 - id: id-elshinta
   favicon: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Logoelshinta.png/250px-Logoelshinta.png"
   faviconSource: wiki
-  stationuuid: b2357cbe-d080-4099-8cae-770539945230
-  changeuuid: 5294f04d-3720-4215-ac00-d5cca602abee
   reviewedAt: 2026-04-30
   geo:
     - -6.2088
@@ -18335,10 +18338,10 @@
     - indonesian
   homepage: https://www.elshinta.com/
   country: ID
+  streamUrl: https://stream-ssl.arenastreaming.com:8000/jakarta
+  bitrate: 64
   status: stream-only
 - id: id-suara-surabaya
-  stationuuid: 598aa769-a27b-4d6a-9482-9456fe0543dd
-  changeuuid: 4d08c5f7-51b6-4156-8b80-686b366309c0
   reviewedAt: 2026-04-30
   geo:
     - -7.2575
@@ -18354,12 +18357,12 @@
   faviconSource: broadcaster-site
   homepage: https://www.suarasurabaya.net/
   country: ID
+  streamUrl: https://c5.siar.us/proxy/ssfm/stream
+  bitrate: 56
   status: stream-only
 - id: id-892-campursari
   favicon: "https://campursarifm.com/images/logo-square.jpg"
   faviconSource: radio-browser
-  stationuuid: 1bdb7538-d6af-4c77-ab1e-d51185aa9384
-  changeuuid: ae9037f7-8c38-402f-ac9d-e269ee06d31c
   reviewedAt: 2026-04-30
   geo:
     - -6.2088
@@ -18374,6 +18377,8 @@
     - indonesian
   homepage: https://www.siar.us/
   country: ID
+  streamUrl: https://a8.siar.us/listen/campursari/stream
+  bitrate: 48
   status: stream-only
 - id: id-i-radio-jakarta
   favicon: "https://assets-static.iswaranetwork.com/2025/02/ISWARA-LOGO-MAIN-01.png"
@@ -18459,8 +18464,6 @@
 - id: ph-star-fm-manila
   favicon: "https://upload.wikimedia.org/wikipedia/en/thumb/6/60/1027starfm.png/250px-1027starfm.png"
   faviconSource: wiki
-  stationuuid: 9c9368a3-8f90-4fc8-ba49-1127f9861d2f
-  changeuuid: 5dbf4b3c-4190-4140-b96b-37d42ca82d65
   reviewedAt: 2026-04-30
   geo:
     - 14.5995
@@ -18474,12 +18477,12 @@
     - filipino
   homepage: https://www.bombo.com.ph/
   country: PH
+  streamUrl: https://stream-13.zeno.fm/g1pmt17nz9duv
+  bitrate: 96
   status: stream-only
 - id: ph-mor-entertainment
   favicon: "https://upload.wikimedia.org/wikipedia/en/thumb/1/15/MOR_Entertainment_logo.png/250px-MOR_Entertainment_logo.png"
   faviconSource: wiki
-  stationuuid: 96d56356-354d-4a2e-97a7-25483f992be2
-  changeuuid: d792640b-f543-4a26-8737-07cfdc9f6e82
   reviewedAt: 2026-04-30
   geo:
     - 14.5995
@@ -18493,12 +18496,12 @@
     - filipino
   homepage: https://mor.ph/
   country: PH
+  streamUrl: https://stream-37.zeno.fm/26ea0anpms8uv
+  bitrate: 64
   status: stream-only
 - id: ph-bombo-iloilo
   favicon: "https://img.bomboradyo.com/newscenter/2024/01/Default-Banner-nEWSCenter.jpg"
   faviconSource: broadcaster-site
-  stationuuid: 9be45c80-d20b-4ae5-a6cb-0ac53856086f
-  changeuuid: b8e70a74-70b9-4b8d-9505-217fdabf9244
   reviewedAt: 2026-04-30
   geo:
     - 10.7202
@@ -18512,12 +18515,12 @@
     - filipino
   homepage: https://www.bomboradyo.com/
   country: PH
+  streamUrl: https://stream.zenolive.com/gzudz59nz9duv
+  bitrate: 64
   status: stream-only
 - id: ph-win-radio-manila
   favicon: "https://winradioph.net/wp-content/uploads/Logo.png"
   faviconSource: radio-browser
-  stationuuid: 91d4bd6e-fc70-4d77-a563-99682073a7ba
-  changeuuid: 5e8bb7b1-0d32-416d-b6f9-769eafc5a889
   reviewedAt: 2026-04-30
   geo:
     - 14.5995
@@ -18531,6 +18534,8 @@
     - filipino
   homepage: https://winradio.ph/
   country: PH
+  streamUrl: https://stream-31.zeno.fm/2ss1hgnu6hhvv
+  bitrate: 192
   status: stream-only
 - id: ph-love-radio-dagupan
   favicon: "https://loveradio.com.ph/android-chrome-512x512.png"
@@ -18626,8 +18631,6 @@
   faviconSourceUrl: "https://commons.wikimedia.org/wiki/File:DWWW_Logo_2018.png"
   faviconSourceType: cdn
   faviconLicense: public-domain
-  stationuuid: 9c271a44-c6c7-46b6-a67c-805e04f7b1e1
-  changeuuid: 68d0f628-165f-468b-be4f-2ce8d0da36b8
   reviewedAt: 2026-04-30
   geo:
     - 14.5995
@@ -18641,6 +18644,8 @@
     - filipino
   homepage: https://manilabroadcasting.com/
   country: PH
+  streamUrl: https://stream.zeno.fm/kc3cct89sxquv
+  bitrate: 128
   status: stream-only
 - id: ph-budots-fm
   faviconBlocked: true
@@ -18680,8 +18685,6 @@
   country: PH
   status: stream-only
 - id: tr-trt-radyo-1
-  stationuuid: c1e2e152-71d0-458f-9c41-5fb54a33dbf8
-  changeuuid: 0620d9c7-1d63-4bd3-8952-05fc7b6f69c3
   reviewedAt: 2026-04-30
   geo:
     - 39.9334
@@ -18701,12 +18704,12 @@
   faviconLicense: public-domain
   homepage: https://www.trtradyo.com/radyo1
   country: TR
+  streamUrl: https://trt.radyotvonline.net/trt1
+  bitrate: 129
   status: stream-only
 - id: tr-trt-fm
   favicon: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/TRT_FM_logo.svg/500px-TRT_FM_logo.svg.png"
   faviconSource: wiki
-  stationuuid: 0a2c3506-a136-40f2-b008-38daf2b12fd6
-  changeuuid: 18a9174e-0393-45ba-91bc-0370fb301cde
   reviewedAt: 2026-04-30
   geo:
     - 39.9334
@@ -18720,6 +18723,8 @@
     - turkish
   homepage: https://www.trtradyo.com/trtfm
   country: TR
+  streamUrl: https://trt.radyotvonline.net/trtfm
+  bitrate: 129
   status: stream-only
 - id: tr-trt-turku
   favicon: "https://upload.wikimedia.org/wikipedia/commons/f/f6/TRT_T%C3%BCrk%C3%BC_logo.svg"
@@ -18813,8 +18818,6 @@
   country: TR
   status: stream-only
 - id: tr-power-turk
-  stationuuid: 43061315-2893-46fa-ae1e-96e767d5bce3
-  changeuuid: 3657f215-89e4-4d12-98c6-ff817c70f129
   reviewedAt: 2026-04-30
   geo:
     - 41.0082
@@ -18830,10 +18833,10 @@
   faviconSource: broadcaster-site
   homepage: https://www.powerapp.com.tr/
   country: TR
+  streamUrl: https://live.powerapp.com.tr/powerturk/abr/powerturk/128/playlist.m3u8
+  bitrate: 149
   status: stream-only
 - id: tr-kral-turk-fm
-  stationuuid: 09f8922f-56bb-41bd-ad35-a7e54c5520e3
-  changeuuid: 4cdaf11e-2c3c-43ec-bf5f-e2fbbc0436bc
   reviewedAt: 2026-04-30
   geo:
     - 41.0082
@@ -18849,12 +18852,12 @@
   faviconSource: broadcaster-site
   homepage: https://www.kralmuzik.com.tr/
   country: TR
+  streamUrl: https://live.radyositesihazir.com/8032/stream
+  bitrate: 128
   status: stream-only
 - id: tr-damar-turk-fm
   favicon: "https://cdn.onlineradiobox.com/img/l/2/68492.v23.png"
   faviconSource: radio-browser
-  stationuuid: f3dfbec0-8ddb-457c-94cd-368631337c0f
-  changeuuid: 66241db9-9721-4041-a0c7-ffc5404c1a28
   reviewedAt: 2026-04-30
   geo:
     - 41.0082
@@ -18868,6 +18871,8 @@
     - turkish
   homepage: https://www.damarturkfm.com.tr/
   country: TR
+  streamUrl: https://live.radyositesihazir.com:10997/stream
+  bitrate: 128
   status: stream-only
 - id: tr-radyo-fenomen
   stationuuid: b3e6320b-0ffc-4d4e-a999-2467897b17e6
@@ -18954,8 +18959,6 @@
   country: TR
   status: stream-only
 - id: tr-a-haber
-  stationuuid: 862444ed-dcfb-4c23-b2ad-b85d5c8f91ba
-  changeuuid: 43d79b4c-abe8-42ae-89a1-c5d0721584f9
   reviewedAt: 2026-04-30
   geo:
     - 41.0082
@@ -18971,6 +18974,8 @@
   faviconSource: radio-browser
   homepage: https://www.ahaber.com.tr/
   country: TR
+  streamUrl: https://trkvz-radyolar.ercdn.net/ahaberradyo/playlist.m3u8
+  bitrate: 64
   status: stream-only
 - id: ae-virgin-dubai
   favicon: "https://mmo.aiircdn.com/265/5e429257ac929.png"
@@ -19060,8 +19065,6 @@
   faviconSourceUrl: "https://api.audioaddict.com/v1/classicalradio/channels"
   faviconSourceType: cdn
   faviconLicense: broadcaster-implicit
-  stationuuid: 1dc6efa7-139b-4314-a990-dc954f55ed67
-  changeuuid: c08dab33-4e62-4471-9cb4-f7759d6368c8
   reviewedAt: 2026-04-30
   geo:
     - 25.2048
@@ -19076,12 +19079,12 @@
     - emirati
   homepage: https://www.uber.radio/
   country: AE
+  streamUrl: https://drive.uber.radio/uber/crmozart/icecast.audio
+  bitrate: 128
   status: stream-only
 - id: ae-exclusively-pink-floyd
   favicon: "https://cdn.onlineradiobox.com/img/l/8/91208.v6.png"
   faviconSource: radio-browser
-  stationuuid: 501e4f18-fd92-441e-b4c6-4bd4a8435672
-  changeuuid: 8d0fbca5-36f9-45b9-8c82-7122a30f0f05
   reviewedAt: 2026-04-30
   geo:
     - 25.2048
@@ -19096,6 +19099,8 @@
     - emirati
   homepage: https://www.exclusive.radio/
   country: AE
+  streamUrl: https://streaming.exclusive.radio/er/pinkfloyd/icecast.audio
+  bitrate: 128
   status: stream-only
 - id: in-vividh-bharati
   favicon: "https://prasarbharati.gov.in/wp-content/themes/prasarbharti/assets/theme-assets/images/akashwani.svg"
@@ -19103,8 +19108,6 @@
   faviconSourceUrl: "https://prasarbharati.gov.in/"
   faviconSourceType: cdn
   faviconLicense: broadcaster-implicit
-  stationuuid: 902ea231-d537-4dc8-8708-6819418086d0
-  changeuuid: 69266897-e8ae-4df4-aa56-d358e3d43e5f
   reviewedAt: 2026-04-30
   geo:
     - 28.6139
@@ -19119,6 +19122,8 @@
     - indian
   homepage: https://prasarbharati.gov.in/all-india-radio/
   country: IN
+  streamUrl: https://air.pc.cdn.bitgravity.com/air/live/pbaudio001/playlist.m3u8
+  bitrate: 93
   status: stream-only
 - id: in-air-fm-gold
   favicon: "https://prasarbharati.gov.in/wp-content/themes/prasarbharti/assets/theme-assets/images/akashwani.svg"
@@ -19192,6 +19197,9 @@
   country: IN
   status: broken
 - id: in-mirchi-top-20
+  brokenSince: 2026-12-20
+  brokenFrom: stream-only
+  brokenReason: stream is an Uber Radio channel (uber/bollywoodnow), not Radio Mirchi; RB record gone
   favicon: "https://mirchi.in/static/media/mirchi.c5ec601c.png"
   faviconSource: broadcaster-site
   faviconSourceUrl: "https://www.mirchionline.com/"
@@ -19212,8 +19220,11 @@
     - indian
   homepage: https://www.mirchionline.com/
   country: IN
-  status: stream-only
+  status: broken
 - id: in-mirchi-love
+  brokenSince: 2026-12-20
+  brokenFrom: stream-only
+  brokenReason: stream is an Uber Radio channel (uber/bollywoodlove), not Radio Mirchi; in-ishq-fm carries the same stream; RB record gone
   favicon: "https://mirchi.in/static/media/mirchi.c5ec601c.png"
   faviconSource: broadcaster-site
   faviconSourceUrl: "https://www.mirchionline.com/"
@@ -19234,8 +19245,11 @@
     - indian
   homepage: https://www.mirchionline.com/
   country: IN
-  status: stream-only
+  status: broken
 - id: in-big-fm
+  brokenSince: 2026-12-20
+  brokenFrom: stream-only
+  brokenReason: stream identifies as Big FM Tamil (icy-name), published as in-big-fm-tamil; RB record gone
   favicon: "https://bigfmindia.com/wp-content/themes/big-fm/assets/images/logo.png"
   faviconSource: broadcaster-site
   faviconSourceUrl: "https://www.bigfmindia.com/"
@@ -19256,7 +19270,7 @@
     - indian
   homepage: https://www.bigfmindia.com/
   country: IN
-  status: stream-only
+  status: broken
 - id: in-red-fm
   brokenSince: 2026-10-12
   brokenFrom: stream-only
@@ -19286,8 +19300,6 @@
 - id: in-fever
   favicon: "https://static.hugedomains.com/images/hdv3-img/og_hugedomains.png"
   faviconSource: radio-browser
-  stationuuid: f493846c-22b0-44fb-a932-ee4e990043ea
-  changeuuid: 4b35032b-3b2c-419c-9fdf-b8182df0e251
   reviewedAt: 2026-04-30
   geo:
     - 19.076
@@ -19301,6 +19313,8 @@
     - indian
   homepage: https://www.feverfm.com/
   country: IN
+  streamUrl: https://radio.canstream.co.uk:8115/live.mp3
+  bitrate: 128
   status: stream-only
 - id: in-bollywood-gaane-purane
   favicon: "https://proxy.zeno.fm/content/stations/agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgICQ5_-smwgMCxIOU3RhdGlvblByb2ZpbGUYgICQp4-XzQgMogEEemVubw/image/?u=1745502568000"
@@ -19447,8 +19461,6 @@
   country: CN
   status: stream-only
 - id: cn-cctv-13
-  stationuuid: 2bf82625-6e78-445d-afff-e51e53c369a9
-  changeuuid: 0723fc5c-4827-46da-950a-0f7db7dce3ac
   reviewedAt: 2026-04-30
   geo:
     - 39.9042
@@ -19465,6 +19477,7 @@
   faviconSource: radio-browser
   homepage: https://tv.cctv.com/
   country: CN
+  streamUrl: https://piccpndali.v.myalicdn.com/audio/cctv13_2.m3u8
   status: stream-only
 - id: cn-cctv-4
   stationuuid: 7478cbd8-9217-4e39-8da7-a0d4385685ce
@@ -19581,8 +19594,6 @@
 - id: cn-500-classics
   favicon: "https://sss.qtfm.cn/favicon.ico"
   faviconSource: radio-browser
-  stationuuid: 815f20d0-3ecd-49d2-8449-9725e82b5f64
-  changeuuid: 07e45491-1414-4508-9973-cb885aaf710a
   reviewedAt: 2026-04-30
   geo:
     - 39.9042
@@ -19596,6 +19607,7 @@
     - chinese
   homepage: https://www.qingting.fm/
   country: CN
+  streamUrl: https://lhttp.qtfm.cn/live/5022308/64k.mp3
   status: stream-only
 - id: cn-lianggangzhisheng
   favicon: "https://sss.qtfm.cn/favicon.ico"
@@ -19720,8 +19732,6 @@
   country: GR
   status: stream-only
 - id: gr-zeppelin
-  stationuuid: 605b2521-e764-42ba-8be0-473fc096a3b3
-  changeuuid: 61ca669e-cfe7-42d7-bd0b-56cfa33cabae
   reviewedAt: 2026-04-30
   geo:
     - 37.9838
@@ -19737,6 +19747,8 @@
   faviconSource: broadcaster-site
   homepage: https://www.ertecho.gr/radio/zeppelin/
   country: GR
+  streamUrl: https://radiostreaming.ert.gr/ert-zeppelin
+  bitrate: 192
   status: stream-only
 - id: gr-skai-1003
   stationuuid: 2d35016c-59d8-11e9-a622-52543be04c81
@@ -19925,8 +19937,6 @@
   faviconSourceType: cdn
   faviconLicense: broadcaster-implicit
   faviconBlocked: true
-  stationuuid: bbed394d-8907-435f-8714-8b24c1c56399
-  changeuuid: dace0c8c-312e-4f96-b91b-56aff27fb400
   reviewedAt: 2026-04-30
   geo:
     - 25.6866
@@ -19941,6 +19951,8 @@
     - mexican
   homepage: https://retrolandigital.com/
   country: MX
+  streamUrl: https://panel.retrolandigital.com/radio/8110/listen
+  bitrate: 96
   status: stream-only
 - id: mx-cumbias-inmortales
   favicon: "https://cumbiasinmortales.com/images/cumbias-inmortales.png"
@@ -19949,8 +19961,6 @@
   faviconSourceType: cdn
   faviconLicense: broadcaster-implicit
   faviconBlocked: true
-  stationuuid: 659f5596-51a8-4e3a-802e-ef5e6ceb61d0
-  changeuuid: 1a73f53f-da08-4715-bf37-b0ca30a969de
   reviewedAt: 2026-04-30
   geo:
     - 25.6866
@@ -19965,6 +19975,8 @@
     - mexican
   homepage: https://retrolandigital.com/
   country: MX
+  streamUrl: https://panel.retrolandigital.com/listen/cumbias_inmortales_radio/listen
+  bitrate: 96
   status: stream-only
 - id: mx-889-noticias
   favicon: "https://upload.wikimedia.org/wikipedia/commons/6/68/XHM-FM.webp"
@@ -19972,8 +19984,6 @@
   faviconSourceUrl: "https://commons.wikimedia.org/wiki/File:XHM-FM.webp"
   faviconSourceType: cdn
   faviconLicense: cc-by-sa-4.0
-  stationuuid: a0b40c3f-aede-46e9-b67f-38cd8b262936
-  changeuuid: 96d58201-72d9-4bd7-bca8-3d2ca8ed9659
   reviewedAt: 2026-04-30
   geo:
     - 19.4326
@@ -19988,6 +19998,8 @@
     - mexican
   homepage: https://www.radiocentro.com.mx/
   country: MX
+  streamUrl: https://playerservices.streamtheworld.com/api/livestream-redirect/XHMFMAAC_SC.aac
+  bitrate: 48
   status: stream-only
 - id: mx-amor-cdmx
   favicon: "https://upload.wikimedia.org/wikipedia/commons/b/bf/XHSH-FM.png"
@@ -19995,8 +20007,6 @@
   faviconSourceUrl: "https://commons.wikimedia.org/wiki/File:XHSH-FM.png"
   faviconSourceType: cdn
   faviconLicense: cc-by-sa-4.0
-  stationuuid: 11ee3ad5-ead9-47de-ab04-7e0d06789a15
-  changeuuid: dda9afb5-aff4-430a-b877-1b7e0359039e
   reviewedAt: 2026-04-30
   geo:
     - 19.4326
@@ -20011,6 +20021,8 @@
     - mexican
   homepage: https://www.radiocentro.com.mx/amor/
   country: MX
+  streamUrl: https://13743.live.streamtheworld.com:443/XHSHFMAAC.aac
+  bitrate: 48
   status: stream-only
 - id: mx-la-ke-buena
   favicon: "https://www.kebuena.com.mx/wp-content/uploads/2020/11/Logo-La-KB-Web.png"
@@ -20018,8 +20030,6 @@
   faviconSourceUrl: "https://www.kebuena.com.mx/"
   faviconSourceType: cdn
   faviconLicense: broadcaster-implicit
-  stationuuid: 427e7eda-148e-4da0-b63b-eb4bb9be92ab
-  changeuuid: 96913214-b4ac-4902-be0f-6e96d1be11e1
   reviewedAt: 2026-04-30
   geo:
     - 19.4326
@@ -20034,6 +20044,8 @@
     - mexican
   homepage: https://www.lakebuena.com/
   country: MX
+  streamUrl: https://playerservices.streamtheworld.com/api/livestream-redirect/KEBUENAAAC.aac
+  bitrate: 192
   status: stream-only
 - id: mx-los-40
   favicon: "https://los40es00.epimg.net/estaticos/recursosgraficos/v1/img/app/los40_192.png"
@@ -20083,8 +20095,6 @@
   faviconSourceUrl: "https://commons.wikimedia.org/wiki/File:La_Comadre_Logo.jpg"
   faviconSourceType: cdn
   faviconLicense: cc-by-sa-4.0
-  stationuuid: d6f68e4e-d46f-4702-aafe-710d8c9883ec
-  changeuuid: 95cbe40f-fc82-485b-a0b1-ed8c711c3923
   reviewedAt: 2026-04-30
   geo:
     - 19.4326
@@ -20099,6 +20109,8 @@
     - mexican
   homepage: https://lacomadre.com.mx/
   country: MX
+  streamUrl: https://playerservices.streamtheworld.com/api/livestream-redirect/XELAMAAC.aac
+  bitrate: 48
   status: stream-only
 - id: mx-mix-cdmx
   favicon: "https://upload.wikimedia.org/wikipedia/commons/d/d1/XHDFM-FM.png"
@@ -20106,8 +20118,6 @@
   faviconSourceUrl: "https://commons.wikimedia.org/wiki/File:XHDFM-FM.png"
   faviconSourceType: cdn
   faviconLicense: cc-by-4.0
-  stationuuid: 15a269a7-9f65-4deb-874a-4b4e6c65c358
-  changeuuid: 3e29d724-001d-4440-bbe6-f628911b9381
   reviewedAt: 2026-04-30
   geo:
     - 19.4326
@@ -20122,6 +20132,8 @@
     - mexican
   homepage: https://www.acir.com.mx/
   country: MX
+  streamUrl: https://18363.live.streamtheworld.com:443/XHDFMFMAAC.aac
+  bitrate: 48
   status: stream-only
 - id: mx-universal-cdmx
   favicon: "https://cdn-profiles.tunein.com/s1171/images/logod.png?t=637908714790000000"
@@ -20187,8 +20199,6 @@
 - id: mx-radio-felicidad
   favicon: "https://upload.wikimedia.org/wikipedia/en/1/1d/XEFR_RadioFelicidad1180_logo.jpg"
   faviconSource: wiki
-  stationuuid: 177cc601-a536-41cc-bd67-7d10b1a5dee1
-  changeuuid: a96a2740-5d25-4637-8e02-b857b57c55cb
   reviewedAt: 2026-04-30
   geo:
     - 19.4326
@@ -20203,6 +20213,8 @@
     - mexican
   homepage: https://www.radiocentro.com.mx/
   country: MX
+  streamUrl: https://playerservices.streamtheworld.com/api/livestream-redirect/XEFRAMAAC.aac
+  bitrate: 48
   status: stream-only
 - id: mx-alfa
   favicon: "https://upload.wikimedia.org/wikipedia/commons/e/e8/Alfa_91.3_FM.jpg"
@@ -20210,8 +20222,6 @@
   faviconSourceUrl: "https://commons.wikimedia.org/wiki/File:Alfa_91.3_FM.jpg"
   faviconSourceType: cdn
   faviconLicense: public-domain
-  stationuuid: 5766fc5b-ce3e-4f46-a5b3-c274ea46d8e6
-  changeuuid: 38781172-6f2f-4f15-a5a1-83c68ac829bf
   reviewedAt: 2026-04-30
   geo:
     - 19.4326
@@ -20227,6 +20237,8 @@
     - mexican
   homepage: https://www.alfaradio.com.mx/
   country: MX
+  streamUrl: https://playerservices.streamtheworld.com/api/livestream-redirect/XHFAJ_FMAAC.aac
+  bitrate: 128
   status: stream-only
 - id: mx-la-z
   favicon: "https://grc-media.nyc3.cdn.digitaloceanspaces.com/uploads/sites/2/2025/10/logo_LaZ_400.webp"
@@ -20234,8 +20246,6 @@
   faviconSourceUrl: "https://grc-media.nyc3.cdn.digitaloceanspaces.com/uploads/sites/2/2025/10/logo_LaZ_400.webp"
   faviconSourceType: cdn
   faviconLicense: broadcaster-implicit
-  stationuuid: 5355a4fe-be93-4f87-a172-0aa89638dcaa
-  changeuuid: deebdffa-63cd-46b7-9279-5dbc59720c63
   reviewedAt: 2026-04-30
   geo:
     - 19.4326
@@ -20250,6 +20260,8 @@
     - mexican
   homepage: https://www.laz.com.mx/
   country: MX
+  streamUrl: https://playerservices.streamtheworld.com/api/livestream-redirect/XEQR_FMAAC.aac
+  bitrate: 128
   status: stream-only
 - id: mx-banda-933
   favicon: "https://banda933.com.mx/wp-content/themes/radio/images/ogp.png"
@@ -20257,8 +20269,6 @@
   faviconSourceUrl: "https://banda933.com.mx/"
   faviconSourceType: cdn
   faviconLicense: broadcaster-implicit
-  stationuuid: f94514ec-c316-4d21-bd27-b7f0e8e1944b
-  changeuuid: 83876d3d-6a17-40f3-8b1d-715e8e86a3c9
   reviewedAt: 2026-04-30
   geo:
     - 25.6866
@@ -20273,6 +20283,8 @@
     - mexican
   homepage: https://www.banda93.com.mx/
   country: MX
+  streamUrl: https://playerservices.streamtheworld.com/api/livestream-redirect/XHQQ_FMAAC.aac
+  bitrate: 128
   status: stream-only
 - id: ru-radio-vanya
   stationuuid: 63688c44-e90b-11e8-a471-52543be04c81
@@ -20453,8 +20465,6 @@
   faviconSourceType: cdn
   faviconSourceUrl: https://www.radiorecord.ru/
   faviconLicense: broadcaster-implicit
-  stationuuid: b3c3ac25-ea2c-4865-8444-7ba9a71960f8
-  changeuuid: eb683138-f09c-422a-b074-27e1ca6ded91
   reviewedAt: 2026-04-30
   geo:
     - 59.9311
@@ -20468,6 +20478,7 @@
     - russian
   homepage: https://www.radiorecord.ru/
   country: RU
+  streamUrl: https://radiorecord.hostingradio.ru/rus96.aacp
   status: stream-only
 - id: ru-russian-pesni
   stationuuid: 964da270-0601-11e8-ae97-52543be04c81
