@@ -72,7 +72,8 @@ import {
   type Grade,
 } from './score';
 import { STATS_WORKER_BASE } from '../config';
-import { listenerCharts, listenerFigures, type ListenerFigure, type ListenerPayload } from './listeners';
+import { flagEmoji } from '../station-display';
+import { listenerCharts, listenerCountries, listenerFigures, type ListenerFigure, type ListenerPayload } from './listeners';
 import { bootstrapTheme, wireThemeToggle } from './theme';
 import { countryName, el, fmtDateTime, fmtDay, fmtInt, fmtPct, relDay, stateMark, trendChart, type MarkState } from './ui';
 
@@ -114,7 +115,12 @@ const LISTENER_DAYS = 7;
 const LISTENER_URL = `${STATS_WORKER_BASE}/api/public/dashboard?days=${LISTENER_DAYS}`;
 const LISTENER_ICON: Record<ListenerFigure['key'], IconName> = { plays: 'plays', visits: 'visits', stations: 'stream', downloads: 'phone' };
 
+/** The Worker's answer, kept for the country chart (redrawn with the filters). */
+let listenerPayload: ListenerPayload | null = null;
+
 function renderListenerFigures(payload: ListenerPayload | null, failed = false): void {
+  listenerPayload = payload;
+  if (dash) renderListeners();
   must('listener-kpis').replaceChildren(
     ...listenerFigures(payload, LISTENER_DAYS).map((f) =>
       figureTile({
@@ -381,7 +387,6 @@ function renderFigures(scope: HealthRow[]): void {
   if (!dash.plays) {
     const none = 'No play data in this build';
     figures.push(
-      { icon: 'plays', title: 'Plays', value: '—', sub: none },
       { icon: 'yes', title: 'Plays on a working stream', value: '—', sub: none },
       { icon: 'work', title: 'Played stations needing work', value: '—', sub: none },
     );
@@ -389,14 +394,8 @@ function renderFigures(scope: HealthRow[]): void {
     const p = playFigures(scope);
     figures.push(
       {
-        icon: 'plays',
-        title: `Plays, last ${playDays()} days`,
-        value: fmtInt(p.plays),
-        sub: `on ${plural(p.played, 'station')}${dash.plays.capped ? ' (most played only)' : ''}`,
-      },
-      {
         icon: 'yes',
-        title: 'Plays on a working stream',
+        title: `Plays on a working stream, ${playDays()} days`,
         value: fmtPct(p.playsChecked ? p.playsOnPlaying / p.playsChecked : null),
         sub: p.playedFailing
           ? `${plural(p.playsOnFailing, 'play')} on ${plural(p.playedFailing, 'station')} failing today`
@@ -525,8 +524,14 @@ function renderChecks(scope: HealthRow[]): void {
 function renderListeners(): void {
   const body = must('listeners-chart');
   const note = must('listeners-note');
-  const countries = dash.plays?.countries ?? [];
-  if (countries.length === 0) {
+  const legend = must('countries-legend');
+  // Live from the Worker, split web / iOS like the other listener charts;
+  // the build's own unsplit list stands in until (or unless) it answers.
+  const live = listenerCountries(listenerPayload);
+  const fallback = dash.plays?.countries ?? [];
+  legend.hidden = !live?.split;
+  legend.replaceChildren(platformKey('web', 'Web'), platformKey('ios', 'iOS'));
+  if (!live && fallback.length === 0) {
     note.textContent = '';
     body.replaceChildren(el('p', { class: 'chart-empty' }, 'No listener data in this build.'));
     return;
@@ -534,17 +539,22 @@ function renderListeners(): void {
   // What the catalog offers each of those countries: how many stations
   // from there, and how many of them play.
   const catalog = new Map(byCountry(dash.rows).map((c) => [c.cc, c]));
-  const items: HBarItem[] = countries.slice(0, LISTENER_COUNTRIES).map(([cc, count]) => {
+  const offer = (cc: string): string => {
     const c = catalog.get(cc);
     const checked = c ? c.good + c.weak + c.bad : 0;
-    return {
-      key: cc,
-      label: countryName(cc),
-      value: count,
-      note: c ? `${fmtInt(c.total)} stations, ${fmtPct(checked ? c.good / checked : null, 0)} playing` : 'no stations',
-    };
-  });
-  note.textContent = `Visits and plays by listener country, last ${playDays()} days, with the stations the catalog has from there. Pick a country to see its stations.`;
+    return c ? `${fmtInt(c.total)} stations, ${fmtPct(checked ? c.good / checked : null, 0)} playing` : 'no stations';
+  };
+  const items: HBarItem[] = live
+    ? live.items.slice(0, LISTENER_COUNTRIES).map((c) => ({
+        key: c.cc,
+        label: countryName(c.cc),
+        value: c.web + c.ios,
+        platform: live.split ? { web: c.web, ios: c.ios } : undefined,
+        note: offer(c.cc),
+      }))
+    : fallback.slice(0, LISTENER_COUNTRIES).map(([cc, count]) => ({ key: cc, label: countryName(cc), value: count, note: offer(cc) }));
+  const days = live ? (listenerPayload?.range_days ?? LISTENER_DAYS) : playDays();
+  note.textContent = `Web visits and iOS plays by listener country, last ${days} days, with the stations the catalog has from there. Pick a country to see its stations.`;
   body.replaceChildren(
     hbarChart(items, {
       selected: view.f.cc === 'all' ? null : view.f.cc,
@@ -847,6 +857,19 @@ function initInfoCard(): void {
   window.addEventListener('resize', follow);
 }
 
+/** The station's country as its flag; the name is the tooltip (and is
+ *  written out on phones, where the row has the room and no hover). */
+function countryCell(row: HealthRow): HTMLElement {
+  if (!row.cc) return el('td', { class: 'col-cc', 'data-label': 'Country' }, '—');
+  const name = countryName(row.cc);
+  return el(
+    'td',
+    { class: 'col-cc', 'data-label': 'Country', title: name },
+    el('span', { class: 'cc__flag', role: 'img', 'aria-label': name }, flagEmoji(row.cc) || row.cc),
+    el('span', { class: 'cc__name', 'aria-hidden': 'true' }, name),
+  );
+}
+
 /** Info button (the full card) and, where the station has one, a direct
  *  link to its website. */
 function infoCell(row: HealthRow): HTMLElement {
@@ -924,7 +947,7 @@ function stationRow(row: HealthRow, maxPlays: number): HTMLElement {
       ),
     ),
     infoCell(row),
-    el('td', { class: 'col-cc', 'data-label': 'Country' }, row.cc ? countryName(row.cc) : '—'),
+    countryCell(row),
     playsCell(row, maxPlays),
     el(
       'td',
@@ -1031,8 +1054,7 @@ function trackStickyTop(): void {
   set();
 }
 
-/** Section nav: mark the section in view, and open History when asked
- *  for (it sits in a closed disclosure). */
+/** Section nav: mark the section in view. */
 function initSectionNav(): void {
   const links = [...must('secnav').querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
   const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
@@ -1062,13 +1084,6 @@ function initSectionNav(): void {
   };
   window.addEventListener('scroll', mark, { passive: true });
   window.addEventListener('resize', mark);
-  for (const a of links) {
-    if (a.hash !== '#sec-history') continue;
-    a.addEventListener('click', () => {
-      const d = document.querySelector<HTMLDetailsElement>('#sec-history details');
-      if (d) d.open = true;
-    });
-  }
   mark();
 }
 

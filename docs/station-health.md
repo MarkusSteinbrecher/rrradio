@@ -632,26 +632,28 @@ healthy the catalog is, and what to fix next. It is public. (The older
   (`/`, `/?tab=fav`, `/?tab=library`). The dashboard itself is a small chart
   icon, lit on this page; the same icon sits in the app's nav as
   `#dashboard-link`, `hidden` until the dashboard is announced there. Under
-  the nav is the page's section nav (Listeners, Health, Stations,
-  History), centred, which marks the section in view. Both stay pinned. The
-  filter bar sits under them and is pinned too on desktop (not on phones),
-  and the table head pins under whatever is pinned.
+  the nav is the page's section nav (Listeners, Health, Stations), centred,
+  which marks the section in view. Both stay pinned. The filter bar sits under
+  them and is pinned too on desktop (not on phones), and the table head pins
+  under whatever is pinned.
 - **Listeners**: plays (web and iOS), web visits and stations played over the
   last 7 days, and iOS downloads once known. The same figures as the app's
   Stats sheet, read live from the stats Worker (`/api/public/dashboard`);
   site-wide, not narrowed by the filters. Dashes when the Worker is unreachable.
-  Beside the figures on desktop: plays per day (web and iOS stacked). Under them:
-  the ten most-played stations (picking one searches the table for it) beside
-  **Where listeners are**.
-- **Station health** figures: stations playing; plays in the last 30 days; the share of
-  those plays that went to a station whose stream works; and how many played
-  stations have something to fix, with a button that opens them as a work list.
-- **Quality by check** (part of Station health, under its figures): stream, now playing, logo, homepage. Each row has the
-  share that passes, a meter, when the check last ran, and its weak and bad
-  counts as buttons that list those stations.
-- **Where listeners are** (in the Listeners section): listener countries (visits and plays, site-wide),
-  each with the number of catalog stations from that country and their share
-  playing. Picking one scopes the page to that country's stations.
+  Beside the figures on desktop: plays per day (web and iOS stacked). Under
+  them: the ten most-played stations (picking one searches the table for it)
+  beside **Where listeners are**: listener countries from the same Worker
+  answer, each bar split into web visits and iOS plays, with the number of
+  catalog stations from that country and their share playing. Picking one
+  scopes the page to that country's stations. If the Worker does not answer,
+  the build's own unsplit 30-day list stands in.
+- **Station health**: stations playing; the share of the last 30 days' plays
+  that went to a station whose stream works; and how many played stations have
+  something to fix, with a button that opens them as a work list. Under the
+  figures, **Quality by check**: stream, now playing, logo, homepage, side by
+  side. Each has the share that passes, a meter, when the check last ran, and
+  its weak and bad counts as buttons that list those stations. Under that, a
+  folded **Trend and automatic fixes** block.
 - **Stations**: one table, most played first, so a problem on a station people
   listen to comes before the same problem on one nobody plays. Tabs narrow it
   to Needs work / Stream / Now playing / Logo / Homepage / All, each with its

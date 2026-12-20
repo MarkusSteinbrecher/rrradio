@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { listenerCharts, listenerFigures } from './listeners';
+import { listenerCharts, listenerCountries, listenerFigures } from './listeners';
 
 describe('listenerFigures', () => {
   it('shows dashes worth of nulls when the Worker gave nothing', () => {
@@ -66,5 +66,27 @@ describe('listenerFigures', () => {
 
   it('gives empty charts when the Worker gave nothing', () => {
     expect(listenerCharts(null)).toEqual({ split: false, days: [], stations: [] });
+  });
+
+  it('splits listener countries into web and iOS', () => {
+    const c = listenerCountries({
+      locations: { items: [{ code: 'de', name: 'Germany', count: 10 }, { code: 'US', name: 'United States', count: 30 }] },
+      locations_ios: { items: [{ code: 'US', name: 'United States', count: 12 }] },
+    });
+    expect(c).toEqual({
+      split: true,
+      items: [
+        { cc: 'US', web: 18, ios: 12 },
+        { cc: 'DE', web: 10, ios: 0 },
+      ],
+    });
+  });
+
+  it('has no country list without the Worker, and no split without iOS countries', () => {
+    expect(listenerCountries(null)).toBeNull();
+    expect(listenerCountries({ locations: { items: [{ code: 'CH', name: 'Switzerland', count: 3 }] } })).toEqual({
+      split: false,
+      items: [{ cc: 'CH', web: 3, ios: 0 }],
+    });
   });
 });

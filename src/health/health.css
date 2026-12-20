@@ -1009,3 +1009,19 @@ html { scroll-behavior: smooth; }
 /* Quality by check is part of Station health: same card gap as above. */
 #sec-health .kpis__list { padding-bottom: 0; }
 #sec-health .panels--quality { margin-top: var(--space-3); }
+
+/* ── Review round: aligned check bars, flags, three health figures ── */
+
+/* Cards in one row share a height; their content stays at the top so
+   the meters line up whatever wraps underneath. */
+.check { align-content: start; }
+#kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { #kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.health-history { margin-top: var(--space-3); }
+.cc__flag { font-size: 1.25rem; line-height: 1; cursor: default; }
+.cc__name { display: none; }
+.col-cc { width: 1%; }
+@media (max-width: 760px) {
+  .cc__name { display: inline; }
+  .cc__flag { font-size: 1rem; }
+}

@@ -68,6 +68,8 @@ export interface HBarItem {
   /** Bar length. For split bars, the row total (unchecked included). */
   value: number;
   split?: Split;
+  /** Web and iOS parts of the bar, instead of `split`. */
+  platform?: { web: number; ios: number };
   /** Text after the number, e.g. "97% playing". */
   note?: string;
 }
@@ -105,6 +107,13 @@ export function hbarChart(items: HBarItem[], opts: HBarOptions): HTMLElement {
         seg.style.flexGrow = String(rest);
         lane.append(seg);
       }
+    } else if (item.platform) {
+      for (const side of ['web', 'ios'] as const) {
+        if (item.platform[side] <= 0) continue;
+        const seg = el('i', { class: `hbar__seg hbar__seg--${side}` });
+        seg.style.flexGrow = String(item.platform[side]);
+        lane.append(seg);
+      }
     } else {
       lane.append(el('i', { class: 'hbar__seg hbar__seg--plain' }));
     }
@@ -121,6 +130,7 @@ export function hbarChart(items: HBarItem[], opts: HBarOptions): HTMLElement {
     if (item.split && opts.splitLabels) {
       for (const g of ['good', 'weak', 'bad'] as const) words.push(`${fmtInt(item.split[g])} ${opts.splitLabels[g]}`);
     }
+    if (item.platform) words.push(`${fmtInt(item.platform.web)} web`, `${fmtInt(item.platform.ios)} iOS`);
     button.setAttribute('aria-label', `${words.join(', ')}. ${picked ? 'Selected; press to clear.' : 'Press to filter.'}`);
     button.addEventListener('click', () => {
       hideTip();
@@ -132,6 +142,9 @@ export function hbarChart(items: HBarItem[], opts: HBarOptions): HTMLElement {
         for (const g of ['good', 'weak', 'bad'] as const) {
           if (item.split[g] > 0) lines.push(keyed(g, `${fmtInt(item.split[g])} ${opts.splitLabels[g]}`));
         }
+      }
+      if (item.platform) {
+        lines.push(platformKey('web', `${fmtInt(item.platform.web)} web`), platformKey('ios', `${fmtInt(item.platform.ios)} iOS`));
       }
       lines.push(picked ? 'Click to clear' : 'Click to filter');
       return lines;

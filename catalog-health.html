@@ -68,7 +68,6 @@
       <a class="secnav__link" href="#sec-listeners">Listeners</a>
       <a class="secnav__link" href="#sec-health">Health</a>
       <a class="secnav__link" href="#stations">Stations</a>
-      <a class="secnav__link" href="#sec-history">History</a>
     </nav>
     </div>
     <!-- Filters for everything below the Listeners section. Pinned under
@@ -126,7 +125,10 @@
               <div id="top-chart" class="panel__body"></div>
             </article>
             <article class="panel" id="sec-countries" aria-labelledby="listeners-title">
-              <header class="panel__head"><h3 id="listeners-title" class="panel__title">Where listeners are</h3></header>
+              <header class="panel__head">
+                <h3 id="listeners-title" class="panel__title">Where listeners are</h3>
+                <p class="panel__note" id="countries-legend" hidden></p>
+              </header>
               <p class="panel__note" id="listeners-note"></p>
               <div id="listeners-chart" class="panel__body"></div>
             </article>
@@ -142,8 +144,33 @@
               <p class="panel__note">Share of checked stations that pass. Pick a count to list those stations.</p>
               <ul id="checks" class="checks"></ul>
             </article>
-
           </div>
+          <!-- Trend and the catalog's own fixes: part of Station health. -->
+          <details class="sd-disclosure health-history" id="sec-history">
+            <summary>Trend and automatic fixes</summary>
+            <div class="sd-disclosure__body history">
+              <article class="panel" aria-labelledby="trend-title">
+                <header class="panel__head">
+                  <h3 id="trend-title" class="panel__title">Over time</h3>
+                  <div class="sd-tabs panel__tabs" role="tablist" aria-label="Trend measure">
+                    <button type="button" class="sd-tab" role="tab" id="trend-bad" aria-selected="true">Failing streams</button>
+                    <button type="button" class="sd-tab" role="tab" id="trend-share" aria-selected="false">Share playing</button>
+                    <button type="button" class="sd-tab" role="tab" id="trend-logo" aria-selected="false">Good logos</button>
+                  </div>
+                </header>
+                <p class="panel__note">Whole catalog, at each morning’s check.</p>
+                <div id="trend-chart" class="panel__body"></div>
+              </article>
+
+              <article class="panel" aria-labelledby="auto-title">
+                <header class="panel__head"><h3 id="auto-title" class="panel__title">Fixed automatically</h3></header>
+                <p class="panel__note" id="auto-note"></p>
+                <div id="auto-chart" class="panel__body"></div>
+                <dl id="auto-totals" class="totals"></dl>
+                <p class="panel__note" id="logo-fill-note"></p>
+              </article>
+            </div>
+          </details>
         </section>
 
 
@@ -179,81 +206,7 @@
             <button type="button" data-variant="ghost" data-size="sm" id="page-next">Next</button>
           </nav>
         </section>
-
-        <section class="section" id="sec-history" aria-labelledby="history-title">
-          <h2 id="history-title" class="sd-visually-hidden">History</h2>
-          <details class="sd-disclosure">
-            <summary>Trend and automatic fixes</summary>
-            <div class="sd-disclosure__body history">
-              <article class="panel" aria-labelledby="trend-title">
-                <header class="panel__head">
-                  <h3 id="trend-title" class="panel__title">Over time</h3>
-                  <div class="sd-tabs panel__tabs" role="tablist" aria-label="Trend measure">
-                    <button type="button" class="sd-tab" role="tab" id="trend-bad" aria-selected="true">Failing streams</button>
-                    <button type="button" class="sd-tab" role="tab" id="trend-share" aria-selected="false">Share playing</button>
-                    <button type="button" class="sd-tab" role="tab" id="trend-logo" aria-selected="false">Good logos</button>
-                  </div>
-                </header>
-                <p class="panel__note">Whole catalog, at each morning’s check.</p>
-                <div id="trend-chart" class="panel__body"></div>
-              </article>
-
-              <article class="panel" aria-labelledby="auto-title">
-                <header class="panel__head"><h3 id="auto-title" class="panel__title">Fixed automatically</h3></header>
-                <p class="panel__note" id="auto-note"></p>
-                <div id="auto-chart" class="panel__body"></div>
-                <dl id="auto-totals" class="totals"></dl>
-                <p class="panel__note" id="logo-fill-note"></p>
-              </article>
-            </div>
-          </details>
-        </section>
       </div>
-
-      <section class="section" aria-labelledby="method-title">
-        <h2 id="method-title" class="sd-visually-hidden">Method</h2>
-        <details class="sd-disclosure">
-          <summary>How the checks work</summary>
-          <div class="sd-disclosure__body method">
-            <p>
-              Every published station is checked automatically: curated stations and anything played in the
-              last 30 days daily, the long tail weekly, and any failing stream daily until it recovers. A
-              station <em>plays</em> when its stream answers with audio.
-            </p>
-            <p>
-              An hour after the check, the catalog fixes itself. Hard failures (404, DNS, refused) retire a
-              long-tail station after 3 days; soft ones (timeouts, 5xx) after 5 days and a second opinion from
-              another vantage point. Retired stations stay on the daily check and come back once they play
-              for 3 days. When Radio Browser lists a working replacement URL, the stream is swapped instead.
-              Dead logos are removed and plain-http logos moved to https. Curated stations are never changed
-              without a human review.
-            </p>
-            <p>
-              Now playing, logo and homepage are extras: they are reported next to the headline, never
-              mixed into it. A check that doesn’t apply, or hasn’t run yet, is left out of its share.
-            </p>
-            <p>
-              Plays are the anonymous per-station counts from the web and iOS apps over the last 30 days,
-              matched to stations by name. Stations are listed most played first, so a problem on a station
-              people listen to comes before the same problem on one nobody plays. Listener countries are
-              shown for the 25 most-played stations, and only countries with at least three listeners.
-            </p>
-            <p>
-              Lyrics and Program say what the app can offer on a station, not whether something is
-              broken: lyrics are looked up per track, so they are there wherever artist and title arrive,
-              and the programme schedule is there where the broadcaster publishes one the app can read.
-            </p>
-            <p>
-              The data lives on the
-              <a href="https://github.com/MarkusSteinbrecher/rrradio/tree/health-data" rel="noopener noreferrer" target="_blank">health-data</a>
-              branch and the method is documented in
-              <a href="https://github.com/MarkusSteinbrecher/rrradio/blob/main/docs/station-health.md" rel="noopener noreferrer" target="_blank">docs/station-health.md</a>.
-              A station plays fine but shows as failing?
-              <a href="https://github.com/MarkusSteinbrecher/rrradio/issues/new" rel="noopener noreferrer" target="_blank">Open an issue</a>.
-            </p>
-          </div>
-        </details>
-      </section>
     </main>
 
     <footer class="foot">

@@ -4,7 +4,7 @@
  * (`/api/public/dashboard`). Pure: the page fetches, this shapes.
  */
 
-import { dayLabel, playsView, type PlatformsPayload, type PlaysView, type PublicTotals, type TopStationItem } from '../dashboard';
+import { dayLabel, playsView, type PlatformsPayload, type PlaysView, type PublicLocationItem, type PublicTotals, type TopStationItem } from '../dashboard';
 
 /** The parts of the Worker's dashboard payload this page reads. */
 export interface ListenerPayload {
@@ -14,6 +14,43 @@ export interface ListenerPayload {
   top_stations?: { items?: TopStationItem[]; total?: number; distinct_stations?: number };
   platforms?: PlatformsPayload | null;
   app_store?: { downloads: number; through: string } | null;
+  /** Site-wide visits by country (an iOS play counts once, like a visit). */
+  locations?: { items?: PublicLocationItem[] };
+  /** Countries of the iOS plays alone; null or missing when there are none. */
+  locations_ios?: { items?: PublicLocationItem[] } | null;
+}
+
+export interface ListenerCountry {
+  cc: string;
+  web: number;
+  ios: number;
+}
+
+/** Listener countries split into web and iOS, most listeners first: the
+ *  site-wide list less the iOS one is the web side, as on the Stats
+ *  sheet. Null when the Worker gave no country list. */
+export function listenerCountries(payload: ListenerPayload | null): { split: boolean; items: ListenerCountry[] } | null {
+  const all = payload?.locations?.items;
+  if (!all || all.length === 0) return null;
+  const iosItems = payload?.locations_ios?.items ?? [];
+  const onIos = new Map<string, number>();
+  for (const loc of iosItems) {
+    if (!loc.code) continue;
+    const cc = loc.code.toUpperCase();
+    onIos.set(cc, (onIos.get(cc) ?? 0) + loc.count);
+  }
+  const total = new Map<string, number>();
+  for (const loc of all) {
+    if (!loc.code) continue;
+    const cc = loc.code.toUpperCase();
+    total.set(cc, (total.get(cc) ?? 0) + loc.count);
+  }
+  const items = [...total].map(([cc, count]) => {
+    const ios = Math.min(count, onIos.get(cc) ?? 0);
+    return { cc, web: count - ios, ios };
+  });
+  items.sort((a, b) => b.web + b.ios - (a.web + a.ios) || a.cc.localeCompare(b.cc));
+  return { split: iosItems.length > 0, items };
 }
 
 export interface ListenerFigure {
