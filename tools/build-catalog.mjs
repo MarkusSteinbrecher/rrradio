@@ -24,6 +24,7 @@
  *                                    fields when a uuid is not cached
  */
 
+import { ADS_VALUES } from './lib/station-ads.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -70,6 +71,9 @@ const broadcasters = loadYaml('data/broadcasters.yaml');
 const stations = loadYaml('data/stations.yaml');
 
 if (!broadcasters || typeof broadcasters !== 'object') fail('broadcasters.yaml: not a map');
+for (const [key, b] of Object.entries(broadcasters)) {
+  if (b?.ads !== undefined && !ADS_VALUES.includes(b.ads)) fail(`broadcasters.yaml: ${key}: ads must be one of ${ADS_VALUES.join(', ')}`);
+}
 if (!Array.isArray(stations)) fail('stations.yaml: not a list');
 
 // ─── 1. Pre-merge validation: things that don't depend on RB ────────────
@@ -98,6 +102,11 @@ for (const s of stations) {
     if (!Array.isArray(s.availableIn) || bad.length > 0) {
       errors.push(`${s.id}: availableIn must be a list of 2-letter country codes (got ${JSON.stringify(s.availableIn)})`);
     }
+  }
+  // Advertising: `none` or `sponsors` (tools/lib/station-ads.mjs). Anything
+  // else would ship a claim the clients cannot read.
+  if (s.ads !== undefined && !ADS_VALUES.includes(s.ads)) {
+    errors.push(`${s.id}: ads must be one of ${ADS_VALUES.join(', ')} (got ${JSON.stringify(s.ads)})`);
   }
   if (s.stationuuid) {
     if (seenUuids.has(s.stationuuid)) {
@@ -245,6 +254,9 @@ function merged(s) {
     geo: Array.isArray(s.geo) && s.geo.length === 2 ? s.geo : fromRb.geo,
     featured: s.featured === true ? true : undefined,
     status: s.status,
+    // Advertising (none | sponsors). The station's own value wins; a
+    // broadcaster that is ad-free as a whole sets it once for its channels.
+    ads: s.ads ?? b.ads,
     // Geo-restriction allow-list (ISO 3166-1 alpha-2, uppercase). Only
     // emitted when the local YAML sets the field — there's no RB
     // equivalent and no broadcaster fallback. Empty arrays are

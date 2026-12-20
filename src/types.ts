@@ -138,6 +138,12 @@ export interface Station {
    *  stream-failed alert. Set by curation when a broadcaster geo-gates
    *  (typically a music-licensing constraint — SUISA, GEMA, etc.). */
   availableIn?: string[];
+  /** Advertising on air, from the station's own statements (curation or
+   *  `tools/ads-scan.mjs`): `none` — no advertising and no sponsor
+   *  messages; `sponsors` — no advertising breaks, funded by listeners,
+   *  members or the public, may name sponsors. Absent means unknown or
+   *  that the station carries advertising. Not shown in the UI yet. */
+  ads?: 'none' | 'sponsors';
 }
 
 export type PlayerState = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
