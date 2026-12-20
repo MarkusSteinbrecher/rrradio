@@ -133,6 +133,20 @@
               <div id="listeners-chart" class="panel__body"></div>
             </article>
           </div>
+          <!-- iOS app in the App Store, from Apple's sales reports. Shown
+               once the Worker has them. -->
+          <div class="panels panels--listeners" id="app-store" hidden>
+            <article class="panel" aria-labelledby="downloads-title">
+              <header class="panel__head"><h3 id="downloads-title" class="panel__title">iOS app downloads per day</h3></header>
+              <p class="panel__note" id="downloads-note"></p>
+              <div id="downloads-chart" class="panel__body"></div>
+            </article>
+            <article class="panel" aria-labelledby="download-countries-title">
+              <header class="panel__head"><h3 id="download-countries-title" class="panel__title">iOS app downloads by country</h3></header>
+              <p class="panel__note">First-time downloads and redownloads by App Store country, all time. Pick a country to see its stations.</p>
+              <div id="download-countries-chart" class="panel__body"></div>
+            </article>
+          </div>
         </section>
 
         <section class="kpis" id="sec-health" aria-labelledby="health-kpi-title">

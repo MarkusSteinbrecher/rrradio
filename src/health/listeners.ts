@@ -13,11 +13,59 @@ export interface ListenerPayload {
   totals?: PublicTotals;
   top_stations?: { items?: TopStationItem[]; total?: number; distinct_stations?: number };
   platforms?: PlatformsPayload | null;
-  app_store?: { downloads: number; through: string } | null;
+  app_store?: AppStorePayload | null;
   /** Site-wide visits by country (an iOS play counts once, like a visit). */
   locations?: { items?: PublicLocationItem[] };
   /** Countries of the iOS plays alone; null or missing when there are none. */
   locations_ios?: { items?: PublicLocationItem[] } | null;
+}
+
+interface AppStoreUnits {
+  downloads: number;
+  redownloads: number;
+  updates: number;
+}
+
+/** iOS app figures from Apple's sales reports. An older Worker sends
+ *  only the first two fields. */
+export interface AppStorePayload {
+  /** First downloads, all time. */
+  downloads: number;
+  /** Redownloads, all time. */
+  redownloads?: number;
+  /** Last day Apple reported, YYYY-MM-DD. */
+  through: string;
+  recent?: AppStoreUnits & { days: number };
+  per_day?: Array<AppStoreUnits & { day: string }>;
+  countries?: Array<{ code: string; downloads: number; redownloads?: number }>;
+}
+
+export interface AppStoreView {
+  through: string;
+  recent: AppStoreUnits & { days: number };
+  days: Array<AppStoreUnits & { day: string }>;
+  /** Total downloads by App Store country, all time, most first. */
+  countries: Array<{ cc: string; total: number }>;
+}
+
+/** Total downloads as App Store Connect counts them: first downloads
+ *  and redownloads, without updates. */
+export const totalDownloads = (u: { downloads: number; redownloads?: number }): number =>
+  u.downloads + (u.redownloads ?? 0);
+
+/** The App Store charts' data; null until the Worker sends the detail. */
+export function appStoreView(payload: ListenerPayload | null): AppStoreView | null {
+  const a = payload?.app_store;
+  if (!a?.recent || !a.per_day || a.per_day.length === 0) return null;
+  return {
+    through: a.through,
+    recent: a.recent,
+    days: a.per_day,
+    countries: (a.countries ?? [])
+      .map((c) => ({ cc: c.code, total: totalDownloads(c) }))
+      .filter((c) => /^[A-Z]{2}$/.test(c.cc) && c.cc !== 'ZZ' && c.total > 0)
+      .sort((x, y) => y.total - x.total || x.cc.localeCompare(y.cc)),
+  };
 }
 
 export interface ListenerCountry {
@@ -140,9 +188,15 @@ export function listenerFigures(
       sub: `last ${days} days`,
     },
   ];
-  const downloads = payload?.app_store?.downloads;
-  if (downloads != null) {
-    figures.push({ key: 'downloads', title: 'iOS downloads', value: downloads, sub: 'all time' });
+  const store = payload?.app_store;
+  if (store?.downloads != null) {
+    const recent = payload?.app_store?.recent;
+    figures.push({
+      key: 'downloads',
+      title: 'iOS downloads',
+      value: totalDownloads(store),
+      sub: recent ? `all time · ${n(totalDownloads(recent))} in the last ${recent.days} days` : 'all time',
+    });
   }
   return figures;
 }
