@@ -75,3 +75,7 @@ health-data/
 actions.json
 public/catalog-health.json
 public/catalog-health-stations.json
+
+# The health record lives on the health-data branch (ADR 002, #687).
+# `npm run health:pull` fetches a local copy; tools also write to it.
+public/station-health.json

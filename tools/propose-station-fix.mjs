@@ -108,7 +108,7 @@ const CI_WORKFLOW = 'deploy.yml';
 const GATE_CHECKS = ['tools/check-catalog.mjs', 'tools/check-highlights.mjs', 'tools/check-duplicates.mjs'];
 // check-duplicates rewrites these tracked reports; restore them after the
 // gate so they cannot leak into the next station's branch.
-const GATE_SIDE_EFFECTS = ['public/station-duplicates.json', 'public/station-health.json'];
+const GATE_SIDE_EFFECTS = ['public/station-duplicates.json'];
 const REMOVED_LABEL = 'resolved:removed';
 // lenientProbe verdicts that mean "plays" — a replacement must hit one.
 const STREAM_PASS = new Set(['ok', 'ok-hls', 'needs-playlist']);
