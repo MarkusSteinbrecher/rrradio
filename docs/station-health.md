@@ -413,12 +413,14 @@ positive evidence. Rule 1 still applies. Rule 8 never clears an `http` logo,
 even on a stale hard streak (rows written before 2026-09-26 classed `http` as
 hard).
 
-### fill-logo (rule 9)
+### fill-logo and replace-logo (rules 9 and 9b)
 
 Rules 8 and 8b only remove or repair logos; nothing added one, so logo
 coverage sat at 40 % from September to November 2026 while the loop cleared
 about 150 dead logos a day. Rule 9 is the adding half. `decide-actions` runs
-three steps for published stations whose logo verdict is `missing`:
+three steps for published stations whose logo verdict is `missing`, and
+(rule 9b, `--no-logo-replace` turns it off) for those whose logo is weak:
+`poor`, `third-party` or `generic`, shown from a remote https URL:
 
 1. **Find** (free) — fetch the station's own homepage and read, in order of
    trust: the icons it declares (web-manifest icons, `apple-touch-icon`,
@@ -434,15 +436,26 @@ three steps for published stations whose logo verdict is `missing`:
    the dark theme, be the same picture the site's own page gets (hotlink
    protection), and grade `ok` under the probe's own `classifyLogo`
    (`tools/lib/logo-fill-fetch.mjs`). A picture shared by three unrelated
-   sites is a platform default and is dropped and remembered.
-3. **Judge** — the survivors are queued on
-   `health-data/logo-fill/candidates.json`. A scheduled Claude session
-   (runbook: `docs/logo-fill-judge.md`) looks at them as numbered contact
-   sheets (`tools/logo-fill-judge.mjs sheets`) and records yes / no / unsure
-   per station (`… record` → `logo-fill/verdicts.json`). The next morning's
+   sites is a platform default and is dropped and remembered. Every
+   picture that passes is kept (up to five, the same picture once), not
+   just the first: on amorfm.eu the declared app icon is a bare "A" and the
+   full logo is the page's share image, and no fixed order gets that right.
+   For a weak logo the current picture is inspected too, and the same
+   picture at less than 1.5 times its size is not offered.
+3. **Judge** — the survivors are queued per station on
+   `health-data/logo-fill/candidates.json` (`options`, and `current` for a
+   weak logo). A scheduled Claude session (runbook:
+   `docs/logo-fill-judge.md`) lays them out one station a row
+   (`tools/logo-fill-judge.mjs sheets`), and two judges, independently,
+   each name a tile, "keep" or "none". `… record` compares them
+   (`mergePicks`): the same tile from both is a `yes` with that picture, no
+   tile from either a `no`, anything else `unsure`, listed in
+   `logo-fill/disagreements.json` for a person to skim. The next morning's
    `decide-actions` settles the queue (`tools/lib/logo-fill-queue.mjs`):
-   only `yes` acts. No API key and no model call from CI. A `no` flagged
-   `generic` teaches the platform-default filter that picture.
+   only `yes` acts. No API key and no model call from CI. A tile both
+   judges flag `generic` teaches the platform-default filter that picture.
+   The judges only choose among pictures the guards passed, so they cannot
+   name a URL of their own or pick one that is too small.
 
 A `yes` becomes `fill-logo`: automatic for the long tail, a review proposal
 for curated and highlighted stations. The actuator writes `favicon`,
@@ -451,6 +464,12 @@ for curated and highlighted stations. The actuator writes `favicon`,
 removes the `faviconBlocked*` trio, and gives matched iOS-local rows the same
 favicon. It refuses a station that has a favicon by now: a fill never
 replaces a logo, so the worst outcome is the placeholder it started with.
+
+For a station with a weak logo the `yes` becomes `replace-logo` instead,
+with the same routing, cap and provenance. It carries the logo the judges
+compared against (`favicon`) and is refused when the catalog shows any other
+logo by then (curated since, cleared, upgraded), or when the record no
+longer grades the station's logo weak.
 
 Budget and memory: `--max-fill` homepages a run (default 150, most-played
 stations first), `caps.fill` = 100 automatic fills a day, own cap like
@@ -463,7 +482,7 @@ fills, the finder pauses, and nothing else in the loop changes. Rule 1
 applies; the logo breaker does not (the image loaded this run).
 
 How to tell it works (all on `/dashboard`): the **Good logos** trend
-(share of published stations with an `ok` logo), **Logo added** in "Fixed
+(share of published stations with an `ok` logo), **Logo added or improved** in "Fixed
 automatically", and the survival line under "Logo issues" — of the fills that
 landed in the last 30 days, how many the probe still grades `ok`
 (`dashboard.json` → `logoFill`), plus how many candidates wait for the judge
@@ -502,7 +521,8 @@ is observed, not assumed.
 | 7 | cap: 200 automatic actions per run, worst first | overflow waits | — |
 | 8 | `logo` · `bad` · `hard` · ≥ 3 distinct days (phase 3) — never for `missing` or `http`; a non-structural logo failure share > 15 % (missing / http excluded) skips every logo action (`logo-circuit-breaker`) | clear-logo, automatic | proposal for review |
 | 8b | latest `logo` verdict `http` and the https twin loads and decodes when `decide-actions` probes it (#701) — own cap of 200, the logo breaker does not apply | upgrade-logo, automatic | proposal for review |
-| 9 | latest `logo` verdict `missing`, an icon found on the station's own homepage passes every guard, and the judging session says `yes` — own cap of 100, the logo breaker does not apply | fill-logo, automatic | proposal for review |
+| 9 | latest `logo` verdict `missing`, a picture found on the station's own homepage passes every guard, and both judges of the judging session pick it — own cap of 100, the logo breaker does not apply | fill-logo, automatic | proposal for review |
+| 9b | latest `logo` verdict `poor`, `third-party` or `generic`, the catalog still shows the logo the judges saw, and both pick the same picture from the station's own homepage over it — shares rule 9's cap | replace-logo, automatic | proposal for review |
 
 Curated tier = `working` / `icy-only` / `featured: true` / referenced from
 `data/highlights.yaml`. Every edge answer is appended to the observation log

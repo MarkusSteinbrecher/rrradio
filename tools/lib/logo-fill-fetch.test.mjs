@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import sharp from 'sharp';
-import { findLogo, findLogos, inspectImage } from './logo-fill-fetch.mjs';
+import { findLogo, findLogoOptions, findLogos, inspectImage } from './logo-fill-fetch.mjs';
 import { hamming, HASH_NEAR } from './logo-fill.mjs';
 
 const png = (w, h, rgb, alpha = 1) => sharp({ create: { width: w, height: h, channels: 4, background: { ...rgb, alpha } } }).png().toBuffer();
@@ -27,6 +27,35 @@ function site(routes) {
 }
 const okProbe = async () => ({ status: 200, contentType: 'image/png', header: { format: 'png', width: 180, height: 180 }, bytes: 4000, ms: 1 });
 const station = { id: 'x-test', homepage: 'https://radio.example/' };
+
+describe('findLogoOptions', () => {
+  const head = '<link rel="apple-touch-icon" sizes="180x180" href="/touch.png"><link rel="icon" sizes="192x192" href="/touch-192.png"><meta property="og:image" content="https://radio.example/share.png">';
+  it('returns every picture that passes, once each, for the judges to choose from', async () => {
+    const initial = await mark(180, 'northwest');
+    const { fetchImpl } = site({
+      'https://radio.example/': { type: 'text/html', body: page(head) },
+      'https://radio.example/touch.png': { body: initial },
+      'https://radio.example/touch-192.png': { body: await mark(192, 'northwest') }, // the same picture again
+      'https://radio.example/share.png': { body: await mark(600, 'southeast') },
+    });
+    const r = await findLogoOptions(station, { fetchImpl, probe: okProbe });
+    expect(r.outcome).toBe('found');
+    expect(r.finds.map((f) => f.kind).sort()).toEqual(['icon', 'og:image']);
+    expect(r.current).toBeNull();
+  });
+  it('inspects the current logo and leaves out the same picture at no better a size', async () => {
+    const { fetchImpl } = site({
+      'https://radio.example/': { type: 'text/html', body: page(head) },
+      'https://radio.example/touch.png': { body: await mark(180, 'northwest') },
+      'https://radio.example/touch-192.png': { body: await mark(192, 'northwest') },
+      'https://radio.example/share.png': { body: await mark(600, 'southeast') },
+      'https://cdn.example/now.png': { body: await mark(160, 'northwest') },
+    });
+    const r = await findLogoOptions({ ...station, favicon: 'https://cdn.example/now.png' }, { fetchImpl, probe: okProbe });
+    expect(r.current).toMatchObject({ url: 'https://cdn.example/now.png', width: 160, height: 160 });
+    expect(r.finds.map((f) => f.url)).toEqual(['https://radio.example/share.png']);
+  });
+});
 
 describe('findLogo', () => {
   it('returns the first declared icon that passes every guard, with a tile and a hash', async () => {

@@ -34,8 +34,8 @@ import { appendObservations, dayOf, observationPath } from './lib/observations.m
 import { edgeProbeMany, toEdgeObservation } from './lib/edge-probe.mjs';
 import { applySwaps, candidateEdgeIds, candidateLogoUpgradeIds, candidateSwapIds, decide, DEFAULT_CAPS, isBotUnpublished } from './lib/health-policy.mjs';
 import { classifyLogo, httpsVariant, probeLogo } from './lib/logo-probe.mjs';
-import { dropPlatformDefaults, fillTargets } from './lib/logo-fill.mjs';
-import { findLogos } from './lib/logo-fill-fetch.mjs';
+import { dropPlatformDefaults, fillTargets, WEAK_DETAILS } from './lib/logo-fill.mjs';
+import { findLogoOptions, findLogos } from './lib/logo-fill-fetch.mjs';
 import { closeQueue, PENDING_MAX, settleQueue } from './lib/logo-fill-queue.mjs';
 import { fetchByUuid } from './rb-client.mjs';
 import { lenientProbe } from './playable-check.mjs';
@@ -64,6 +64,7 @@ function parseArgs(argv) {
     maxLogo: 300,
     logoFill: true,
     maxFill: 150,
+    replaceWeak: true,
     cap: DEFAULT_CAPS.auto,
     edgeBase: undefined,
   };
@@ -83,6 +84,7 @@ function parseArgs(argv) {
     else if (a === '--no-logo-upgrade') out.logoUpgrade = false;
     else if (a === '--max-logo') out.maxLogo = Math.max(0, Number(argv[++i]) || 0);
     else if (a === '--no-logo-fill') out.logoFill = false;
+    else if (a === '--no-logo-replace') out.replaceWeak = false;
     else if (a === '--max-fill') out.maxFill = Math.max(0, Number(argv[++i]) || 0);
     else if (a === '--cap') out.cap = Math.max(0, Number(argv[++i]) || 0);
     else if (a === '--edge-base') out.edgeBase = String(argv[++i] ?? '');
@@ -281,8 +283,9 @@ if (args.logoFill) {
     const candidates = readFill('candidates', {});
     const verdicts = readFill('verdicts', {});
     const settled = settleQueue({ candidates, verdicts, day });
-    // A station that got a logo some other way since it was queued is done.
-    logoFills = new Map([...settled.fills].filter(([id]) => !publishedById.get(id)?.favicon));
+    // A station that got a logo some other way since it was queued is done;
+    // so is one whose weak logo is no longer the one the judges saw.
+    logoFills = new Map([...settled.fills].filter(([id, f]) => (publishedById.get(id)?.favicon ?? null) === (f.replaces ?? null)));
     const outcomes = new Map(settled.outcomes);
     let generic = [...new Set([...readFill('generic', []), ...settled.generic])];
 
@@ -299,20 +302,36 @@ if (args.logoFill) {
       attempts,
       day,
       max: room > 0 ? args.maxFill : 0,
+      details: args.replaceWeak ? ['missing', ...WEAK_DETAILS] : ['missing'],
     }).filter((t) => !isBotUnpublished(yamlById.get(t.id)));
-    const results = await findLogos(targets, { concurrency: 8 });
+    // Every picture that passes the guards, not just the first: which of
+    // them is the logo is the judges' call (an app icon may be a bare
+    // initial while the share image is the full mark).
+    const results = await findLogos(targets, { concurrency: 8, finder: findLogoOptions });
     for (const r of results) if (r.outcome !== 'found') outcomes.set(r.id, { o: r.outcome, d: r.detail });
-    const found = results.filter((r) => r.outcome === 'found').map((r) => r.find);
+    const hits = results.filter((r) => r.outcome === 'found');
+    const found = hits.flatMap((r) => r.finds);
     const sifted = dropPlatformDefaults(found, generic);
     generic = sifted.generic;
-    for (const f of sifted.dropped) outcomes.set(f.id, { o: 'rejected', d: 'platform-default' });
+    const keep = new Set(sifted.kept);
+    const targetById = new Map(targets.map((t) => [t.id, t]));
     const added = {};
-    for (const f of sifted.kept.slice(0, room)) {
-      added[f.id] = { url: f.url, sourceUrl: f.homepage, kind: f.kind, site: f.site, hash: f.hash, size: `${f.width}x${f.height}`, day };
+    for (const r of hits) {
+      const options = r.finds.filter((f) => keep.has(f));
+      if (options.length === 0) { outcomes.set(r.id, { o: 'rejected', d: 'platform-default' }); continue; }
+      if (Object.keys(added).length >= room) continue;
+      const first = options[0];
+      const size = (f) => `${f.width}x${f.height}`;
+      const target = targetById.get(r.id);
+      added[r.id] = {
+        url: first.url, sourceUrl: first.homepage, kind: first.kind, site: first.site, hash: first.hash, size: size(first), day,
+        options: options.map((f) => ({ url: f.url, kind: f.kind, hash: f.hash, size: size(f) })),
+        ...(target?.favicon ? { current: { url: target.favicon, detail: target.detail, ...(r.current ? { size: size(r.current), hash: r.current.hash } : {}) } } : {}),
+      };
     }
     fill = { attempts, candidates, verdicts, settled, outcomes, generic, added };
     fillNote = `logo-fill: judged yes ${settled.fills.size} / no ${settled.outcomes.size}, expired ${settled.expired.length} · ` +
-      `tried ${targets.length}, found ${found.length}, platform-default ${sifted.dropped.length}, queued ${Object.keys(added).length} · ` +
+      `tried ${targets.length}, found ${hits.length}, platform-default ${sifted.dropped.length}, queued ${Object.keys(added).length} · ` +
       `${settled.pending + Object.keys(added).length} awaiting the judge` + (room === 0 ? ' (queue full — finder paused)' : '');
   } catch (err) {
     fillNote = `logo-fill: failed (${err.message}) — no fills this run`;

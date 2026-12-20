@@ -666,7 +666,7 @@ const AUTO_KINDS = [
   ['urlSwapped', 'Stream replaced', 'Dead URL swapped for a working one'],
   ['logoCleared', 'Dead logo removed', 'The app shows a placeholder instead'],
   ['logoUpgraded', 'Logo moved to https', 'Same image, now allowed by the app'],
-  ['logoFilled', 'Logo added', 'Found on the station’s own site, confirmed by eye before it ships'],
+  ['logoFilled', 'Logo added or improved', 'Found on the station’s own site, picked by two judges before it ships'],
   ['review', 'Sent to review', 'Curated stations wait for a human'],
 ] as const;
 

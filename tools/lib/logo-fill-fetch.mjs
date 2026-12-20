@@ -1,7 +1,8 @@
 /**
  * I/O half of the logo-fill rule (ADR 002, rule 9): fetch a station's
- * homepage, try the icons it declares, and return the first one that
- * survives every deterministic guard. The pure half is logo-fill.mjs.
+ * homepage, try the icons it declares, and return the ones that survive
+ * every deterministic guard (`findLogoOptions`; `findLogo` is the first of
+ * them). The pure half is logo-fill.mjs.
  *
  * Guards, in order — each is something a wrong logo did in the June sweeps:
  *   - the image loads cross-origin with a foreign Referer (hotlink 403s),
@@ -25,7 +26,13 @@ const DARK_LUMA = 29;
 /** A mark whose brightest pixel is this close to the background is invisible. */
 const MIN_CONTRAST = 48;
 export const TILE = 200;
-const MAX_CANDIDATES = 5;
+const MAX_CANDIDATES = 8;
+/** Pictures offered to the judges per station. */
+const MAX_OPTIONS = 5;
+/** dHash bits within which two pictures are the same picture. */
+const SAME_PICTURE = 4;
+/** The same picture replaces the current logo only when this much larger. */
+const BETTER_SIZE = 1.5;
 /** Two fetches of one logo hash alike; a swapped-in placeholder does not. */
 const HOTLINK_HASH_GAP = 10;
 
@@ -93,13 +100,20 @@ export async function inspectImage(buf) {
  */
 
 /**
- * Look for one station's logo on its homepage.
- * @param {{id: string, homepage: string}} station
- * @param {{fetchImpl?: typeof fetch, probe?: typeof probeLogo, timeout?: number}} [opts]
- * @returns {Promise<{id: string, outcome: 'found'|'none'|'rejected'|'fetch-failed', detail?: string, find?: LogoFind}>}
+ * Every picture on a station's homepage that survives the guards, most
+ * trusted first: what the judges choose from. Near-identical pictures are
+ * offered once (the first, which is the largest declared). For a station
+ * that has a logo (`station.favicon`), that logo is inspected too and
+ * returned as `current`, and a candidate that is the same picture at no
+ * better a size is left out — it would not be an improvement.
+ *
+ * @param {{id: string, homepage: string, favicon?: string}} station
+ * @param {{fetchImpl?: typeof fetch, probe?: typeof probeLogo, timeout?: number, max?: number}} [opts]
+ * @returns {Promise<{id: string, outcome: 'found'|'none'|'rejected'|'fetch-failed', detail?: string,
+ *                    finds?: LogoFind[], current?: {url: string, width: number, height: number, hash: string}|null}>}
  */
-export async function findLogo(station, opts = {}) {
-  const { fetchImpl = fetch, probe = probeLogo, timeout = 12_000 } = opts;
+export async function findLogoOptions(station, opts = {}) {
+  const { fetchImpl = fetch, probe = probeLogo, timeout = 12_000, max = MAX_OPTIONS } = opts;
   const { id, homepage } = station;
   let page;
   try {
@@ -117,10 +131,24 @@ export async function findLogo(station, opts = {}) {
       if (m.status < 400) all = orderCandidates([...candidates, ...manifestIcons(JSON.parse(m.buf.toString('utf8')), m.url)]);
     } catch { /* a broken manifest is not a broken homepage */ }
   }
-  if (all.length === 0) return { id, outcome: 'none' };
 
+  let current = null;
+  if (typeof station.favicon === 'string' && /^https:\/\//i.test(station.favicon)) {
+    all = all.filter((c) => c.url !== station.favicon);
+    try {
+      const res = await fetchCapped(station.favicon, { timeout, maxBytes: 3_000_000, accept: 'image/*,*/*;q=0.8', referer: APP_REFERER, fetchImpl });
+      if (res.status < 400) {
+        const info = await inspectImage(res.buf);
+        current = { url: station.favicon, width: info.width, height: info.height, hash: info.hash };
+      }
+    } catch { /* the current logo not loading is the probe's business */ }
+  }
+  if (all.length === 0) return { id, outcome: 'none', current };
+
+  const finds = [];
   let lastReason = 'none';
   for (const c of all.slice(0, MAX_CANDIDATES)) {
+    if (finds.length >= max) break;
     try {
       const res = await fetchCapped(c.url, { timeout, maxBytes: 3_000_000, accept: 'image/*,*/*;q=0.8', referer: APP_REFERER, fetchImpl });
       if (res.status >= 400) { lastReason = `HTTP ${res.status}`; continue; }
@@ -129,6 +157,11 @@ export async function findLogo(station, opts = {}) {
       const bad = rejectDimensions(c.kind, info.width, info.height, info.format);
       if (bad) { lastReason = bad; continue; }
       if (info.contrast < MIN_CONTRAST) { lastReason = 'invisible-on-dark'; continue; }
+      if (finds.some((f) => hamming(f.hash, info.hash) <= SAME_PICTURE)) { lastReason = 'duplicate'; continue; }
+      if (current && hamming(current.hash, info.hash) <= SAME_PICTURE && Math.min(info.width, info.height) < BETTER_SIZE * Math.min(current.width, current.height)) {
+        lastReason = 'same-as-current';
+        continue;
+      }
       // Hotlink protection answers 200 with a "stop" picture when the Referer
       // is foreign (ort.com.mx, dry run 2026-11-23): the app would show that,
       // so compare against what the site's own page gets.
@@ -137,20 +170,30 @@ export async function findLogo(station, opts = {}) {
       // The metric is the probe's verdict, so the probe has the last word.
       const verdict = classifyLogo(c.url, await probe(c.url, { timeout: 8000, fetchImpl }));
       if (verdict.v !== 'ok') { lastReason = `probe ${verdict.d}`; continue; }
-      return {
-        id,
-        outcome: 'found',
-        find: { id, site: siteOf(page.url), homepage: page.url, url: c.url, kind: c.kind, width: info.width, height: info.height, format: info.format, hash: info.hash, tile: info.tile },
-      };
+      finds.push({ id, site: siteOf(page.url), homepage: page.url, url: c.url, kind: c.kind, width: info.width, height: info.height, format: info.format, hash: info.hash, tile: info.tile });
     } catch (err) {
       lastReason = err?.name === 'AbortError' ? 'timeout' : 'undecodable';
     }
   }
-  return { id, outcome: 'rejected', detail: lastReason };
+  if (finds.length === 0) return { id, outcome: 'rejected', detail: lastReason, current };
+  return { id, outcome: 'found', finds, current };
 }
 
-/** Run `findLogo` over a batch with bounded concurrency and a hard per-station deadline. */
-export async function findLogos(stations, { concurrency = 8, deadline = 45_000, ...opts } = {}) {
+/**
+ * Look for one station's logo on its homepage: the first picture that
+ * survives every guard.
+ * @param {{id: string, homepage: string}} station
+ * @param {{fetchImpl?: typeof fetch, probe?: typeof probeLogo, timeout?: number}} [opts]
+ * @returns {Promise<{id: string, outcome: 'found'|'none'|'rejected'|'fetch-failed', detail?: string, find?: LogoFind}>}
+ */
+export async function findLogo(station, opts = {}) {
+  const r = await findLogoOptions({ id: station.id, homepage: station.homepage }, { ...opts, max: 1 });
+  if (r.outcome !== 'found') return r.detail === undefined ? { id: r.id, outcome: r.outcome } : { id: r.id, outcome: r.outcome, detail: r.detail };
+  return { id: r.id, outcome: 'found', find: r.finds[0] };
+}
+
+/** Run `findLogo` (or another `finder`) over a batch with bounded concurrency and a hard per-station deadline. */
+export async function findLogos(stations, { concurrency = 8, deadline = 45_000, finder = findLogo, ...opts } = {}) {
   const results = new Array(stations.length);
   let next = 0;
   const worker = async () => {
@@ -159,7 +202,7 @@ export async function findLogos(stations, { concurrency = 8, deadline = 45_000, 
       const s = stations[i];
       let timer;
       results[i] = await Promise.race([
-        findLogo(s, opts).catch((err) => ({ id: s.id, outcome: 'fetch-failed', detail: String(err?.message ?? 'error').slice(0, 40) })),
+        finder(s, opts).catch((err) => ({ id: s.id, outcome: 'fetch-failed', detail: String(err?.message ?? 'error').slice(0, 40) })),
         new Promise((resolve) => { timer = setTimeout(() => resolve({ id: s.id, outcome: 'fetch-failed', detail: 'deadline' }), deadline); }),
       ]);
       clearTimeout(timer);

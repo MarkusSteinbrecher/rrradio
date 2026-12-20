@@ -201,7 +201,7 @@ function actionsSection(actionsLog, windowStart) {
   const swapped = count((a) => a.action === 'swap-url');
   const logosCleared = count((a) => a.action === 'clear-logo');
   const logosUpgraded = count((a) => a.action === 'upgrade-logo');
-  const logosFilled = count((a) => a.action === 'fill-logo');
+  const logosFilled = count((a) => a.action === 'fill-logo' || a.action === 'replace-logo');
   const awaiting = new Set(all.filter((a) => a.action.startsWith('review')).map((a) => a.id)).size;
 
   const out = [`### Actions this week (${all.length})`, ''];
