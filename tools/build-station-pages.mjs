@@ -51,6 +51,7 @@ import {
 import {
   buildStationBreadcrumbJsonLd,
   buildStationDescription,
+  buildStationListenAction,
   buildStationTitle,
   renderSitemapIndex,
   renderUrlset,
@@ -453,6 +454,10 @@ function renderStationPage(s) {
   if (home) jsonld.sameAs = home.href;
   const logo = logoUrl(s, SITE);
   if (logo) jsonld.logo = logo;
+  // Play deep link + stream URL, so a fetch-only agent can start the
+  // station without running the app (#964).
+  const listen = buildStationListenAction(s, { site: SITE });
+  if (listen) jsonld.potentialAction = listen;
 
   const primaryGenre = tags.map((t) => genreForTag(t)).find(Boolean) ?? null;
   const breadcrumbLd = buildStationBreadcrumbJsonLd(s, {
@@ -597,7 +602,12 @@ function applyCspHashes(html) {
   const scriptRe = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g;
   const hashes = new Set();
   let m;
-  while ((m = scriptRe.exec(html)) !== null) {
+  // Scan with HTML comments removed: the CSP rationale comment in
+  // index.html mentions `<script type="application/ld+json">` in prose,
+  // which otherwise pairs with the first real `</script>` and gives the
+  // first JSON-LD block a hash over the wrong body.
+  const scannable = html.replace(/<!--[\s\S]*?-->/g, '');
+  while ((m = scriptRe.exec(scannable)) !== null) {
     hashes.add(hashInline(m[1]));
   }
   // No inline scripts on this page? Still rewrite to drop

@@ -207,6 +207,62 @@ export function buildStationBreadcrumbJsonLd(
   };
 }
 
+/** Catalog `codec` → MIME type for `AudioObject.encodingFormat`. Unknown
+ *  or video-ish codecs return null and the property is left out. */
+export function streamMimeType(codec, streamUrl = '') {
+  if (/\.m3u8(\?|#|$)/i.test(String(streamUrl))) return 'application/vnd.apple.mpegurl';
+  switch (String(codec ?? '').trim().toUpperCase()) {
+    case 'MP3':
+      return 'audio/mpeg';
+    case 'AAC':
+    case 'AAC+':
+      return 'audio/aac';
+    case 'OGG':
+      return 'audio/ogg';
+    case 'FLAC':
+      return 'audio/flac';
+    case 'HLS':
+      return 'application/vnd.apple.mpegurl';
+    default:
+      return null;
+  }
+}
+
+/**
+ * `potentialAction` for a station page's RadioStation JSON-LD (#964): a
+ * schema.org ListenAction whose `target` is the play deep link
+ * (`/?play=<id>` — the app starts the station) and whose `object` is the
+ * live stream as an AudioObject (`contentUrl`).
+ *
+ * RadioStation is a LocalBusiness, so it has no `audio` / `contentUrl`
+ * property of its own; `contentUrl` belongs to MediaObject, and
+ * `Action.object` takes any Thing. Returns null without an id or stream.
+ */
+export function buildStationListenAction(s, { site }) {
+  if (!s?.id || typeof s.streamUrl !== 'string' || !/^https?:\/\//i.test(s.streamUrl)) return null;
+  const stream = {
+    '@type': 'AudioObject',
+    name: `${s.name} live stream`,
+    contentUrl: s.streamUrl,
+  };
+  const mime = streamMimeType(s.codec, s.streamUrl);
+  if (mime) stream.encodingFormat = mime;
+  const kbps = Number(s.bitrate);
+  if (Number.isFinite(kbps) && kbps > 0) stream.bitrate = `${kbps} kbps`;
+  return {
+    '@type': 'ListenAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${site}/?play=${encodeURIComponent(s.id)}`,
+      actionPlatform: [
+        'https://schema.org/DesktopWebPlatform',
+        'https://schema.org/MobileWebPlatform',
+      ],
+    },
+    object: stream,
+  };
+}
+
 const escapeXml = (s) =>
   String(s)
     .replace(/&/g, '&amp;')

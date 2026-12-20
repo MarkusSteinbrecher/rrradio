@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import {
   buildStationBreadcrumbJsonLd,
   buildStationDescription,
+  buildStationListenAction,
   buildStationTitle,
   isOpaqueStationId,
   renderSitemapIndex,
   renderUrlset,
   selectIndexableStations,
+  streamMimeType,
 } from './seo-tiering.mjs';
 
 const st = (id, extra = {}) => ({
@@ -111,6 +113,67 @@ describe('buildStationBreadcrumbJsonLd', () => {
       [3, 'Rock', 'https://rrradio.org/genre/rock/'],
       [4, 'Grrif', 'https://rrradio.org/station/builtin-grrif/'],
     ]);
+  });
+});
+
+describe('buildStationListenAction', () => {
+  const fm4 = {
+    id: 'builtin-fm4',
+    name: 'FM4',
+    streamUrl: 'https://orf-live.ors-shoutcast.at/fm4-q2a',
+    codec: 'MP3',
+    bitrate: 192,
+  };
+
+  it('targets the play deep link and carries the stream as an AudioObject', () => {
+    expect(buildStationListenAction(fm4, { site: 'https://rrradio.org' })).toEqual({
+      '@type': 'ListenAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: 'https://rrradio.org/?play=builtin-fm4',
+        actionPlatform: [
+          'https://schema.org/DesktopWebPlatform',
+          'https://schema.org/MobileWebPlatform',
+        ],
+      },
+      object: {
+        '@type': 'AudioObject',
+        name: 'FM4 live stream',
+        contentUrl: 'https://orf-live.ors-shoutcast.at/fm4-q2a',
+        encodingFormat: 'audio/mpeg',
+        bitrate: '192 kbps',
+      },
+    });
+  });
+
+  it('leaves out format and bitrate when the catalog does not know them', () => {
+    const ld = buildStationListenAction(
+      { id: 'x', name: 'X', streamUrl: 'https://x/live', codec: 'UNKNOWN' },
+      { site: 'https://rrradio.org' },
+    );
+    expect(ld.object).toEqual({
+      '@type': 'AudioObject',
+      name: 'X live stream',
+      contentUrl: 'https://x/live',
+    });
+  });
+
+  it('returns null without a usable stream URL', () => {
+    expect(buildStationListenAction({ id: 'x', name: 'X' }, { site: 'https://s' })).toBeNull();
+    expect(
+      buildStationListenAction({ id: 'x', name: 'X', streamUrl: 'javascript:1' }, { site: 'https://s' }),
+    ).toBeNull();
+  });
+});
+
+describe('streamMimeType', () => {
+  it('maps catalog codecs, with HLS playlists recognised by URL', () => {
+    expect(streamMimeType('MP3')).toBe('audio/mpeg');
+    expect(streamMimeType('AAC+')).toBe('audio/aac');
+    expect(streamMimeType('OGG')).toBe('audio/ogg');
+    expect(streamMimeType('AAC', 'https://x/live.m3u8?t=1')).toBe('application/vnd.apple.mpegurl');
+    expect(streamMimeType('UNKNOWN')).toBeNull();
+    expect(streamMimeType(undefined)).toBeNull();
   });
 });
 

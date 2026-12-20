@@ -67,6 +67,10 @@ The one row used by Browse results, Favorites and list pages (`buildRow()`).
 
 Inset: 14px top and bottom, space 5 leading and trailing; gap between parts 14px; a hairline rule above each row.
 
+The row is a `div[role=button]` with an accessible name from `stationRowLabel()` in `src/station-display.ts`: "Play FM4, Austria", "Pause …" while that station plays, "Select …" while picking stations for a list. The add-to-list button and the heart inside it keep their own names.
+
+While a station plays, the tab title is "<station> · rrradio" (`documentTitle()` in `src/station-display.ts`); otherwise it is the title the page was served with.
+
 ## Favorites
 
 | Region | What it is | Code |
