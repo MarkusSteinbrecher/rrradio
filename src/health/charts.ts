@@ -82,6 +82,8 @@ export interface HBarOptions {
   splitLabels?: Record<keyof Split, string>;
   /** Names of the two `platform` parts, when they are not web and iOS. */
   platformLabels?: { web: string; ios: string };
+  /** Other colours for the two `platform` parts. */
+  scheme?: 'downloads';
   empty?: string;
 }
 
@@ -148,8 +150,8 @@ export function hbarChart(items: HBarItem[], opts: HBarOptions): HTMLElement {
       }
       if (item.platform) {
         lines.push(
-          platformKey('web', `${fmtInt(item.platform.web)} ${parts.web}`),
-          platformKey('ios', `${fmtInt(item.platform.ios)} ${parts.ios}`),
+          platformKey('web', `${fmtInt(item.platform.web)} ${parts.web}`, opts.scheme),
+          platformKey('ios', `${fmtInt(item.platform.ios)} ${parts.ios}`, opts.scheme),
         );
       }
       lines.push(picked ? 'Click to clear' : 'Click to filter');
@@ -216,7 +218,7 @@ export function platformColumns(
   split: boolean,
   /** Other wording for charts that reuse the two-part column, and
    *  `dense` for a month of days instead of a week. */
-  opts: { unit?: string; web?: string; ios?: string; dense?: boolean } = {},
+  opts: { unit?: string; web?: string; ios?: string; dense?: boolean; scheme?: 'downloads' } = {},
 ): HTMLElement {
   const unit = opts.unit ?? 'plays';
   if (days.length === 0) return el('p', { class: 'chart-empty' }, `No ${unit} to show.`);
@@ -244,8 +246,8 @@ export function platformColumns(
       const lines: (string | Node)[] = [`${d.day} · ${fmtInt(total)} ${unit}`];
       if (split) {
         lines.push(
-          platformKey('web', `${fmtInt(d.web)} ${opts.web ?? 'web'}`),
-          platformKey('ios', `${fmtInt(d.ios)} ${opts.ios ?? 'iOS'}`),
+          platformKey('web', `${fmtInt(d.web)} ${opts.web ?? 'web'}`, opts.scheme),
+          platformKey('ios', `${fmtInt(d.ios)} ${opts.ios ?? 'iOS'}`, opts.scheme),
         );
       }
       return lines;
@@ -254,7 +256,14 @@ export function platformColumns(
   }
   const sum = days.reduce((n, d) => n + d.web + d.ios, 0);
   plot.setAttribute('aria-label', `${fmtInt(sum)} ${unit} over ${days.length} days, at most ${fmtInt(max)} on one day.`);
-  return plot;
+  // The month under the day numbers, each as wide as its days.
+  const months = el('div', { class: `pcols__months${opts.dense ? ' pcols__months--dense' : ''}`, 'aria-hidden': 'true' });
+  for (const span of monthSpans(days.map((d) => d.day))) {
+    const cell = el('span', { class: 'pcols__month' }, span.label);
+    cell.style.flexGrow = String(span.days);
+    months.append(cell);
+  }
+  return el('div', { class: 'pcols-wrap' }, plot, months);
 }
 
 /** A legend entry that filters: pressed shows only that side. */
@@ -271,8 +280,34 @@ export function platformToggle(side: 'web' | 'ios', text: string, active: 'all' 
   return button;
 }
 
-export function platformKey(side: 'web' | 'ios', text: string): HTMLElement {
-  return el('span', { class: 'keyed' }, el('i', { class: `swatch swatch--${side}`, 'aria-hidden': 'true' }), text);
+/** `scheme` picks other colours for the two parts where they are not
+ *  web and iOS (the App Store downloads). */
+export function platformKey(side: 'web' | 'ios', text: string, scheme?: 'downloads'): HTMLElement {
+  return el(
+    'span',
+    { class: scheme ? `keyed keyed--${scheme}` : 'keyed' },
+    el('i', { class: `swatch swatch--${side}`, 'aria-hidden': 'true' }),
+    text,
+  );
+}
+
+const MONTH_LONG = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' });
+const MONTH_SHORT = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
+
+/** The months a run of days covers, with how many days fall in each. */
+export function monthSpans(days: string[]): { label: string; days: number }[] {
+  const spans: { key: string; days: number }[] = [];
+  for (const day of days) {
+    const key = day.slice(0, 7);
+    const last = spans[spans.length - 1];
+    if (last && last.key === key) last.days++;
+    else spans.push({ key, days: 1 });
+  }
+  const name = spans.length === 1 ? MONTH_LONG : MONTH_SHORT;
+  return spans.map((s) => {
+    const date = new Date(`${s.key}-01T00:00:00Z`);
+    return { label: Number.isNaN(date.getTime()) ? '' : name.format(date), days: s.days };
+  });
 }
 
 export interface PlatformBar {
@@ -355,6 +390,19 @@ export function platformDonut(web: number, ios: number, labels: { web: string; i
       c.setAttribute('transform', `rotate(${-90 + (start + gap / 2) * 3.6} 20 20)`);
     }
     svg.append(c);
+  }
+  if (total > 0) {
+    // The larger side's share in the middle, in that side's colour.
+    const lead = share >= 50 ? 'web' : 'ios';
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', '20');
+    t.setAttribute('y', '20');
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('dominant-baseline', 'central');
+    t.setAttribute('class', `donut__pct donut__pct--${lead}`);
+    t.setAttribute('aria-hidden', 'true');
+    t.textContent = `${Math.round(lead === 'web' ? share : 100 - share)}%`;
+    svg.append(t);
   }
   return svg;
 }

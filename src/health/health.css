@@ -1116,3 +1116,55 @@ html { scroll-behavior: smooth; }
 .filterbar .dash-head__meta { margin: 0; max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
 .filterbar .dash-head__total { display: none; }
 .dash-head:not(:has(*)) { display: none; }
+
+/* ── Feedback round, 21 Dec 2026 ─────────────────────────────────── */
+
+/* A plays figure: the ring at the trailing edge with its two numbers
+   underneath, web leading and iOS trailing, each in its colour. */
+.tile--donut { padding-right: calc(var(--space-5) + 6.5rem); }
+.tile__ring {
+  position: absolute;
+  right: var(--space-5);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rem;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+}
+.tile__ring .donut { width: 4rem; height: 4rem; }
+.tile__parts { width: 100%; margin: 0; display: flex; justify-content: space-between; font: var(--font-caption); letter-spacing: var(--tracking-xs); font-weight: var(--weight-medium); }
+/* Text in a platform colour: the accent's text level for web. */
+.tile__part--web, .donut__pct--web { color: var(--accent-fg); fill: var(--accent-fg); }
+.tile__part--ios, .donut__pct--ios { color: var(--fg-default); fill: var(--fg-default); }
+/* 8 of the ring's 40 units: about the caption size at 4rem. */
+.donut__pct { font: var(--weight-bold) 8px var(--font-mono); }
+
+/* The month under the day numbers. */
+.pcols-wrap { display: flex; flex-direction: column; gap: var(--space-half); }
+.panel--fill .pcols-wrap { height: 100%; }
+.panel--fill .pcols-wrap .pcols { flex: 1; height: auto; }
+.pcols__months { display: flex; gap: var(--space-2); }
+.pcols__months--dense { gap: var(--space-1); }
+.pcols__month {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  font: var(--font-caption);
+  letter-spacing: var(--tracking-xs);
+  color: var(--fg-subtle);
+}
+.pcols__month + .pcols__month { border-left: var(--border-hairline) solid var(--border-subtle); }
+
+/* App Store downloads are not web and iOS: one blue in two levels,
+   first-time strong and redownloads pale. New values, since neither the
+   app's palette nor SteinerDesign has a blue. */
+:root {
+  --dl-first: light-dark(oklch(52% 0.13 250), oklch(72% 0.13 250));
+  --dl-again: light-dark(oklch(72% 0.07 250), oklch(50% 0.08 250));
+}
+#app-store, .keyed--downloads { --plat-web: var(--dl-first); --plat-ios: var(--dl-again); }
+#app-store .donut__pct--web { fill: var(--dl-first); }
+#app-store .donut__pct--ios { fill: var(--dl-again); }
