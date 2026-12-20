@@ -382,7 +382,7 @@ export function platformBars(items: PlatformBar[], split: boolean, onSelect: (na
   return list;
 }
 
-/** A small ring in two arcs, web then iOS, with a gap between them like
+/** A small ring in two arcs, web on the left and iOS on the right, with a gap between them like
  *  the gap between the parts of a column. The numbers stand beside it as
  *  text, so the ring is decoration with a label. */
 export function platformDonut(web: number, ios: number, labels: { web: string; ios: string } = { web: 'web', ios: 'iOS' }): SVGSVGElement {
@@ -408,8 +408,9 @@ export function platformDonut(web: number, ios: number, labels: { web: string; i
     c.setAttribute('pathLength', '100');
     c.setAttribute('class', `donut__${side}`);
     if (total > 0) {
-      // Web starts at twelve o'clock; iOS takes over where web ends.
-      const start = side === 'web' ? 0 : share;
+      // Web is the left half, as in the legend and the numbers under the
+      // ring: iOS runs clockwise from twelve o'clock, web takes the rest.
+      const start = side === 'ios' ? 0 : 100 - share;
       c.setAttribute('stroke-dasharray', `${Math.max(0.5, part - gap)} 100`);
       c.setAttribute('transform', `rotate(${-90 + (start + gap / 2) * 3.6} 20 20)`);
     }

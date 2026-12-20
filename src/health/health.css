@@ -1121,7 +1121,8 @@ html { scroll-behavior: smooth; }
 
 /* A plays figure: the ring at the trailing edge with its two numbers
    underneath, web leading and iOS trailing, each in its colour. */
-.tile--donut { padding-right: calc(var(--space-5) + 6.5rem); }
+/* Two classes, to win over the card padding set on `.tile + .tile`. */
+.tile.tile--donut.tile--donut { padding-right: calc(var(--space-5) + 6.5rem); }
 .tile__ring {
   position: absolute;
   right: var(--space-5);
