@@ -63,7 +63,11 @@ import {
   handleReportStatus,
   handleResolveReports,
   handleTriageReports,
+  purgeExpiredReports,
 } from './reports';
+
+/** UTC hour of the hourly cron tick that also purges old reports. */
+const REPORT_PURGE_UTC_HOUR = 3;
 
 export type { Env } from './env';
 
@@ -1185,9 +1189,19 @@ export default {
     }
   },
 
-  /** Cron (wrangler.toml [triggers]): store the App Store download
-   *  counts that are missing. */
-  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+  /** Cron (wrangler.toml [triggers], hourly): store the App Store
+   *  download counts that are missing; once a day, delete report rows
+   *  past their retention. */
+  async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    if (new Date(controller.scheduledTime).getUTCHours() === REPORT_PURGE_UTC_HOUR) {
+      ctx.waitUntil(
+        purgeExpiredReports(env)
+          .then((r) => {
+            if (r.resolved + r.old > 0) console.log('[report-retention]', JSON.stringify(r));
+          })
+          .catch((err) => console.error('[report-retention]', err instanceof Error ? err.message : String(err))),
+      );
+    }
     ctx.waitUntil(
       syncAppStoreDownloads(env)
         .then((r) => {

@@ -239,6 +239,11 @@ own chrome.
   fires exactly once per resolution. A second resolution restarts its own
   countdown. The toast yields its slot to a station-removal-undo toast when both
   want it (an unseen resolution persists; undo does not).
+- **Report retention (server):** the Worker deletes a report row, comment
+  included, 90 days after it was resolved, and any row 12 months after it was
+  sent (`purgeExpiredReports`, once a day from the cron). A deleted row reads
+  as an unknown receipt, which clients treat as expired; both windows are
+  longer than the client keeps a receipt.
 - **Receipt retention (client):** receipts age out 90 days after sending;
   a resolved receipt that has been seen lingers 7 days past its resolution (so
   the status line can still show the outcome), then self-prunes.
@@ -389,9 +394,9 @@ backup.
 
 ## Open questions
 
-1. Retention: when (if ever) are resolved/stale `broken_reports` rows purged?
-   Receipts of deleted rows read as expired, so purging is client-safe — pick
-   a window (e.g. 180d) in a follow-up.
+1. ~~Retention: when (if ever) are resolved/stale `broken_reports` rows purged?~~
+   Resolved (#826): 90 days after resolution, 12 months after sending at the
+   latest. See "Report retention (server)" above.
 2. ~~Should `confirmed` be user-visible or collapsed into "in review"?~~
    Resolved: iOS renders `confirmed` explicitly as "fix in progress" in the
    per-station status line. The contract still permits other platforms to

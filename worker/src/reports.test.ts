@@ -9,6 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from './index';
 import type { Env } from './index';
 import { FakeD1 } from './test-d1';
+import { purgeExpiredReports, REPORT_RETENTION_DAYS, RESOLVED_RETENTION_DAYS } from './reports';
 
 let db: FakeD1;
 let env: Env;
@@ -453,5 +454,51 @@ describe('admin triage list (GET /api/broken-reports)', () => {
       headers: { Authorization: 'Bearer admin-token' },
     });
     expect(bad.status).toBe(400);
+  });
+});
+
+describe('retention (#826)', () => {
+  const DAY = 86_400_000;
+
+  it('deletes resolved reports 90 days after resolution and any report after a year', async () => {
+    const fresh = await seedReport({ comment: 'still open' });
+    const resolvedRecently = await seedReport({});
+    const resolvedLongAgo = await seedReport({ comment: 'typed by a listener' });
+    const ancient = await seedReport({});
+    await resolveReports({ resolution: 'fixed', reportIds: [resolvedRecently, resolvedLongAgo] });
+
+    const now = Date.now();
+    db.reports.get(resolvedLongAgo)!.resolved_at = new Date(now - (RESOLVED_RETENTION_DAYS + 1) * DAY).toISOString();
+    db.reports.get(resolvedRecently)!.resolved_at = new Date(now - (RESOLVED_RETENTION_DAYS - 1) * DAY).toISOString();
+    db.reports.get(ancient)!.created_at = new Date(now - (REPORT_RETENTION_DAYS + 1) * DAY).toISOString();
+
+    expect(await purgeExpiredReports(env, now)).toEqual({ resolved: 1, old: 1 });
+    expect([...db.reports.keys()].sort()).toEqual([fresh, resolvedRecently].sort());
+
+    // A purged receipt reads as unknown, which clients treat as expired.
+    const res = await call(`/api/public/report-status?ids=${resolvedLongAgo},${fresh}`);
+    expect((await json<{ reports: Array<{ id: string }> }>(res)).reports.map((r) => r.id)).toEqual([fresh]);
+
+    expect(await purgeExpiredReports(env, now)).toEqual({ resolved: 0, old: 0 });
+  });
+
+  it('runs from the cron tick of one UTC hour only', async () => {
+    const old = await seedReport({});
+    db.reports.get(old)!.created_at = new Date(Date.now() - (REPORT_RETENTION_DAYS + 1) * DAY).toISOString();
+    const tick = async (hour: number) => {
+      const waits: Promise<unknown>[] = [];
+      const at = new Date();
+      at.setUTCHours(hour, 17, 0, 0);
+      await worker.scheduled(
+        { scheduledTime: at.getTime(), cron: '17 * * * *', noRetry() {} } as ScheduledController,
+        env,
+        { waitUntil: (p: Promise<unknown>) => void waits.push(p), passThroughOnException() {} } as unknown as ExecutionContext,
+      );
+      await Promise.all(waits);
+    };
+    await tick(4);
+    expect(db.reports.has(old)).toBe(true);
+    await tick(3);
+    expect(db.reports.has(old)).toBe(false);
   });
 });
