@@ -8,7 +8,8 @@ comes from, and what to do if the check fails.
 metadata-API, fetcher, program) over every publishable station — scope it
 with `--cc DE` or `--only <id>` while curating. Verdicts land in
 `public/station-health.json` (the unified health record, see
-`docs/station-health.md`) and surface in the station tracker's Health tab.
+`docs/station-health.md`; a local file, run `npm run health:pull` first to
+start from the live record) and surface in the station tracker's Health tab.
 
 ## Activities
 

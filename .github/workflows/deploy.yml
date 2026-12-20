@@ -46,22 +46,21 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      # The health record lives on the orphan `health-data` branch, where
+      # the daily station-probe workflow writes it (ADR 002); `main` holds
+      # no copy (#687). Fetch it into public/ BEFORE the build: Vite copies
+      # it to dist/ for the tracker, and build-station-pages reads it to
+      # keep stations with a dead stream out of hubs and the sitemap. Never
+      # fatal: without it the tracker shows its loading error and every
+      # station counts as eligible.
+      - name: Fetch health record from health-data
+        run: |
+          npm run health:pull \
+            && echo "health record from health-data" \
+            || { rm -f public/station-health.json; echo "no health record — building without it"; }
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'
-      # The health record is no longer refreshed on `main` — the daily
-      # station-probe workflow writes it to the orphan `health-data`
-      # branch instead (ADR 002). Overlay it into dist/ so the tracker
-      # keeps reading a fresh /station-health.json. actions/checkout does
-      # a shallow single-ref fetch, so the branch has to be fetched
-      # explicitly. Bootstrap-safe and never fatal: before the branch
-      # exists (or if the fetch fails) the committed copy is served.
-      - name: Overlay health record from health-data
-        run: |
-          git fetch --depth 1 origin health-data \
-            && git show origin/health-data:station-health.json > dist/station-health.json \
-            && echo "health record from health-data" \
-            || echo "no health-data branch yet — serving the committed copy"
       # The public catalog-health page fetches dashboard.json straight from
       # the health-data branch (fresh daily, no deploy needed); this copy
       # is its same-origin fallback. Missing before the first probe run

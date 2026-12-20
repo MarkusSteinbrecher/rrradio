@@ -41,6 +41,7 @@
     "validate-catalog": "node tools/health-probe.mjs --strict",
     "check-drift": "node tools/check-drift.mjs",
     "health": "node tools/health-probe.mjs",
+    "health:pull": "node tools/pull-health-record.mjs",
     "health-digest": "node tools/health-digest.mjs",
     "health-dashboard": "node tools/build-health-dashboard.mjs",
     "derive-health": "node tools/derive-health.mjs",

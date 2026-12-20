@@ -8,7 +8,8 @@ scattered report files.
 
 Since ADR 002 the *live* copy lives on the orphan `health-data` branch, not in
 the source tree — see "Where the data lives" below. `public/station-health.json`
-stays committed as the bootstrap copy and as the local working file.
+is a local working file only (gitignored since #687): `npm run health:pull`
+fetches the live record into it, and the facet writers update it in place.
 
 ## Why it exists
 
@@ -333,14 +334,17 @@ behind a review gate that exists to protect hand-written code.
 **How it reaches the app.** The `web` job in `deploy.yml` overlays it:
 
 ```
-git fetch --depth 1 origin health-data
-git show origin/health-data:station-health.json > dist/station-health.json
+npm run health:pull   # tools/pull-health-record.mjs: fetch health-data, write public/station-health.json
 ```
 
-`actions/checkout` does a shallow single-ref checkout, so the explicit fetch
-is required. The step is never fatal — before the branch exists, or if the
-fetch fails, the committed `public/station-health.json` is served instead.
-The tracker's URL is unchanged either way.
+The step runs before `npm run build`, so Vite copies the record to `dist/`
+and `build-station-pages` reads the live verdicts when it keeps stations with
+a dead stream out of hubs, related links and the indexed sitemap. (Until #687
+the overlay ran after the build, and the station pages read a copy committed
+in June.) `actions/checkout` does a shallow single-ref checkout, so the
+explicit fetch is required. The step is never fatal: if the fetch fails the
+site is built without a record, the tracker shows its loading error and
+every station counts as eligible.
 
 Observations older than 90 days are deleted by `derive-health` once the
 streaks that depend on them are persisted.
