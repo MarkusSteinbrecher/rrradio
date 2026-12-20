@@ -36,6 +36,9 @@ src/
   rbBindings.ts       — search prefers the curated station over the
                         Radio Browser record it is bound to (lazy
                         /rb-bindings.json, built by vite.config.ts).
+  savedSync.ts        — after the catalog loads, favorites, recents and
+                        lists take the catalog's current record (same id,
+                        bound Radio Browser record, or same stream address)
   builtins.ts         — fetcher registry + per-broadcaster fetcher impls
                         + the bundled-catalog loader.
   fetchers.json       — fetcher manifest (single source of truth shared
