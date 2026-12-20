@@ -10,9 +10,10 @@
  *       &filter[reportDate]=YYYY-MM-DD&filter[version]=1_0
  *
  * There is no "total downloads" figure to ask for, so the Worker keeps
- * one row per day in D1 (`app_store_downloads`) and the stats sheet
- * shows the sum. A scheduled run (wrangler.toml [triggers]) fetches the
- * days that are missing; the public dashboard only reads D1.
+ * one row per day in D1 (`app_store_downloads`) and the units of that
+ * day per country and kind (`app_store_units`); the station dashboard
+ * shows sums of those. A scheduled run (wrangler.toml [triggers])
+ * fetches the days that are missing; the public dashboard only reads D1.
  *
  * Needs four secrets, all optional: without them the run does nothing
  * and the dashboard leaves the figure out.
@@ -33,22 +34,59 @@ export const MAX_DAYS_PER_RUN = 20;
  *  as zero: Apple answers 404 both for "not ready yet" and "no sales". */
 export const SETTLED_AFTER_DAYS = 5;
 
-/** Report rows that are a first download of the app. Updates (7*),
- *  redownloads (3*) and in-app purchases are left out. */
-const FIRST_DOWNLOAD_TYPES = new Set(['1', '1F', '1T', 'F1', '1E', '1EP', '1EU']);
+export type UnitKind = 'download' | 'redownload' | 'update';
+
+/** Apple's product type identifiers, by what the row counts. In-app
+ *  purchases and anything else are left out. */
+const KIND_OF_TYPE: Record<string, UnitKind> = {
+  '1': 'download', '1F': 'download', '1T': 'download', F1: 'download',
+  '1E': 'download', '1EP': 'download', '1EU': 'download',
+  '3': 'redownload', '3F': 'redownload', '3T': 'redownload', F3: 'redownload',
+  '7': 'update', '7F': 'update', '7T': 'update', F7: 'update',
+};
+
+/** Days in the per-day list and the "recent" sums. */
+export const RECENT_DAYS = 30;
+/** Countries returned, most downloads first. */
+export const MAX_COUNTRIES = 50;
 
 export const APP_STORE_SQL = {
-  selectDays: 'SELECT day FROM app_store_downloads WHERE day >= ?',
+  /** Days that need no fetch: stored with their per-country rows. */
+  selectDays: 'SELECT day FROM app_store_downloads WHERE day >= ? AND detail = 1',
   upsertDay:
-    'INSERT INTO app_store_downloads (day, units, fetched_at) VALUES (?, ?, ?) ' +
-    'ON CONFLICT(day) DO UPDATE SET units = excluded.units, fetched_at = excluded.fetched_at',
+    'INSERT INTO app_store_downloads (day, units, fetched_at, detail) VALUES (?, ?, ?, 1) ' +
+    'ON CONFLICT(day) DO UPDATE SET units = excluded.units, fetched_at = excluded.fetched_at, detail = 1',
+  deleteUnits: 'DELETE FROM app_store_units WHERE day = ?',
+  insertUnits: 'INSERT INTO app_store_units (day, country, kind, units) VALUES (?, ?, ?, ?)',
   selectTotal: 'SELECT SUM(units) AS downloads, MAX(day) AS through FROM app_store_downloads',
+  selectKinds: 'SELECT kind, SUM(units) AS units FROM app_store_units GROUP BY kind',
+  selectPerDay: 'SELECT day, kind, SUM(units) AS units FROM app_store_units WHERE day >= ? GROUP BY day, kind',
+  selectCountries:
+    "SELECT country, SUM(units) AS units FROM app_store_units WHERE kind = 'download' " +
+    'GROUP BY country ORDER BY units DESC, country LIMIT ?',
 } as const;
 
-export interface AppStoreTotals {
+export interface UnitCounts {
   downloads: number;
+  redownloads: number;
+  updates: number;
+}
+
+export interface AppStoreTotals extends UnitCounts {
   /** Last day counted, YYYY-MM-DD. */
   through: string;
+  /** The last RECENT_DAYS days up to `through`, summed. */
+  recent: UnitCounts & { days: number };
+  /** Those days one by one, oldest first, days without units included. */
+  per_day: Array<UnitCounts & { day: string }>;
+  /** First downloads by storefront country, all time, most first. */
+  countries: Array<{ code: string; downloads: number }>;
+}
+
+export interface ReportUnits {
+  country: string;
+  kind: UnitKind;
+  units: number;
 }
 
 interface Credentials {
@@ -94,24 +132,32 @@ export async function appStoreToken(cred: Credentials, nowMs: number): Promise<s
   return `${head}.${body}.${base64url(signature)}`;
 }
 
-/** First downloads of one app in a daily summary report. Throws when
- *  the report lacks the columns, so a format change is not read as 0. */
-export function countFirstDownloads(tsv: string, appId: string): number {
+/** One app's units in a daily summary report, summed per country and
+ *  kind. Throws when the report lacks the columns, so a format change
+ *  is not read as 0. */
+export function reportUnits(tsv: string, appId: string): ReportUnits[] {
   const lines = tsv.split(/\r?\n/).filter((l) => l.trim() !== '');
   const header = (lines.shift() ?? '').split('\t').map((h) => h.trim());
   const type = header.indexOf('Product Type Identifier');
   const units = header.indexOf('Units');
   const apple = header.indexOf('Apple Identifier');
-  if (type < 0 || units < 0 || apple < 0) throw new Error('sales report: unexpected columns');
-  let total = 0;
+  const country = header.indexOf('Country Code');
+  if (type < 0 || units < 0 || apple < 0 || country < 0) throw new Error('sales report: unexpected columns');
+  const sums = new Map<string, ReportUnits>();
   for (const line of lines) {
     const cols = line.split('\t');
     if ((cols[apple] ?? '').trim() !== appId) continue;
-    if (!FIRST_DOWNLOAD_TYPES.has((cols[type] ?? '').trim())) continue;
+    const kind = KIND_OF_TYPE[(cols[type] ?? '').trim()];
     const n = Number(cols[units]);
-    if (Number.isFinite(n)) total += n;
+    if (!kind || !Number.isFinite(n)) continue;
+    const cc = (cols[country] ?? '').trim().toUpperCase();
+    const code = /^[A-Z]{2}$/.test(cc) ? cc : 'ZZ';
+    const key = `${code}|${kind}`;
+    const row = sums.get(key) ?? { country: code, kind, units: 0 };
+    row.units += n;
+    sums.set(key, row);
   }
-  return total;
+  return [...sums.values()];
 }
 
 async function reportText(res: Response): Promise<string> {
@@ -121,8 +167,8 @@ async function reportText(res: Response): Promise<string> {
   return new Response(stream).text();
 }
 
-/** One day's first downloads, or null when Apple has no report for it. */
-async function fetchDay(day: string, token: string, cred: Credentials, appId: string): Promise<number | null> {
+/** One day's units, or null when Apple has no report for it. */
+async function fetchDay(day: string, token: string, cred: Credentials, appId: string): Promise<ReportUnits[] | null> {
   const params = new URLSearchParams({
     'filter[frequency]': 'DAILY',
     'filter[reportType]': 'SALES',
@@ -136,7 +182,7 @@ async function fetchDay(day: string, token: string, cred: Credentials, appId: st
   });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`sales report ${day}: HTTP ${res.status}`);
-  return countFirstDownloads(await reportText(res), appId);
+  return reportUnits(await reportText(res), appId);
 }
 
 const DAY_MS = 86_400_000;
@@ -167,25 +213,78 @@ export async function syncAppStoreDownloads(
   let stored = 0;
   let skipped = 0;
   for (const day of missing) {
-    const units = await fetchDay(day, token, cred, appId);
-    if (units === null && day >= settledBefore) {
+    const rows = await fetchDay(day, token, cred, appId);
+    if (rows === null && day >= settledBefore) {
       skipped++;
       continue;
     }
-    await env.DB.prepare(APP_STORE_SQL.upsertDay)
-      .bind(day, units ?? 0, new Date(nowMs).toISOString())
-      .run();
+    const units = rows ?? [];
+    const first = units.filter((u) => u.kind === 'download').reduce((s, u) => s + u.units, 0);
+    // One batch per day: the day is marked done only with its rows.
+    await env.DB.batch([
+      env.DB.prepare(APP_STORE_SQL.deleteUnits).bind(day),
+      ...units.map((u) => env.DB.prepare(APP_STORE_SQL.insertUnits).bind(day, u.country, u.kind, u.units)),
+      env.DB.prepare(APP_STORE_SQL.upsertDay).bind(day, first, new Date(nowMs).toISOString()),
+    ]);
     stored++;
   }
   return { stored, skipped };
 }
 
-/** Sum of the stored days; null before the first day is stored. */
+const KEY_OF_KIND: Record<UnitKind, keyof UnitCounts> = {
+  download: 'downloads',
+  redownload: 'redownloads',
+  update: 'updates',
+};
+const noUnits = (): UnitCounts => ({ downloads: 0, redownloads: 0, updates: 0 });
+
+/** Sums of the stored days; null before the first day is stored. */
 export async function appStoreTotals(env: Env): Promise<AppStoreTotals | null> {
   const row = await env.DB.prepare(APP_STORE_SQL.selectTotal).first<{
     downloads: number | null;
     through: string | null;
   }>();
   if (!row || row.downloads == null || !row.through) return null;
-  return { downloads: row.downloads, through: row.through };
+
+  const all = noUnits();
+  const kinds = await env.DB.prepare(APP_STORE_SQL.selectKinds).all<{ kind: string; units: number }>();
+  for (const k of kinds.results) {
+    const key = KEY_OF_KIND[k.kind as UnitKind];
+    if (key) all[key] = k.units;
+  }
+
+  const end = Date.parse(`${row.through}T00:00:00Z`);
+  const perDay = new Map<string, UnitCounts & { day: string }>();
+  for (let back = RECENT_DAYS - 1; back >= 0; back--) {
+    const day = isoDay(end - back * DAY_MS);
+    perDay.set(day, { day, ...noUnits() });
+  }
+  const since = isoDay(end - (RECENT_DAYS - 1) * DAY_MS);
+  const days = await env.DB.prepare(APP_STORE_SQL.selectPerDay)
+    .bind(since)
+    .all<{ day: string; kind: string; units: number }>();
+  const recent = { days: RECENT_DAYS, ...noUnits() };
+  for (const d of days.results) {
+    const key = KEY_OF_KIND[d.kind as UnitKind];
+    const slot = perDay.get(d.day);
+    if (!key || !slot) continue;
+    slot[key] += d.units;
+    recent[key] += d.units;
+  }
+
+  const countries = await env.DB.prepare(APP_STORE_SQL.selectCountries)
+    .bind(MAX_COUNTRIES)
+    .all<{ country: string; units: number }>();
+
+  return {
+    // The day table has every stored day, also those still waiting for
+    // their per-country rows, so the total never dips while they refill.
+    downloads: row.downloads,
+    redownloads: all.redownloads,
+    updates: all.updates,
+    through: row.through,
+    recent,
+    per_day: [...perDay.values()],
+    countries: countries.results.filter((c) => c.units > 0).map((c) => ({ code: c.country, downloads: c.units })),
+  };
 }

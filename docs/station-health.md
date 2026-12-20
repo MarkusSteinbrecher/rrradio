@@ -642,7 +642,12 @@ healthy the catalog is, and what to fix next. It is public. (The older
   answer, each bar split into web visits and iOS plays, with the number of
   catalog stations from that country and their share playing. Picking one
   scopes the page to that country's stations. If the Worker does not answer,
-  the build's own unsplit 30-day list stands in.
+  the build's own unsplit 30-day list stands in. Below those, once the Worker
+  has Apple's sales reports (`app_store` in its answer, see `worker/README.md`):
+  **iOS app downloads per day** (first downloads over the last 30 days, with
+  redownloads and updates in the note and on hover) beside **iOS app downloads
+  by country** (App Store country, all stored days; picking one scopes the
+  page like the listener countries).
 - **Station health**: stations playing; the share of the last 30 days' plays
   that went to a station whose stream works; and how many played stations have
   something to fix, with a button that opens them as a work list. Under the

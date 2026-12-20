@@ -9,7 +9,7 @@ import {
   MAX_DAYS_PER_RUN,
   appStoreToken,
   appStoreTotals,
-  countFirstDownloads,
+  reportUnits,
   syncAppStoreDownloads,
 } from './appstore';
 import { FakeD1 } from './test-d1';
@@ -23,8 +23,8 @@ const HEADER = [
   'Customer Currency', 'Country Code', 'Currency of Proceeds', 'Apple Identifier',
 ].join('\t');
 
-function row(type: string, units: number, appId = APP): string {
-  return ['APPLE', 'US', 'rrradio', 'Dev', 'rrradio', '1.1', type, units, 0, '12/05/2026', '12/05/2026', 'EUR', 'DE', 'EUR', appId].join('\t');
+function row(type: string, units: number, appId = APP, country = 'DE'): string {
+  return ['APPLE', 'US', 'rrradio', 'Dev', 'rrradio', '1.1', type, units, 0, '12/05/2026', '12/05/2026', 'EUR', country, 'EUR', appId].join('\t');
 }
 const report = (...rows: string[]): string => [HEADER, ...rows].join('\n') + '\n';
 
@@ -83,23 +83,29 @@ function stubApple(byDay: Record<string, string | number>): void {
   );
 }
 
-describe('countFirstDownloads', () => {
-  it('counts first downloads of this app and nothing else', () => {
+describe('reportUnits', () => {
+  it('sums this app per country and kind and nothing else', () => {
     const tsv = report(
       row('1F', 12),
       row('1', 3),
-      row('1T', 1),
+      row('1T', 1, APP, 'at'),
       row('7F', 40), // update
       row('3F', 9), // redownload
+      row('IA1', 5), // in-app purchase
       row('1F', 99, '1234567890'), // another app
     );
-    expect(countFirstDownloads(tsv, APP)).toBe(16);
+    expect(reportUnits(tsv, APP)).toEqual([
+      { country: 'DE', kind: 'download', units: 15 },
+      { country: 'AT', kind: 'download', units: 1 },
+      { country: 'DE', kind: 'update', units: 40 },
+      { country: 'DE', kind: 'redownload', units: 9 },
+    ]);
   });
-  it('is zero for a report without the app', () => {
-    expect(countFirstDownloads(report(row('1F', 5, '1')), APP)).toBe(0);
+  it('is empty for a report without the app', () => {
+    expect(reportUnits(report(row('1F', 5, '1')), APP)).toEqual([]);
   });
   it('refuses a report without the expected columns', () => {
-    expect(() => countFirstDownloads('A\tB\n1\t2\n', APP)).toThrow(/columns/);
+    expect(() => reportUnits('A\tB\n1\t2\n', APP)).toThrow(/columns/);
   });
 });
 
@@ -145,7 +151,38 @@ describe('syncAppStoreDownloads', () => {
     expect(db.downloads.has('2026-12-03')).toBe(false);
     expect(db.downloads.get('2026-11-20')).toBe(0);
     expect(r).toEqual({ stored: MAX_DAYS_PER_RUN - 3, skipped: 3 });
-    expect(await appStoreTotals(env)).toEqual({ downloads: 12, through: '2026-12-05' });
+    const totals = await appStoreTotals(env);
+    expect(totals).toMatchObject({
+      downloads: 12,
+      redownloads: 0,
+      updates: 30,
+      through: '2026-12-05',
+      recent: { days: 30, downloads: 12, redownloads: 0, updates: 30 },
+      countries: [{ code: 'DE', downloads: 12 }],
+    });
+    expect(totals?.per_day).toHaveLength(30);
+    expect(totals?.per_day.slice(-2)).toEqual([
+      { day: '2026-12-04', downloads: 5, redownloads: 0, updates: 30 },
+      { day: '2026-12-05', downloads: 7, redownloads: 0, updates: 0 },
+    ]);
+  });
+
+  it('fetches again the days stored before the per-country rows', async () => {
+    db.downloads.set('2026-12-05', 7);
+    db.plainDays.add('2026-12-05');
+    stubApple({ '2026-12-05': report(row('1F', 7), row('1F', 2, APP, 'CH'), row('3F', 4)) });
+    await syncAppStoreDownloads(env, NOW);
+    expect(calls[0].searchParams.get('filter[reportDate]')).toBe('2026-12-05');
+    expect(db.downloads.get('2026-12-05')).toBe(9);
+    expect(db.plainDays.has('2026-12-05')).toBe(false);
+    // A second fetch of the day replaces its rows instead of adding to them.
+    db.plainDays.add('2026-12-05');
+    await syncAppStoreDownloads(env, NOW);
+    expect(db.units.filter((u) => u.day === '2026-12-05')).toHaveLength(3);
+    expect((await appStoreTotals(env))?.countries).toEqual([
+      { code: 'DE', downloads: 7 },
+      { code: 'CH', downloads: 2 },
+    ]);
   });
 
   it('asks Apple nothing once every day is stored', async () => {

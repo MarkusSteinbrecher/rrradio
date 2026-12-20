@@ -328,13 +328,14 @@ worker/
                           Allowlist: const ALLOW = [...]
   src/reports.ts        — broken-station report pipeline (D1 ingest,
                           receipt polling, resolve, triage list)
-  src/appstore.ts       — iOS download count from Apple's daily sales
-                          reports (hourly cron → D1 → dashboard)
+  src/appstore.ts       — iOS downloads, redownloads and updates from
+                          Apple's daily sales reports (hourly cron →
+                          D1 → dashboard)
   src/env.ts            — Env bindings interface
   src/respond.ts        — shared JSON response helpers
   src/test-d1.ts        — in-memory D1 stand-in for tests
   migrations/           — D1 schema migrations (broken_reports,
-                          app_store_downloads)
+                          app_store_downloads, app_store_units)
   wrangler.toml         — non-secret config (GC site, allowed origin,
                           D1 binding)
   .dev.vars             — local-dev secrets (gitignored)
@@ -361,7 +362,7 @@ Two secrets, set via `wrangler secret put`:
   once per session, so plays by different listeners can merge into one.
 - `ADMIN_TOKEN` — bearer for the admin endpoints.
 
-Four more, optional, for the iOS download count on the stats sheet
+Four more, optional, for the iOS download figures on the station dashboard
 (`src/appstore.ts`). Without them the hourly run does nothing and the
 dashboard answers `app_store: null`:
 
@@ -377,13 +378,30 @@ dashboard answers `app_store: null`:
 
 Apple has no "total downloads" figure in its API, only one sales report
 per day, published about a day late. The cron trigger in `wrangler.toml`
-(hourly) fetches the days that are not stored yet, counts the app's
-first downloads (product types `1`, `1F`, `1T`, `F1`, `1E*`; updates and
-redownloads are left out) and keeps one row per day in the D1 table
-`app_store_downloads` (migration `0004`). `/api/public/dashboard` sums
-that table into `app_store: { downloads, through }`; opening the stats
-sheet never calls Apple.
+(hourly) fetches the days that are not stored yet and sums the app's
+rows per storefront country and kind: first downloads (product types
+`1`, `1F`, `1T`, `F1`, `1E*`), redownloads (`3*`, `F3`) and updates
+(`7*`, `F7`). In-app purchases are left out. D1 keeps one row per day in
+`app_store_downloads` (migration `0004`: the day's first downloads, and
+`detail = 1` once its rows are stored) and the rows themselves in
+`app_store_units` (migration `0005`: day, country, kind, units).
+`/api/public/dashboard` reads only D1 and answers
 
+```
+app_store: {
+  downloads, redownloads, updates,   // all stored days
+  through,                           // last day Apple reported
+  recent: { days: 30, downloads, redownloads, updates },
+  per_day: [{ day, downloads, redownloads, updates }],  // those 30 days
+  countries: [{ code, downloads }]   // first downloads, most first
+}
+```
+
+The figures do not follow the request's `days`. Opening the dashboard
+never calls Apple.
+
+- Days stored before migration `0005` have `detail = 0` and are fetched
+  again, so their per-country rows fill in over the next runs.
 - A first run backfills up to a year (Apple keeps daily reports that
   long), 20 days per run.
 - Apple answers 404 both for "report not ready" and "no downloads that

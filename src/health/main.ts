@@ -73,7 +73,7 @@ import {
 } from './score';
 import { STATS_WORKER_BASE } from '../config';
 import { flagEmoji } from '../station-display';
-import { listenerCharts, listenerCountries, listenerFigures, type ListenerFigure, type ListenerPayload } from './listeners';
+import { appStoreView, listenerCharts, listenerCountries, listenerFigures, type ListenerFigure, type ListenerPayload } from './listeners';
 import { bootstrapTheme, wireThemeToggle } from './theme';
 import { countryName, el, fmtDateTime, fmtDay, fmtInt, fmtPct, relDay, stateMark, trendChart, type MarkState } from './ui';
 
@@ -541,6 +541,7 @@ function renderChecks(scope: HealthRow[]): void {
 /* ── Listeners by country ────────────────────────────────────────── */
 
 function renderListeners(): void {
+  renderAppStore();
   const body = must('listeners-chart');
   const note = must('listeners-note');
   const legend = must('countries-legend');
@@ -580,6 +581,40 @@ function renderListeners(): void {
       onSelect: (cc) => pick('cc', cc),
       unit: 'visits and plays',
     }),
+  );
+}
+
+/* ── iOS app in the App Store ────────────────────────────────────── */
+
+function renderAppStore(): void {
+  const store = appStoreView(listenerPayload);
+  must('app-store').hidden = !store;
+  if (!store) return;
+  const r = store.recent;
+  must('downloads-note').textContent =
+    `First downloads, last ${r.days} days: ${fmtInt(r.downloads)}, plus ${fmtInt(r.redownloads)} redownloads and ` +
+    `${fmtInt(r.updates)} updates. From Apple's sales reports, through ${fmtDay(store.through)}.`;
+  must('downloads-chart').replaceChildren(
+    columnChart(
+      store.days.map((d) => ({
+        day: d.day,
+        label: fmtDay(d.day),
+        value: Math.max(0, d.downloads),
+        detail: [`${fmtInt(d.redownloads)} redownloads`, `${fmtInt(d.updates)} updates`],
+      })),
+      'first downloads',
+    ),
+  );
+  must('download-countries-chart').replaceChildren(
+    hbarChart(
+      store.countries.slice(0, LISTENER_COUNTRIES).map((c) => ({ key: c.cc, label: countryName(c.cc), value: c.downloads })),
+      {
+        selected: view.f.cc === 'all' ? null : view.f.cc,
+        onSelect: (cc) => pick('cc', cc),
+        unit: 'downloads',
+        empty: 'No downloads reported yet.',
+      },
+    ),
   );
 }
 

@@ -38,6 +38,10 @@ export class FakeD1 {
   rate = new Map<string, number>();
   /** day → first downloads (app_store_downloads). */
   downloads = new Map<string, number>();
+  /** Days stored before the per-country rows existed (detail = 0). */
+  plainDays = new Set<string>();
+  /** app_store_units rows. */
+  units: Array<{ day: string; country: string; kind: string; units: number }> = [];
   /** Simulates a D1 outage on the report INSERT path. */
   failInserts = false;
 
@@ -213,12 +217,27 @@ export class FakeStatement {
 
       case APP_STORE_SQL.selectDays: {
         const [first] = b as string[];
-        return result([...db.downloads.keys()].filter((day) => day >= first).map((day) => ({ day })));
+        return result(
+          [...db.downloads.keys()].filter((day) => day >= first && !db.plainDays.has(day)).map((day) => ({ day })),
+        );
       }
 
       case APP_STORE_SQL.upsertDay: {
         const [day, units] = b as [string, number];
         db.downloads.set(day, units);
+        db.plainDays.delete(day);
+        return result([], 1);
+      }
+
+      case APP_STORE_SQL.deleteUnits: {
+        const [day] = b as [string];
+        db.units = db.units.filter((u) => u.day !== day);
+        return result([], 1);
+      }
+
+      case APP_STORE_SQL.insertUnits: {
+        const [day, country, kind, units] = b as [string, string, string, number];
+        db.units.push({ day, country, kind, units });
         return result([], 1);
       }
 
@@ -227,6 +246,36 @@ export class FakeStatement {
         const days = [...db.downloads.keys()].sort();
         const downloads = [...db.downloads.values()].reduce((s, n) => s + n, 0);
         return result([{ downloads, through: days[days.length - 1] }]);
+      }
+
+      case APP_STORE_SQL.selectKinds: {
+        const sums = new Map<string, number>();
+        for (const u of db.units) sums.set(u.kind, (sums.get(u.kind) ?? 0) + u.units);
+        return result([...sums].map(([kind, units]) => ({ kind, units })));
+      }
+
+      case APP_STORE_SQL.selectPerDay: {
+        const [since] = b as [string];
+        const sums = new Map<string, { day: string; kind: string; units: number }>();
+        for (const u of db.units) {
+          if (u.day < since) continue;
+          const key = `${u.day}|${u.kind}`;
+          const row = sums.get(key) ?? { day: u.day, kind: u.kind, units: 0 };
+          row.units += u.units;
+          sums.set(key, row);
+        }
+        return result([...sums.values()]);
+      }
+
+      case APP_STORE_SQL.selectCountries: {
+        const [limit] = b as [number];
+        const sums = new Map<string, number>();
+        for (const u of db.units) {
+          if (u.kind === 'download') sums.set(u.country, (sums.get(u.country) ?? 0) + u.units);
+        }
+        const rows = [...sums].map(([country, units]) => ({ country, units }));
+        rows.sort((x, y) => y.units - x.units || x.country.localeCompare(y.country));
+        return result(rows.slice(0, limit));
       }
 
       default:

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { listenerCharts, listenerCountries, listenerFigures } from './listeners';
+import { appStoreView, listenerCharts, listenerCountries, listenerFigures } from './listeners';
 
 describe('listenerFigures', () => {
   it('shows dashes worth of nulls when the Worker gave nothing', () => {
@@ -109,5 +109,36 @@ describe('listenerFigures', () => {
       sub: 'Web 2,334 · iOS 1,071',
       split: { web: 2334, ios: 1071 },
     });
+  });
+});
+
+describe('appStoreView', () => {
+  it('is null until the Worker sends the per-day detail', () => {
+    expect(appStoreView(null)).toBeNull();
+    expect(appStoreView({ app_store: { downloads: 10, through: '2026-12-18' } })).toBeNull();
+  });
+
+  it('keeps the days and drops countries Apple did not name', () => {
+    const payload = {
+      app_store: {
+        downloads: 40,
+        through: '2026-12-18',
+        recent: { days: 30, downloads: 12, redownloads: 3, updates: 20 },
+        per_day: [{ day: '2026-12-18', downloads: 12, redownloads: 3, updates: 20 }],
+        countries: [
+          { code: 'DE', downloads: 30 },
+          { code: 'ZZ', downloads: 6 },
+          { code: 'AT', downloads: 4 },
+        ],
+      },
+    };
+    const v = appStoreView(payload);
+    expect(v?.countries).toEqual([
+      { cc: 'DE', downloads: 30 },
+      { cc: 'AT', downloads: 4 },
+    ]);
+    expect(v?.days).toHaveLength(1);
+    const tile = listenerFigures(payload).find((f) => f.key === 'downloads');
+    expect(tile?.sub).toBe('all time · 12 in the last 30 days');
   });
 });

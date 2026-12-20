@@ -13,11 +13,51 @@ export interface ListenerPayload {
   totals?: PublicTotals;
   top_stations?: { items?: TopStationItem[]; total?: number; distinct_stations?: number };
   platforms?: PlatformsPayload | null;
-  app_store?: { downloads: number; through: string } | null;
+  app_store?: AppStorePayload | null;
   /** Site-wide visits by country (an iOS play counts once, like a visit). */
   locations?: { items?: PublicLocationItem[] };
   /** Countries of the iOS plays alone; null or missing when there are none. */
   locations_ios?: { items?: PublicLocationItem[] } | null;
+}
+
+interface AppStoreUnits {
+  downloads: number;
+  redownloads: number;
+  updates: number;
+}
+
+/** iOS app figures from Apple's sales reports. An older Worker sends
+ *  only the first two fields. */
+export interface AppStorePayload {
+  /** First downloads, all time. */
+  downloads: number;
+  /** Last day Apple reported, YYYY-MM-DD. */
+  through: string;
+  recent?: AppStoreUnits & { days: number };
+  per_day?: Array<AppStoreUnits & { day: string }>;
+  countries?: Array<{ code: string; downloads: number }>;
+}
+
+export interface AppStoreView {
+  through: string;
+  recent: AppStoreUnits & { days: number };
+  days: Array<AppStoreUnits & { day: string }>;
+  /** First downloads by App Store country, all time, most first. */
+  countries: Array<{ cc: string; downloads: number }>;
+}
+
+/** The App Store charts' data; null until the Worker sends the detail. */
+export function appStoreView(payload: ListenerPayload | null): AppStoreView | null {
+  const a = payload?.app_store;
+  if (!a?.recent || !a.per_day || a.per_day.length === 0) return null;
+  return {
+    through: a.through,
+    recent: a.recent,
+    days: a.per_day,
+    countries: (a.countries ?? [])
+      .filter((c) => /^[A-Z]{2}$/.test(c.code) && c.code !== 'ZZ' && c.downloads > 0)
+      .map((c) => ({ cc: c.code, downloads: c.downloads })),
+  };
 }
 
 export interface ListenerCountry {
@@ -142,7 +182,13 @@ export function listenerFigures(
   ];
   const downloads = payload?.app_store?.downloads;
   if (downloads != null) {
-    figures.push({ key: 'downloads', title: 'iOS downloads', value: downloads, sub: 'all time' });
+    const recent = payload?.app_store?.recent;
+    figures.push({
+      key: 'downloads',
+      title: 'iOS downloads',
+      value: downloads,
+      sub: recent ? `all time · ${n(recent.downloads)} in the last ${recent.days} days` : 'all time',
+    });
   }
   return figures;
 }
