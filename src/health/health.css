@@ -1020,7 +1020,8 @@ html { scroll-behavior: smooth; }
   .listeners-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Two figures a row; with an odd number the first takes the full row. */
   .listeners-top .kpis__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .listeners-top .tile:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  /* Two figures a row; a last one left alone takes the full row. */
+  .listeners-top .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .panel--fill .pcols { min-height: 0; }
 }
 
@@ -1110,3 +1111,8 @@ html { scroll-behavior: smooth; }
 .donut-figure .donut { flex: none; width: 4.5rem; height: 4.5rem; }
 .donut-figure__value { font: var(--weight-bold) var(--text-3xl) / 1.1 var(--font-sans); letter-spacing: var(--tracking-3xl); }
 .donut-figure__parts { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-top: var(--space-1); color: var(--fg-muted); }
+
+/* The catalog line in the filter bar's second row, after the result line. */
+.filterbar .dash-head__meta { margin: 0; max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.filterbar .dash-head__total { display: none; }
+.dash-head:not(:has(*)) { display: none; }

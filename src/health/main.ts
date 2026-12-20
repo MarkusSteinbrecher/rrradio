@@ -175,7 +175,7 @@ function initChartDialog(): void {
   top.append(icon('expand'));
   top.addEventListener('click', () => {
     const days = listenerPayload?.range_days ?? LISTENER_DAYS;
-    openChartDialog('Top stations', `Every station played in the last ${days} days${platformWords()}. Pick one to find it in the table.`, (done) =>
+    openChartDialog('Top stations', `Every station played, last ${days} days${platformWords()}.`, (done) =>
       topStationsChart(DIALOG_ROWS, done),
     );
   });
@@ -183,7 +183,7 @@ function initChartDialog(): void {
   countries.append(icon('expand'));
   countries.addEventListener('click', () => {
     const days = listenerPayload?.range_days ?? LISTENER_DAYS;
-    openChartDialog('Where listeners are', `Every listener country in the last ${days} days${platformWords()}. Pick a country to see its stations.`, (done) =>
+    openChartDialog('Where listeners are', `Every listener country, last ${days} days${platformWords()}.`, (done) =>
       countriesChart(DIALOG_ROWS, done) ?? el('p', { class: 'chart-empty' }, 'No listener data in this build.'),
     );
   });
@@ -659,8 +659,8 @@ function renderListeners(): void {
     return;
   }
   const days = live ? (listenerPayload?.range_days ?? LISTENER_DAYS) : playDays();
-  const what = listenerPlatform === 'web' ? 'Web visits' : listenerPlatform === 'ios' ? 'iOS plays' : 'Web visits and iOS plays';
-  note.textContent = `${what} by listener country, last ${days} days, with the stations the catalog has from there. Pick a country to see its stations.`;
+  const what = listenerPlatform === 'web' ? 'Web visits' : listenerPlatform === 'ios' ? 'iOS plays' : 'Visits and plays';
+  note.textContent = `${what} by country, last ${days} days.`;
   body.replaceChildren(chart);
 }
 
@@ -672,7 +672,7 @@ function renderAppStore(): void {
   if (!store) return;
   const r = store.recent;
   must('downloads-note').textContent =
-    `Downloads in the last ${r.days} days, with ${fmtInt(r.updates)} updates besides. From Apple's sales reports, through ${fmtDay(store.through)}.`;
+    `Last ${r.days} days, plus ${fmtInt(r.updates)} updates. Through ${fmtDay(store.through)}.`;
   // The window's total and its two parts, as a ring above the days.
   must('downloads-summary').replaceChildren(
     platformDonut(Math.max(0, r.downloads), Math.max(0, r.redownloads), { web: 'first-time', ios: 'redownloads' }),
@@ -1170,11 +1170,13 @@ function render(): void {
 
 function renderMeta(): void {
   const parts = [
-    `${fmtInt(dash.counts.published)} stations from ${fmtInt(dash.counts.countries)} countries, ${fmtInt(dash.counts.curated)} curated`,
+    `${fmtInt(dash.counts.countries)} countries`,
+    `${fmtInt(dash.counts.curated)} curated`,
     `checked ${fmtDateTime(dash.runs.stream ?? dash.generatedAt)}`,
   ];
   if (dash.plays?.at) parts.push(`plays as of ${fmtDateTime(dash.plays.at)}`);
-  must('dash-meta').textContent = `${parts.join(' · ')}.`;
+  // The total leads on phones; in the filter bar the result line beside it says it.
+  must('dash-meta').replaceChildren(el('span', { class: 'dash-head__total' }, `${fmtInt(dash.counts.published)} stations · `), parts.join(' · '));
 }
 
 function wireStaticControls(): void {
@@ -1208,14 +1210,18 @@ function placeFilterBar(): void {
   const phone = window.matchMedia('(max-width: 760px)');
   // The page title rides in the bar's first row, left of the search;
   // on phones it stays at the top of the page.
+  // The catalog line follows the result line in the bar's second row.
   const title = must('page-title');
+  const meta = must('dash-meta');
+  const head = title.closest('section') ?? meta.parentElement;
   const place = (): void => {
     if (phone.matches) {
       tabs.before(bar);
-      must('dash-meta').before(title);
+      head?.append(title, meta);
     } else {
       mast.after(bar);
       must('f-q').parentElement?.prepend(title);
+      must('result-line').after(meta);
     }
   };
   phone.addEventListener('change', place);
