@@ -689,7 +689,7 @@ function initTable(): void {
     const head = HEAD[th.dataset.head ?? ''];
     if (!head) continue;
     th.title = head.hint;
-    th.append(icon(head.icon), el('span', { class: 'th__label' }, head.label));
+    th.append(el('span', { class: 'th__head' }, icon(head.icon), el('span', { class: 'th__label' }, head.label)));
   }
   must('page-prev').addEventListener('click', () => {
     view.page = Math.max(0, view.page - 1);
@@ -1007,14 +1007,27 @@ function wireStaticControls(): void {
   window.addEventListener('scroll', hideTip, { passive: true });
 }
 
-/** Everything that sticks or scrolls to an anchor clears the masthead
- *  (top nav + section nav), whose height changes with the window width. */
+/** What is pinned at the top: the masthead (top nav + section nav) and,
+ *  on desktop, the filter bar under it. Their heights change with the
+ *  window width and the filter chips; sticky things and anchors read them. */
+function stickyHeight(): number {
+  const bar = must('filterbar');
+  const pinned = !bar.hidden && getComputedStyle(bar).position === 'sticky';
+  return must('masthead').offsetHeight + (pinned ? bar.offsetHeight : 0);
+}
+
 function trackStickyTop(): void {
   const mast = must('masthead');
+  const bar = must('filterbar');
   const set = (): void => {
-    document.documentElement.style.setProperty('--sticky-top', `${mast.offsetHeight}px`);
+    const root = document.documentElement.style;
+    root.setProperty('--mast-h', `${mast.offsetHeight}px`);
+    root.setProperty('--sticky-top', `${stickyHeight()}px`);
   };
-  new ResizeObserver(set).observe(mast);
+  const ro = new ResizeObserver(set);
+  ro.observe(mast);
+  ro.observe(bar);
+  window.addEventListener('resize', set);
   set();
 }
 
@@ -1024,7 +1037,7 @@ function initSectionNav(): void {
   const links = [...must('secnav').querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
   const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
   const mark = (): void => {
-    const line = must('masthead').offsetHeight + 24;
+    const line = stickyHeight() + 24;
     let current = 0;
     let top = -Infinity;
     targets.forEach((t, i) => {
@@ -1070,6 +1083,7 @@ async function boot(): Promise<void> {
   }
   status.hidden = true;
   must('dash').hidden = false;
+  must('filterbar').hidden = false;
   renderMeta();
   void loadListeners();
   initFilterBar();

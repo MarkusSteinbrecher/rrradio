@@ -867,7 +867,6 @@ td.col-info { padding-inline: 0 var(--space-3); }
   top: 0;
   z-index: 10;
   background: var(--bg-page);
-  border-bottom: var(--border-hairline) solid var(--border-subtle);
 }
 .topnav-dash.is-current { color: var(--accent-fg); border-color: var(--accent-border); }
 .secnav {
@@ -876,6 +875,7 @@ td.col-info { padding-inline: 0 var(--space-3); }
   max-width: 80rem;
   margin-inline: auto;
   padding: 0 var(--space-gutter) var(--space-2);
+  justify-content: safe center;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -889,7 +889,6 @@ td.col-info { padding-inline: 0 var(--space-3); }
   color: var(--fg-muted);
   text-decoration: none;
 }
-.secnav__link:first-child { margin-left: calc(-1 * var(--space-3)); }
 .secnav__link:hover { color: var(--fg-default); }
 .secnav__link[aria-current] { color: var(--accent-fg); background: var(--accent-tint); }
 [id^="sec-"], #stations { scroll-margin-top: calc(var(--sticky-top, 0px) + var(--space-4)); }
@@ -904,9 +903,8 @@ html { scroll-behavior: smooth; }
 /* Same gap above the chart cards as between any two cards. */
 .kpis--listeners .kpis__list { padding-bottom: 0; }
 .panels--listeners { margin-top: var(--space-3); }
-/* The day chart grows to the height of the station list beside it. */
-.panel--fill { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
-.panel--fill .pcols { height: 100%; min-height: 13rem; }
+/* The day chart takes the full row; the two ranked lists sit under it. */
+.panel--wide { grid-column: 1 / -1; }
 .panels--listeners .panel__title { font-size: 0.9375rem; }
 .hbar--station { grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr) minmax(2.5rem, auto); }
 .pcols {
@@ -937,3 +935,53 @@ html { scroll-behavior: smooth; }
 .pcol__seg { min-height: var(--space-half); }
 .pcol__seg:first-child { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
 .pcol__day { text-align: center; font: var(--font-caption); letter-spacing: var(--tracking-xs); color: var(--fg-subtle); font-family: var(--font-mono); }
+
+/* ── Filter bar under the masthead ───────────────────────────────── */
+
+.filterbar {
+  position: sticky;
+  top: var(--mast-h, 0px);
+  z-index: 9;
+  display: block;
+  padding-block: var(--space-2);
+  border-bottom: var(--border-hairline) solid var(--border-subtle);
+}
+.filterbar__inner {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+@media (max-width: 760px) {
+  /* Three rows of controls are too much to pin on a phone. */
+  .filterbar { position: static; }
+}
+
+/* ── Section headlines ───────────────────────────────────────────── */
+
+.kpis__heading,
+.stations > .panel__head .panel__title {
+  font: var(--weight-bold) 1.375rem / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--fg-default);
+}
+.kpis__heading { margin-top: var(--space-8); }
+
+/* ── Quality by check, full width ────────────────────────────────── */
+
+.panels--quality { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+  .panels--quality .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+  .panels--quality .check:nth-child(2) { border-top: 0; }
+}
+@media (min-width: 1100px) {
+  .panels--quality .checks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .panels--quality .check + .check { border-top: 0; }
+}
+
+/* ── Column heads: icon and word on one line ─────────────────────── */
+
+.th__head { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+.th__head .icon { flex: none; margin: 0; }
