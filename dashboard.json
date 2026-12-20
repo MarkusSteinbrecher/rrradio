@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-20T10:42:41.760Z",
+ "generatedAt": "2026-12-20T11:39:16.051Z",
  "counts": {
   "published": 28285,
   "curated": 282,
@@ -1584,17 +1584,6 @@
  ],
  "automation": [
   {
-   "day": "2026-11-18",
-   "retired": 67,
-   "recovered": 27,
-   "urlSwapped": 2,
-   "logoCleared": 104,
-   "logoUpgraded": 0,
-   "logoFilled": 0,
-   "review": 2,
-   "held": false
-  },
-  {
    "day": "2026-11-19",
    "retired": 82,
    "recovered": 36,
@@ -1912,22 +1901,33 @@
    "logoFilled": 75,
    "review": 0,
    "held": false
+  },
+  {
+   "day": "2026-12-20",
+   "retired": 15,
+   "recovered": 49,
+   "urlSwapped": 0,
+   "logoCleared": 61,
+   "logoUpgraded": 0,
+   "logoFilled": 65,
+   "review": 1,
+   "held": false
   }
  ],
  "logoFill": {
-  "proposed": 1113,
+  "proposed": 1178,
   "landed": 1102,
   "graded": 908,
   "ok": 888,
   "survival": 0.978,
-  "pending": 0,
-  "oldestPending": null
+  "pending": 74,
+  "oldestPending": "2026-12-20"
  },
  "plays": {
   "days": 30,
-  "at": "2026-12-20T10:42:41.345Z",
-  "total": 3399,
-  "matched": 3289,
+  "at": "2026-12-20T11:39:15.550Z",
+  "total": 3401,
+  "matched": 3291,
   "unmatched": 110,
   "capped": true,
   "countries": [
@@ -1941,11 +1941,11 @@
    ],
    [
     "DE",
-    888
+    890
    ],
    [
     "GB",
-    854
+    856
    ],
    [
     "IE",
@@ -1957,7 +1957,7 @@
    ],
    [
     "CH",
-    545
+    550
    ],
    [
     "PL",
@@ -2017,7 +2017,7 @@
    ],
    [
     "KR",
-    172
+    173
    ],
    [
     "TR",
@@ -2108,12 +2108,12 @@
     28
    ],
    [
-    "VE",
-    26
+    "ID",
+    27
    ],
    [
-    "ID",
-    25
+    "VE",
+    26
    ],
    [
     "GR",
@@ -5611,7 +5611,7 @@
 ["builtin-grrif","Grrif","CH","curated","working","ok","audio/aacp","2026-10-28",0,"","2026-12-20","api","ok","acceptable","ok",19,"warn"],
 ["builtin-ici-musique","ICI Musique","CA","long-tail","stream-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-20","api","warn","poor","ok",0,"warn"],
 ["builtin-ici-premiere","ICI Radio-Canada Première Montréal","CA","long-tail","stream-only","ok","application/x-mpegurl","2026-05-04",0,"","2026-12-08","none","ok","vector","ok",0,"na"],
-["builtin-kcrw-eclectic","KCRW Eclectic 24","US","curated","stream-only","ok","audio/aac","2026-09-03",0,"","2026-12-20","icy","bad","HTTP 429","warn",8,"na"],
+["builtin-kcrw-eclectic","KCRW Eclectic 24","US","curated","stream-only","ok","audio/aac","2026-09-03",0,"","2026-12-20","icy","bad","HTTP 429","warn",9,"na"],
 ["builtin-kcrw-live","KCRW 88.9 FM","US","long-tail","stream-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-14","icy","bad","HTTP 429","warn",0,"na"],
 ["builtin-kexp","KEXP 90.3 Seattle","US","curated","working","bad","HTTP 502","2026-12-18",3,"soft","2026-12-20","api","ok","acceptable","ok",18,"ok"],
 ["builtin-kqed","KQED 88.5 San Francisco","US","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-17","none","ok","vector","ok",4,"na"],
@@ -15927,7 +15927,7 @@
 ["gb-smooth-scotland","Smooth scotland","GB","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-20","icy","ok","acceptable","ok",0,"na"],
 ["gb-smooth-soul","Smooth Soul","GB","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-14","icy","ok","acceptable","ok",0,"na"],
 ["gb-smooth-tyne-wear","Smooth Tyne & Wear","GB","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-19","icy","ok","acceptable","ok",0,"na"],
-["gb-smooth-uk","Smooth Radio","GB","long-tail","stream-only","ok","audio/aac","2026-05-04",0,"","2026-12-18","icy","ok","acceptable","ok",12,"na"],
+["gb-smooth-uk","Smooth Radio","GB","long-tail","stream-only","ok","audio/aac","2026-05-04",0,"","2026-12-18","icy","ok","acceptable","ok",13,"na"],
 ["gb-smooth-west-midlands","Smooth West Midlands","GB","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-20","icy","warn","poor","ok",0,"na"],
 ["gb-smooth-wiltshire","Smooth Wiltshire","GB","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-08","icy","bad","missing","ok",0,"na"],
 ["gb-soar-sound","Soar Sound","GB","long-tail","stream-only","ok","audio/aac","2026-06-14",0,"","2026-12-19","none","ok","acceptable","ok",0,"na"],
