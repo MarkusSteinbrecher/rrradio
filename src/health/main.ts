@@ -1,5 +1,5 @@
 /**
- * Station dashboard boot (/catalog-health). The page answers two things:
+ * Station dashboard boot (/dashboard). The page answers two things:
  * how healthy the catalog is, and what to fix next. It reads top to bottom:
  *
  *   key figures   — stations playing, plays, plays that reached a working
@@ -406,7 +406,7 @@ function renderFigures(scope: HealthRow[]): void {
   if (!dash.plays) {
     const none = 'No play data in this build';
     figures.push(
-      { icon: 'yes', title: 'Plays on a working stream', value: '—', sub: none },
+      { icon: 'yes', title: 'Share of plays on working stations', value: '—', sub: none },
       { icon: 'work', title: 'Played stations needing work', value: '—', sub: none },
     );
   } else {
@@ -414,11 +414,11 @@ function renderFigures(scope: HealthRow[]): void {
     figures.push(
       {
         icon: 'yes',
-        title: `Plays on a working stream, ${playDays()} days`,
+        title: 'Share of plays on working stations',
         value: fmtPct(p.playsChecked ? p.playsOnPlaying / p.playsChecked : null),
         sub: p.playedFailing
-          ? `${plural(p.playsOnFailing, 'play')} on ${plural(p.playedFailing, 'station')} failing today`
-          : 'No played station is failing today',
+          ? `Of the last ${playDays()} days' plays, ${fmtInt(p.playsOnFailing)} went to ${plural(p.playedFailing, 'station')} whose stream fails today`
+          : `No station played in the last ${playDays()} days fails today`,
       },
       {
         icon: 'work',

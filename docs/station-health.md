@@ -462,7 +462,7 @@ expires after 21 days. If the judging session stops running, the queue
 fills, the finder pauses, and nothing else in the loop changes. Rule 1
 applies; the logo breaker does not (the image loaded this run).
 
-How to tell it works (all on `/catalog-health`): the **Good logos** trend
+How to tell it works (all on `/dashboard`): the **Good logos** trend
 (share of published stations with an `ok` logo), **Logo added** in "Fixed
 automatically", and the survival line under "Logo issues" — of the fills that
 landed in the last 30 days, how many the probe still grades `ok`
@@ -595,11 +595,6 @@ PR labelled `catalog-review`. Snapshots and the actions audit trail go to
   knowing anything about the branch.
 - **The weekly digest issue** (label `catalog-quality`): what changed and
   what is worth acting on, rather than the full record.
-- **Admin dashboard** (`/dashboard.html`) station-health card reads
-  `/station-health.json` too: a per-facet freshness header (last run +
-  bad/warn tally, same fresh/stale/dead thresholds as the tracker) and the
-  worst 200 stations failing stream / HTTPS / metadata / fetcher, each
-  linking to its tracker detail page.
 - Anything else (scripts, agents) should read `station-health.json` rather
   than re-deriving health from the individual report files.
 
@@ -620,9 +615,9 @@ PR labelled `catalog-review`. Snapshots and the actions audit trail go to
 - Verdict vocabulary is closed: `ok | warn | bad | na`. New quality
   dimensions are new facets, not new verdicts.
 
-## Station dashboard: `/catalog-health`
+## Station dashboard: `/dashboard`
 
-<https://rrradio.org/catalog-health> is the one page for station quality: how
+<https://rrradio.org/dashboard> is the one page for station quality: how
 healthy the catalog is, and what to fix next. It is public. (The older
 `/dashboard` is a different page: the token-gated listener statistics, see
 [operations](operations.md#admin-dashboard).) It reads top to bottom:
@@ -725,9 +720,9 @@ gzip, 5-minute cache), so it shows the morning's probe as soon as the branch
 commit lands. `deploy.yml` overlays the same file into `dist/catalog-health.json`
 as the same-origin fallback. Locally: `npm run health-dashboard -- --data
 <health-data checkout> --out public/catalog-health.json` (gitignored) feeds
-`npm run dev` at <http://localhost:5173/catalog-health>.
+`npm run dev` at <http://localhost:5173/dashboard>.
 
-**Page.** `catalog-health.html` + `src/health/` (`model.ts` parse, `score.ts`
+**Page.** `dashboard.html` (the old address `/catalog-health` redirects) + `src/health/` (`model.ts` parse, `score.ts`
 grades, `filters.ts` filter / sort / URL state, `aggregate.ts` play figures,
 all unit-tested; `main.ts` boot and rendering; `ui.ts`, `charts.ts` and
 `icons.ts` DOM pieces; `theme.ts` shares the app's `rrradio.theme` key; `health.css` layout

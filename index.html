@@ -290,9 +290,9 @@
         <!-- iOS app: Apple mark (+ "Get the iOS app" label on desktop) linking
              to the /ios landing in a new tab, so playback keeps going.
              Replaced the Browse PSA banner. -->
-        <!-- Station dashboard (/catalog-health). Hidden until the dashboard
+        <!-- Station dashboard (/dashboard). Hidden until the dashboard
              is ready to be announced: drop `hidden` to switch it on. -->
-        <a class="toolbar-btn topnav-dash" id="dashboard-link" href="/catalog-health" aria-label="Station dashboard" title="Station dashboard" hidden>
+        <a class="toolbar-btn topnav-dash" id="dashboard-link" href="/dashboard" aria-label="Station dashboard" title="Station dashboard" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg>
         </a>
         <a class="toolbar-btn topnav-ios" id="ios-link" href="/ios" target="_blank" rel="noopener noreferrer" aria-label="Get the iOS app" title="Get the iOS app">
@@ -999,7 +999,7 @@
           <section class="about-group">
             <h3 class="about-group__title">Catalog</h3>
             <p class="about-group__body">Every published station is probed automatically — stream, now-playing, logo, homepage. Failing streams retire on their own and come back when they play again.</p>
-            <a class="about-inline" href="/catalog-health">Catalog health dashboard</a>
+            <a class="about-inline" href="/dashboard">Station dashboard</a>
           </section>
 
           <section class="about-group">

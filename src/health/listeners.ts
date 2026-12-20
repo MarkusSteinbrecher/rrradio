@@ -127,9 +127,11 @@ export function listenerFigures(
     })(),
     {
       key: 'visits',
-      title: 'Web visits',
-      value: payload?.totals?.total ?? null,
-      sub: `last ${days} days`,
+      title: 'Website visits',
+      // GoatCounter's total counts events (plays, errors) too; the
+      // visits are what is left.
+      value: payload?.totals ? Math.max(0, (payload.totals.total ?? 0) - (payload.totals.total_events ?? 0)) : null,
+      sub: `Page loads of rrradio.org, last ${days} days`,
     },
     {
       key: 'stations',
