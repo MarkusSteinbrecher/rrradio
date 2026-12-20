@@ -20,7 +20,7 @@
  */
 
 import { byCountry, playFigures } from './aggregate';
-import { columnChart, hbarChart, hideTip, keyed, platformBars, platformColumns, platformDonut, platformKey, type HBarItem } from './charts';
+import { columnChart, hbarChart, hideTip, keyed, platformBars, platformColumns, platformDonut, platformKey, platformToggle, type HBarItem } from './charts';
 import {
   DEFAULT_FILTERS,
   ISSUES,
@@ -72,7 +72,7 @@ import {
   type Grade,
 } from './score';
 import { STATS_WORKER_BASE } from '../config';
-import { dayLabel } from '../dashboard';
+import { dayLabel, type StatsPlatform } from '../dashboard';
 import { flagEmoji } from '../station-display';
 import { appStoreView, totalDownloads, listenerCharts, listenerCountries, listenerFigures, type ListenerFigure, type ListenerPayload } from './listeners';
 import { bootstrapTheme, wireThemeToggle } from './theme';
@@ -115,13 +115,84 @@ for (const link of document.querySelectorAll<HTMLElement>('[data-nav]')) {
 const LISTENER_DAYS = 7;
 const LISTENER_LONG_DAYS = 30;
 const listenerUrl = (days: number): string => `${STATS_WORKER_BASE}/api/public/dashboard?days=${days}`;
-const LISTENER_ICON: Record<ListenerFigure['key'], IconName> = { plays: 'plays', 'plays-long': 'plays', visits: 'visits', stations: 'stream', downloads: 'phone' };
+const LISTENER_ICON: Record<ListenerFigure['key'], IconName> = { plays: 'plays', 'plays-long': 'plays', visits: 'visits', stations: 'stream', downloads: 'apple' };
 
 /** The Worker's answer, kept for the country chart (redrawn with the filters). */
 let listenerPayload: ListenerPayload | null = null;
 /** The same over 30 days: only its plays total is shown. */
 let listenerLong: ListenerPayload | null = null;
 let listenerFailed = false;
+/** Which side the listener charts show; set from their Web / iOS legend. */
+let listenerPlatform: StatsPlatform = 'all';
+/** How many rows the full-list popup shows at most. */
+const DIALOG_ROWS = 500;
+
+/** The Web / iOS legend of a listener chart: each entry filters all of them. */
+function platformLegend(): HTMLElement[] {
+  const toggle = (side: 'web' | 'ios'): void => {
+    listenerPlatform = listenerPlatform === side ? 'all' : side;
+    renderListenerFigures(listenerPayload, listenerFailed);
+    if (!dash) return;
+    // Keyboard focus stays on the legend entry that was pressed.
+    must('listener-legend').querySelector<HTMLElement>(`.keyed--toggle:nth-child(${side === 'web' ? 1 : 2})`)?.focus();
+  };
+  return [platformToggle('web', 'Web', listenerPlatform, toggle), platformToggle('ios', 'iOS', listenerPlatform, toggle)];
+}
+
+/** The most-played stations as ranked bars; a row finds the station in the table. */
+function topStationsChart(limit: number, after?: () => void): HTMLElement {
+  const charts = listenerCharts(listenerPayload, limit, listenerPlatform);
+  return platformBars(charts.stations, charts.split, (name) => {
+    after?.();
+    setFilters({ ...view.f, q: name });
+    toTable();
+  });
+}
+
+/* ── A chart in full, in a popup ─────────────────────────────────── */
+
+function openChartDialog(title: string, note: string, build: (close: () => void) => HTMLElement): void {
+  const dialog = must<HTMLDialogElement>('chart-dialog');
+  must('chart-dialog-title').textContent = title;
+  must('chart-dialog-note').textContent = note;
+  must('chart-dialog-body').replaceChildren(build(() => dialog.close()));
+  hideTip();
+  dialog.showModal();
+  must('chart-dialog-body').scrollTop = 0;
+}
+
+function initChartDialog(): void {
+  const dialog = must<HTMLDialogElement>('chart-dialog');
+  const close = must('chart-dialog-close');
+  close.append(icon('close'));
+  close.addEventListener('click', () => dialog.close());
+  // A click on the backdrop lands on the dialog element itself.
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', hideTip);
+  const top = must('top-expand');
+  top.append(icon('expand'));
+  top.addEventListener('click', () => {
+    const days = listenerPayload?.range_days ?? LISTENER_DAYS;
+    openChartDialog('Top stations', `Every station played, last ${days} days${platformWords()}.`, (done) =>
+      topStationsChart(DIALOG_ROWS, done),
+    );
+  });
+  const countries = must('countries-expand');
+  countries.append(icon('expand'));
+  countries.addEventListener('click', () => {
+    const days = listenerPayload?.range_days ?? LISTENER_DAYS;
+    openChartDialog('Where listeners are', `Every listener country, last ${days} days${platformWords()}.`, (done) =>
+      countriesChart(DIALOG_ROWS, done) ?? el('p', { class: 'chart-empty' }, 'No listener data in this build.'),
+    );
+  });
+}
+
+/** ", web only" when the legend filter is on. */
+function platformWords(): string {
+  return listenerPlatform === 'all' ? '' : listenerPlatform === 'web' ? ', web only' : ', iOS only';
+}
 
 function renderListenerFigures(payload: ListenerPayload | null, failed = false): void {
   listenerPayload = payload;
@@ -137,17 +208,13 @@ function renderListenerFigures(payload: ListenerPayload | null, failed = false):
       }),
     ),
   );
-  const charts = listenerCharts(payload);
+  const charts = listenerCharts(payload, 10, listenerPlatform);
   const legend = must('listener-legend');
   legend.hidden = !charts.split;
-  legend.replaceChildren(platformKey('web', 'Web'), platformKey('ios', 'iOS'));
+  legend.replaceChildren(...platformLegend());
   must('daily-chart').replaceChildren(platformColumns(charts.days, charts.split));
-  must('top-chart').replaceChildren(
-    platformBars(charts.stations, charts.split, (name) => {
-      setFilters({ ...view.f, q: name });
-      toTable();
-    }),
-  );
+  must('top-chart').replaceChildren(topStationsChart(10));
+  must('top-expand').hidden = charts.stations.length === 0;
 }
 
 /** The listener numbers. A failure leaves dashes: the health part
@@ -541,22 +608,13 @@ function renderChecks(scope: HealthRow[]): void {
 
 /* ── Listeners by country ────────────────────────────────────────── */
 
-function renderListeners(): void {
-  renderAppStore();
-  const body = must('listeners-chart');
-  const note = must('listeners-note');
-  const legend = must('countries-legend');
+/** The listener countries as ranked bars, or null when there is no data. */
+function countriesChart(limit: number, after?: () => void): HTMLElement | null {
   // Live from the Worker, split web / iOS like the other listener charts;
   // the build's own unsplit list stands in until (or unless) it answers.
-  const live = listenerCountries(listenerPayload);
+  const live = listenerCountries(listenerPayload, listenerPlatform);
   const fallback = dash.plays?.countries ?? [];
-  legend.hidden = !live?.split;
-  legend.replaceChildren(platformKey('web', 'Web'), platformKey('ios', 'iOS'));
-  if (!live && fallback.length === 0) {
-    note.textContent = '';
-    body.replaceChildren(el('p', { class: 'chart-empty' }, 'No listener data in this build.'));
-    return;
-  }
+  if (!live && fallback.length === 0) return null;
   // What the catalog offers each of those countries: how many stations
   // from there, and how many of them play.
   const catalog = new Map(byCountry(dash.rows).map((c) => [c.cc, c]));
@@ -566,23 +624,44 @@ function renderListeners(): void {
     return c ? `${fmtInt(c.total)} stations, ${fmtPct(checked ? c.good / checked : null, 0)} playing` : 'no stations';
   };
   const items: HBarItem[] = live
-    ? live.items.slice(0, LISTENER_COUNTRIES).map((c) => ({
+    ? live.items.slice(0, limit).map((c) => ({
         key: c.cc,
         label: countryName(c.cc),
         value: c.web + c.ios,
         platform: live.split ? { web: c.web, ios: c.ios } : undefined,
         note: offer(c.cc),
       }))
-    : fallback.slice(0, LISTENER_COUNTRIES).map(([cc, count]) => ({ key: cc, label: countryName(cc), value: count, note: offer(cc) }));
+    : fallback.slice(0, limit).map(([cc, count]) => ({ key: cc, label: countryName(cc), value: count, note: offer(cc) }));
+  return hbarChart(items, {
+    selected: view.f.cc === 'all' ? null : view.f.cc,
+    onSelect: (cc) => {
+      after?.();
+      pick('cc', cc);
+    },
+    unit: listenerPlatform === 'web' ? 'visits' : listenerPlatform === 'ios' ? 'plays' : 'visits and plays',
+    empty: 'No listeners to show.',
+  });
+}
+
+function renderListeners(): void {
+  renderAppStore();
+  const body = must('listeners-chart');
+  const note = must('listeners-note');
+  const legend = must('countries-legend');
+  const live = listenerCountries(listenerPayload, listenerPlatform);
+  legend.hidden = !live?.split;
+  legend.replaceChildren(...platformLegend());
+  const chart = countriesChart(LISTENER_COUNTRIES);
+  must('countries-expand').hidden = !chart;
+  if (!chart) {
+    note.textContent = '';
+    body.replaceChildren(el('p', { class: 'chart-empty' }, 'No listener data in this build.'));
+    return;
+  }
   const days = live ? (listenerPayload?.range_days ?? LISTENER_DAYS) : playDays();
-  note.textContent = `Web visits and iOS plays by listener country, last ${days} days, with the stations the catalog has from there. Pick a country to see its stations.`;
-  body.replaceChildren(
-    hbarChart(items, {
-      selected: view.f.cc === 'all' ? null : view.f.cc,
-      onSelect: (cc) => pick('cc', cc),
-      unit: 'visits and plays',
-    }),
-  );
+  const what = listenerPlatform === 'web' ? 'Web visits' : listenerPlatform === 'ios' ? 'iOS plays' : 'Visits and plays';
+  note.textContent = `${what} by country, last ${days} days.`;
+  body.replaceChildren(chart);
 }
 
 /* ── iOS app in the App Store ────────────────────────────────────── */
@@ -593,8 +672,22 @@ function renderAppStore(): void {
   if (!store) return;
   const r = store.recent;
   must('downloads-note').textContent =
-    `Last ${r.days} days: ${fmtInt(totalDownloads(r))} downloads (${fmtInt(r.downloads)} first-time, ${fmtInt(r.redownloads)} redownloads) ` +
-    `and ${fmtInt(r.updates)} updates. From Apple's sales reports, through ${fmtDay(store.through)}.`;
+    `Last ${r.days} days, plus ${fmtInt(r.updates)} updates. Through ${fmtDay(store.through)}.`;
+  // The window's total and its two parts, as a ring above the days.
+  must('downloads-summary').replaceChildren(
+    platformDonut(Math.max(0, r.downloads), Math.max(0, r.redownloads), { web: 'first-time', ios: 'redownloads' }),
+    el(
+      'div',
+      { class: 'donut-figure__text' },
+      el('p', { class: 'donut-figure__value sd-num' }, fmtInt(totalDownloads(r))),
+      el(
+        'p',
+        { class: 'donut-figure__parts sd-num' },
+        platformKey('web', `${fmtInt(r.downloads)} first-time`),
+        platformKey('ios', `${fmtInt(r.redownloads)} redownloads`),
+      ),
+    ),
+  );
   const key = (): HTMLElement[] => [platformKey('web', 'First-time'), platformKey('ios', 'Redownloads')];
   must('downloads-legend').replaceChildren(...key());
   must('download-countries-legend').replaceChildren(...key());
@@ -1077,11 +1170,13 @@ function render(): void {
 
 function renderMeta(): void {
   const parts = [
-    `${fmtInt(dash.counts.published)} stations from ${fmtInt(dash.counts.countries)} countries, ${fmtInt(dash.counts.curated)} curated`,
+    `${fmtInt(dash.counts.countries)} countries`,
+    `${fmtInt(dash.counts.curated)} curated`,
     `checked ${fmtDateTime(dash.runs.stream ?? dash.generatedAt)}`,
   ];
   if (dash.plays?.at) parts.push(`plays as of ${fmtDateTime(dash.plays.at)}`);
-  must('dash-meta').textContent = `${parts.join(' · ')}.`;
+  // The total leads on phones; in the filter bar the result line beside it says it.
+  must('dash-meta').replaceChildren(el('span', { class: 'dash-head__total' }, `${fmtInt(dash.counts.published)} stations · `), parts.join(' · '));
 }
 
 function wireStaticControls(): void {
@@ -1113,9 +1208,21 @@ function placeFilterBar(): void {
   const mast = must('masthead');
   const tabs = must('issue-tabs');
   const phone = window.matchMedia('(max-width: 760px)');
+  // The page title rides in the bar's first row, left of the search;
+  // on phones it stays at the top of the page.
+  // The catalog line follows the result line in the bar's second row.
+  const title = must('page-title');
+  const meta = must('dash-meta');
+  const head = title.closest('section') ?? meta.parentElement;
   const place = (): void => {
-    if (phone.matches) tabs.before(bar);
-    else mast.after(bar);
+    if (phone.matches) {
+      tabs.before(bar);
+      head?.append(title, meta);
+    } else {
+      mast.after(bar);
+      must('f-q').parentElement?.prepend(title);
+      must('result-line').after(meta);
+    }
   };
   phone.addEventListener('change', place);
   place();
@@ -1187,6 +1294,7 @@ async function boot(): Promise<void> {
   initFilterBar();
   initTable();
   initInfoCard();
+  initChartDialog();
   wireStaticControls();
   renderTrend();
   renderAutomation();

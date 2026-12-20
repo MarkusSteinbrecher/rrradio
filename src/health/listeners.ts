@@ -4,7 +4,7 @@
  * (`/api/public/dashboard`). Pure: the page fetches, this shapes.
  */
 
-import { dayLabel, playsView, type PlatformsPayload, type PlaysView, type PublicLocationItem, type PublicTotals, type TopStationItem } from '../dashboard';
+import { dayLabel, playsView, type StatsPlatform, type PlatformsPayload, type PlaysView, type PublicLocationItem, type PublicTotals, type TopStationItem } from '../dashboard';
 
 /** The parts of the Worker's dashboard payload this page reads. */
 export interface ListenerPayload {
@@ -85,8 +85,12 @@ export interface ListenerCountry {
 
 /** Listener countries split into web and iOS, most listeners first: the
  *  site-wide list less the iOS one is the web side, as on the Stats
- *  sheet. Null when the Worker gave no country list. */
-export function listenerCountries(payload: ListenerPayload | null): { split: boolean; items: ListenerCountry[] } | null {
+ *  sheet. Null when the Worker gave no country list. With `platform`
+ *  set, only that side is counted and countries without it drop out. */
+export function listenerCountries(
+  payload: ListenerPayload | null,
+  platform: StatsPlatform = 'all',
+): { split: boolean; items: ListenerCountry[] } | null {
   const all = payload?.locations?.items;
   if (!all || all.length === 0) return null;
   const iosItems = payload?.locations_ios?.items ?? [];
@@ -104,8 +108,8 @@ export function listenerCountries(payload: ListenerPayload | null): { split: boo
   }
   const items = [...total].map(([cc, count]) => {
     const ios = Math.min(count, onIos.get(cc) ?? 0);
-    return { cc, web: count - ios, ios };
-  });
+    return { cc, web: platform === 'ios' ? 0 : count - ios, ios: platform === 'web' ? 0 : ios };
+  }).filter((c) => c.web + c.ios > 0);
   items.sort((a, b) => b.web + b.ios - (a.web + a.ios) || a.cc.localeCompare(b.cc));
   return { split: iosItems.length > 0, items };
 }
@@ -120,7 +124,7 @@ export interface ListenerFigure {
   split?: { web: number; ios: number };
 }
 
-function viewOf(payload: ListenerPayload | null, limit: number): PlaysView {
+function viewOf(payload: ListenerPayload | null, limit: number, platform: StatsPlatform = 'all'): PlaysView {
   return playsView(
     {
       platforms: payload?.platforms,
@@ -129,7 +133,7 @@ function viewOf(payload: ListenerPayload | null, limit: number): PlaysView {
       distinct: payload?.top_stations?.distinct_stations ?? 0,
       days: payload?.days ?? [],
     },
-    'all',
+    platform,
     limit,
   );
 }
@@ -142,8 +146,8 @@ export interface ListenerCharts {
 }
 
 /** Plays per day and the most-played stations, as the retired Stats sheet drew them. */
-export function listenerCharts(payload: ListenerPayload | null, topN = 10): ListenerCharts {
-  const view = viewOf(payload, topN);
+export function listenerCharts(payload: ListenerPayload | null, topN = 10, platform: StatsPlatform = 'all'): ListenerCharts {
+  const view = viewOf(payload, topN, platform);
   return {
     split: view.hasSplit,
     days: view.perDay.map((d) => ({ ...d, label: dayLabel(d.day, view.perDay.length) })),

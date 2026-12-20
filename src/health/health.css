@@ -1020,7 +1020,8 @@ html { scroll-behavior: smooth; }
   .listeners-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Two figures a row; with an odd number the first takes the full row. */
   .listeners-top .kpis__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .listeners-top .tile:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  /* Two figures a row; a last one left alone takes the full row. */
+  .listeners-top .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .panel--fill .pcols { min-height: 0; }
 }
 
@@ -1047,7 +1048,6 @@ html { scroll-behavior: smooth; }
 /* ── Web / iOS ring on a figure ──────────────────────────────────── */
 
 .tile--donut { position: relative; padding-right: calc(var(--space-5) + 4rem); }
-.donut { position: absolute; right: var(--space-5); top: 50%; width: 3.5rem; height: 3.5rem; transform: translateY(-50%); }
 .donut__web { stroke: var(--plat-web); }
 .donut__ios { stroke: var(--plat-ios); }
 @media (max-width: 760px) {
@@ -1055,3 +1055,64 @@ html { scroll-behavior: smooth; }
      take the full row on a phone. */
   #listener-kpis .tile--donut { grid-column: 1 / -1; }
 }
+
+/* ── Feedback round, 20 Dec 2026 ─────────────────────────────────── */
+
+/* Ranked bars sit closer together; phones keep the taller tap target. */
+.hbar { min-height: var(--space-5); padding-block: var(--space-half); }
+@media (max-width: 760px) { .hbar { min-height: var(--control-sm); padding-block: var(--space-1); } }
+
+/* The page title in the filter bar's first row, left of the search. */
+.filterbar .dash-head__title { flex: none; margin-right: var(--space-3); font-size: 1.25rem; white-space: nowrap; }
+.dash-head:not(:has(.dash-head__title)) { padding-top: var(--space-5); }
+.dash-head:not(:has(.dash-head__title)) .dash-head__meta { margin-top: 0; }
+
+/* A legend entry that filters the listener charts. */
+.keyed--toggle {
+  height: auto;
+  min-height: var(--control-sm);
+  padding: 0 var(--space-2);
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--fg-muted);
+  background: transparent;
+  border: var(--border-hairline) solid transparent;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+.keyed--toggle:hover { background: var(--fill-hover); color: var(--fg-default); }
+.keyed--toggle[aria-pressed="true"] { color: var(--fg-default); border-color: var(--border-default); }
+.keyed--toggle.is-off { color: var(--fg-subtle); }
+.keyed--toggle.is-off .swatch { opacity: 0.35; }
+.panel__note:has(.keyed--toggle) { gap: var(--space-1); align-items: center; }
+
+/* Expand button in a card head: after the legend, at the right edge. */
+.panel__head:has(.panel__expand) { flex-wrap: nowrap; align-items: center; }
+.panel__head:has(.panel__expand) .panel__title { margin-right: auto; }
+.panel__expand { flex: none; color: var(--fg-muted); }
+.panel__expand:hover { color: var(--fg-default); }
+
+/* A chart in full. */
+.chart-dialog {
+  width: min(44rem, 100vw - 2 * var(--space-4));
+  max-height: min(46rem, 100dvh - 2 * var(--space-4));
+  padding: var(--space-5) var(--space-6) var(--space-6);
+  color: var(--fg-default);
+}
+.chart-dialog[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: var(--space-2); }
+.chart-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.chart-dialog__body { overflow-y: auto; margin-top: var(--space-2); padding-inline: var(--space-2); margin-inline: calc(-1 * var(--space-2)); }
+
+/* The ring by itself, and beside a figure above a chart. */
+.donut { width: 3.5rem; height: 3.5rem; }
+.tile--donut > .donut { position: absolute; right: var(--space-5); top: 50%; transform: translateY(-50%); }
+.donut-figure { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-3); }
+.donut-figure:empty { display: none; }
+.donut-figure .donut { flex: none; width: 4.5rem; height: 4.5rem; }
+.donut-figure__value { font: var(--weight-bold) var(--text-3xl) / 1.1 var(--font-sans); letter-spacing: var(--tracking-3xl); }
+.donut-figure__parts { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-top: var(--space-1); color: var(--fg-muted); }
+
+/* The catalog line in the filter bar's second row, after the result line. */
+.filterbar .dash-head__meta { margin: 0; max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.filterbar .dash-head__total { display: none; }
+.dash-head:not(:has(*)) { display: none; }
