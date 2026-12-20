@@ -2740,8 +2740,10 @@
 # new website in April 2027 — re-check the stream then. Kept listed on
 # Markus's decision. The Radio Browser record below has been deleted.
 - id: ch-radio-zurich-nord
-  favicon: "https://radio-zuerich-nord.ch/s3/a/wsw.website.1097/public/images/pages/unnamedpng-1.7.6990cc9e1682c.png"
-  faviconSource: broadcaster-site
+  # Logo: the icon of their own App Store app (id1642698169), the same
+  # mark as on their site but 512 px instead of 112.
+  favicon: "https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/99/60/3e/99603ed0-6dd1-1502-2705-8ce07dcca7d0/AppIcon-0-0-1x_U007emarketing-0-0-0-10-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg"
+  faviconSource: cdn
   stationuuid: 2b96ded7-dcf5-4a27-bfd8-2ad09295b0e0
   changeuuid: 0ffd4435-0f62-4eae-a7ee-3fad0f9448e7
   reviewedAt: 2026-12-20
