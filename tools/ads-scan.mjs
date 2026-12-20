@@ -2,7 +2,7 @@
 /**
  * Find stations without advertising, from what their websites say.
  *
- *   node tools/ads-scan.mjs gather --out DIR [--max 200] [--ids a,b] [--data HEALTH_DATA_DIR]
+ *   node tools/ads-scan.mjs gather --out DIR [--max 200] [--offset 0] [--ids a,b] [--data HEALTH_DATA_DIR]
  *   node tools/ads-scan.mjs record --out DIR [--single] [--dry-run]
  *
  * `gather` reads each station website once (homepage plus up to three
@@ -20,8 +20,9 @@
  * for the sites both judges agree on (tools/lib/station-ads.mjs). Nothing
  * is committed; the change is yours to review.
  *
- * Which sites were read, and when, is kept in internal/ads/checked.json
- * (not in git), so a later run carries on with the next ones. `--data`
+ * Which sites were read, and when, is kept in data/ads-checked.json (in
+ * git, one site a line), so a later run on any machine carries on with the
+ * next ones. `--data`
  * points at a checkout of the `health-data` branch: most-played stations
  * are then read first.
  *
@@ -40,11 +41,12 @@ const PER_SHEET = 20;
 const MAX_SNIPPETS = 10;
 
 function parseArgs(argv) {
-  const out = { cmd: argv[0], out: '', max: 200, ids: null, data: '', single: false, dryRun: false, state: join(root, 'internal/ads/checked.json') };
+  const out = { cmd: argv[0], out: '', max: 200, ids: null, data: '', single: false, dryRun: false, state: join(root, 'data/ads-checked.json') };
   for (let i = 1; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--out') out.out = argv[++i];
     else if (a === '--max') out.max = Math.max(0, Number(argv[++i]) || 0);
+    else if (a === '--offset') out.offset = Math.max(0, Number(argv[++i]) || 0);
     else if (a === '--ids') out.ids = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--data') out.data = argv[++i];
     else if (a === '--state') out.state = argv[++i];
@@ -133,7 +135,7 @@ async function gather(args) {
   const checked = readJson(args.state, {});
   const plays = args.data ? readJson(join(args.data, 'plan.json'), {}).plays ?? {} : {};
   const day = today();
-  const targets = scanTargets({ stations: catalog, checked, plays, day, max: args.max, only: args.ids ?? undefined });
+  const targets = scanTargets({ stations: catalog, checked, plays, day, max: args.max, only: args.ids ?? undefined, offset: args.offset ?? 0 });
   const scanned = await pool(targets, 12, readSite);
   const items = scanned.filter((s) => s.outcome === 'judge').map((s, i) => ({ n: i + 1, site: s.site, homepage: s.homepage, name: s.name, country: s.country, ids: s.ids, evidence: s.evidence }));
 
@@ -186,7 +188,9 @@ function record(args) {
     const checked = readJson(args.state, {});
     for (const s of scan.sites) checked[s.site] = { day: scan.day, outcome: verdicts[s.site]?.verdict ?? s.outcome };
     mkdirSync(dirname(args.state), { recursive: true });
-    writeFileSync(args.state, `${JSON.stringify(checked, null, 1)}\n`);
+    // One site a line, sorted: a later batch shows up as added lines only.
+    const lines = Object.keys(checked).sort().map((site) => `  ${JSON.stringify(site)}: ${JSON.stringify(checked[site])}`);
+    writeFileSync(args.state, `{\n${lines.join(',\n')}\n}\n`);
   }
 
   console.log(`ads-scan: ${batch.items.length} site(s) judged — none ${tally.none}, sponsors ${tally.sponsors}, carries advertising ${tally.ads}, unsure ${tally.unsure}; ${result.applied.length} station(s) ${args.dryRun ? 'would be marked' : 'marked'}, ${result.skipped.length} skipped`);
