@@ -68,16 +68,17 @@ html.theme-switching *::after { transition: none !important; }
 
 /* ── Top bar ─────────────────────────────────────────────────────── */
 
-.topbar {
+/* The app's top nav (src/style.css .topnav), in this page's tokens:
+   wordmark left, section links centred on desktop, actions right. */
+.topnav {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  height: var(--control-lg);
-  padding-inline: var(--space-gutter);
-  border-bottom: var(--border-hairline) solid var(--border-subtle);
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 10px;
+  background: var(--bg-page);
 }
 .wordmark { display: inline-flex; align-items: center; }
-.wordmark-logo { display: block; height: var(--space-6); width: auto; }
+.wordmark-logo { display: block; width: 34px; height: 34px; }
 .wordmark-logo--light { display: none; }
 [data-theme="light"] .wordmark-logo--light { display: block; }
 [data-theme="light"] .wordmark-logo--dark { display: none; }
@@ -85,15 +86,70 @@ html.theme-switching *::after { transition: none !important; }
   :root:not([data-theme]) .wordmark-logo--light { display: block; }
   :root:not([data-theme]) .wordmark-logo--dark { display: none; }
 }
-.topbar__label {
-  font: var(--font-label);
-  letter-spacing: var(--tracking-sm);
+.topnav__spacer { flex: 1; }
+/* Phones carry the sections in the app's bottom tab bar; here the
+   wordmark is the way back, as on the app's other standalone pages. */
+.topnav-nav { display: none; }
+.toolbar-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: var(--bg-raised);
   color: var(--fg-muted);
-  padding-left: var(--space-3);
-  border-left: var(--border-hairline) solid var(--border-subtle);
+  text-decoration: none;
+  transition: color 0.14s, border-color 0.14s;
 }
-.topbar__spacer { flex: 1; }
-.topbar__link { font: var(--font-label); letter-spacing: var(--tracking-sm); }
+.toolbar-btn:hover { color: var(--fg-default); border-color: var(--border-strong); background: var(--bg-raised); }
+.toolbar-btn svg { width: 19px; height: 19px; }
+.topnav-kofi, .topnav-kofi:hover,
+.topnav-ios, .topnav-ios:hover { border-color: transparent; background: transparent; }
+.topnav-kofi img { width: 24px; height: auto; display: block; }
+.topnav-ios svg { width: 20px; height: 20px; }
+.topnav-ios { width: 26px; margin-right: -6px; }
+.topnav-ios__label { display: none; }
+@media (min-width: 1024px) {
+  .topnav { gap: 16px; }
+  .topnav-nav { display: flex; flex: none; gap: 2px; margin-left: auto; }
+  .topnav-nav .tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font: 500 13.5px / 1.2 var(--font-sans);
+    color: var(--fg-subtle);
+    text-decoration: none;
+    transition: color 0.14s;
+  }
+  .topnav-nav .tab-btn svg { width: 18px; height: 18px; }
+  .topnav-nav .tab-btn:hover { color: var(--fg-muted); }
+  .topnav-nav .tab-btn.active { color: var(--accent-fg); }
+  .topnav-nav .tab-btn span { position: relative; }
+  .topnav-nav .tab-btn.active span::after {
+    content: '';
+    position: absolute;
+    left: -6px;
+    right: -6px;
+    bottom: -8px;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--accent-solid);
+  }
+  .topnav-ios {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    margin-right: 0;
+    padding: 0 6px;
+    font: 500 13.5px / 1.2 var(--font-sans);
+  }
+  .topnav-ios__label { display: inline; }
+}
 .icon-btn { width: var(--control-sm); padding: 0; }
 .icon-btn svg { width: var(--space-4); height: var(--space-4); }
 
@@ -581,7 +637,6 @@ th[aria-sort="ascending"] .sort, th[aria-sort="descending"] .sort { color: var(-
 }
 
 @media (max-width: 760px) {
-  .topbar__label { display: none; }
   .filterbar { position: static; }
   .filterbar__select { flex: 1 1 100%; }
   .seg { flex: 1 1 auto; }
@@ -621,7 +676,6 @@ th[aria-sort="ascending"] .sort, th[aria-sort="descending"] .sort { color: var(-
 .tile__title,
 .table th,
 .table th .sort,
-.topbar__label,
 .total__label {
   font: var(--weight-medium) 0.625rem / 1.4 var(--font-mono);
   letter-spacing: 0.16em;
@@ -664,9 +718,6 @@ button, .seg, .chip, .check__key,
 .seg { background: var(--bg-raised); border-color: var(--border-subtle); }
 .seg__btn { border-radius: 0; }
 .sd-tab { border-radius: 0; }
-.topbar { border-bottom: 0; }
-.topbar__link { color: var(--fg-muted); text-decoration: none; }
-.topbar__link:hover { color: var(--fg-default); }
 .station__name { font-weight: var(--weight-medium); }
 .sd-badge { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.5625rem; border-radius: var(--radius-pill); }
 
@@ -780,4 +831,31 @@ td.col-info { padding-inline: 0 var(--space-3); }
 @media (max-width: 760px) {
   .table td.col-info { grid-column: 1 / -1; width: auto; align-items: center; }
   .table td .mark { white-space: normal; }
+}
+
+/* ── Section headings over the figure rows ───────────────────────── */
+
+.kpis__heading {
+  margin-top: var(--space-4);
+  font: var(--weight-medium) 0.625rem / 1.4 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.kpis__heading + .kpis__list { padding-top: var(--space-2); }
+
+/* ── Sticky table head ───────────────────────────────────────────── */
+
+@media (min-width: 1024px) {
+  /* A scrolling wrapper would capture the sticky head, so from the
+     width at which every column fits the table sits in the page flow and the head pins under the filter bar
+     (main.ts keeps --sticky-top at that bar's height). */
+  .table-wrap { overflow-x: visible; }
+  .table thead th {
+    position: sticky;
+    top: var(--sticky-top, 0px);
+    z-index: 4;
+    background: var(--bg-page);
+    box-shadow: 0 1px 0 var(--border-subtle);
+  }
 }

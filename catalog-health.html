@@ -10,7 +10,8 @@
          anywhere on this page, so no hashes and no 'unsafe-inline'.
          Fonts and styles are self-hosted (IBM Plex from /fonts, and
          SteinerDesign's base, vendored under public/vendor/steinerdesign). connect-src allows the live copy of
-         the dashboard artifact on the health-data branch, and img-src
+         the dashboard artifact on the health-data branch and the stats
+         Worker (listener figures), and img-src
          allows https for the station logos, as the app does
          (docs/station-health.md, "Public dashboard"). -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -18,7 +19,7 @@
       script-src 'self';
       style-src 'self';
       img-src 'self' data: https:;
-      connect-src 'self' https://raw.githubusercontent.com;
+      connect-src 'self' https://raw.githubusercontent.com https://stats.rrradio.org;
       font-src 'self';
       object-src 'none';
       base-uri 'self';
@@ -37,15 +38,26 @@
     <link rel="stylesheet" href="/src/health/health.css" />
   </head>
   <body>
-    <header class="topbar">
+    <!-- The app's top nav (index.html .topnav): wordmark, the section
+         links on desktop, then the action buttons. Here the sections are
+         links into the app, and this page is the fourth, current one. -->
+    <header class="topnav">
       <a class="wordmark" href="/" aria-label="rrradio home">
         <img class="wordmark-logo wordmark-logo--dark" src="/rrradio-logo-app-dark.svg" alt="" />
         <img class="wordmark-logo wordmark-logo--light" src="/rrradio-logo-app-light.svg" alt="" />
       </a>
-      <span class="topbar__label">Station dashboard</span>
-      <span class="topbar__spacer"></span>
-      <button type="button" data-variant="ghost" data-size="sm" class="icon-btn" id="theme-toggle" aria-label="Switch theme"></button>
-      <a class="topbar__link" href="/">Open the app</a>
+      <nav class="topnav-nav" aria-label="Sections">
+        <a class="tab-btn" href="/" data-nav="browse"><span>Browse</span></a>
+        <a class="tab-btn" href="/?tab=fav" data-nav="fav"><span>Favorites</span></a>
+        <a class="tab-btn" href="/?tab=library" data-nav="library"><span>Library</span></a>
+        <a class="tab-btn active" href="/catalog-health" aria-current="page" data-nav="dashboard"><span>Dashboard</span></a>
+      </nav>
+      <span class="topnav__spacer"></span>
+      <a class="toolbar-btn topnav-ios" href="/ios" aria-label="Get the iOS app" title="Get the iOS app" data-nav="ios"><span class="topnav-ios__label">Get the iOS app</span></a>
+      <a class="toolbar-btn topnav-kofi" href="https://ko-fi.com/rrradio" target="_blank" rel="noopener noreferrer" aria-label="Support rrradio on Ko-fi" title="Support rrradio on Ko-fi">
+        <img src="/kofi-cup.png" alt="Ko-fi" width="22" height="18" />
+      </a>
+      <button type="button" class="toolbar-btn" id="theme-toggle" aria-label="Switch theme"></button>
     </header>
 
     <main class="page">
@@ -55,6 +67,13 @@
         <section class="dash-head" aria-labelledby="page-title">
           <h1 id="page-title" class="dash-head__title">Station dashboard</h1>
           <p id="dash-meta" class="dash-head__meta"></p>
+        </section>
+
+        <!-- Site-wide listener figures, the same as the app's Stats sheet.
+             Not narrowed by the filters below. -->
+        <section class="kpis kpis--listeners" aria-labelledby="listeners-kpi-title">
+          <h2 id="listeners-kpi-title" class="kpis__heading">Listeners</h2>
+          <ul id="listener-kpis" class="kpis__list"></ul>
         </section>
 
         <div class="filterbar" role="search" aria-label="Filter stations">
@@ -77,7 +96,8 @@
           </div>
         </div>
 
-        <section class="kpis" aria-label="Key figures">
+        <section class="kpis" aria-labelledby="health-kpi-title">
+          <h2 id="health-kpi-title" class="kpis__heading">Station health</h2>
           <ul id="kpis" class="kpis__list"></ul>
         </section>
 

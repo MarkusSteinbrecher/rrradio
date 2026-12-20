@@ -71,6 +71,8 @@ import {
   type Feature,
   type Grade,
 } from './score';
+import { STATS_WORKER_BASE } from '../config';
+import { listenerFigures, type ListenerFigure, type ListenerPayload } from './listeners';
 import { bootstrapTheme, wireThemeToggle } from './theme';
 import { countryName, el, fmtDateTime, fmtDay, fmtInt, fmtPct, relDay, stateMark, trendChart, type MarkState } from './ui';
 
@@ -95,6 +97,48 @@ function must<T extends HTMLElement = HTMLElement>(id: string): T {
 
 bootstrapTheme();
 wireThemeToggle(must<HTMLButtonElement>('theme-toggle'));
+
+/* ── Top nav ─────────────────────────────────────────────────────── */
+
+// The app's section icons, drawn here because the page writes no markup
+// with inline SVG paths of its own (icons.ts).
+const NAV_ICON: Record<string, IconName> = { browse: 'home', fav: 'fav', library: 'library', dashboard: 'dashboard', ios: 'apple' };
+for (const link of document.querySelectorAll<HTMLElement>('[data-nav]')) {
+  const name = NAV_ICON[link.dataset.nav ?? ''];
+  if (name) link.prepend(icon(name));
+}
+
+/* ── Listener figures ────────────────────────────────────────────── */
+
+const LISTENER_DAYS = 7;
+const LISTENER_URL = `${STATS_WORKER_BASE}/api/public/dashboard?days=${LISTENER_DAYS}`;
+const LISTENER_ICON: Record<ListenerFigure['key'], IconName> = { plays: 'plays', visits: 'visits', stations: 'stream', downloads: 'phone' };
+
+function renderListenerFigures(payload: ListenerPayload | null, failed = false): void {
+  must('listener-kpis').replaceChildren(
+    ...listenerFigures(payload, LISTENER_DAYS).map((f) =>
+      figureTile({
+        icon: LISTENER_ICON[f.key],
+        title: f.title,
+        value: f.value == null ? '—' : fmtInt(f.value),
+        sub: failed ? 'Could not be loaded just now' : f.sub,
+      }),
+    ),
+  );
+}
+
+/** The Stats sheet's numbers. A failure leaves dashes: the health part
+ *  of the page does not depend on the Worker. */
+async function loadListeners(): Promise<void> {
+  renderListenerFigures(null);
+  try {
+    const res = await fetch(LISTENER_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    renderListenerFigures((await res.json()) as ListenerPayload);
+  } catch {
+    renderListenerFigures(null, true);
+  }
+}
 
 async function fetchJson(url: string): Promise<unknown> {
   const res = await fetch(url, { cache: 'no-cache' });
@@ -952,6 +996,20 @@ function wireStaticControls(): void {
   window.addEventListener('scroll', hideTip, { passive: true });
 }
 
+/** The table head sticks just under the filter bar, whose height
+ *  changes with the active-filter chips and the window width. */
+function trackStickyTop(): void {
+  const bar = document.querySelector<HTMLElement>('.filterbar');
+  if (!bar) return;
+  const set = (): void => {
+    const sticky = getComputedStyle(bar).position === 'sticky';
+    document.documentElement.style.setProperty('--sticky-top', `${sticky ? bar.offsetHeight : 0}px`);
+  };
+  new ResizeObserver(set).observe(bar);
+  window.addEventListener('resize', set);
+  set();
+}
+
 async function boot(): Promise<void> {
   const status = must('load-status');
   try {
@@ -964,7 +1022,9 @@ async function boot(): Promise<void> {
   status.hidden = true;
   must('dash').hidden = false;
   renderMeta();
+  void loadListeners();
   initFilterBar();
+  trackStickyTop();
   initTable();
   initInfoCard();
   wireStaticControls();

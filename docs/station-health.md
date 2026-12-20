@@ -627,7 +627,14 @@ healthy the catalog is, and what to fix next. It is public. (The older
 `/dashboard` is a different page: the token-gated listener statistics, see
 [operations](operations.md#admin-dashboard).) It reads top to bottom:
 
-- **Key figures**: stations playing; plays in the last 30 days; the share of
+- **Top nav**: the app's own (wordmark, Browse / Favorites / Library on
+  desktop, iOS app, Ko-fi, theme). The sections are links into the app
+  (`/`, `/?tab=fav`, `/?tab=library`); Dashboard is the fourth, current one.
+- **Listeners**: plays (web and iOS), web visits and stations played over the
+  last 7 days, and iOS downloads once known. The same figures as the app's
+  Stats sheet, read live from the stats Worker (`/api/public/dashboard`);
+  site-wide, not narrowed by the filters. Dashes when the Worker is unreachable.
+- **Station health** figures: stations playing; plays in the last 30 days; the share of
   those plays that went to a station whose stream works; and how many played
   stations have something to fix, with a button that opens them as a work list.
 - **Quality by check**: stream, now playing, logo, homepage. Each row has the
