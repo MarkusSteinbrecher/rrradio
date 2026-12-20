@@ -33,6 +33,9 @@ src/
   icyMetadata.ts      — ICY StreamTitle parsers.
   radioBrowser.ts     — runtime Radio Browser client (mirror selection +
                         polite UA + dedup/cache).
+  rbBindings.ts       — search prefers the curated station over the
+                        Radio Browser record it is bound to (lazy
+                        /rb-bindings.json, built by vite.config.ts).
   builtins.ts         — fetcher registry + per-broadcaster fetcher impls
                         + the bundled-catalog loader.
   fetchers.json       — fetcher manifest (single source of truth shared
