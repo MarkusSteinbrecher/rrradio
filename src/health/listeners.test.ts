@@ -4,7 +4,7 @@ import { listenerCharts, listenerCountries, listenerFigures } from './listeners'
 describe('listenerFigures', () => {
   it('shows dashes worth of nulls when the Worker gave nothing', () => {
     const f = listenerFigures(null);
-    expect(f.map((x) => x.key)).toEqual(['plays', 'visits', 'stations']);
+    expect(f.map((x) => x.key)).toEqual(['plays', 'plays-long', 'visits', 'stations']);
     expect(f.every((x) => x.value === null)).toBe(true);
     expect(f[0].title).toBe('Plays, last 7 days');
   });
@@ -25,6 +25,7 @@ describe('listenerFigures', () => {
     });
     expect(f.map((x) => [x.key, x.value])).toEqual([
       ['plays', 1200],
+      ['plays-long', null],
       ['visits', 900],
       ['stations', 85],
       ['downloads', 3210],
@@ -36,7 +37,7 @@ describe('listenerFigures', () => {
     const f = listenerFigures({ top_stations: { items: [], total: 50, distinct_stations: 9 } });
     expect(f[0].value).toBe(50);
     expect(f[0].sub).toBe('Web and iOS app');
-    expect(f[2].value).toBe(9);
+    expect(f[3].value).toBe(9);
   });
 
   it('shapes the per-day and top-station charts', () => {
@@ -88,5 +89,19 @@ describe('listenerFigures', () => {
       split: false,
       items: [{ cc: 'CH', web: 3, ios: 0 }],
     });
+  });
+
+  it('adds the longer-window plays total from a second payload', () => {
+    const f = listenerFigures(null, 7, {
+      range_days: 30,
+      top_stations: { items: [], total: 3389, distinct_stations: 0 },
+      platforms: {
+        totals: { all: 3405, ios: 1071 },
+        distinct: { all: 0, ios: 0, web: 0 },
+        plays_per_day: { all: [], ios: [] },
+        stations: [],
+      },
+    });
+    expect(f[1]).toEqual({ key: 'plays-long', title: 'Plays, last 30 days', value: 3405, sub: 'Web 2,334 · iOS 1,071' });
   });
 });

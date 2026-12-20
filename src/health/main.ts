@@ -112,22 +112,26 @@ for (const link of document.querySelectorAll<HTMLElement>('[data-nav]')) {
 /* ── Listener figures ────────────────────────────────────────────── */
 
 const LISTENER_DAYS = 7;
-const LISTENER_URL = `${STATS_WORKER_BASE}/api/public/dashboard?days=${LISTENER_DAYS}`;
-const LISTENER_ICON: Record<ListenerFigure['key'], IconName> = { plays: 'plays', visits: 'visits', stations: 'stream', downloads: 'phone' };
+const LISTENER_LONG_DAYS = 30;
+const listenerUrl = (days: number): string => `${STATS_WORKER_BASE}/api/public/dashboard?days=${days}`;
+const LISTENER_ICON: Record<ListenerFigure['key'], IconName> = { plays: 'plays', 'plays-long': 'plays', visits: 'visits', stations: 'stream', downloads: 'phone' };
 
 /** The Worker's answer, kept for the country chart (redrawn with the filters). */
 let listenerPayload: ListenerPayload | null = null;
+/** The same over 30 days: only its plays total is shown. */
+let listenerLong: ListenerPayload | null = null;
+let listenerFailed = false;
 
 function renderListenerFigures(payload: ListenerPayload | null, failed = false): void {
   listenerPayload = payload;
   if (dash) renderListeners();
   must('listener-kpis').replaceChildren(
-    ...listenerFigures(payload, LISTENER_DAYS).map((f) =>
+    ...listenerFigures(payload, LISTENER_DAYS, listenerLong, LISTENER_LONG_DAYS).map((f) =>
       figureTile({
         icon: LISTENER_ICON[f.key],
         title: f.title,
         value: f.value == null ? '—' : fmtInt(f.value),
-        sub: failed ? 'Could not be loaded just now' : f.sub,
+        sub: failed && f.value == null ? 'Could not be loaded just now' : f.sub,
       }),
     ),
   );
@@ -148,11 +152,22 @@ function renderListenerFigures(payload: ListenerPayload | null, failed = false):
  *  of the page does not depend on the Worker. */
 async function loadListeners(): Promise<void> {
   renderListenerFigures(null);
-  try {
-    const res = await fetch(LISTENER_URL, { cache: 'no-store' });
+  const get = async (days: number): Promise<ListenerPayload> => {
+    const res = await fetch(listenerUrl(days), { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    renderListenerFigures((await res.json()) as ListenerPayload);
+    return (await res.json()) as ListenerPayload;
+  };
+  // The 30-day total fills in when it arrives; it never holds up the rest.
+  void get(LISTENER_LONG_DAYS)
+    .then((long) => {
+      listenerLong = long;
+      renderListenerFigures(listenerPayload, listenerFailed);
+    })
+    .catch(() => undefined);
+  try {
+    renderListenerFigures(await get(LISTENER_DAYS));
   } catch {
+    listenerFailed = true;
     renderListenerFigures(null, true);
   }
 }

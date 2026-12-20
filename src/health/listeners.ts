@@ -54,7 +54,7 @@ export function listenerCountries(payload: ListenerPayload | null): { split: boo
 }
 
 export interface ListenerFigure {
-  key: 'plays' | 'visits' | 'stations' | 'downloads';
+  key: 'plays' | 'plays-long' | 'visits' | 'stations' | 'downloads';
   title: string;
   /** Null when the Worker gave no number. */
   value: number | null;
@@ -94,7 +94,13 @@ export function listenerCharts(payload: ListenerPayload | null, topN = 10): List
 
 /** The figures in display order. iOS downloads appear only once the
  *  Worker has a count, as on the Stats sheet. */
-export function listenerFigures(payload: ListenerPayload | null, fallbackDays = 7): ListenerFigure[] {
+export function listenerFigures(
+  payload: ListenerPayload | null,
+  fallbackDays = 7,
+  /** The same payload over a longer window, for a second plays total. */
+  long: ListenerPayload | null = null,
+  longDays = 30,
+): ListenerFigure[] {
   const days = payload?.range_days ?? fallbackDays;
   const view = viewOf(payload, 0);
   const n = (v: number): string => v.toLocaleString('en-US');
@@ -105,6 +111,16 @@ export function listenerFigures(payload: ListenerPayload | null, fallbackDays = 
       value: view.plays > 0 ? view.plays : null,
       sub: view.hasSplit && view.plays > 0 ? `Web ${n(view.web)} · iOS ${n(view.ios)}` : 'Web and iOS app',
     },
+    (() => {
+      const lv = viewOf(long, 0);
+      const days30 = long?.range_days ?? longDays;
+      return {
+        key: 'plays-long' as const,
+        title: `Plays, last ${days30} days`,
+        value: lv.plays > 0 ? lv.plays : null,
+        sub: lv.hasSplit && lv.plays > 0 ? `Web ${n(lv.web)} · iOS ${n(lv.ios)}` : 'Web and iOS app',
+      };
+    })(),
     {
       key: 'visits',
       title: 'Web visits',
