@@ -393,10 +393,12 @@ app_store: {
   through,                           // last day Apple reported
   recent: { days: 30, downloads, redownloads, updates },
   per_day: [{ day, downloads, redownloads, updates }],  // those 30 days
-  countries: [{ code, downloads }]   // first downloads, most first
+  countries: [{ code, downloads, redownloads }]  // most of the two first
 }
 ```
 
+`downloads` is first downloads only; the dashboard shows downloads and
+redownloads together as total downloads, as App Store Connect does.
 The figures do not follow the request's `days`. Opening the dashboard
 never calls Apple.
 

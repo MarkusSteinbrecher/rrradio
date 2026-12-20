@@ -269,12 +269,17 @@ export class FakeStatement {
 
       case APP_STORE_SQL.selectCountries: {
         const [limit] = b as [number];
-        const sums = new Map<string, number>();
+        const sums = new Map<string, { country: string; downloads: number; redownloads: number }>();
         for (const u of db.units) {
-          if (u.kind === 'download') sums.set(u.country, (sums.get(u.country) ?? 0) + u.units);
+          if (u.kind !== 'download' && u.kind !== 'redownload') continue;
+          const row = sums.get(u.country) ?? { country: u.country, downloads: 0, redownloads: 0 };
+          row[u.kind === 'download' ? 'downloads' : 'redownloads'] += u.units;
+          sums.set(u.country, row);
         }
-        const rows = [...sums].map(([country, units]) => ({ country, units }));
-        rows.sort((x, y) => y.units - x.units || x.country.localeCompare(y.country));
+        const rows = [...sums.values()];
+        rows.sort(
+          (x, y) => y.downloads + y.redownloads - (x.downloads + x.redownloads) || x.country.localeCompare(y.country),
+        );
         return result(rows.slice(0, limit));
       }
 

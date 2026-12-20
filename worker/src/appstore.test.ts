@@ -158,7 +158,7 @@ describe('syncAppStoreDownloads', () => {
       updates: 30,
       through: '2026-12-05',
       recent: { days: 30, downloads: 12, redownloads: 0, updates: 30 },
-      countries: [{ code: 'DE', downloads: 12 }],
+      countries: [{ code: 'DE', downloads: 12, redownloads: 0 }],
     });
     expect(totals?.per_day).toHaveLength(30);
     expect(totals?.per_day.slice(-2)).toEqual([
@@ -180,8 +180,8 @@ describe('syncAppStoreDownloads', () => {
     await syncAppStoreDownloads(env, NOW);
     expect(db.units.filter((u) => u.day === '2026-12-05')).toHaveLength(3);
     expect((await appStoreTotals(env))?.countries).toEqual([
-      { code: 'DE', downloads: 7 },
-      { code: 'CH', downloads: 2 },
+      { code: 'DE', downloads: 7, redownloads: 4 },
+      { code: 'CH', downloads: 2, redownloads: 0 },
     ]);
   });
 

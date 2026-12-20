@@ -47,7 +47,7 @@ const KIND_OF_TYPE: Record<string, UnitKind> = {
 
 /** Days in the per-day list and the "recent" sums. */
 export const RECENT_DAYS = 30;
-/** Countries returned, most downloads first. */
+/** Countries returned, most downloads and redownloads first. */
 export const MAX_COUNTRIES = 50;
 
 export const APP_STORE_SQL = {
@@ -62,8 +62,10 @@ export const APP_STORE_SQL = {
   selectKinds: 'SELECT kind, SUM(units) AS units FROM app_store_units GROUP BY kind',
   selectPerDay: 'SELECT day, kind, SUM(units) AS units FROM app_store_units WHERE day >= ? GROUP BY day, kind',
   selectCountries:
-    "SELECT country, SUM(units) AS units FROM app_store_units WHERE kind = 'download' " +
-    'GROUP BY country ORDER BY units DESC, country LIMIT ?',
+    "SELECT country, SUM(CASE WHEN kind = 'download' THEN units ELSE 0 END) AS downloads, " +
+    "SUM(CASE WHEN kind = 'redownload' THEN units ELSE 0 END) AS redownloads " +
+    "FROM app_store_units WHERE kind IN ('download', 'redownload') " +
+    'GROUP BY country ORDER BY SUM(units) DESC, country LIMIT ?',
 } as const;
 
 export interface UnitCounts {
@@ -79,8 +81,9 @@ export interface AppStoreTotals extends UnitCounts {
   recent: UnitCounts & { days: number };
   /** Those days one by one, oldest first, days without units included. */
   per_day: Array<UnitCounts & { day: string }>;
-  /** First downloads by storefront country, all time, most first. */
-  countries: Array<{ code: string; downloads: number }>;
+  /** First downloads and redownloads by storefront country, all
+   *  time, most of the two together first. */
+  countries: Array<{ code: string; downloads: number; redownloads: number }>;
 }
 
 export interface ReportUnits {
@@ -274,7 +277,7 @@ export async function appStoreTotals(env: Env): Promise<AppStoreTotals | null> {
 
   const countries = await env.DB.prepare(APP_STORE_SQL.selectCountries)
     .bind(MAX_COUNTRIES)
-    .all<{ country: string; units: number }>();
+    .all<{ country: string; downloads: number; redownloads: number }>();
 
   return {
     // The day table has every stored day, also those still waiting for
@@ -285,6 +288,8 @@ export async function appStoreTotals(env: Env): Promise<AppStoreTotals | null> {
     through: row.through,
     recent,
     per_day: [...perDay.values()],
-    countries: countries.results.filter((c) => c.units > 0).map((c) => ({ code: c.country, downloads: c.units })),
+    countries: countries.results
+      .filter((c) => c.downloads + c.redownloads > 0)
+      .map((c) => ({ code: c.country, downloads: c.downloads, redownloads: c.redownloads })),
   };
 }

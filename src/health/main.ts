@@ -73,7 +73,7 @@ import {
 } from './score';
 import { STATS_WORKER_BASE } from '../config';
 import { flagEmoji } from '../station-display';
-import { appStoreView, listenerCharts, listenerCountries, listenerFigures, type ListenerFigure, type ListenerPayload } from './listeners';
+import { appStoreView, totalDownloads, listenerCharts, listenerCountries, listenerFigures, type ListenerFigure, type ListenerPayload } from './listeners';
 import { bootstrapTheme, wireThemeToggle } from './theme';
 import { countryName, el, fmtDateTime, fmtDay, fmtInt, fmtPct, relDay, stateMark, trendChart, type MarkState } from './ui';
 
@@ -592,22 +592,22 @@ function renderAppStore(): void {
   if (!store) return;
   const r = store.recent;
   must('downloads-note').textContent =
-    `First downloads, last ${r.days} days: ${fmtInt(r.downloads)}, plus ${fmtInt(r.redownloads)} redownloads and ` +
-    `${fmtInt(r.updates)} updates. From Apple's sales reports, through ${fmtDay(store.through)}.`;
+    `Last ${r.days} days: ${fmtInt(totalDownloads(r))} downloads (${fmtInt(r.downloads)} first-time, ${fmtInt(r.redownloads)} redownloads) ` +
+    `and ${fmtInt(r.updates)} updates. From Apple's sales reports, through ${fmtDay(store.through)}.`;
   must('downloads-chart').replaceChildren(
     columnChart(
       store.days.map((d) => ({
         day: d.day,
         label: fmtDay(d.day),
-        value: Math.max(0, d.downloads),
-        detail: [`${fmtInt(d.redownloads)} redownloads`, `${fmtInt(d.updates)} updates`],
+        value: Math.max(0, totalDownloads(d)),
+        detail: [`${fmtInt(d.downloads)} first-time`, `${fmtInt(d.redownloads)} redownloads`, `${fmtInt(d.updates)} updates`],
       })),
-      'first downloads',
+      'downloads',
     ),
   );
   must('download-countries-chart').replaceChildren(
     hbarChart(
-      store.countries.slice(0, LISTENER_COUNTRIES).map((c) => ({ key: c.cc, label: countryName(c.cc), value: c.downloads })),
+      store.countries.slice(0, LISTENER_COUNTRIES).map((c) => ({ key: c.cc, label: countryName(c.cc), value: c.total })),
       {
         selected: view.f.cc === 'all' ? null : view.f.cc,
         onSelect: (cc) => pick('cc', cc),

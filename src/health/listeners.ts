@@ -31,20 +31,27 @@ interface AppStoreUnits {
 export interface AppStorePayload {
   /** First downloads, all time. */
   downloads: number;
+  /** Redownloads, all time. */
+  redownloads?: number;
   /** Last day Apple reported, YYYY-MM-DD. */
   through: string;
   recent?: AppStoreUnits & { days: number };
   per_day?: Array<AppStoreUnits & { day: string }>;
-  countries?: Array<{ code: string; downloads: number }>;
+  countries?: Array<{ code: string; downloads: number; redownloads?: number }>;
 }
 
 export interface AppStoreView {
   through: string;
   recent: AppStoreUnits & { days: number };
   days: Array<AppStoreUnits & { day: string }>;
-  /** First downloads by App Store country, all time, most first. */
-  countries: Array<{ cc: string; downloads: number }>;
+  /** Total downloads by App Store country, all time, most first. */
+  countries: Array<{ cc: string; total: number }>;
 }
+
+/** Total downloads as App Store Connect counts them: first downloads
+ *  and redownloads, without updates. */
+export const totalDownloads = (u: { downloads: number; redownloads?: number }): number =>
+  u.downloads + (u.redownloads ?? 0);
 
 /** The App Store charts' data; null until the Worker sends the detail. */
 export function appStoreView(payload: ListenerPayload | null): AppStoreView | null {
@@ -55,8 +62,9 @@ export function appStoreView(payload: ListenerPayload | null): AppStoreView | nu
     recent: a.recent,
     days: a.per_day,
     countries: (a.countries ?? [])
-      .filter((c) => /^[A-Z]{2}$/.test(c.code) && c.code !== 'ZZ' && c.downloads > 0)
-      .map((c) => ({ cc: c.code, downloads: c.downloads })),
+      .map((c) => ({ cc: c.code, total: totalDownloads(c) }))
+      .filter((c) => /^[A-Z]{2}$/.test(c.cc) && c.cc !== 'ZZ' && c.total > 0)
+      .sort((x, y) => y.total - x.total || x.cc.localeCompare(y.cc)),
   };
 }
 
@@ -180,14 +188,14 @@ export function listenerFigures(
       sub: `last ${days} days`,
     },
   ];
-  const downloads = payload?.app_store?.downloads;
-  if (downloads != null) {
+  const store = payload?.app_store;
+  if (store?.downloads != null) {
     const recent = payload?.app_store?.recent;
     figures.push({
       key: 'downloads',
       title: 'iOS downloads',
-      value: downloads,
-      sub: recent ? `all time · ${n(recent.downloads)} in the last ${recent.days} days` : 'all time',
+      value: totalDownloads(store),
+      sub: recent ? `all time · ${n(totalDownloads(recent))} in the last ${recent.days} days` : 'all time',
     });
   }
   return figures;

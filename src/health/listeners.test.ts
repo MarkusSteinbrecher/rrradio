@@ -122,23 +122,25 @@ describe('appStoreView', () => {
     const payload = {
       app_store: {
         downloads: 40,
+        redownloads: 6,
         through: '2026-12-18',
         recent: { days: 30, downloads: 12, redownloads: 3, updates: 20 },
         per_day: [{ day: '2026-12-18', downloads: 12, redownloads: 3, updates: 20 }],
         countries: [
-          { code: 'DE', downloads: 30 },
+          { code: 'AT', downloads: 4, redownloads: 1 },
           { code: 'ZZ', downloads: 6 },
-          { code: 'AT', downloads: 4 },
+          { code: 'DE', downloads: 30, redownloads: 5 },
         ],
       },
     };
     const v = appStoreView(payload);
     expect(v?.countries).toEqual([
-      { cc: 'DE', downloads: 30 },
-      { cc: 'AT', downloads: 4 },
+      { cc: 'DE', total: 35 },
+      { cc: 'AT', total: 5 },
     ]);
     expect(v?.days).toHaveLength(1);
     const tile = listenerFigures(payload).find((f) => f.key === 'downloads');
-    expect(tile?.sub).toBe('all time · 12 in the last 30 days');
+    expect(tile?.value).toBe(46);
+    expect(tile?.sub).toBe('all time · 15 in the last 30 days');
   });
 });
