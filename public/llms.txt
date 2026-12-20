@@ -1,0 +1,27 @@
+# rrradio
+
+> rrradio (https://rrradio.org) is a free internet radio player that runs in the browser: about 28,000 live stations from around the world, no ads, no account. It is a static site; search and playback run in JavaScript in the page.
+
+## Play a station
+
+- Station page: `https://rrradio.org/station/<id>/` (example: https://rrradio.org/station/builtin-fm4/). Static HTML with the station's name, country, genres and a "Play <name>" button. Its `RadioStation` JSON-LD carries a `ListenAction`: `target` is the play link below, `object.contentUrl` is the direct audio stream URL.
+- Play link: `https://rrradio.org/?play=<id>` opens the app and starts that station. Browsers block audio until the user has interacted with the site, so a cold visit may load the station without sound; the Play button on the station page always works.
+- While a station plays, the tab title is "<station name> · rrradio".
+
+## Find a station
+
+- Search: `https://rrradio.org/?q=<text>` opens the app with the search filled in. Results are rendered by JavaScript, so a plain HTTP fetch of this URL returns the app shell without results. In a browser, each result is a button named "Play <station>, <country>".
+- By genre: https://rrradio.org/genre/ lists the genres; `https://rrradio.org/genre/<genre>/` (example: https://rrradio.org/genre/jazz/) is static HTML with the top stations of that genre, each linking to its station page.
+- By country: https://rrradio.org/country/ lists the countries; `https://rrradio.org/country/<cc>/` with a lowercase ISO 3166-1 alpha-2 code (example: https://rrradio.org/country/at/) is static HTML with that country's top stations.
+- Recently added stations: https://rrradio.org/recently-added/
+- All pages: https://rrradio.org/sitemap.xml
+
+## Full catalog
+
+- https://rrradio.org/stations.json is the whole catalog as one JSON file: `{ "stations": [ ... ] }`, each entry with `id`, `name`, `country` (ISO 3166-1 alpha-2), `tags`, `streamUrl`, `homepage`, and often `codec` and `bitrate`. It is about 16 MB, so fetch it only when the pages above are not enough. There is no search API.
+
+## Notes
+
+- Station ids are stable slugs such as `builtin-fm4`. Only ids from the catalog work in `/station/<id>/` and `/?play=<id>`.
+- Streams belong to their broadcasters; some are limited to certain countries.
+- Privacy: https://rrradio.org/privacy.html

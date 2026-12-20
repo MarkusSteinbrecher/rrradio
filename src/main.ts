@@ -146,7 +146,13 @@ import {
   renderLyricsPane as renderLyricsPaneImpl,
   renderNowPlaying as renderNowPlayingImpl,
 } from './render-np';
-import { faviconClass, flagEmoji, stationInitials } from './station-display';
+import {
+  documentTitle,
+  faviconClass,
+  flagEmoji,
+  stationInitials,
+  stationRowLabel,
+} from './station-display';
 import {
   ICON_BACK,
   ICON_CHECK,
@@ -288,6 +294,9 @@ const meta = new MetadataPoller((parsed) => {
   }
 });
 const $body = document.body;
+/** The title the page was served with (homepage or a /station/<id>/ landing
+ *  page's SEO title) — restored whenever nothing is playing. */
+const PAGE_TITLE = document.title;
 
 const $wordmark = document.getElementById('wordmark') as HTMLButtonElement;
 const $surpriseBtn = document.getElementById('surprise-btn') as HTMLButtonElement;
@@ -803,6 +812,11 @@ interface RowOptions {
   queue?: QueueSource;
 }
 
+/** Station name + country of each row a tap plays, so the accessible name
+ *  can follow the play state ("Play FM4, Austria" ⇄ "Pause FM4, Austria")
+ *  without a re-render. Rows in multi-select mode are not in here. */
+const rowSubjects = new WeakMap<HTMLElement, { name: string; country: string | undefined }>();
+
 function buildRow(
   station: Station,
   currentId: string,
@@ -827,6 +841,9 @@ function buildRow(
   row.setAttribute('role', 'button');
   row.tabIndex = 0;
   row.dataset.id = station.id;
+  // Accessible name: without one the row is an anonymous button holding
+  // the nested "Add to list" / "Add favorite" buttons (#964).
+  const place = station.country ? countryName(station.country) : undefined;
 
   const fav = buildFavicon(station, 38);
 
@@ -885,7 +902,13 @@ function buildRow(
     const tick = document.createElement('span');
     tick.className = 'row-tick' + (already ? ' is-added' : picked ? ' is-picked' : '');
     if (already || picked) tick.innerHTML = ICON_CHECK;
-    if (already) row.classList.add('is-added');
+    if (already) {
+      row.classList.add('is-added');
+      row.setAttribute('aria-disabled', 'true');
+    } else {
+      row.setAttribute('aria-pressed', String(picked));
+    }
+    row.setAttribute('aria-label', stationRowLabel(station.name, place, 'select'));
     row.append(fav, info, tick);
     if (!already) {
       row.addEventListener('click', () => toggleSelectPick(station, tick));
@@ -928,6 +951,11 @@ function buildRow(
     row.append(fav, info, right);
   }
 
+  rowSubjects.set(row, { name: station.name, country: place });
+  row.setAttribute(
+    'aria-label',
+    stationRowLabel(station.name, place, isCurrent && !isPaused ? 'pause' : 'play'),
+  );
   row.addEventListener('click', () => onRowPlay(station, opts.queue));
   row.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -3534,6 +3562,13 @@ function syncRowPlayingState(): void {
     row.classList.toggle('is-playing', isCurrent);
     const eq = row.querySelector<HTMLElement>('.eq');
     if (eq) eq.classList.toggle('paused', isCurrent && isPaused);
+    const subject = rowSubjects.get(row);
+    if (subject) {
+      row.setAttribute(
+        'aria-label',
+        stationRowLabel(subject.name, subject.country, isCurrent && !isPaused ? 'pause' : 'play'),
+      );
+    }
   });
 }
 
@@ -4788,6 +4823,7 @@ function toggleSelectPick(station: Station, tick: HTMLElement): void {
     tick.classList.add('is-picked');
     tick.innerHTML = ICON_CHECK;
   }
+  tick.parentElement?.setAttribute('aria-pressed', String(selectMode.picked.has(station.id)));
   syncSelectDock();
 }
 
@@ -5636,6 +5672,9 @@ player.subscribe((np) => {
   }
   $body.classList.toggle('is-playing', np.state === 'playing');
   $body.classList.toggle('has-station', !!np.station.id);
+  // Tab title names the station while it plays; otherwise the page's own.
+  const nextTitle = documentTitle(np, PAGE_TITLE);
+  if (document.title !== nextTitle) document.title = nextTitle;
   // If the station was unloaded while the Playing tab was active,
   // bounce back to the last list tab so the user isn't stranded.
   if (stationLost) setTab(lastListTab);
