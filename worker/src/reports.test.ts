@@ -109,9 +109,11 @@ describe('report ingest (POST /api/public/report-broken)', () => {
     expect(body).not.toContain('secret');
   });
 
-  it('maps absent or unrecognized categories to "unspecified" (old clients)', async () => {
-    const plain = await seedReport({}); // pre-category payload
-    expect(db.reports.get(plain)?.category).toBe('unspecified');
+  it('reads a report without a category as "no-audio", an unknown one as "unspecified"', async () => {
+    const plain = await seedReport({}); // pre-category web build (#823)
+    expect(db.reports.get(plain)?.category).toBe('no-audio');
+    const empty = await seedReport({ category: '  ' });
+    expect(db.reports.get(empty)?.category).toBe('no-audio');
     const junk = await seedReport({ category: 'definitely-not-a-category' });
     expect(db.reports.get(junk)?.category).toBe('unspecified');
   });

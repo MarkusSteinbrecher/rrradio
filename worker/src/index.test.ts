@@ -367,7 +367,7 @@ describe('public endpoints', () => {
     expect(hit.event).toBe(true);
     expect(hit.title).toContain('station=fm4');
     expect(hit.title).toContain('host=example.com');
-    expect(hit.title).toContain('category=unspecified');
+    expect(hit.title).toContain('category=no-audio');
     expect(hit.title).not.toContain('token=private');
     // The D1 row is the primary record; its id is the receipt token.
     const body = await json<{ ok: boolean; reportId: string }>(res);
