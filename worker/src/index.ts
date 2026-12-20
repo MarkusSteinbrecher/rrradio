@@ -50,6 +50,13 @@ import { handleRac1 } from './rac1';
 import { handleSportschau } from './sportschau';
 import { nativePathIds, platformSplit } from './platforms';
 import {
+  STATION_COUNTRY_LIMIT,
+  STATION_PLAYS_TTL_S,
+  listenerCountries,
+  playedStations,
+  type CountryCount,
+} from './station-plays';
+import {
   edgeCountry,
   handleAdminReportsList,
   handleReportBroken,
@@ -570,6 +577,78 @@ export default {
               },
             },
           );
+        }
+
+        // Plays per station for the station dashboard: every `play:`
+        // path of the window, and listener countries for the busiest few
+        // (station-plays.ts). The country calls run one after another
+        // with a pause, under GoatCounter's 4 requests/second. A station
+        // whose country call fails just carries no countries.
+        if (url.pathname === '/api/public/station-plays') {
+          const playsHeaders = { 'Content-Type': 'application/json; charset=utf-8', ...publicCors };
+          const cacheKey = new Request(`${url.origin}/__cache/station-plays?days=${days}`);
+          const cached = await cacheGet(cacheKey);
+          if (cached) {
+            return new Response(await cached.text(), {
+              status: 200,
+              headers: { ...playsHeaders, 'Cache-Control': `public, max-age=${STATION_PLAYS_TTL_S}` },
+            });
+          }
+          const start = rangeStart(days);
+          let capped = false;
+          let partial = false;
+          const hits = await fetchHitsRange(start, env, {
+            daily: false,
+            onCapped: () => { capped = true; },
+            onPartial: () => { partial = true; },
+          });
+          const played = playedStations(hits);
+          const stations: Array<{ name: string; count: number; countries?: CountryCount[] }> = [];
+          for (const [i, s] of played.entries()) {
+            const row: { name: string; count: number; countries?: CountryCount[] } = { name: s.name, count: s.count };
+            if (i < STATION_COUNTRY_LIMIT && typeof s.path_id === 'number') {
+              await sleep(GC_HITS_PAGE_PAUSE_MS);
+              const data = await tolerate<GcStatGroup | null>(
+                () =>
+                  gcFetch<GcStatGroup>(
+                    `/stats/locations?${new URLSearchParams({ start, limit: '20', include_paths: String(s.path_id) })}`,
+                    env,
+                  ),
+                null,
+                () => { partial = true; },
+              );
+              if (data) row.countries = listenerCountries(locationItemsOf(data));
+            }
+            stations.push(row);
+          }
+          await sleep(GC_HITS_PAGE_PAUSE_MS);
+          const siteLocations = await tolerate<GcStatGroup | null>(
+            () => gcFetch<GcStatGroup>(`/stats/locations?${new URLSearchParams({ start, limit: '50' })}`, env),
+            null,
+            () => { partial = true; },
+          );
+          const body = JSON.stringify({
+            generated_at: new Date().toISOString(),
+            range_days: days,
+            total: played.reduce((n, s) => n + s.count, 0),
+            stations,
+            locations: siteLocations
+              ? locationItemsOf(siteLocations)
+                  .filter((l) => /^[A-Z]{2}$/.test(l.code))
+                  .map((l) => ({ code: l.code, count: l.count }))
+              : null,
+            ...(capped ? { capped: true } : {}),
+            ...(partial ? { partial: true } : {}),
+          });
+          // An incomplete read is answered but not kept.
+          if (!partial) await cachePut(cacheKey, body, STATION_PLAYS_TTL_S);
+          return new Response(body, {
+            status: 200,
+            headers: {
+              ...playsHeaders,
+              'Cache-Control': partial ? 'no-store' : `public, max-age=${STATION_PLAYS_TTL_S}`,
+            },
+          });
         }
 
         // Public region — visitor's country code from Cloudflare's

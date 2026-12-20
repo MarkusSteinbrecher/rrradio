@@ -9,7 +9,7 @@
  */
 
 import type { HealthRow, NowPlaying, Tier } from './model';
-import { grade, type Dimension, type Grade } from './score';
+import { DIMENSIONS, grade, needsAttention, type Dimension, type Grade } from './score';
 
 export type GradePick = Exclude<Grade, 'skip'> | 'all';
 
@@ -34,7 +34,7 @@ export const LOGO_ISSUE_LABEL: Record<LogoIssue, string> = {
   missing: 'Missing',
   small: 'Too small',
   dead: 'Dead link',
-  'third-party': 'Third-party',
+  'third-party': '3rd party',
   'not-image': 'Not an image',
   generic: 'Generic icon',
   'non-free': 'Non-free',
@@ -43,7 +43,12 @@ export const LOGO_ISSUE_LABEL: Record<LogoIssue, string> = {
 
 export const NP_KINDS: readonly Exclude<NowPlaying, ''>[] = ['api', 'icy', 'silent', 'hls', 'none'];
 
-export type SortKey = 'default' | 'name' | 'country' | 'stream' | 'streak';
+/** Which stations the table lists: every one, those with something to fix
+ *  ('any'), or those weak or bad on one check. */
+export type Issue = 'all' | 'any' | Dimension;
+export const ISSUES: readonly Issue[] = ['any', ...DIMENSIONS, 'all'];
+
+export type SortKey = 'default' | 'name' | 'country' | 'plays' | 'stream' | 'streak';
 export type SortDir = 'asc' | 'desc';
 
 export interface Filters {
@@ -56,13 +61,19 @@ export interface Filters {
   logo: GradePick;
   logoWhy: LogoIssue | 'all';
   home: GradePick;
+  issue: Issue;
+  /** Only stations played in the stats window. */
+  played: boolean;
   sort: SortKey;
   dir: SortDir;
 }
 
 /** The filters a chart or tile can own (everything but search and sort). */
-export type FilterKey = 'cc' | 'tier' | 'stream' | 'why' | 'np' | 'logo' | 'logoWhy' | 'home';
-export const FILTER_KEYS: readonly FilterKey[] = ['cc', 'tier', 'stream', 'why', 'np', 'logo', 'logoWhy', 'home'];
+export type FilterKey = 'cc' | 'tier' | 'stream' | 'why' | 'np' | 'logo' | 'logoWhy' | 'home' | 'issue' | 'played';
+export const FILTER_KEYS: readonly FilterKey[] = ['cc', 'tier', 'stream', 'why', 'np', 'logo', 'logoWhy', 'home', 'issue', 'played'];
+/** The filters that say which part of the catalog is looked at. The key
+ *  figures follow these (and search) and nothing else. */
+export const SCOPE_KEYS: readonly FilterKey[] = ['cc', 'tier'];
 
 export const DEFAULT_FILTERS: Readonly<Filters> = Object.freeze({
   q: '',
@@ -74,6 +85,8 @@ export const DEFAULT_FILTERS: Readonly<Filters> = Object.freeze({
   logo: 'all',
   logoWhy: 'all',
   home: 'all',
+  issue: 'all',
+  played: false,
   sort: 'default',
   dir: 'asc',
 });
@@ -110,7 +123,10 @@ export function logoIssue(row: HealthRow): LogoIssue | '' {
 }
 
 function pickGrade(row: HealthRow, dim: Dimension, pick: GradePick): boolean {
-  return pick === 'all' || grade(row, dim) === pick;
+  if (pick === 'all') return true;
+  // A 3rd-party logo is counted and listed on its own (logoWhy), never as "weak".
+  if (dim === 'logo' && pick === 'weak' && logoIssue(row) === 'third-party') return false;
+  return grade(row, dim) === pick;
 }
 
 /** Whitespace-insensitive contains ("WDR5" finds "WDR 5"), like the app. */
@@ -121,10 +137,22 @@ function matchesQuery(row: HealthRow, q: string): boolean {
   return squashed.length > 0 && row.haystack.replace(/\s+/g, '').includes(squashed);
 }
 
-/** Rows passing every filter; `except` leaves one filter out (crossfilter). */
-export function filterRows(rows: readonly HealthRow[], f: Filters, except?: FilterKey): HealthRow[] {
+export function hasIssue(row: HealthRow, issue: Issue): boolean {
+  if (issue === 'all') return true;
+  if (issue === 'any') return needsAttention(row);
+  const g = grade(row, issue);
+  return g === 'weak' || g === 'bad';
+}
+
+/** Search, country and tier only: the part of the catalog the key figures describe. */
+export function scopeRows(rows: readonly HealthRow[], f: Filters): HealthRow[] {
+  return filterRows(rows, { ...DEFAULT_FILTERS, q: f.q, cc: f.cc, tier: f.tier });
+}
+
+/** Rows passing every filter; `except` leaves filters out (crossfilter). */
+export function filterRows(rows: readonly HealthRow[], f: Filters, ...except: FilterKey[]): HealthRow[] {
   const q = f.q.trim().toLowerCase();
-  const on = (k: FilterKey): boolean => k !== except;
+  const on = (k: FilterKey): boolean => !except.includes(k);
   return rows.filter(
     (r) =>
       (!on('cc') || f.cc === 'all' || r.cc === f.cc) &&
@@ -135,6 +163,8 @@ export function filterRows(rows: readonly HealthRow[], f: Filters, except?: Filt
       (!on('logo') || pickGrade(r, 'logo', f.logo)) &&
       (!on('logoWhy') || f.logoWhy === 'all' || logoIssue(r) === f.logoWhy) &&
       (!on('home') || pickGrade(r, 'home', f.home)) &&
+      (!on('issue') || hasIssue(r, f.issue)) &&
+      (!on('played') || !f.played || r.plays > 0) &&
       matchesQuery(r, q),
   );
 }
@@ -168,8 +198,12 @@ export function sortRows(rows: readonly HealthRow[], key: SortKey, dir: SortDir)
   const sign = dir === 'desc' ? -1 : 1;
   const tier = (r: HealthRow): number => (r.tier === 'curated' ? 0 : 1);
   const cmp: Record<SortKey, (a: HealthRow, b: HealthRow) => number> = {
-    // Curated first, then failing longest, then by name.
-    default: (a, b) => tier(a) - tier(b) || STREAM_RANK[a.stream] - STREAM_RANK[b.stream] || b.streakDays - a.streakDays || byName(a, b),
+    // Most played first: a problem on a station people listen to comes
+    // before the same problem on one nobody plays. Then curated, then
+    // failing longest, then by name.
+    default: (a, b) =>
+      b.plays - a.plays || tier(a) - tier(b) || STREAM_RANK[a.stream] - STREAM_RANK[b.stream] || b.streakDays - a.streakDays || byName(a, b),
+    plays: (a, b) => sign * (b.plays - a.plays) || byName(a, b),
     name: (a, b) => sign * byName(a, b),
     country: (a, b) => sign * collator.compare(a.cc || '\u{10FFFF}', b.cc || '\u{10FFFF}') || byName(a, b),
     stream: (a, b) => sign * (STREAM_RANK[a.stream] - STREAM_RANK[b.stream]) || b.streakDays - a.streakDays || byName(a, b),
@@ -181,7 +215,7 @@ export function sortRows(rows: readonly HealthRow[], key: SortKey, dir: SortDir)
 /* ── URL state ───────────────────────────────────────────────────── */
 
 const GRADES: readonly GradePick[] = ['all', 'good', 'weak', 'bad'];
-const SORTS: readonly SortKey[] = ['default', 'name', 'country', 'stream', 'streak'];
+const SORTS: readonly SortKey[] = ['default', 'name', 'country', 'plays', 'stream', 'streak'];
 
 function oneOf<T extends string>(v: string | null, allowed: readonly T[], fallback: T): T {
   return v !== null && (allowed as readonly string[]).includes(v) ? (v as T) : fallback;
@@ -199,6 +233,8 @@ export function filtersFromParams(p: URLSearchParams): Filters {
     logo: oneOf(p.get('logo'), GRADES, 'all'),
     logoWhy: oneOf(p.get('logoWhy'), ['all', ...LOGO_ISSUES] as const, 'all'),
     home: oneOf(p.get('home'), GRADES, 'all'),
+    issue: oneOf(p.get('issue'), ISSUES, 'all'),
+    played: p.get('played') === '1',
     sort: oneOf(p.get('sort'), SORTS, 'default'),
     dir: oneOf(p.get('dir'), ['asc', 'desc'] as const, 'asc'),
   };
@@ -208,7 +244,7 @@ export function filtersFromParams(p: URLSearchParams): Filters {
 export function filtersToParams(f: Filters): URLSearchParams {
   const p = new URLSearchParams();
   if (f.q.trim()) p.set('q', f.q.trim());
-  for (const k of FILTER_KEYS) if (f[k] !== DEFAULT_FILTERS[k]) p.set(k, String(f[k]));
+  for (const k of FILTER_KEYS) if (f[k] !== DEFAULT_FILTERS[k]) p.set(k, k === 'played' ? '1' : String(f[k]));
   if (f.sort !== 'default') {
     p.set('sort', f.sort);
     if (f.dir !== 'asc') p.set('dir', f.dir);

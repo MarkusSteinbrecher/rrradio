@@ -93,9 +93,11 @@ e2e/
 index.html            — single-page shell with PWA meta tags +
                         meta-CSP + meta Permissions-Policy.
 style/index.html      — local design-token editor at /style/.
-catalog-health.html   — public catalog-health dashboard at /catalog-health
-                        (src/health/: model.ts filters/sort/URL state,
-                        ui.ts, theme.ts, main.ts, health.css). Reads
+catalog-health.html   — public station dashboard at /catalog-health
+                        (src/health/: model.ts, score.ts, filters.ts,
+                        aggregate.ts, ui.ts, charts.ts, theme.ts, main.ts,
+                        health.css): station health, plays per station and
+                        listener countries, one work-list table. Reads
                         dashboard.json from the health-data branch, falls
                         back to /catalog-health.json (deploy overlay).
 ios/                  — static iOS app landing page at /ios (the

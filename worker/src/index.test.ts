@@ -1150,3 +1150,64 @@ describe('dashboard: incomplete reads and the cache', () => {
     expect(body.totals.total).toBe(9);
   });
 });
+
+describe('GET /api/public/station-plays', () => {
+  it('lists every played station and adds listener countries from path-filtered calls', async () => {
+    const locationCalls: string[] = [];
+    stubFetch(async (c) => {
+      const u = new URL(c.url);
+      if (u.pathname.endsWith('/stats/hits')) {
+        return gcHits([
+          { path: 'play: Alpha FM', path_id: 11, count: 10 },
+          { path: 'play-ios: Alpha FM', path_id: 12, count: 4 }, // the iOS copy is not a second station
+          { path: 'play: Beta FM', path_id: 13, count: 5 },
+          { path: 'tab/browse', path_id: 14, count: 3 },
+        ]);
+      }
+      if (u.pathname.endsWith('/stats/locations')) {
+        const paths = u.searchParams.get('include_paths');
+        locationCalls.push(paths ?? 'site');
+        const stats =
+          paths === '11'
+            ? [{ id: 'de', name: 'Germany', count: 6 }, { id: 'ch', name: 'Switzerland', count: 2 }, { id: '', name: '(unknown)', count: 9 }]
+            : paths === '13'
+              ? [{ id: 'us', name: 'United States', count: 5 }]
+              : [{ id: 'de', name: 'Germany', count: 40 }, { id: 'us', name: 'United States', count: 30 }];
+        return new Response(JSON.stringify({ stats, total: 0 }), { status: 200 });
+      }
+      throw new Error(`unexpected ${c.url}`);
+    });
+    const res = await call('/api/public/station-plays?days=30');
+    expect(res.status).toBe(200);
+    const body = await json<{
+      total: number;
+      range_days: number;
+      stations: Array<{ name: string; count: number; countries?: Array<{ code: string; count: number }> }>;
+      locations: Array<{ code: string; count: number }>;
+    }>(res);
+    expect(body.range_days).toBe(30);
+    expect(body.total).toBe(15);
+    expect(body.stations).toEqual([
+      // Switzerland (2 listeners) is under the per-station minimum; "(unknown)" has no code.
+      { name: 'Alpha FM', count: 10, countries: [{ code: 'DE', count: 6 }] },
+      { name: 'Beta FM', count: 5, countries: [{ code: 'US', count: 5 }] },
+    ]);
+    expect(body.locations).toEqual([{ code: 'DE', count: 40 }, { code: 'US', count: 30 }]);
+    expect(locationCalls).toEqual(['11', '13', 'site']);
+    expect(res.headers.get('Cache-Control')).toBe('public, max-age=3600');
+  });
+
+  it('keeps the play counts when a country call fails, and does not cache that answer', async () => {
+    stubFetch(async (c) => {
+      const u = new URL(c.url);
+      if (u.pathname.endsWith('/stats/hits')) return gcHits([{ path: 'play: Alpha FM', path_id: 11, count: 10 }]);
+      return new Response('nope', { status: 400 });
+    });
+    const res = await call('/api/public/station-plays');
+    const body = await json<{ stations: unknown[]; locations: unknown; partial?: boolean }>(res);
+    expect(body.stations).toEqual([{ name: 'Alpha FM', count: 10 }]);
+    expect(body.locations).toBeNull();
+    expect(body.partial).toBe(true);
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
+  });
+});

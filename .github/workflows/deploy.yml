@@ -71,6 +71,8 @@ jobs:
           git show origin/health-data:dashboard.json > dist/catalog-health.json 2>/dev/null \
             && echo "dashboard artifact from health-data" \
             || { rm -f dist/catalog-health.json; echo "no dashboard.json on health-data yet"; }
+          git show origin/health-data:dashboard-stations.json > dist/catalog-health-stations.json 2>/dev/null \
+            || { rm -f dist/catalog-health-stations.json; echo "no dashboard-stations.json on health-data yet"; }
       # Pages artifact upload is only needed for the deploy job, which
       # gates on main+push. Skip it on PR runs to save artifact storage.
       - uses: actions/configure-pages@v6

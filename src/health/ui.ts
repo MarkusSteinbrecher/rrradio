@@ -5,7 +5,7 @@
  * through the CSSOM, which the policy allows).
  */
 
-import type { Grade } from './score';
+import { icon, type IconName } from './icons';
 
 type Child = Node | string | null | undefined;
 
@@ -94,19 +94,27 @@ export function countryName(cc: string): string {
   }
 }
 
-/* ── Grade mark ──────────────────────────────────────────────────── */
+/* ── State mark ──────────────────────────────────────────────────── */
 
-const GRADE_WORD: Record<Grade, string> = { good: 'good', weak: 'weak', bad: 'bad', skip: 'not checked' };
+/** good / weak / bad are check grades; yes is a feature that is there;
+ *  none is "not there" or "not checked". Each has its own shape, so a
+ *  state is never colour alone. */
+export type MarkState = 'good' | 'weak' | 'bad' | 'yes' | 'none';
 
-/** Dot + always-visible label: a grade is never colour alone. */
-export function gradeMark(g: Grade, label: string, title?: string): HTMLElement {
+const MARK_ICON: Record<MarkState, IconName> = { good: 'yes', weak: 'warn', bad: 'bad', yes: 'yes', none: 'none' };
+
+/**
+ * A state as an icon and its word. `iconOnly` hides the word on wide
+ * screens (it stays in the tooltip and for screen readers, and shows on a
+ * phone where each cell is a labelled line).
+ */
+export function stateMark(state: MarkState, label: string, opts: { title?: string; iconOnly?: boolean } = {}): HTMLElement {
   const node = el(
     'span',
-    { class: `mark mark--${g}`, title: title ?? label },
-    el('i', { class: 'mark__dot', 'aria-hidden': 'true' }),
+    { class: `mark mark--${state}${opts.iconOnly ? ' mark--icon' : ''}`, title: opts.title ?? label },
+    icon(MARK_ICON[state], 'icon mark__icon'),
     el('span', { class: 'mark__label' }, label),
   );
-  node.setAttribute('aria-label', `${GRADE_WORD[g]}: ${label}`);
   return node;
 }
 
