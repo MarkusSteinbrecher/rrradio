@@ -125,6 +125,30 @@ export class FakeStatement {
         return result([{ count }], 1);
       }
 
+      case SQL.purgeResolvedReports: {
+        const [cutoff] = b as string[];
+        let changes = 0;
+        for (const [id, row] of [...db.reports]) {
+          if (row.status === 'resolved' && row.resolved_at !== null && row.resolved_at < cutoff) {
+            db.reports.delete(id);
+            changes++;
+          }
+        }
+        return result([], changes);
+      }
+
+      case SQL.purgeOldReports: {
+        const [cutoff] = b as string[];
+        let changes = 0;
+        for (const [id, row] of [...db.reports]) {
+          if (row.created_at < cutoff) {
+            db.reports.delete(id);
+            changes++;
+          }
+        }
+        return result([], changes);
+      }
+
       case SQL.purgeRate: {
         const [day] = b as string[];
         let changes = 0;

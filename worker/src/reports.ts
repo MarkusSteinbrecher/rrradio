@@ -58,6 +58,12 @@ export const SQL = {
   upsertRate:
     'INSERT INTO report_rate (ip_hash, day, count) VALUES (?, ?, 1) ON CONFLICT (ip_hash, day) DO UPDATE SET count = count + 1 RETURNING count',
   purgeRate: 'DELETE FROM report_rate WHERE day < ?',
+  /** Retention (#826): a resolved report goes RESOLVED_RETENTION_DAYS
+   *  after it was resolved, any report REPORT_RETENTION_DAYS after it
+   *  was sent. */
+  purgeResolvedReports:
+    "DELETE FROM broken_reports WHERE status = 'resolved' AND resolved_at IS NOT NULL AND resolved_at < ?",
+  purgeOldReports: 'DELETE FROM broken_reports WHERE created_at < ?',
   resolveById:
     "UPDATE broken_reports SET status = 'resolved', resolution = ?, resolved_at = ?, github_issue = COALESCE(?, github_issue) WHERE id = ? AND status != 'resolved'",
   resolveByStation:
@@ -245,6 +251,26 @@ export async function recordGoatCounterEvents(
 
 export function recordGoatCounterEvent(path: string, title: string, env: Env): Promise<void> {
   return recordGoatCounterEvents([{ path, title }], env);
+}
+
+/** How long a report row, with the comment its sender typed, is kept
+ *  (#826). The apps forget a receipt 90 days after sending and 7 days
+ *  after its resolution was seen, and a missing row reads as expired, so
+ *  neither window takes anything a client still shows. */
+export const RESOLVED_RETENTION_DAYS = 90;
+export const REPORT_RETENTION_DAYS = 365;
+
+/** Delete report rows past their retention. Returns how many went. */
+export async function purgeExpiredReports(
+  env: Env,
+  now = Date.now(),
+): Promise<{ resolved: number; old: number }> {
+  const before = (days: number) => new Date(now - days * 86_400_000).toISOString();
+  const resolved = await env.DB.prepare(SQL.purgeResolvedReports)
+    .bind(before(RESOLVED_RETENTION_DAYS))
+    .run();
+  const old = await env.DB.prepare(SQL.purgeOldReports).bind(before(REPORT_RETENTION_DAYS)).run();
+  return { resolved: resolved.meta.changes ?? 0, old: old.meta.changes ?? 0 };
 }
 
 /** True when this IP already spent its daily budget. Fail-open: a D1
