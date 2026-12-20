@@ -20,7 +20,7 @@
  */
 
 import { byCountry, playFigures } from './aggregate';
-import { columnChart, hbarChart, hideTip, keyed, type HBarItem } from './charts';
+import { columnChart, hbarChart, hideTip, keyed, platformBars, platformColumns, platformDonut, platformKey, type HBarItem } from './charts';
 import {
   DEFAULT_FILTERS,
   ISSUES,
@@ -71,6 +71,9 @@ import {
   type Feature,
   type Grade,
 } from './score';
+import { STATS_WORKER_BASE } from '../config';
+import { flagEmoji } from '../station-display';
+import { listenerCharts, listenerCountries, listenerFigures, type ListenerFigure, type ListenerPayload } from './listeners';
 import { bootstrapTheme, wireThemeToggle } from './theme';
 import { countryName, el, fmtDateTime, fmtDay, fmtInt, fmtPct, relDay, stateMark, trendChart, type MarkState } from './ui';
 
@@ -95,6 +98,80 @@ function must<T extends HTMLElement = HTMLElement>(id: string): T {
 
 bootstrapTheme();
 wireThemeToggle(must<HTMLButtonElement>('theme-toggle'));
+
+/* ── Top nav ─────────────────────────────────────────────────────── */
+
+// The app's section icons, drawn here because the page writes no markup
+// with inline SVG paths of its own (icons.ts).
+const NAV_ICON: Record<string, IconName> = { browse: 'home', fav: 'fav', library: 'library', dashboard: 'dashboard', ios: 'apple' };
+for (const link of document.querySelectorAll<HTMLElement>('[data-nav]')) {
+  const name = NAV_ICON[link.dataset.nav ?? ''];
+  if (name) link.prepend(icon(name));
+}
+
+/* ── Listener figures ────────────────────────────────────────────── */
+
+const LISTENER_DAYS = 7;
+const LISTENER_LONG_DAYS = 30;
+const listenerUrl = (days: number): string => `${STATS_WORKER_BASE}/api/public/dashboard?days=${days}`;
+const LISTENER_ICON: Record<ListenerFigure['key'], IconName> = { plays: 'plays', 'plays-long': 'plays', visits: 'visits', stations: 'stream', downloads: 'phone' };
+
+/** The Worker's answer, kept for the country chart (redrawn with the filters). */
+let listenerPayload: ListenerPayload | null = null;
+/** The same over 30 days: only its plays total is shown. */
+let listenerLong: ListenerPayload | null = null;
+let listenerFailed = false;
+
+function renderListenerFigures(payload: ListenerPayload | null, failed = false): void {
+  listenerPayload = payload;
+  if (dash) renderListeners();
+  must('listener-kpis').replaceChildren(
+    ...listenerFigures(payload, LISTENER_DAYS, listenerLong, LISTENER_LONG_DAYS).map((f) =>
+      figureTile({
+        icon: LISTENER_ICON[f.key],
+        title: f.title,
+        value: f.value == null ? '—' : fmtInt(f.value),
+        sub: failed && f.value == null ? 'Could not be loaded just now' : f.sub,
+        split: f.split,
+      }),
+    ),
+  );
+  const charts = listenerCharts(payload);
+  const legend = must('listener-legend');
+  legend.hidden = !charts.split;
+  legend.replaceChildren(platformKey('web', 'Web'), platformKey('ios', 'iOS'));
+  must('daily-chart').replaceChildren(platformColumns(charts.days, charts.split));
+  must('top-chart').replaceChildren(
+    platformBars(charts.stations, charts.split, (name) => {
+      setFilters({ ...view.f, q: name });
+      toTable();
+    }),
+  );
+}
+
+/** The Stats sheet's numbers. A failure leaves dashes: the health part
+ *  of the page does not depend on the Worker. */
+async function loadListeners(): Promise<void> {
+  renderListenerFigures(null);
+  const get = async (days: number): Promise<ListenerPayload> => {
+    const res = await fetch(listenerUrl(days), { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return (await res.json()) as ListenerPayload;
+  };
+  // The 30-day total fills in when it arrives; it never holds up the rest.
+  void get(LISTENER_LONG_DAYS)
+    .then((long) => {
+      listenerLong = long;
+      renderListenerFigures(listenerPayload, listenerFailed);
+    })
+    .catch(() => undefined);
+  try {
+    renderListenerFigures(await get(LISTENER_DAYS));
+  } catch {
+    listenerFailed = true;
+    renderListenerFigures(null, true);
+  }
+}
 
 async function fetchJson(url: string): Promise<unknown> {
   const res = await fetch(url, { cache: 'no-cache' });
@@ -275,6 +352,8 @@ interface Figure {
   title: string;
   value: string;
   sub: string;
+  /** Web / iOS parts of the value: drawn as a small ring on the right. */
+  split?: { web: number; ios: number };
   /** A way into the table for this figure. */
   action?: { label: string; run: () => void };
 }
@@ -287,7 +366,8 @@ function figureTile(fig: Figure): HTMLElement {
   }
   return el(
     'li',
-    { class: 'tile' },
+    { class: fig.split ? 'tile tile--donut' : 'tile' },
+    fig.split ? platformDonut(fig.split.web, fig.split.ios) : null,
     el('h2', { class: 'tile__title' }, icon(fig.icon), fig.title),
     el('p', { class: 'tile__value sd-num' }, fig.value),
     el('p', { class: 'tile__sub sd-num' }, fig.sub),
@@ -326,7 +406,6 @@ function renderFigures(scope: HealthRow[]): void {
   if (!dash.plays) {
     const none = 'No play data in this build';
     figures.push(
-      { icon: 'plays', title: 'Plays', value: '—', sub: none },
       { icon: 'yes', title: 'Plays on a working stream', value: '—', sub: none },
       { icon: 'work', title: 'Played stations needing work', value: '—', sub: none },
     );
@@ -334,14 +413,8 @@ function renderFigures(scope: HealthRow[]): void {
     const p = playFigures(scope);
     figures.push(
       {
-        icon: 'plays',
-        title: `Plays, last ${playDays()} days`,
-        value: fmtInt(p.plays),
-        sub: `on ${plural(p.played, 'station')}${dash.plays.capped ? ' (most played only)' : ''}`,
-      },
-      {
         icon: 'yes',
-        title: 'Plays on a working stream',
+        title: `Plays on a working stream, ${playDays()} days`,
         value: fmtPct(p.playsChecked ? p.playsOnPlaying / p.playsChecked : null),
         sub: p.playedFailing
           ? `${plural(p.playsOnFailing, 'play')} on ${plural(p.playedFailing, 'station')} failing today`
@@ -470,8 +543,14 @@ function renderChecks(scope: HealthRow[]): void {
 function renderListeners(): void {
   const body = must('listeners-chart');
   const note = must('listeners-note');
-  const countries = dash.plays?.countries ?? [];
-  if (countries.length === 0) {
+  const legend = must('countries-legend');
+  // Live from the Worker, split web / iOS like the other listener charts;
+  // the build's own unsplit list stands in until (or unless) it answers.
+  const live = listenerCountries(listenerPayload);
+  const fallback = dash.plays?.countries ?? [];
+  legend.hidden = !live?.split;
+  legend.replaceChildren(platformKey('web', 'Web'), platformKey('ios', 'iOS'));
+  if (!live && fallback.length === 0) {
     note.textContent = '';
     body.replaceChildren(el('p', { class: 'chart-empty' }, 'No listener data in this build.'));
     return;
@@ -479,17 +558,22 @@ function renderListeners(): void {
   // What the catalog offers each of those countries: how many stations
   // from there, and how many of them play.
   const catalog = new Map(byCountry(dash.rows).map((c) => [c.cc, c]));
-  const items: HBarItem[] = countries.slice(0, LISTENER_COUNTRIES).map(([cc, count]) => {
+  const offer = (cc: string): string => {
     const c = catalog.get(cc);
     const checked = c ? c.good + c.weak + c.bad : 0;
-    return {
-      key: cc,
-      label: countryName(cc),
-      value: count,
-      note: c ? `${fmtInt(c.total)} stations, ${fmtPct(checked ? c.good / checked : null, 0)} playing` : 'no stations',
-    };
-  });
-  note.textContent = `Visits and plays by listener country, last ${playDays()} days, with the stations the catalog has from there. Pick a country to see its stations.`;
+    return c ? `${fmtInt(c.total)} stations, ${fmtPct(checked ? c.good / checked : null, 0)} playing` : 'no stations';
+  };
+  const items: HBarItem[] = live
+    ? live.items.slice(0, LISTENER_COUNTRIES).map((c) => ({
+        key: c.cc,
+        label: countryName(c.cc),
+        value: c.web + c.ios,
+        platform: live.split ? { web: c.web, ios: c.ios } : undefined,
+        note: offer(c.cc),
+      }))
+    : fallback.slice(0, LISTENER_COUNTRIES).map(([cc, count]) => ({ key: cc, label: countryName(cc), value: count, note: offer(cc) }));
+  const days = live ? (listenerPayload?.range_days ?? LISTENER_DAYS) : playDays();
+  note.textContent = `Web visits and iOS plays by listener country, last ${days} days, with the stations the catalog has from there. Pick a country to see its stations.`;
   body.replaceChildren(
     hbarChart(items, {
       selected: view.f.cc === 'all' ? null : view.f.cc,
@@ -634,7 +718,7 @@ function initTable(): void {
     const head = HEAD[th.dataset.head ?? ''];
     if (!head) continue;
     th.title = head.hint;
-    th.append(icon(head.icon), el('span', { class: 'th__label' }, head.label));
+    th.append(el('span', { class: 'th__head' }, icon(head.icon), el('span', { class: 'th__label' }, head.label)));
   }
   must('page-prev').addEventListener('click', () => {
     view.page = Math.max(0, view.page - 1);
@@ -792,6 +876,19 @@ function initInfoCard(): void {
   window.addEventListener('resize', follow);
 }
 
+/** The station's country as its flag; the name is the tooltip (and is
+ *  written out on phones, where the row has the room and no hover). */
+function countryCell(row: HealthRow): HTMLElement {
+  if (!row.cc) return el('td', { class: 'col-cc', 'data-label': 'Country' }, '—');
+  const name = countryName(row.cc);
+  return el(
+    'td',
+    { class: 'col-cc', 'data-label': 'Country', title: name },
+    el('span', { class: 'cc__flag', role: 'img', 'aria-label': name }, flagEmoji(row.cc) || row.cc),
+    el('span', { class: 'cc__name', 'aria-hidden': 'true' }, name),
+  );
+}
+
 /** Info button (the full card) and, where the station has one, a direct
  *  link to its website. */
 function infoCell(row: HealthRow): HTMLElement {
@@ -869,7 +966,7 @@ function stationRow(row: HealthRow, maxPlays: number): HTMLElement {
       ),
     ),
     infoCell(row),
-    el('td', { class: 'col-cc', 'data-label': 'Country' }, row.cc ? countryName(row.cc) : '—'),
+    countryCell(row),
     playsCell(row, maxPlays),
     el(
       'td',
@@ -952,6 +1049,63 @@ function wireStaticControls(): void {
   window.addEventListener('scroll', hideTip, { passive: true });
 }
 
+/** What is pinned at the top: the masthead (top nav + section nav) and,
+ *  on desktop, the filter bar under it. Their heights change with the
+ *  window width and the filter chips; sticky things and anchors read them. */
+function stickyHeight(): number {
+  const bar = must('filterbar');
+  const pinned = !bar.hidden && getComputedStyle(bar).position === 'sticky';
+  return must('masthead').offsetHeight + (pinned ? bar.offsetHeight : 0);
+}
+
+function trackStickyTop(): void {
+  const mast = must('masthead');
+  const bar = must('filterbar');
+  const set = (): void => {
+    const root = document.documentElement.style;
+    root.setProperty('--mast-h', `${mast.offsetHeight}px`);
+    root.setProperty('--sticky-top', `${stickyHeight()}px`);
+  };
+  const ro = new ResizeObserver(set);
+  ro.observe(mast);
+  ro.observe(bar);
+  window.addEventListener('resize', set);
+  set();
+}
+
+/** Section nav: mark the section in view. */
+function initSectionNav(): void {
+  const links = [...must('secnav').querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+  const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
+  const mark = (): void => {
+    const line = stickyHeight() + 24;
+    let current = 0;
+    let top = -Infinity;
+    targets.forEach((t, i) => {
+      if (!t) return;
+      const y = t.getBoundingClientRect().top;
+      // Side-by-side sections share a top: the first of them keeps the mark.
+      if (y <= line && y > top + 1) {
+        current = i;
+        top = y;
+      }
+    });
+    // At the very bottom the last section may never reach the line.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      targets.forEach((t, i) => {
+        if (t && t.getBoundingClientRect().top < window.innerHeight) current = i;
+      });
+    }
+    links.forEach((a, i) => {
+      if (i === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark);
+  mark();
+}
+
 async function boot(): Promise<void> {
   const status = must('load-status');
   try {
@@ -963,7 +1117,9 @@ async function boot(): Promise<void> {
   }
   status.hidden = true;
   must('dash').hidden = false;
+  must('filterbar').hidden = false;
   renderMeta();
+  void loadListeners();
   initFilterBar();
   initTable();
   initInfoCard();
@@ -971,6 +1127,8 @@ async function boot(): Promise<void> {
   renderTrend();
   renderAutomation();
   render();
+  trackStickyTop();
+  initSectionNav();
   // Logos and the info column arrive after the first paint.
   await loadDetails();
   renderTable();

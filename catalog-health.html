@@ -10,7 +10,8 @@
          anywhere on this page, so no hashes and no 'unsafe-inline'.
          Fonts and styles are self-hosted (IBM Plex from /fonts, and
          SteinerDesign's base, vendored under public/vendor/steinerdesign). connect-src allows the live copy of
-         the dashboard artifact on the health-data branch, and img-src
+         the dashboard artifact on the health-data branch and the stats
+         Worker (listener figures), and img-src
          allows https for the station logos, as the app does
          (docs/station-health.md, "Public dashboard"). -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -18,7 +19,7 @@
       script-src 'self';
       style-src 'self';
       img-src 'self' data: https:;
-      connect-src 'self' https://raw.githubusercontent.com;
+      connect-src 'self' https://raw.githubusercontent.com https://stats.rrradio.org;
       font-src 'self';
       object-src 'none';
       base-uri 'self';
@@ -37,27 +38,42 @@
     <link rel="stylesheet" href="/src/health/health.css" />
   </head>
   <body>
-    <header class="topbar">
+    <!-- The app's top nav (index.html .topnav): wordmark, the section
+         links on desktop, then the action buttons. Here the sections are
+         links into the app. The section nav under it is this page's own;
+         both stay at the top while the page scrolls. -->
+    <div class="masthead" id="masthead">
+    <header class="topnav">
       <a class="wordmark" href="/" aria-label="rrradio home">
         <img class="wordmark-logo wordmark-logo--dark" src="/rrradio-logo-app-dark.svg" alt="" />
         <img class="wordmark-logo wordmark-logo--light" src="/rrradio-logo-app-light.svg" alt="" />
       </a>
-      <span class="topbar__label">Station dashboard</span>
-      <span class="topbar__spacer"></span>
-      <button type="button" data-variant="ghost" data-size="sm" class="icon-btn" id="theme-toggle" aria-label="Switch theme"></button>
-      <a class="topbar__link" href="/">Open the app</a>
+      <nav class="topnav-nav" aria-label="Sections">
+        <a class="tab-btn" href="/" data-nav="browse"><span>Browse</span></a>
+        <a class="tab-btn" href="/?tab=fav" data-nav="fav"><span>Favorites</span></a>
+        <a class="tab-btn" href="/?tab=library" data-nav="library"><span>Library</span></a>
+      </nav>
+      <span class="topnav__spacer"></span>
+      <!-- This page: the icon the app's nav will carry once the dashboard
+           is announced there (index.html #dashboard-link, hidden for now). -->
+      <a class="toolbar-btn topnav-dash is-current" href="/catalog-health" aria-current="page" aria-label="Station dashboard" title="Station dashboard" data-nav="dashboard"></a>
+      <a class="toolbar-btn topnav-ios" href="/ios" aria-label="Get the iOS app" title="Get the iOS app" data-nav="ios"><span class="topnav-ios__label">Get the iOS app</span></a>
+      <a class="toolbar-btn topnav-kofi" href="https://ko-fi.com/rrradio" target="_blank" rel="noopener noreferrer" aria-label="Support rrradio on Ko-fi" title="Support rrradio on Ko-fi">
+        <img src="/kofi-cup.png" alt="Ko-fi" width="22" height="18" />
+      </a>
+      <button type="button" class="toolbar-btn" id="theme-toggle" aria-label="Switch theme"></button>
     </header>
-
-    <main class="page">
-      <p id="load-status" class="load-status" aria-live="polite">Loading today’s checks…</p>
-
-      <div id="dash" hidden>
-        <section class="dash-head" aria-labelledby="page-title">
-          <h1 id="page-title" class="dash-head__title">Station dashboard</h1>
-          <p id="dash-meta" class="dash-head__meta"></p>
-        </section>
-
-        <div class="filterbar" role="search" aria-label="Filter stations">
+    <!-- The page's own sections; main.ts marks the one in view. -->
+    <nav class="secnav" id="secnav" aria-label="Dashboard sections">
+      <a class="secnav__link" href="#sec-listeners">Listeners</a>
+      <a class="secnav__link" href="#sec-health">Health</a>
+      <a class="secnav__link" href="#stations">Stations</a>
+    </nav>
+    </div>
+    <!-- Filters for everything below the Listeners section. Pinned under
+         the masthead on desktop; hidden until the checks have loaded. -->
+    <div class="filterbar" id="filterbar" role="search" aria-label="Filter stations" hidden>
+    <div class="filterbar__inner">
           <div class="filterbar__row">
             <label class="sd-visually-hidden" for="f-q">Search stations</label>
             <input id="f-q" class="filterbar__search" type="search" placeholder="Search station or id" autocomplete="off" spellcheck="false" />
@@ -76,24 +92,87 @@
             <button type="button" data-variant="ghost" data-size="sm" id="f-clear" hidden>Clear all</button>
           </div>
         </div>
+    </div>
 
-        <section class="kpis" aria-label="Key figures">
+    <main class="page">
+      <p id="load-status" class="load-status" aria-live="polite">Loading today’s checks…</p>
+
+      <div id="dash" hidden>
+        <section class="dash-head" aria-labelledby="page-title">
+          <h1 id="page-title" class="dash-head__title">Station dashboard</h1>
+          <p id="dash-meta" class="dash-head__meta"></p>
+        </section>
+
+        <!-- Site-wide listener figures, the same as the app's Stats sheet.
+             Not narrowed by the filters below. -->
+        <section class="kpis kpis--listeners" id="sec-listeners" aria-labelledby="listeners-kpi-title">
+          <h2 id="listeners-kpi-title" class="kpis__heading">Listeners</h2>
+          <!-- Figures and the day chart share a row on desktop. -->
+          <div class="listeners-top">
+            <ul id="listener-kpis" class="kpis__list"></ul>
+            <article class="panel panel--fill" aria-labelledby="daily-title">
+              <header class="panel__head">
+                <h3 id="daily-title" class="panel__title">Plays per day</h3>
+                <p class="panel__note" id="listener-legend" hidden></p>
+              </header>
+              <div id="daily-chart" class="panel__body"></div>
+            </article>
+          </div>
+          <div class="panels panels--listeners">
+            <article class="panel" aria-labelledby="top-title">
+              <header class="panel__head"><h3 id="top-title" class="panel__title">Top stations</h3></header>
+              <p class="panel__note">Most played, last 7 days. Pick one to find it in the table.</p>
+              <div id="top-chart" class="panel__body"></div>
+            </article>
+            <article class="panel" id="sec-countries" aria-labelledby="listeners-title">
+              <header class="panel__head">
+                <h3 id="listeners-title" class="panel__title">Where listeners are</h3>
+                <p class="panel__note" id="countries-legend" hidden></p>
+              </header>
+              <p class="panel__note" id="listeners-note"></p>
+              <div id="listeners-chart" class="panel__body"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="kpis" id="sec-health" aria-labelledby="health-kpi-title">
+          <h2 id="health-kpi-title" class="kpis__heading">Station health</h2>
           <ul id="kpis" class="kpis__list"></ul>
+          <div class="panels panels--quality">
+            <article class="panel" id="sec-quality" aria-labelledby="checks-title">
+              <header class="panel__head"><h3 id="checks-title" class="panel__title">Quality by check</h3></header>
+              <p class="panel__note">Share of checked stations that pass. Pick a count to list those stations.</p>
+              <ul id="checks" class="checks"></ul>
+            </article>
+          </div>
+          <!-- Trend and the catalog's own fixes: part of Station health. -->
+          <details class="sd-disclosure health-history" id="sec-history">
+            <summary>Trend and automatic fixes</summary>
+            <div class="sd-disclosure__body history">
+              <article class="panel" aria-labelledby="trend-title">
+                <header class="panel__head">
+                  <h3 id="trend-title" class="panel__title">Over time</h3>
+                  <div class="sd-tabs panel__tabs" role="tablist" aria-label="Trend measure">
+                    <button type="button" class="sd-tab" role="tab" id="trend-bad" aria-selected="true">Failing streams</button>
+                    <button type="button" class="sd-tab" role="tab" id="trend-share" aria-selected="false">Share playing</button>
+                    <button type="button" class="sd-tab" role="tab" id="trend-logo" aria-selected="false">Good logos</button>
+                  </div>
+                </header>
+                <p class="panel__note">Whole catalog, at each morning’s check.</p>
+                <div id="trend-chart" class="panel__body"></div>
+              </article>
+
+              <article class="panel" aria-labelledby="auto-title">
+                <header class="panel__head"><h3 id="auto-title" class="panel__title">Fixed automatically</h3></header>
+                <p class="panel__note" id="auto-note"></p>
+                <div id="auto-chart" class="panel__body"></div>
+                <dl id="auto-totals" class="totals"></dl>
+                <p class="panel__note" id="logo-fill-note"></p>
+              </article>
+            </div>
+          </details>
         </section>
 
-        <section class="panels" aria-label="Quality and listeners">
-          <article class="panel" aria-labelledby="checks-title">
-            <header class="panel__head"><h2 id="checks-title" class="panel__title">Quality by check</h2></header>
-            <p class="panel__note">Share of checked stations that pass. Pick a count to list those stations.</p>
-            <ul id="checks" class="checks"></ul>
-          </article>
-
-          <article class="panel" aria-labelledby="listeners-title">
-            <header class="panel__head"><h2 id="listeners-title" class="panel__title">Where listeners are</h2></header>
-            <p class="panel__note" id="listeners-note"></p>
-            <div id="listeners-chart" class="panel__body"></div>
-          </article>
-        </section>
 
         <section class="stations" id="stations" aria-labelledby="stations-title">
           <header class="panel__head">
@@ -127,81 +206,7 @@
             <button type="button" data-variant="ghost" data-size="sm" id="page-next">Next</button>
           </nav>
         </section>
-
-        <section class="section" aria-labelledby="history-title">
-          <h2 id="history-title" class="sd-visually-hidden">History</h2>
-          <details class="sd-disclosure">
-            <summary>Trend and automatic fixes</summary>
-            <div class="sd-disclosure__body history">
-              <article class="panel" aria-labelledby="trend-title">
-                <header class="panel__head">
-                  <h3 id="trend-title" class="panel__title">Over time</h3>
-                  <div class="sd-tabs panel__tabs" role="tablist" aria-label="Trend measure">
-                    <button type="button" class="sd-tab" role="tab" id="trend-bad" aria-selected="true">Failing streams</button>
-                    <button type="button" class="sd-tab" role="tab" id="trend-share" aria-selected="false">Share playing</button>
-                    <button type="button" class="sd-tab" role="tab" id="trend-logo" aria-selected="false">Good logos</button>
-                  </div>
-                </header>
-                <p class="panel__note">Whole catalog, at each morning’s check.</p>
-                <div id="trend-chart" class="panel__body"></div>
-              </article>
-
-              <article class="panel" aria-labelledby="auto-title">
-                <header class="panel__head"><h3 id="auto-title" class="panel__title">Fixed automatically</h3></header>
-                <p class="panel__note" id="auto-note"></p>
-                <div id="auto-chart" class="panel__body"></div>
-                <dl id="auto-totals" class="totals"></dl>
-                <p class="panel__note" id="logo-fill-note"></p>
-              </article>
-            </div>
-          </details>
-        </section>
       </div>
-
-      <section class="section" aria-labelledby="method-title">
-        <h2 id="method-title" class="sd-visually-hidden">Method</h2>
-        <details class="sd-disclosure">
-          <summary>How the checks work</summary>
-          <div class="sd-disclosure__body method">
-            <p>
-              Every published station is checked automatically: curated stations and anything played in the
-              last 30 days daily, the long tail weekly, and any failing stream daily until it recovers. A
-              station <em>plays</em> when its stream answers with audio.
-            </p>
-            <p>
-              An hour after the check, the catalog fixes itself. Hard failures (404, DNS, refused) retire a
-              long-tail station after 3 days; soft ones (timeouts, 5xx) after 5 days and a second opinion from
-              another vantage point. Retired stations stay on the daily check and come back once they play
-              for 3 days. When Radio Browser lists a working replacement URL, the stream is swapped instead.
-              Dead logos are removed and plain-http logos moved to https. Curated stations are never changed
-              without a human review.
-            </p>
-            <p>
-              Now playing, logo and homepage are extras: they are reported next to the headline, never
-              mixed into it. A check that doesn’t apply, or hasn’t run yet, is left out of its share.
-            </p>
-            <p>
-              Plays are the anonymous per-station counts from the web and iOS apps over the last 30 days,
-              matched to stations by name. Stations are listed most played first, so a problem on a station
-              people listen to comes before the same problem on one nobody plays. Listener countries are
-              shown for the 25 most-played stations, and only countries with at least three listeners.
-            </p>
-            <p>
-              Lyrics and Program say what the app can offer on a station, not whether something is
-              broken: lyrics are looked up per track, so they are there wherever artist and title arrive,
-              and the programme schedule is there where the broadcaster publishes one the app can read.
-            </p>
-            <p>
-              The data lives on the
-              <a href="https://github.com/MarkusSteinbrecher/rrradio/tree/health-data" rel="noopener noreferrer" target="_blank">health-data</a>
-              branch and the method is documented in
-              <a href="https://github.com/MarkusSteinbrecher/rrradio/blob/main/docs/station-health.md" rel="noopener noreferrer" target="_blank">docs/station-health.md</a>.
-              A station plays fine but shows as failing?
-              <a href="https://github.com/MarkusSteinbrecher/rrradio/issues/new" rel="noopener noreferrer" target="_blank">Open an issue</a>.
-            </p>
-          </div>
-        </details>
-      </section>
     </main>
 
     <footer class="foot">

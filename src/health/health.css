@@ -68,16 +68,17 @@ html.theme-switching *::after { transition: none !important; }
 
 /* ── Top bar ─────────────────────────────────────────────────────── */
 
-.topbar {
+/* The app's top nav (src/style.css .topnav), in this page's tokens:
+   wordmark left, section links centred on desktop, actions right. */
+.topnav {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  height: var(--control-lg);
-  padding-inline: var(--space-gutter);
-  border-bottom: var(--border-hairline) solid var(--border-subtle);
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 10px;
+  background: var(--bg-page);
 }
 .wordmark { display: inline-flex; align-items: center; }
-.wordmark-logo { display: block; height: var(--space-6); width: auto; }
+.wordmark-logo { display: block; width: 34px; height: 34px; }
 .wordmark-logo--light { display: none; }
 [data-theme="light"] .wordmark-logo--light { display: block; }
 [data-theme="light"] .wordmark-logo--dark { display: none; }
@@ -85,15 +86,73 @@ html.theme-switching *::after { transition: none !important; }
   :root:not([data-theme]) .wordmark-logo--light { display: block; }
   :root:not([data-theme]) .wordmark-logo--dark { display: none; }
 }
-.topbar__label {
-  font: var(--font-label);
-  letter-spacing: var(--tracking-sm);
+.topnav__spacer { flex: 1; }
+/* Phones carry the sections in the app's bottom tab bar; here the
+   wordmark is the way back, as on the app's other standalone pages. */
+.topnav-nav { display: none; }
+.toolbar-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: var(--bg-raised);
   color: var(--fg-muted);
-  padding-left: var(--space-3);
-  border-left: var(--border-hairline) solid var(--border-subtle);
+  text-decoration: none;
+  transition: color 0.14s, border-color 0.14s;
 }
-.topbar__spacer { flex: 1; }
-.topbar__link { font: var(--font-label); letter-spacing: var(--tracking-sm); }
+.toolbar-btn:hover { color: var(--fg-default); border-color: var(--border-strong); background: var(--bg-raised); }
+.toolbar-btn svg { width: 19px; height: 19px; }
+.topnav-kofi, .topnav-kofi:hover,
+.topnav-ios, .topnav-ios:hover { border-color: transparent; background: transparent; }
+.topnav-kofi img { width: 24px; height: auto; display: block; }
+.topnav-ios svg { width: 20px; height: 20px; }
+.topnav-ios { width: 26px; margin-right: -6px; }
+.topnav-ios__label { display: none; }
+@media (min-width: 1024px) {
+  .topnav { gap: 16px; }
+  /* The sections sit in the middle of the bar, whatever the widths of
+     the wordmark and the actions either side. */
+  .topnav { position: relative; }
+  .topnav-nav { display: flex; gap: 2px; position: absolute; left: 50%; transform: translateX(-50%); }
+  .topnav-nav .tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font: 500 13.5px / 1.2 var(--font-sans);
+    color: var(--fg-subtle);
+    text-decoration: none;
+    transition: color 0.14s;
+  }
+  .topnav-nav .tab-btn svg { width: 18px; height: 18px; }
+  .topnav-nav .tab-btn:hover { color: var(--fg-muted); }
+  .topnav-nav .tab-btn.active { color: var(--accent-fg); }
+  .topnav-nav .tab-btn span { position: relative; }
+  .topnav-nav .tab-btn.active span::after {
+    content: '';
+    position: absolute;
+    left: -6px;
+    right: -6px;
+    bottom: -8px;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--accent-solid);
+  }
+  .topnav-ios {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    margin-right: 0;
+    padding: 0 6px;
+    font: 500 13.5px / 1.2 var(--font-sans);
+  }
+  .topnav-ios__label { display: inline; }
+}
 .icon-btn { width: var(--control-sm); padding: 0; }
 .icon-btn svg { width: var(--space-4); height: var(--space-4); }
 
@@ -130,9 +189,6 @@ ul.kpis__list, .hbars, .chips { list-style: none; margin: 0; padding: 0; }
 /* ── Filter bar ──────────────────────────────────────────────────── */
 
 .filterbar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
   display: grid;
   gap: var(--space-2);
   padding-block: var(--space-3);
@@ -495,7 +551,7 @@ ul.kpis__list, .hbars, .chips { list-style: none; margin: 0; padding: 0; }
 
 /* ── Station table ───────────────────────────────────────────────── */
 
-.stations { padding-top: var(--space-8); scroll-margin-top: calc(var(--control-lg) * 2 + var(--space-4)); }
+.stations { padding-top: var(--space-8); }
 .stations__tabs { margin-top: var(--space-2); }
 .tab__count { color: var(--fg-subtle); font-weight: var(--weight-regular); }
 .history { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-12); }
@@ -581,7 +637,6 @@ th[aria-sort="ascending"] .sort, th[aria-sort="descending"] .sort { color: var(-
 }
 
 @media (max-width: 760px) {
-  .topbar__label { display: none; }
   .filterbar { position: static; }
   .filterbar__select { flex: 1 1 100%; }
   .seg { flex: 1 1 auto; }
@@ -621,7 +676,6 @@ th[aria-sort="ascending"] .sort, th[aria-sort="descending"] .sort { color: var(-
 .tile__title,
 .table th,
 .table th .sort,
-.topbar__label,
 .total__label {
   font: var(--weight-medium) 0.625rem / 1.4 var(--font-mono);
   letter-spacing: 0.16em;
@@ -664,9 +718,6 @@ button, .seg, .chip, .check__key,
 .seg { background: var(--bg-raised); border-color: var(--border-subtle); }
 .seg__btn { border-radius: 0; }
 .sd-tab { border-radius: 0; }
-.topbar { border-bottom: 0; }
-.topbar__link { color: var(--fg-muted); text-decoration: none; }
-.topbar__link:hover { color: var(--fg-default); }
 .station__name { font-weight: var(--weight-medium); }
 .sd-badge { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.5625rem; border-radius: var(--radius-pill); }
 
@@ -780,4 +831,209 @@ td.col-info { padding-inline: 0 var(--space-3); }
 @media (max-width: 760px) {
   .table td.col-info { grid-column: 1 / -1; width: auto; align-items: center; }
   .table td .mark { white-space: normal; }
+}
+
+/* ── Section headings over the figure rows ───────────────────────── */
+
+.kpis__heading {
+  margin-top: var(--space-4);
+  font: var(--weight-medium) 0.625rem / 1.4 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.kpis__heading + .kpis__list { padding-top: var(--space-2); }
+
+/* ── Sticky table head ───────────────────────────────────────────── */
+
+@media (min-width: 1024px) {
+  /* A scrolling wrapper would capture the sticky head, so from the
+     width at which every column fits the table sits in the page flow and the head pins under the masthead
+     (main.ts keeps --sticky-top at its height). */
+  .table-wrap { overflow-x: visible; }
+  .table thead th {
+    position: sticky;
+    top: var(--sticky-top, 0px);
+    z-index: 4;
+    background: var(--bg-page);
+    box-shadow: 0 1px 0 var(--border-subtle);
+  }
+}
+
+/* ── Masthead: top nav + section nav, pinned ─────────────────────── */
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg-page);
+}
+.topnav-dash.is-current { color: var(--accent-fg); border-color: var(--accent-border); }
+.secnav {
+  display: flex;
+  gap: var(--space-1);
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 0 var(--space-gutter) var(--space-2);
+  justify-content: safe center;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.secnav__link {
+  flex: none;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font: var(--weight-medium) 0.625rem / 1.8 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+.secnav__link:hover { color: var(--fg-default); }
+.secnav__link[aria-current] { color: var(--accent-fg); background: var(--accent-tint); }
+[id^="sec-"], #stations { scroll-margin-top: calc(var(--sticky-top, 0px) + var(--space-4)); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ── Listener charts ─────────────────────────────────────────────── */
+
+:root { --plat-web: var(--accent-solid); --plat-ios: var(--fg-default); }
+.swatch--web, .hbar__seg--web, .pcol__seg--web { background: var(--plat-web); }
+.swatch--ios, .hbar__seg--ios, .pcol__seg--ios { background: var(--plat-ios); }
+/* Same gap above the chart cards as between any two cards. */
+.kpis--listeners .kpis__list { padding-bottom: 0; }
+.panels--listeners { margin-top: var(--space-3); }
+.panels--listeners .panel__title { font-size: 0.9375rem; }
+.hbar--station { grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr) minmax(2.5rem, auto); }
+.pcols {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  height: 13rem;
+}
+.pcol { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); cursor: default; }
+.pcol__plot {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-1);
+  border-bottom: var(--border-hairline) solid var(--border-default);
+}
+.pcol__num { font: var(--font-caption); letter-spacing: var(--tracking-xs); color: var(--fg-muted); font-family: var(--font-mono); }
+.pcol__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-half);
+  width: min(100%, 3.5rem);
+  flex: none;
+}
+.pcol__seg { min-height: var(--space-half); }
+.pcol__seg:first-child { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.pcol__day { text-align: center; font: var(--font-caption); letter-spacing: var(--tracking-xs); color: var(--fg-subtle); font-family: var(--font-mono); }
+
+/* ── Filter bar under the masthead ───────────────────────────────── */
+
+.filterbar {
+  position: sticky;
+  top: var(--mast-h, 0px);
+  z-index: 9;
+  display: block;
+  padding-block: var(--space-2);
+  border-bottom: var(--border-hairline) solid var(--border-subtle);
+}
+.filterbar__inner {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+@media (max-width: 760px) {
+  /* Three rows of controls are too much to pin on a phone. */
+  .filterbar { position: static; }
+}
+
+/* ── Section headlines ───────────────────────────────────────────── */
+
+.kpis__heading,
+.stations > .panel__head .panel__title {
+  font: var(--weight-bold) 1.375rem / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--fg-default);
+}
+.kpis__heading { margin-top: var(--space-8); }
+
+/* ── Quality by check, full width ────────────────────────────────── */
+
+.panels--quality { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+  .panels--quality .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+  .panels--quality .check:nth-child(2) { border-top: 0; }
+}
+@media (min-width: 1100px) {
+  .panels--quality .checks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .panels--quality .check + .check { border-top: 0; }
+}
+
+/* ── Column heads: icon and word on one line ─────────────────────── */
+
+.th__head { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+.th__head .icon { flex: none; margin: 0; }
+
+/* ── Listeners: figures beside the day chart ─────────────────────── */
+
+.listeners-top { display: grid; gap: var(--space-3); padding-top: var(--space-2); }
+.listeners-top .kpis__list { padding-block: 0; }
+.listeners-top .panel {
+  padding: var(--space-5);
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--card-fill);
+  box-shadow: var(--card-shadow);
+}
+.listeners-top .panel__title { font-size: 0.9375rem; }
+.panel--fill { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+.panel--fill .pcols { height: 100%; min-height: 13rem; }
+@media (min-width: 1024px) {
+  .listeners-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Two figures a row; with an odd number the first takes the full row. */
+  .listeners-top .kpis__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .listeners-top .tile:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .panel--fill .pcols { min-height: 0; }
+}
+
+/* Quality by check is part of Station health: same card gap as above. */
+#sec-health .kpis__list { padding-bottom: 0; }
+#sec-health .panels--quality { margin-top: var(--space-3); }
+
+/* ── Review round: aligned check bars, flags, three health figures ── */
+
+/* Cards in one row share a height; their content stays at the top so
+   the meters line up whatever wraps underneath. */
+.check { align-content: start; }
+#kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { #kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.health-history { margin-top: var(--space-3); }
+.cc__flag { font-size: 1.25rem; line-height: 1; cursor: default; }
+.cc__name { display: none; }
+.col-cc { width: 1%; }
+@media (max-width: 760px) {
+  .cc__name { display: inline; }
+  .cc__flag { font-size: 1rem; }
+}
+
+/* ── Web / iOS ring on a figure ──────────────────────────────────── */
+
+.tile--donut { position: relative; padding-right: calc(var(--space-5) + 4rem); }
+.donut { position: absolute; right: var(--space-5); top: 50%; width: 3.5rem; height: 3.5rem; transform: translateY(-50%); }
+.donut__web { stroke: var(--plat-web); }
+.donut__ios { stroke: var(--plat-ios); }
+@media (max-width: 760px) {
+  /* No room beside the number on a phone; the split stays as text. */
+  .tile--donut { padding-right: var(--space-4); }
+  .donut { display: none; }
 }

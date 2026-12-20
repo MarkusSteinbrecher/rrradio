@@ -68,6 +68,8 @@ export interface HBarItem {
   /** Bar length. For split bars, the row total (unchecked included). */
   value: number;
   split?: Split;
+  /** Web and iOS parts of the bar, instead of `split`. */
+  platform?: { web: number; ios: number };
   /** Text after the number, e.g. "97% playing". */
   note?: string;
 }
@@ -105,6 +107,13 @@ export function hbarChart(items: HBarItem[], opts: HBarOptions): HTMLElement {
         seg.style.flexGrow = String(rest);
         lane.append(seg);
       }
+    } else if (item.platform) {
+      for (const side of ['web', 'ios'] as const) {
+        if (item.platform[side] <= 0) continue;
+        const seg = el('i', { class: `hbar__seg hbar__seg--${side}` });
+        seg.style.flexGrow = String(item.platform[side]);
+        lane.append(seg);
+      }
     } else {
       lane.append(el('i', { class: 'hbar__seg hbar__seg--plain' }));
     }
@@ -121,6 +130,7 @@ export function hbarChart(items: HBarItem[], opts: HBarOptions): HTMLElement {
     if (item.split && opts.splitLabels) {
       for (const g of ['good', 'weak', 'bad'] as const) words.push(`${fmtInt(item.split[g])} ${opts.splitLabels[g]}`);
     }
+    if (item.platform) words.push(`${fmtInt(item.platform.web)} web`, `${fmtInt(item.platform.ios)} iOS`);
     button.setAttribute('aria-label', `${words.join(', ')}. ${picked ? 'Selected; press to clear.' : 'Press to filter.'}`);
     button.addEventListener('click', () => {
       hideTip();
@@ -132,6 +142,9 @@ export function hbarChart(items: HBarItem[], opts: HBarOptions): HTMLElement {
         for (const g of ['good', 'weak', 'bad'] as const) {
           if (item.split[g] > 0) lines.push(keyed(g, `${fmtInt(item.split[g])} ${opts.splitLabels[g]}`));
         }
+      }
+      if (item.platform) {
+        lines.push(platformKey('web', `${fmtInt(item.platform.web)} web`), platformKey('ios', `${fmtInt(item.platform.ios)} iOS`));
       }
       lines.push(picked ? 'Click to clear' : 'Click to filter');
       return lines;
@@ -178,4 +191,129 @@ export function columnChart(points: ColumnPoint[], unit: string): HTMLElement {
       el('span', {}, points[points.length - 1].label),
     ),
   );
+}
+
+/* ── Listener charts: web and iOS plays ──────────────────────────── */
+
+export interface PlatformDay {
+  day: string;
+  /** Day of the month, under the column. */
+  label: string;
+  web: number;
+  ios: number;
+}
+
+/** One stacked column per day, web below and iOS on top, with the
+ *  day's total above it (the Stats sheet's "Plays per day"). */
+export function platformColumns(days: PlatformDay[], split: boolean): HTMLElement {
+  if (days.length === 0) return el('p', { class: 'chart-empty' }, 'No plays to show.');
+  const max = Math.max(...days.map((d) => d.web + d.ios), 1);
+  const plot = el('div', { class: 'pcols', role: 'img' });
+  for (const d of days) {
+    const total = d.web + d.ios;
+    const stack = el('span', { class: 'pcol__stack' });
+    stack.style.height = `${total > 0 ? Math.max(2, (total / max) * 100) : 0}%`;
+    for (const side of ['ios', 'web'] as const) {
+      if (d[side] <= 0) continue;
+      const seg = el('i', { class: `pcol__seg pcol__seg--${side}` });
+      seg.style.flexGrow = String(d[side]);
+      stack.append(seg);
+    }
+    const col = el(
+      'span',
+      { class: 'pcol' },
+      el('span', { class: 'pcol__plot' }, el('span', { class: 'pcol__num sd-num' }, total > 0 ? fmtInt(total) : ''), stack),
+      el('span', { class: 'pcol__day sd-num' }, d.label),
+    );
+    hover(col, () => {
+      const lines: (string | Node)[] = [`${d.day} · ${fmtInt(total)} plays`];
+      if (split) lines.push(platformKey('web', `${fmtInt(d.web)} web`), platformKey('ios', `${fmtInt(d.ios)} iOS`));
+      return lines;
+    });
+    plot.append(col);
+  }
+  const sum = days.reduce((n, d) => n + d.web + d.ios, 0);
+  plot.setAttribute('aria-label', `${fmtInt(sum)} plays over ${days.length} days, at most ${fmtInt(max)} on one day.`);
+  return plot;
+}
+
+export function platformKey(side: 'web' | 'ios', text: string): HTMLElement {
+  return el('span', { class: 'keyed' }, el('i', { class: `swatch swatch--${side}`, 'aria-hidden': 'true' }), text);
+}
+
+export interface PlatformBar {
+  name: string;
+  web: number;
+  ios: number;
+}
+
+/** Ranked stations, each bar split web / iOS (the Stats sheet's "Top
+ *  stations"). A row is a button: it finds that station in the table. */
+export function platformBars(items: PlatformBar[], split: boolean, onSelect: (name: string) => void): HTMLElement {
+  if (items.length === 0) return el('p', { class: 'chart-empty' }, 'No plays to show.');
+  const max = Math.max(...items.map((i) => i.web + i.ios), 1);
+  const list = el('ul', { class: 'hbars' });
+  for (const item of items) {
+    const total = item.web + item.ios;
+    const lane = el('span', { class: 'hbar__lane' });
+    lane.style.width = `${(total / max) * 100}%`;
+    for (const side of ['web', 'ios'] as const) {
+      if (item[side] <= 0) continue;
+      const seg = el('i', { class: `hbar__seg hbar__seg--${side}` });
+      seg.style.flexGrow = String(item[side]);
+      lane.append(seg);
+    }
+    const button = el(
+      'button',
+      { type: 'button', class: 'hbar hbar--station' },
+      el('span', { class: 'hbar__label' }, item.name),
+      el('span', { class: 'hbar__track', 'aria-hidden': 'true' }, lane),
+      el('span', { class: 'hbar__value sd-num' }, fmtInt(total)),
+    );
+    button.setAttribute(
+      'aria-label',
+      `${item.name}: ${fmtInt(total)} plays${split ? `, ${fmtInt(item.web)} web, ${fmtInt(item.ios)} iOS` : ''}. Press to find it in the table.`,
+    );
+    button.addEventListener('click', () => {
+      hideTip();
+      onSelect(item.name);
+    });
+    hover(button, () => {
+      const lines: (string | Node)[] = [`${item.name} · ${fmtInt(total)} plays`];
+      if (split) lines.push(platformKey('web', `${fmtInt(item.web)} web`), platformKey('ios', `${fmtInt(item.ios)} iOS`));
+      lines.push('Click to find in the table');
+      return lines;
+    });
+    list.append(el('li', {}, button));
+  }
+  return list;
+}
+
+/** A small ring: the web share drawn over the iOS remainder. The numbers
+ *  stand beside it as text, so the ring is decoration with a label. */
+export function platformDonut(web: number, ios: number): SVGSVGElement {
+  const NS = 'http://www.w3.org/2000/svg';
+  const total = web + ios;
+  const share = total > 0 ? (web / total) * 100 : 0;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 40 40');
+  svg.setAttribute('class', 'donut');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', `${Math.round(share)}% web, ${100 - Math.round(share)}% iOS`);
+  for (const side of ['ios', 'web'] as const) {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', '20');
+    c.setAttribute('cy', '20');
+    c.setAttribute('r', '15');
+    c.setAttribute('fill', 'none');
+    c.setAttribute('stroke-width', '7');
+    c.setAttribute('pathLength', '100');
+    c.setAttribute('class', `donut__${side}`);
+    if (side === 'web') {
+      c.setAttribute('stroke-dasharray', `${share} 100`);
+      c.setAttribute('transform', 'rotate(-90 20 20)');
+    }
+    svg.append(c);
+  }
+  return svg;
 }

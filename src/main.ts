@@ -6298,7 +6298,11 @@ if (inboundCountry) {
 {
   const landing = getString(LANDING_KEY);
   const hasQuery = !!inboundParams.get('q');
-  if (!$stationLanding && !hasQuery && !inboundGenre && !inboundCountry && (landing === 'fav' || landing === 'recent')) setTab(landing);
+  // Inbound `?tab=fav|library` (the top nav of /catalog-health links
+  // here) opens that section; it wins over the saved landing tab.
+  const inboundTab = inboundParams.get('tab');
+  if (!$stationLanding && (inboundTab === 'fav' || inboundTab === 'library')) setTab(inboundTab);
+  else if (!$stationLanding && !hasQuery && !inboundGenre && !inboundCountry && (landing === 'fav' || landing === 'recent')) setTab(landing);
 }
 // Stations.json defines the built-in catalog (Featured strip + per-station
 // metadata fetcher overrides). It loads in the background so tapping Play on

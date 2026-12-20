@@ -24,7 +24,9 @@ test.describe('station dashboard', () => {
     await expect(loaded.or(failed)).toBeVisible({ timeout: 20_000 });
     if (await loaded.isVisible()) {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Station dashboard/);
-      await expect(page.locator('#kpis .tile')).toHaveCount(4);
+      await expect(page.locator('#kpis .tile')).toHaveCount(3);
+      await expect(page.locator('.secnav a')).toHaveCount(3);
+      await expect(page.locator('#table-body td.col-cc').first()).toHaveAttribute('title', /\S/);
       await expect(page.locator('#kpis .tile__value').first()).toHaveText(/%$/);
       await expect(page.locator('#checks .check')).toHaveCount(4);
       await expect(page.locator('#issue-tabs .sd-tab')).toHaveCount(6);
