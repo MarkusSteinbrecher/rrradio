@@ -31,5 +31,31 @@ force-merge:
   # as a second stream of the MP3 station instead of a separate row (#883).
   - canonical: it-radio-bias
     duplicates: [af-bias-radio-flac]
+  # Pairs on one Triton mount (same audio, another edge host or the _SC
+  # variant), found while promoting Triton stations (#756).
+  # Rock & Pop (Chile)
+  - canonical: cl-rock-and-pop
+    duplicates: [cl-rock-pop-chile]
+  # Amor 95.3 CDMX
+  - canonical: mx-amor-cdmx
+    duplicates: [mx-amor-95-3-cdmx-95-3-fm-xhsh-fm-grupo-acir-ciudad]
+  # MIX 106.5 CDMX
+  - canonical: mx-mix-cdmx
+    duplicates: [mx-mix-80-s-90-s-y-mas]
+  # Classical California Christmas (one feed under the KUSC and KDFC names)
+  - canonical: us-kusc-a-classical-california-christmas
+    duplicates: [us-kdfc-classical-christmas]
+  # PBS 106.7FM Melbourne
+  - canonical: au-pbs-106-7fm
+    duplicates: [au-pbs-fm-melbourne-106-7-fm-48khz-192kbps-aac-lc]
+  # Joya 93.7 CDMX
+  - canonical: mx-joya-93-7-fm-xejp-fm-grupo-radio-centro-ciudad-d
+    duplicates: [mx-xejp-fm-joya-93-7-mexico-city-df]
+  # MIX Cancún (93.1 FM and 580 AM carry one feed)
+  - canonical: mx-mix-cancun-93-1-fm-xhyi-fm-grupo-acir-cancun-qr
+    duplicates: [mx-mix-580-cancun-580-am-xeyi-am-grupo-acir-cancun-]
+  # Q101 Chicago (WKQX)
+  - canonical: us-q101-chicago-s-alternative
+    duplicates: [us-wkqx-101-1-chicago-il]
 
 not-duplicate: []

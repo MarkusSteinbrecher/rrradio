@@ -18242,7 +18242,21 @@
         -33.4489,
         -70.6693
       ],
-      "status": "stream-only"
+      "status": "working",
+      "streams": [
+        {
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/ROCK_AND_POPAAC.aac",
+          "bitrate": 56,
+          "codec": "AAC",
+          "tier": "best"
+        },
+        {
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/ROCK_AND_POPAAC_SC",
+          "bitrate": 56,
+          "codec": "AAC+",
+          "tier": "data"
+        }
+      ]
     },
     {
       "id": "cl-los-40",
@@ -21372,7 +21386,21 @@
         19.4326,
         -99.1332
       ],
-      "status": "stream-only"
+      "status": "working",
+      "streams": [
+        {
+          "url": "https://13743.live.streamtheworld.com:443/XHSHFMAAC.aac",
+          "bitrate": 48,
+          "codec": "AAC",
+          "tier": "best"
+        },
+        {
+          "url": "https://23263.live.streamtheworld.com:443/XHSHFMAAC.aac",
+          "bitrate": 48,
+          "codec": "AAC+",
+          "tier": "data"
+        }
+      ]
     },
     {
       "id": "mx-la-ke-buena",
@@ -21497,7 +21525,21 @@
         19.4326,
         -99.1332
       ],
-      "status": "stream-only"
+      "status": "working",
+      "streams": [
+        {
+          "url": "https://18363.live.streamtheworld.com:443/XHDFMFMAAC.aac",
+          "bitrate": 48,
+          "codec": "AAC",
+          "tier": "best"
+        },
+        {
+          "url": "https://18443.live.streamtheworld.com:443/XHDFMFMAAC.aac",
+          "bitrate": 48,
+          "codec": "AAC+",
+          "tier": "data"
+        }
+      ]
     },
     {
       "id": "mx-universal-cdmx",
@@ -67787,12 +67829,26 @@
       "faviconSource": "broadcaster-site",
       "bitrate": 96,
       "codec": "AAC+",
+      "status": "working",
+      "ads": "sponsors",
+      "streams": [
+        {
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/CC2_S01AAC_96.aac",
+          "bitrate": 96,
+          "codec": "AAC+",
+          "tier": "best"
+        },
+        {
+          "url": "https://16643.live.streamtheworld.com/CC2_S01AAC_96_SC",
+          "bitrate": 96,
+          "codec": "AAC+",
+          "tier": "data"
+        }
+      ],
       "geo": [
         34.0513,
         -118.2466
-      ],
-      "status": "stream-only",
-      "ads": "sponsors"
+      ]
     },
     {
       "id": "us-mellow-rock",
@@ -87784,24 +87840,6 @@
       "faviconSource": "broadcaster-site",
       "bitrate": 256,
       "codec": "AAC",
-      "status": "stream-only"
-    },
-    {
-      "id": "us-kdfc-classical-christmas",
-      "name": "KDFC Classical Christmas",
-      "shortName": "Christmas",
-      "broadcaster": "independent",
-      "streamUrl": "https://16643.live.streamtheworld.com/CC2_S01AAC_96_SC",
-      "homepage": "https://classicalcalifornia.org/kdfc/streams/holidayclassical",
-      "country": "US",
-      "tags": [
-        "christmas",
-        "classical"
-      ],
-      "favicon": "https://classicalcalifornia.org/icons/cc/apple-touch-icon-180x180.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 96,
-      "codec": "AAC+",
       "status": "stream-only"
     },
     {
@@ -167616,29 +167654,6 @@
       "status": "stream-only"
     },
     {
-      "id": "au-pbs-fm-melbourne-106-7-fm-48khz-192kbps-aac-lc",
-      "name": "PBS FM - Melbourne - 106.7 FM (48kHz, 192kbps AAC-LC)",
-      "shortName": "(48kHz, 192kbps AAC-LC)",
-      "broadcaster": "independent",
-      "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/3PBS_FMAACHIGH.m3u8",
-      "homepage": "https://www.pbsfm.org.au/",
-      "country": "AU",
-      "tags": [
-        "australian music",
-        "community radio",
-        "independent"
-      ],
-      "favicon": "https://www.pbsfm.org.au/sites/default/files/pbs-logo-stacked-col-2014.gif",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 192,
-      "codec": "AAC",
-      "geo": [
-        -37.7992,
-        144.9858
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "au-rebel-fm-wide-bay-106-7-fm-aac",
       "name": "Rebel FM - Wide Bay - 106.7 FM (AAC)",
       "shortName": "Wide Bay - 106.7",
@@ -168166,7 +168181,21 @@
         -37.7993,
         144.9896
       ],
-      "status": "stream-only"
+      "status": "working",
+      "streams": [
+        {
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/3PBS_FMAACHIGH.aac",
+          "bitrate": 192,
+          "codec": "AAC+",
+          "tier": "best"
+        },
+        {
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/3PBS_FMAACHIGH.m3u8",
+          "bitrate": 192,
+          "codec": "AAC",
+          "tier": "data"
+        }
+      ]
     },
     {
       "id": "au-pulse-94-1-wollongong",
@@ -213942,7 +213971,21 @@
       "faviconLicense": "broadcaster-implicit",
       "bitrate": 32,
       "codec": "AAC+",
-      "status": "stream-only"
+      "status": "working",
+      "streams": [
+        {
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/XEJP_FMAAC.aac",
+          "bitrate": 32,
+          "codec": "AAC+",
+          "tier": "best"
+        },
+        {
+          "url": "https://15313.live.streamtheworld.com/XEJP_FMAAC_SC",
+          "bitrate": 32,
+          "codec": "AAC+",
+          "tier": "data"
+        }
+      ]
     },
     {
       "id": "mx-el-fonografo-690-am-xen-am-grupo-radio-centro-ci",
@@ -216160,7 +216203,21 @@
       "faviconLicense": "broadcaster-implicit",
       "bitrate": 48,
       "codec": "AAC+",
-      "status": "stream-only"
+      "status": "working",
+      "streams": [
+        {
+          "url": "https://18243.live.streamtheworld.com:443/XHYIFMAAC.aac",
+          "bitrate": 48,
+          "codec": "AAC+",
+          "tier": "best"
+        },
+        {
+          "url": "https://14923.live.streamtheworld.com:443/XHYIFMAAC.aac",
+          "bitrate": 48,
+          "codec": "AAC+",
+          "tier": "data"
+        }
+      ]
     },
     {
       "id": "mx-premier-91-7-monterrey-91-7-fm-xhxl-fm-grupo-rad",
@@ -221756,33 +221813,6 @@
       "status": "stream-only"
     },
     {
-      "id": "mx-mix-80-s-90-s-y-mas",
-      "name": "MIX: 80's, 90's y Más",
-      "broadcaster": "independent",
-      "streamUrl": "https://18443.live.streamtheworld.com:443/XHDFMFMAAC.aac",
-      "homepage": "https://www.iheart.com/live/1065-mix-6533/",
-      "country": "MX",
-      "tags": [
-        "106.5 fm",
-        "2000s",
-        "2010s",
-        "70s",
-        "80s",
-        "80s 90s y más",
-        "90s",
-        "90s y más"
-      ],
-      "favicon": "https://web-static.pages.iheart.com/manifest-icons/logo512.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 48,
-      "codec": "AAC+",
-      "geo": [
-        19.4335,
-        -99.1322
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "mx-candela-apatzingan-95-1-fm-1340-am-xhapm-fm-xeap",
       "name": "Candela (Apatzingán) - 95.1 FM / 1340 AM - XHAPM-FM / XEAPM-AM - Cadena RASA - Apatzingán, Michoacán",
       "broadcaster": "independent",
@@ -225671,34 +225701,6 @@
       "geo": [
         25.4583,
         -108.0752
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "mx-mix-580-cancun-580-am-xeyi-am-grupo-acir-cancun-",
-      "name": "MIX 580 (Cancún) - 580 AM - XEYI-AM - Grupo ACIR - Cancún, Quintana Roo",
-      "broadcaster": "independent",
-      "streamUrl": "https://14923.live.streamtheworld.com:443/XHYIFMAAC.aac",
-      "homepage": "https://www.iheart.com/live/mix-931-cancun-8108/",
-      "country": "MX",
-      "tags": [
-        "2000s",
-        "2010s",
-        "580 am",
-        "80s",
-        "90s",
-        "93.1 fm",
-        "acir",
-        "adult contemporary"
-      ],
-      "favicon": "https://i.iheart.com/v3/re/new_assets/c6d5e262-600f-457d-b681-b8b4da6f40d1",
-      "faviconSource": "broadcaster-api",
-      "faviconLicense": "broadcaster-implicit",
-      "bitrate": 48,
-      "codec": "AAC+",
-      "geo": [
-        21.1565,
-        -86.8399
       ],
       "status": "stream-only"
     },
@@ -232300,35 +232302,6 @@
       "geo": [
         24.162,
         -110.3129
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "mx-amor-95-3-cdmx-95-3-fm-xhsh-fm-grupo-acir-ciudad",
-      "name": "AMOR 95.3 (CDMX) - 95.3 FM - XHSH-FM - Grupo ACIR - Ciudad de México",
-      "shortName": "(CDMX) -",
-      "broadcaster": "independent",
-      "streamUrl": "https://23263.live.streamtheworld.com:443/XHSHFMAAC.aac",
-      "homepage": "https://www.iheart.com/live/amor-953-cdmx-6532/",
-      "country": "MX",
-      "tags": [
-        "95.3 fm",
-        "acir",
-        "amor",
-        "amor sólo música romántica",
-        "américa",
-        "balada",
-        "balada en español",
-        "balada pop"
-      ],
-      "favicon": "https://i.iheart.com/v3/re/new_assets/5bce06169803f27603c24988?ops=fit(240%2C240)",
-      "faviconSource": "broadcaster-api",
-      "faviconLicense": "broadcaster-implicit",
-      "bitrate": 48,
-      "codec": "AAC+",
-      "geo": [
-        19.4354,
-        -99.1374
       ],
       "status": "stream-only"
     },
@@ -314434,28 +314407,6 @@
       ],
       "bitrate": 128,
       "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "cl-rock-pop-chile",
-      "name": "Rock&Pop Chile",
-      "broadcaster": "independent",
-      "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/ROCK_AND_POPAAC_SC",
-      "homepage": "https://www.radio-browser.info/",
-      "country": "CL",
-      "tags": [
-        "rock"
-      ],
-      "favicon": "https://www.rockandpop.cl/wp-content/themes/britney/img/rockandpop.svg",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceUrl": "https://www.rockandpop.cl/",
-      "faviconLicense": "broadcaster-implicit",
-      "bitrate": 56,
-      "codec": "AAC+",
       "geo": [
         0,
         0
@@ -411681,31 +411632,6 @@
       "status": "stream-only"
     },
     {
-      "id": "mx-xejp-fm-joya-93-7-mexico-city-df",
-      "name": "XEJP-FM \"Joya 93.7\" Mexico City, DF",
-      "broadcaster": "independent",
-      "streamUrl": "https://15313.live.streamtheworld.com/XEJP_FMAAC_SC",
-      "homepage": "http://joya937.mx/",
-      "country": "MX",
-      "tags": [
-        "ciudad mexico",
-        "contemporary music",
-        "mexico city"
-      ],
-      "favicon": "https://grc-media.nyc3.cdn.digitaloceanspaces.com/uploads/sites/3/2026/03/cropped-logo_Joya_400-1-180x180.webp",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://joya937.mx/",
-      "faviconLicense": "broadcaster-implicit",
-      "bitrate": 32,
-      "codec": "AAC+",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "at-antenne-steiermark",
       "name": "Antenne Steiermark",
       "broadcaster": "independent",
@@ -508717,7 +508643,21 @@
         0,
         0
       ],
-      "status": "stream-only"
+      "status": "working",
+      "streams": [
+        {
+          "url": "https://26193.live.streamtheworld.com/WKQXFM_SC",
+          "bitrate": 80,
+          "codec": "MP3",
+          "tier": "best"
+        },
+        {
+          "url": "https://18153.live.streamtheworld.com/WKQXFM_SC",
+          "bitrate": 80,
+          "codec": "MP3",
+          "tier": "data"
+        }
+      ]
     },
     {
       "id": "hu-radio-1-sopron",
@@ -515637,30 +515577,6 @@
         "kids",
         "kinderlieder"
       ],
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "us-wkqx-101-1-chicago-il",
-      "name": "WKQX 101.1 Chicago, IL",
-      "broadcaster": "independent",
-      "streamUrl": "https://18153.live.streamtheworld.com/WKQXFM_SC",
-      "homepage": "http://www.101wkqx.com/",
-      "country": "US",
-      "tags": [
-        "alternative rock",
-        "chicago"
-      ],
-      "favicon": "https://media-cdn.socastsrm.com/uploads/station/2979/squareIcon.png?r=80010",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://www.q101.com/",
-      "faviconLicense": "broadcaster-implicit",
-      "bitrate": 80,
       "codec": "MP3",
       "geo": [
         0,
