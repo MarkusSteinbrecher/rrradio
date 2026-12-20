@@ -114,7 +114,10 @@ html.theme-switching *::after { transition: none !important; }
 .topnav-ios__label { display: none; }
 @media (min-width: 1024px) {
   .topnav { gap: 16px; }
-  .topnav-nav { display: flex; flex: none; gap: 2px; margin-left: auto; }
+  /* The sections sit in the middle of the bar, whatever the widths of
+     the wordmark and the actions either side. */
+  .topnav { position: relative; }
+  .topnav-nav { display: flex; gap: 2px; position: absolute; left: 50%; transform: translateX(-50%); }
   .topnav-nav .tab-btn {
     display: flex;
     align-items: center;
