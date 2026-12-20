@@ -398,8 +398,11 @@ four says anything worth judging; the rest are noted and skipped. `record`
 writes the three fields for every station on a site where both judges give
 the same answer and each quotes words that are really in the evidence; it
 changes `data/stations.yaml` and `public/stations.json` and commits
-nothing. Sites already read are remembered in `internal/ads/checked.json`
-(local, not in git) for 180 days, so the next run takes the next ones.
+nothing. Sites already read are remembered in `data/ads-checked.json` (in
+git, commit it with the labels) for 180 days, so the next run, on any
+machine, takes the next ones. To read several batches before judging any,
+give each its own `--out` and `--offset 400`, `--offset 800`, …; record
+them only once all are read, since recording moves the offsets.
 `--ids a,b` reads named stations regardless; `--single` records one judge
 alone; `--dry-run` writes nothing.
 
