@@ -68,7 +68,7 @@ src/
   np-labels.ts        — pure miniMetaText, npLiveText, npFormatText.
   station-display.ts  — pure stationInitials, faviconClass.
   country.ts          — countryName (curated table + Intl.DisplayNames).
-  dashboard.ts        — DashboardData, aggregateDashboard, activeCountryMap.
+  dashboard.ts        — playsView, dayLabel: listener figures for /dashboard (src/health/listeners.ts).
   icons.ts            — SVG constant registry + svg() factory.
   theme.ts            — light/dark persistence + DOM application.
   style-tokens.ts     — OKLCH semantic design-token model, contrast checks,
@@ -272,12 +272,6 @@ worker/                — Cloudflare Worker that proxies broadcaster
                              of the week, read off rac1.cat/graella)
                          Adding a new CORS-blocked broadcaster: extend
                          the allowlist in /api/public/proxy.
-
-public/world-countries-110m.json
-                       — Natural Earth 110m land outlines (~145KB, ~47KB
-                         gzipped, public domain) for the Stats sheet map.
-                         Leaflet draws them as a GeoJSON layer; no tile
-                         CDN. Provenance: THIRD_PARTY_NOTICES.md.
 
 public/stations/       — bundled station logos. Path in YAML is
                          relative (e.g. "stations/grrif.png"). These are

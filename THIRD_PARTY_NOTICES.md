@@ -120,20 +120,3 @@ Before adding a new bundled station logo:
 fallbacks can reference remote station `favicon` URLs. Those images are loaded
 from the broadcaster or third-party host at runtime; they are not copied into
 this repository unless a curator explicitly adds a file under `public/stations/`.
-
-## World map
-
-`public/world-countries-110m.json` is derived from Natural Earth's
-1:110m Admin 0 – Countries dataset (v5.1.2,
-<https://www.naturalearthdata.com/>). It draws the land on the Stats sheet
-map. The repo copy merges all countries into one MultiPolygon, drops
-Antarctica and the attribute table, and rounds coordinates to two decimals.
-
-License: public domain. Attribution is not required; the map credits
-"Natural Earth" anyway.
-
-References:
-
-- <https://commons.wikimedia.org/wiki/File:World_map_-_low_resolution.svg>
-- <https://creativecommons.org/licenses/by-sa/3.0/>
-
