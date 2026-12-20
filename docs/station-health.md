@@ -648,7 +648,10 @@ healthy the catalog is, and what to fix next. It is public. (The older
   and redownloads, over the last 30 days; the split and the updates are in the
   note and on hover) beside **iOS app downloads by country** (App Store
   country, all stored days; picking one scopes the page like the listener
-  countries). The iOS downloads figure is the same total.
+  countries). Both are drawn like the plays charts, first-time downloads and
+  redownloads as the two parts of each bar. The iOS downloads figure is the
+  same total, with the earliest day on record ("since …"): Apple keeps daily
+  reports for a year, and the first backfill takes about a day.
 - **Station health**: stations playing; the share of the last 30 days' plays
   that went to a station whose stream works; and how many played stations have
   something to fix, with a button that opens them as a work list. Under the

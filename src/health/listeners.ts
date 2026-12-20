@@ -35,6 +35,8 @@ export interface AppStorePayload {
   redownloads?: number;
   /** Last day Apple reported, YYYY-MM-DD. */
   through: string;
+  /** Earliest day with a download, update or redownload on record. */
+  since?: string | null;
   recent?: AppStoreUnits & { days: number };
   per_day?: Array<AppStoreUnits & { day: string }>;
   countries?: Array<{ code: string; downloads: number; redownloads?: number }>;
@@ -45,13 +47,20 @@ export interface AppStoreView {
   recent: AppStoreUnits & { days: number };
   days: Array<AppStoreUnits & { day: string }>;
   /** Total downloads by App Store country, all time, most first. */
-  countries: Array<{ cc: string; total: number }>;
+  countries: Array<{ cc: string; total: number; first: number; again: number }>;
 }
 
 /** Total downloads as App Store Connect counts them: first downloads
  *  and redownloads, without updates. */
 export const totalDownloads = (u: { downloads: number; redownloads?: number }): number =>
   u.downloads + (u.redownloads ?? 0);
+
+/** "30 Nov 2026" for a YYYY-MM-DD day. */
+function sinceLabel(day: string): string {
+  const t = Date.parse(`${day}T00:00:00Z`);
+  if (Number.isNaN(t)) return day;
+  return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
 
 /** The App Store charts' data; null until the Worker sends the detail. */
 export function appStoreView(payload: ListenerPayload | null): AppStoreView | null {
@@ -62,7 +71,7 @@ export function appStoreView(payload: ListenerPayload | null): AppStoreView | nu
     recent: a.recent,
     days: a.per_day,
     countries: (a.countries ?? [])
-      .map((c) => ({ cc: c.code, total: totalDownloads(c) }))
+      .map((c) => ({ cc: c.code, total: totalDownloads(c), first: c.downloads, again: c.redownloads ?? 0 }))
       .filter((c) => /^[A-Z]{2}$/.test(c.cc) && c.cc !== 'ZZ' && c.total > 0)
       .sort((x, y) => y.total - x.total || x.cc.localeCompare(y.cc)),
   };
@@ -195,7 +204,10 @@ export function listenerFigures(
       key: 'downloads',
       title: 'iOS downloads',
       value: totalDownloads(store),
-      sub: recent ? `all time · ${n(totalDownloads(recent))} in the last ${recent.days} days` : 'all time',
+      sub: [
+        store.since ? `since ${sinceLabel(store.since)}` : 'all time',
+        ...(recent ? [`${n(totalDownloads(recent))} in the last ${recent.days} days`] : []),
+      ].join(' · '),
     });
   }
   return figures;

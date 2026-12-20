@@ -391,6 +391,7 @@ rows per storefront country and kind: first downloads (product types
 app_store: {
   downloads, redownloads, updates,   // all stored days
   through,                           // last day Apple reported
+  since,                             // earliest stored day with units
   recent: { days: 30, downloads, redownloads, updates },
   per_day: [{ day, downloads, redownloads, updates }],  // those 30 days
   countries: [{ code, downloads, redownloads }]  // most of the two first
