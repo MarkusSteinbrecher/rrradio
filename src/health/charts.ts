@@ -49,7 +49,7 @@ function hover(target: HTMLElement, lines: () => (string | Node)[]): void {
 }
 
 /** A swatch + text, for tooltips and legends: identity is never colour alone. */
-export function keyed(grade: 'good' | 'weak' | 'bad' | 'plain', text: string): HTMLElement {
+export function keyed(grade: 'good' | 'weak' | 'bad' | 'plain' | 'gone', text: string): HTMLElement {
   return el('span', { class: 'keyed' }, el('i', { class: `swatch swatch--${grade}`, 'aria-hidden': 'true' }), text);
 }
 
@@ -209,6 +209,26 @@ export interface PlatformDay {
   label: string;
   web: number;
   ios: number;
+  /** A count drawn downwards from the baseline (app deletions). */
+  below?: number;
+}
+
+/** The part above the baseline takes its share of the height. */
+function plotOf(plot: HTMLElement, max: number): HTMLElement {
+  plot.style.flexGrow = String(max);
+  return plot;
+}
+
+/** The part below the baseline: one bar growing downwards. */
+function underOf(n: number, max: number): HTMLElement {
+  const under = el('span', { class: 'pcol__under' });
+  under.style.flexGrow = String(max);
+  if (n > 0) {
+    const bar = el('i', { class: 'pcol__gone' });
+    bar.style.height = `${Math.max(4, (n / max) * 100)}%`;
+    under.append(bar);
+  }
+  return under;
 }
 
 /** One stacked column per day, web below and iOS on top, with the
@@ -218,12 +238,14 @@ export function platformColumns(
   split: boolean,
   /** Other wording for charts that reuse the two-part column, and
    *  `dense` for a month of days instead of a week. */
-  opts: { unit?: string; web?: string; ios?: string; dense?: boolean; scheme?: 'downloads' } = {},
+  opts: { unit?: string; web?: string; ios?: string; dense?: boolean; scheme?: 'downloads'; below?: string } = {},
 ): HTMLElement {
   const unit = opts.unit ?? 'plays';
   if (days.length === 0) return el('p', { class: 'chart-empty' }, `No ${unit} to show.`);
   const max = Math.max(...days.map((d) => d.web + d.ios), 1);
   const plot = el('div', { class: `pcols${opts.dense ? ' pcols--dense' : ''}`, role: 'img' });
+  // Counts below the baseline share the scale of the columns above it.
+  const maxBelow = opts.below ? Math.max(...days.map((d) => d.below ?? 0), 0) : 0;
   for (const d of days) {
     const total = d.web + d.ios;
     const stack = el('span', { class: 'pcol__stack' });
@@ -237,7 +259,8 @@ export function platformColumns(
     const col = el(
       'span',
       { class: 'pcol' },
-      el('span', { class: 'pcol__plot' }, el('span', { class: 'pcol__num sd-num' }, total > 0 ? fmtInt(total) : ''), stack),
+      plotOf(el('span', { class: 'pcol__plot' }, el('span', { class: 'pcol__num sd-num' }, total > 0 ? fmtInt(total) : ''), stack), max),
+      maxBelow > 0 ? underOf(d.below ?? 0, maxBelow) : null,
       // A day without a label still takes the label's line, or its bar would
       // reach lower than its neighbours' (the month view labels every fifth day).
       el('span', { class: 'pcol__day sd-num' }, d.label || '\u00a0'),
@@ -250,6 +273,7 @@ export function platformColumns(
           platformKey('ios', `${fmtInt(d.ios)} ${opts.ios ?? 'iOS'}`, opts.scheme),
         );
       }
+      if (opts.below && maxBelow > 0) lines.push(keyed('gone', `${fmtInt(d.below ?? 0)} ${opts.below}`));
       return lines;
     });
     plot.append(col);

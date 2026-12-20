@@ -37,15 +37,20 @@ export interface AppStorePayload {
   through: string;
   /** Earliest day with a download, update or redownload on record. */
   since?: string | null;
-  recent?: AppStoreUnits & { days: number };
-  per_day?: Array<AppStoreUnits & { day: string }>;
+  recent?: AppStoreUnits & { days: number; deletions?: number };
+  per_day?: Array<AppStoreUnits & { day: string; deletions?: number }>;
+  /** Whether Apple's deletion counts are stored. A lower bound: only
+   *  devices that share analytics are counted. */
+  deletions_tracked?: boolean;
   countries?: Array<{ code: string; downloads: number; redownloads?: number }>;
 }
 
 export interface AppStoreView {
   through: string;
-  recent: AppStoreUnits & { days: number };
-  days: Array<AppStoreUnits & { day: string }>;
+  recent: AppStoreUnits & { days: number; deletions?: number };
+  days: Array<AppStoreUnits & { day: string; deletions?: number }>;
+  /** Deletions are known for these days (they may all be 0). */
+  deletions: boolean;
   /** Total downloads by App Store country, all time, most first. */
   countries: Array<{ cc: string; total: number; first: number; again: number }>;
 }
@@ -70,6 +75,7 @@ export function appStoreView(payload: ListenerPayload | null): AppStoreView | nu
     through: a.through,
     recent: a.recent,
     days: a.per_day,
+    deletions: a.deletions_tracked === true,
     countries: (a.countries ?? [])
       .map((c) => ({ cc: c.code, total: totalDownloads(c), first: c.downloads, again: c.redownloads ?? 0 }))
       .filter((c) => /^[A-Z]{2}$/.test(c.cc) && c.cc !== 'ZZ' && c.total > 0)

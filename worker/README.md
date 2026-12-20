@@ -400,6 +400,29 @@ app_store: {
 
 `downloads` is first downloads only; the dashboard shows downloads and
 redownloads together as total downloads, as App Store Connect does.
+
+### Deletions
+
+The sales reports have no deletions. Those come from Apple's analytics
+report "App Store Installations and Deletions" (`src/appstore-deletions.ts`,
+D1 `app_store_deletions`), read on every sixth hourly tick. Apple
+produces it only after a one-time report request for the app:
+
+```sh
+curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" \
+  https://stats.rrradio.org/api/admin/app-store-report-request
+```
+
+Apple refuses that request (the answer carries `status: 403`) unless the
+`ASC_*` key has the Admin role; reading the reports afterwards works with
+"Sales and Reports". The first reports appear one to two days later, and
+a request that is not read for a long time stops and has to be made again.
+
+The count is a lower bound: Apple includes only devices whose owners
+share analytics with developers, and leaves a day out when fewer than
+five people produced events. A later report instance replaces an
+earlier one for the same day. The dashboard draws the bars below the
+baseline once any day is stored (`deletions_tracked`).
 The figures do not follow the request's `days`. Opening the dashboard
 never calls Apple.
 

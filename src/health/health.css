@@ -1168,3 +1168,12 @@ html { scroll-behavior: smooth; }
 #app-store, .keyed--downloads { --plat-web: var(--dl-first); --plat-ios: var(--dl-again); }
 #app-store .donut__pct--web { fill: var(--dl-first); }
 #app-store .donut__pct--ios { fill: var(--dl-again); }
+
+/* Deletions: bars growing down from the baseline. */
+.pcol__plot { flex: 1 1 0; }
+.pcol__under { flex: 0 1 0; min-height: 0; display: flex; justify-content: center; align-items: flex-start; }
+/* An orange-red of its own: the failure crimson turns pale pink on dark
+   and would read as a third download kind. */
+:root { --dl-gone: light-dark(oklch(58% 0.19 38), oklch(68% 0.19 40)); }
+.pcol__gone { width: min(100%, 3.5rem); background: var(--dl-gone); border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+.swatch--gone { background: var(--dl-gone); }

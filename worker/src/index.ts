@@ -44,6 +44,7 @@
 import type { Env } from './env';
 import { jsonResponse, noStoreJsonResponse } from './respond';
 import { appStoreTotals, syncAppStoreDownloads } from './appstore';
+import { requestAnalyticsReports, syncAppStoreDeletions } from './appstore-deletions';
 import { handleAdminProbe } from './probe';
 import { handlePlay } from './plays';
 import { handleRac1 } from './rac1';
@@ -68,6 +69,8 @@ import {
 
 /** UTC hour of the hourly cron tick that also purges old reports. */
 const REPORT_PURGE_UTC_HOUR = 3;
+/** The deletions report is read on every sixth hourly tick. */
+const DELETIONS_SYNC_EVERY_HOURS = 6;
 
 export type { Env } from './env';
 
@@ -1027,6 +1030,11 @@ export default {
     > = {
       '/api/admin/resolve-reports': handleResolveReports,
       '/api/admin/triage-reports': handleTriageReports,
+      // One-time: ask Apple to produce the analytics reports (deletions).
+      '/api/admin/app-store-report-request': async (_req, e, headers) => {
+        const r = await requestAnalyticsReports(e);
+        return noStoreJsonResponse(r, r.status === 200 || r.status === 201 ? 200 : 502, headers);
+      },
     };
     const adminPostHandler = adminPost[url.pathname];
     if (adminPostHandler) {
@@ -1200,6 +1208,18 @@ export default {
             if (r.resolved + r.old > 0) console.log('[report-retention]', JSON.stringify(r));
           })
           .catch((err) => console.error('[report-retention]', err instanceof Error ? err.message : String(err))),
+      );
+    }
+    // Apple adds a deletions report instance once a day.
+    if (new Date(controller.scheduledTime).getUTCHours() % DELETIONS_SYNC_EVERY_HOURS === 1) {
+      ctx.waitUntil(
+        syncAppStoreDeletions(env)
+          .then((r) => {
+            if (r.state !== 'off' && !(r.state === 'ok' && r.instances === 0)) {
+              console.log('[app-store-deletions]', JSON.stringify(r));
+            }
+          })
+          .catch((err) => console.error('[app-store-deletions]', err instanceof Error ? err.message : String(err))),
       );
     }
     ctx.waitUntil(

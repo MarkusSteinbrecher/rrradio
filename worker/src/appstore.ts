@@ -21,6 +21,7 @@
  *   ASC_VENDOR_NUMBER
  */
 
+import { deletionsSince } from './appstore-deletions';
 import type { Env } from './env';
 
 const API = 'https://api.appstoreconnect.apple.com/v1/salesReports';
@@ -82,9 +83,12 @@ export interface AppStoreTotals extends UnitCounts {
    *  Moves back while the first backfill runs. */
   since: string | null;
   /** The last RECENT_DAYS days up to `through`, summed. */
-  recent: UnitCounts & { days: number };
+  recent: UnitCounts & { days: number; deletions: number };
   /** Those days one by one, oldest first, days without units included. */
-  per_day: Array<UnitCounts & { day: string }>;
+  per_day: Array<UnitCounts & { day: string; deletions: number }>;
+  /** Whether Apple's deletion counts are being stored at all. They are
+   *  a lower bound: only devices that share analytics are counted. */
+  deletions_tracked: boolean;
   /** First downloads and redownloads by storefront country, all
    *  time, most of the two together first. */
   countries: Array<{ code: string; downloads: number; redownloads: number }>;
@@ -96,14 +100,14 @@ export interface ReportUnits {
   units: number;
 }
 
-interface Credentials {
+export interface Credentials {
   issuerId: string;
   keyId: string;
   privateKey: string;
   vendorNumber: string;
 }
 
-function credentials(env: Env): Credentials | null {
+export function credentials(env: Env): Credentials | null {
   const { ASC_ISSUER_ID, ASC_KEY_ID, ASC_PRIVATE_KEY, ASC_VENDOR_NUMBER } = env;
   if (!ASC_ISSUER_ID || !ASC_KEY_ID || !ASC_PRIVATE_KEY || !ASC_VENDOR_NUMBER) return null;
   return {
@@ -167,7 +171,7 @@ export function reportUnits(tsv: string, appId: string): ReportUnits[] {
   return [...sums.values()];
 }
 
-async function reportText(res: Response): Promise<string> {
+export async function reportText(res: Response): Promise<string> {
   const buf = new Uint8Array(await res.arrayBuffer());
   if (buf[0] !== 0x1f || buf[1] !== 0x8b) return new TextDecoder().decode(buf);
   const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -261,22 +265,37 @@ export async function appStoreTotals(env: Env): Promise<AppStoreTotals | null> {
   }
 
   const end = Date.parse(`${row.through}T00:00:00Z`);
-  const perDay = new Map<string, UnitCounts & { day: string }>();
+  const perDay = new Map<string, UnitCounts & { day: string; deletions: number }>();
   for (let back = RECENT_DAYS - 1; back >= 0; back--) {
     const day = isoDay(end - back * DAY_MS);
-    perDay.set(day, { day, ...noUnits() });
+    perDay.set(day, { day, ...noUnits(), deletions: 0 });
   }
   const since = isoDay(end - (RECENT_DAYS - 1) * DAY_MS);
   const days = await env.DB.prepare(APP_STORE_SQL.selectPerDay)
     .bind(since)
     .all<{ day: string; kind: string; units: number }>();
-  const recent = { days: RECENT_DAYS, ...noUnits() };
+  const recent = { days: RECENT_DAYS, ...noUnits(), deletions: 0 };
   for (const d of days.results) {
     const key = KEY_OF_KIND[d.kind as UnitKind];
     const slot = perDay.get(d.day);
     if (!key || !slot) continue;
     slot[key] += d.units;
     recent[key] += d.units;
+  }
+
+  // Deletions come from a second report; without it the rest still shows.
+  let deletionsTracked = false;
+  try {
+    const gone = await deletionsSince(env, since);
+    deletionsTracked = gone.tracked;
+    for (const d of gone.days) {
+      const slot = perDay.get(d.day);
+      if (!slot) continue;
+      slot.deletions = d.deletions;
+      recent.deletions += d.deletions;
+    }
+  } catch (err) {
+    console.error('[app-store-deletions]', err instanceof Error ? err.message : String(err));
   }
 
   const earliest = await env.DB.prepare(APP_STORE_SQL.selectSince).first<{ since: string | null }>();
@@ -294,6 +313,7 @@ export async function appStoreTotals(env: Env): Promise<AppStoreTotals | null> {
     since: earliest?.since ?? null,
     recent,
     per_day: [...perDay.values()],
+    deletions_tracked: deletionsTracked,
     countries: countries.results
       .filter((c) => c.downloads + c.redownloads > 0)
       .map((c) => ({ code: c.country, downloads: c.downloads, redownloads: c.redownloads })),

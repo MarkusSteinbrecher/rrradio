@@ -692,7 +692,8 @@ function renderAppStore(): void {
   if (!store) return;
   const r = store.recent;
   must('downloads-note').textContent =
-    `Last ${r.days} days, plus ${fmtInt(r.updates)} updates. Through ${fmtDay(store.through)}.`;
+    `Last ${r.days} days, plus ${fmtInt(r.updates)} updates. Through ${fmtDay(store.through)}.` +
+    (store.deletions ? ' Deletions: devices sharing analytics only.' : '');
   // The window's total and its two parts, as a ring above the days.
   must('downloads-summary').replaceChildren(
     platformDonut(Math.max(0, r.downloads), Math.max(0, r.redownloads), { web: 'first-time', ios: 'redownloads' }),
@@ -705,11 +706,12 @@ function renderAppStore(): void {
         { class: 'donut-figure__parts sd-num' },
         platformKey('web', `${fmtInt(r.downloads)} first-time`, 'downloads'),
         platformKey('ios', `${fmtInt(r.redownloads)} redownloads`, 'downloads'),
+        store.deletions ? keyed('gone', `${fmtInt(r.deletions ?? 0)} deletions`) : null,
       ),
     ),
   );
   const key = (): HTMLElement[] => [platformKey('web', 'First-time', 'downloads'), platformKey('ios', 'Redownloads', 'downloads')];
-  must('downloads-legend').replaceChildren(...key());
+  must('downloads-legend').replaceChildren(...key(), ...(store.deletions ? [keyed('gone', 'Deletions')] : []));
   must('download-countries-legend').replaceChildren(...key());
   // Drawn like the plays: first-time downloads below, redownloads on top.
   must('downloads-chart').replaceChildren(
@@ -719,9 +721,10 @@ function renderAppStore(): void {
         label: dayLabel(d.day, store.days.length),
         web: Math.max(0, d.downloads),
         ios: Math.max(0, d.redownloads),
+        below: Math.max(0, d.deletions ?? 0),
       })),
       true,
-      { unit: 'downloads', web: 'first-time', ios: 'redownloads', dense: true, scheme: 'downloads' },
+      { unit: 'downloads', web: 'first-time', ios: 'redownloads', dense: true, scheme: 'downloads', below: store.deletions ? 'deletions' : undefined },
     ),
   );
   must('download-countries-chart').replaceChildren(

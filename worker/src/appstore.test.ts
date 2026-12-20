@@ -158,13 +158,14 @@ describe('syncAppStoreDownloads', () => {
       updates: 30,
       through: '2026-12-05',
       since: '2026-12-04',
-      recent: { days: 30, downloads: 12, redownloads: 0, updates: 30 },
+      recent: { days: 30, downloads: 12, redownloads: 0, updates: 30, deletions: 0 },
+      deletions_tracked: false,
       countries: [{ code: 'DE', downloads: 12, redownloads: 0 }],
     });
     expect(totals?.per_day).toHaveLength(30);
     expect(totals?.per_day.slice(-2)).toEqual([
-      { day: '2026-12-04', downloads: 5, redownloads: 0, updates: 30 },
-      { day: '2026-12-05', downloads: 7, redownloads: 0, updates: 0 },
+      { day: '2026-12-04', downloads: 5, redownloads: 0, updates: 30, deletions: 0 },
+      { day: '2026-12-05', downloads: 7, redownloads: 0, updates: 0, deletions: 0 },
     ]);
   });
 
