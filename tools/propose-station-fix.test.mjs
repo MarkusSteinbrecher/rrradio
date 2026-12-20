@@ -19,6 +19,9 @@ import {
   fixPrsWithoutChecks,
   gateFailureLine,
   applyFixes,
+  streamChangeGate,
+  probeOrigin,
+  streamFixPrsToRecheck,
 } from './propose-station-fix.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -304,4 +307,53 @@ describe('applyFixes (real catalog consistency)', () => {
     applyFixes(yamlText, jsonPayload, target.id, [{ categories: ['no-audio'], action: 'mark-broken' }]);
     expect(jsonPayload.stations.length).toBe(before);
   }, 30000);
+});
+
+describe('streamChangeGate (#829)', () => {
+  const today = '2026-12-20';
+  it('goes when the daily probe saw it fail on two days', () => {
+    const g = streamChangeGate({ o: 'bad', n: 3, first: '2026-12-18', last: '2026-12-20' }, today);
+    expect(g.go).toBe(true);
+    expect(g.note).toContain('3 day(s), 2026-12-18 to 2026-12-20');
+  });
+  it('waits on a single failing day', () => {
+    expect(streamChangeGate({ o: 'bad', n: 1, first: today, last: today }, today).go).toBe(false);
+  });
+  it('waits when the daily probe saw it playing recently', () => {
+    const g = streamChangeGate({ o: 'ok', n: 30, first: '2026-11-01', last: '2026-12-19' }, today);
+    expect(g).toEqual({ go: false, note: 'daily probe saw it playing on 2026-12-19' });
+    expect(streamChangeGate({ o: 'warn', n: 1, first: today, last: today }, today).go).toBe(false);
+  });
+  it('goes on this run alone without history, or with only an old verdict', () => {
+    expect(streamChangeGate(undefined, today)).toEqual({ go: true, note: 'no daily-probe history for this station' });
+    const old = streamChangeGate({ o: 'ok', n: 4, first: '2026-10-01', last: '2026-12-01' }, today);
+    expect(old.go).toBe(true);
+    expect(old.note).toContain('2026-12-01');
+  });
+});
+
+describe('probeOrigin', () => {
+  it('names the machine kind, or the configured origin', () => {
+    expect(probeOrigin({})).toBe('a local machine');
+    expect(probeOrigin({ GITHUB_ACTIONS: 'true' })).toBe('a github-hosted GitHub runner');
+    expect(probeOrigin({ GITHUB_ACTIONS: 'true', RUNNER_ENVIRONMENT: 'self-hosted' })).toBe('a self-hosted GitHub runner');
+    expect(probeOrigin({ PROBE_ORIGIN: 'Frankfurt' })).toBe('Frankfurt');
+  });
+});
+
+describe('streamFixPrsToRecheck', () => {
+  it('picks the open PR of each station with a stream report', () => {
+    const prs = [
+      { number: 1, headRefName: branchName('a') },
+      { number: 2, headRefName: branchName('b') },
+      { number: 3, headRefName: 'feat/other' },
+    ];
+    const issues = [
+      { stationId: 'a', categories: ['no-audio'] },
+      { stationId: 'b', categories: ['wrong-logo'] },
+      { stationId: 'c', categories: ['interruptions'] },
+      { stationId: null, categories: ['no-audio'] },
+    ];
+    expect(streamFixPrsToRecheck(issues, prs)).toEqual([{ stationId: 'a', number: 1, headRefName: branchName('a') }]);
+  });
 });

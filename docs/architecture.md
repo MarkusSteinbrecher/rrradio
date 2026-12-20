@@ -257,6 +257,10 @@ tools/
                          one proposal per open `broken-station`
                          issue, a fix PR or a comment, with the
                          approver notified by GitHub.
+                         A stream is replaced only once the daily
+                         probe saw it fail on two days; an open
+                         stream-fix PR closes when the original
+                         stream plays again.
 
 health-data branch     — orphan, bot-only, unprotected. Holds
                          observations/YYYY-MM-DD.ndjson,

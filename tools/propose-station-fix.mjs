@@ -43,11 +43,20 @@
  *   GH_TOKEN            GitHub token: issues + pull-requests write (gh CLI)
  *   GITHUB_REPOSITORY   owner/repo (default MarkusSteinbrecher/rrradio)
  *   REPORT_APPROVER     GitHub login to notify (default: the repo owner)
+ *   PROBE_ORIGIN        where the probes run from, for the evidence line
+ *                       (default: the kind of machine this is)
  *   flags: --dry-run (plan only, no writes/PRs), --verbose,
- *          --limit N (max stations this run), --station <id> (target one)
+ *          --limit N (max stations this run), --station <id> (target one),
+ *          --data <dir> (a checkout of the health-data branch; its
+ *          streaks.json holds the daily probe's verdict per station)
+ *
+ * A stream is only replaced or removed on more than this run's probe
+ * (#829): the daily probe must have seen it fail on two days. And each run
+ * probes the original stream of every open stream-fix PR again; one that
+ * plays again closes its PR, so a recovered stream leaves no swap open.
  */
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -150,6 +159,65 @@ const ACTION_PHRASE = {
   'favicon-clear': 'clear the dead logo',
   metadata: 'correct the country',
 };
+
+/** Failing days the daily probe must have seen before a stream is replaced
+ *  or the station removed. */
+export const STREAM_FAIL_DAYS = 2;
+/** A daily-probe verdict older than this says nothing about today. */
+const STREAK_FRESH_DAYS = 7;
+
+/**
+ * May a failed probe in this run lead to a stream change? One probe from
+ * one machine is not enough (#829): the stream may reject the runner's
+ * address or be down for an hour. `streak` is the station's `stream` entry
+ * in health-data/streaks.json: `{ o, n, first, last }`, days the daily
+ * probe saw the same verdict in a row.
+ *
+ *   - bad on STREAM_FAIL_DAYS days or more → go.
+ *   - bad on fewer days, or seen playing within STREAK_FRESH_DAYS → wait
+ *     for the next run; nothing is proposed yet.
+ *   - no verdict, or only an old one → go on this run's probe alone, and
+ *     say so.
+ *
+ * @returns {{go: boolean, note: string}}
+ */
+export function streamChangeGate(streak, today) {
+  if (!streak || !streak.last) return { go: true, note: 'no daily-probe history for this station' };
+  const ageDays = Math.round((Date.parse(today) - Date.parse(streak.last)) / 86_400_000);
+  if (streak.o === 'bad') {
+    const span = `${streak.n} day(s), ${streak.first} to ${streak.last}`;
+    return streak.n >= STREAM_FAIL_DAYS
+      ? { go: true, note: `daily probe: failing on ${span}` }
+      : { go: false, note: `daily probe: failing on ${span}; needs ${STREAM_FAIL_DAYS}` };
+  }
+  if (ageDays > STREAK_FRESH_DAYS) {
+    return { go: true, note: `daily probe last ran for this station on ${streak.last}, when it played` };
+  }
+  return { go: false, note: `daily probe saw it playing on ${streak.last}` };
+}
+
+/** Where this run's probes come from, for the evidence line: a stream may
+ *  answer one network and refuse another. */
+export function probeOrigin(env = process.env) {
+  if (env.PROBE_ORIGIN) return String(env.PROBE_ORIGIN).slice(0, 80);
+  if (env.GITHUB_ACTIONS) return `a ${env.RUNNER_ENVIRONMENT || 'github-hosted'} GitHub runner`;
+  return 'a local machine';
+}
+
+/** Open fix PRs whose stream fix should be checked again: one per station
+ *  with an open report issue that names a stream problem. `issues` carry
+ *  `{stationId, categories}`, `prs` `{number, headRefName}`. */
+export function streamFixPrsToRecheck(issues, prs) {
+  const byHead = new Map((prs || []).map((p) => [p.headRefName, p]));
+  const out = [];
+  for (const issue of issues || []) {
+    if (!issue.stationId) continue;
+    if (!(issue.categories || []).some((c) => c === 'no-audio' || c === 'interruptions')) continue;
+    const pr = byHead.get(branchName(issue.stationId));
+    if (pr?.number) out.push({ stationId: issue.stationId, number: pr.number, headRefName: pr.headRefName });
+  }
+  return out;
+}
 
 /** Short plain phrase for what a set of fixes does ("replace the stream
  *  URL, clear the dead logo"). */
@@ -345,6 +413,19 @@ function loadJsonPayload() {
   return JSON.parse(readFileSync(join(ROOT, 'public/stations.json'), 'utf8'));
 }
 
+/** The daily probe's streaks (`<data>/streaks.json` on health-data), or
+ *  null when no checkout was given or the file is unreadable. */
+function loadStreaks(dataDir) {
+  if (!dataDir) return null;
+  const path = join(dataDir, 'streaks.json');
+  if (!existsSync(path)) return null;
+  try {
+    return JSON.parse(readFileSync(path, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 function withTimeout(ms) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), ms);
@@ -474,7 +555,7 @@ async function findReplacement(entry, taken = new Set()) {
  * Inspect one station against its reported categories and return the
  * planned { fixes, unfixable }. All probing/RB I/O happens here.
  */
-async function inspectStation(entry, categories, { verbose, taken } = {}) {
+async function inspectStation(entry, categories, { verbose, taken, streak, today, origin } = {}) {
   const catSet = new Set(categories);
   const fixes = [];
   const unfixable = [];
@@ -484,7 +565,12 @@ async function inspectStation(entry, categories, { verbose, taken } = {}) {
   if (streamCats.length) {
     const sp = await probeStreamUrl(entry.streamUrl);
     if (verbose) console.log(`    stream ${entry.streamUrl} → ${sp.failed ? 'DEAD' : 'ok'} (${sp.verdict ?? 'n/a'})`);
-    if (sp.failed) {
+    const gate = sp.failed ? streamChangeGate(streak, today) : null;
+    const seen = gate ? `; probed from ${origin}; ${gate.note}` : '';
+    if (sp.failed && !gate.go) {
+      // Not enough to act on yet: the next run looks again.
+      if (verbose) console.log(`    waiting: ${gate.note}`);
+    } else if (sp.failed) {
       const repl = await findReplacement(entry, taken);
       if (repl) {
         fixes.push({
@@ -493,20 +579,20 @@ async function inspectStation(entry, categories, { verbose, taken } = {}) {
           url: repl.url,
           codec: repl.codec,
           bitrate: repl.bitrate,
-          evidence: `current stream ${sp.verdict ?? 'failed'} (${sp.reason}); replacement via ${repl.source} probes ${repl.verdict}`,
+          evidence: `current stream ${sp.verdict ?? 'failed'} (${sp.reason}); replacement via ${repl.source} probes ${repl.verdict}${seen}`,
         });
       } else {
         fixes.push({
           categories: streamCats,
           action: 'mark-broken',
-          evidence: `current stream ${sp.verdict ?? 'failed'} (${sp.reason}); no working https replacement found via http-upgrade or Radio Browser (streams of other catalog stations are not used)`,
+          evidence: `current stream ${sp.verdict ?? 'failed'} (${sp.reason}); no working https replacement found via http-upgrade or Radio Browser (streams of other catalog stations are not used)${seen}`,
         });
       }
     } else {
       unfixable.push({
         categories: streamCats,
         reason: 'stream probes OK now — likely transient or already fixed',
-        evidence: `probe: ${sp.verdict} (${sp.reason})`,
+        evidence: `probe: ${sp.verdict} (${sp.reason}); probed from ${origin}`,
         suggest: NOT_REPRODUCIBLE,
       });
     }
@@ -670,15 +756,16 @@ function postProposal(repo, number, body) {
 }
 
 function parseArgs(argv) {
-  const out = { dryRun: false, verbose: false, limit: DEFAULT_MAX, station: null };
+  const out = { dryRun: false, verbose: false, limit: DEFAULT_MAX, station: null, data: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dry-run' || a === '-n') out.dryRun = true;
     else if (a === '--verbose' || a === '-v') out.verbose = true;
     else if (a === '--limit') out.limit = Math.max(1, Number(argv[++i]) || DEFAULT_MAX);
     else if (a === '--station') out.station = argv[++i] || null;
+    else if (a === '--data') out.data = argv[++i] || null;
     else if (a === '--help' || a === '-h') {
-      console.log('usage: propose-station-fix [--dry-run] [--verbose] [--limit N] [--station <id>]');
+      console.log('usage: propose-station-fix [--dry-run] [--verbose] [--limit N] [--station <id>] [--data <health-data dir>]');
       process.exit(0);
     } else {
       console.error(`propose-station-fix: unknown argument "${a}"`);
@@ -726,7 +813,7 @@ async function main() {
     '--state',
     'open',
     '--json',
-    'headRefName,labels,statusCheckRollup',
+    'number,headRefName,labels,statusCheckRollup',
     '--limit',
     '200',
   ]);
@@ -749,6 +836,42 @@ async function main() {
   if (!dryRun) {
     const abbrev = git(['rev-parse', '--abbrev-ref', 'HEAD']).trim();
     startRef = abbrev && abbrev !== 'HEAD' ? abbrev : base;
+  }
+
+  const today = generatedAt.slice(0, 10);
+  const origin = probeOrigin();
+  const streaks = loadStreaks(args.data);
+  if (!streaks) console.warn('propose-fix: no daily-probe streaks (--data); stream changes rest on this run\'s probe alone');
+
+  // A stream that plays again must not leave its swap PR open (#829):
+  // probe the original stream of every open stream-fix PR, and close the
+  // PR when it answers. The loop below then proposes "not reproducible".
+  const recheck = streamFixPrsToRecheck(
+    issues.map((i) => ({
+      stationId: parseStationId(i.body),
+      categories: categoriesFromLabels((i.labels || []).map((l) => l.name)),
+    })),
+    openPrs,
+  );
+  for (const pr of recheck) {
+    if (args.station && pr.stationId !== args.station) continue;
+    const entry = catalog.get(pr.stationId);
+    if (!entry) continue;
+    const sp = await probeStreamUrl(entry.streamUrl);
+    if (sp.failed || !streamProbePassed(sp.verdict)) continue;
+    const why = `The station's current stream plays again: \`${entry.streamUrl}\` probes ${sp.verdict} (${sp.reason}), from ${origin}, on ${today}. Closing this proposal; the report issue gets a "not reproducible" proposal in its place.`;
+    if (dryRun) {
+      console.log(`  [dry-run] would close PR #${pr.number} (${pr.stationId}): original stream plays again`);
+    } else {
+      try {
+        gh(['pr', 'close', String(pr.number), '--repo', repo, '--delete-branch', '--comment', why]);
+        console.log(`  closed PR #${pr.number} (${pr.stationId}): original stream plays again`);
+      } catch (err) {
+        console.warn(`  could not close PR #${pr.number} (${String(err?.message ?? err).slice(0, 120)})`);
+        continue;
+      }
+    }
+    openPrHeads.delete(pr.headRefName);
   }
 
   console.log(
@@ -796,6 +919,9 @@ async function main() {
     const { fixes, unfixable } = await inspectStation(entry, cats, {
       verbose: args.verbose,
       taken: streamsOfOtherStations(catalog.values(), stationId),
+      streak: streaks?.[stationId]?.stream,
+      today,
+      origin,
     });
     const kind = proposalKind(fixes, unfixable);
     console.log(
