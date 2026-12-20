@@ -22,6 +22,7 @@ import { AudioPlayer } from './player';
 import { track } from './telemetry';
 import { pseudoFrequency } from './radioBrowser';
 import { withoutListed } from './rbBindings';
+import { syncSavedStations } from './savedSync';
 import { PAGE_SIZE, fetchStations, searchStations } from './stations';
 import { GENRES, findGenre, stationMatchesGenre } from './genre-taxonomy';
 import { stationQualityBucket, type QualityBucket } from './quality';
@@ -5793,8 +5794,13 @@ if (inboundCountry) {
 // metadata fetcher overrides). It loads in the background so tapping Play on
 // a /station/<id>/ landing page can start audio synchronously inside the user
 // gesture; on station pages we skip rendering #content until dismissed.
-void loadBuiltinStations().then(() => {
+void loadBuiltinStations().then((catalog) => {
   if (browseSurfaceBooted && activeTab === 'browse') renderContent();
+  // Saved copies (favorites, recents, lists) take the catalog's current
+  // record, so a repaired stream or a new logo reaches them.
+  void syncSavedStations(catalog).then((changed) => {
+    if (changed && browseSurfaceBooted) renderContent();
+  });
   autoLoadStationFromUrl();
   maybeFetchBbcSportSchedules();
 });
