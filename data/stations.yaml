@@ -2733,21 +2733,33 @@
   homepage: https://icecast.correctiv.net/sacharow
   country: CH
   status: stream-only
+# Amateur station from Zürich Nord (Oerlikon). Checked 2026-12-20: the
+# stream address is the one their own site plays, but while the station
+# is off air the host (SPCast) hands listeners to a random other
+# customer's stream. Their site announces a rebuild and a return with a
+# new website in April 2027 — re-check the stream then. Kept listed on
+# Markus's decision. The Radio Browser record below has been deleted.
 - id: ch-radio-zurich-nord
+  # Logo: the icon of their own App Store app (id1642698169), the same
+  # mark as on their site but 512 px instead of 112.
+  favicon: "https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/99/60/3e/99603ed0-6dd1-1502-2705-8ce07dcca7d0/AppIcon-0-0-1x_U007emarketing-0-0-0-10-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg"
+  faviconSource: cdn
   stationuuid: 2b96ded7-dcf5-4a27-bfd8-2ad09295b0e0
   changeuuid: 0ffd4435-0f62-4eae-a7ee-3fad0f9448e7
-  reviewedAt: 2026-05-04
+  reviewedAt: 2026-12-20
   geo:
-    - 46.948
-    - 7.447
+    - 47.41
+    - 8.544
   broadcaster: independent
   name: Radio Zürich Nord
-  streamUrl: https://bayern.streampanel.cloud:11145/stream
+  streamUrl: https://rznwelle.spcast.eu/stream
   bitrate: 128
   codec: MP3
   tags:
+    - schlager
+    - volksmusik
     - switzerland
-  homepage: https://bayern.streampanel.cloud:11145/stream
+  homepage: https://radio-zuerich-nord.ch/
   country: CH
   status: stream-only
 - id: ch-radiofr-fresh
