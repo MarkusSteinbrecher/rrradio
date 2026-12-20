@@ -236,7 +236,9 @@ export function platformColumns(
       'span',
       { class: 'pcol' },
       el('span', { class: 'pcol__plot' }, el('span', { class: 'pcol__num sd-num' }, total > 0 ? fmtInt(total) : ''), stack),
-      el('span', { class: 'pcol__day sd-num' }, d.label),
+      // A day without a label still takes the label's line, or its bar would
+      // reach lower than its neighbours' (the month view labels every fifth day).
+      el('span', { class: 'pcol__day sd-num' }, d.label || '\u00a0'),
     );
     hover(col, () => {
       const lines: (string | Node)[] = [`${d.day} · ${fmtInt(total)} ${unit}`];
