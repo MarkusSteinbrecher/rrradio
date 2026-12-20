@@ -227,4 +227,14 @@ describe('fillTargets', () => {
     expect(fillTargets({ ...base, max: 1 }).map((t) => t.id)).toEqual(['hot']);
     expect(fillTargets({ ...base, max: 0 })).toEqual([]);
   });
+
+  it('puts never-tried stations before retries, oldest retry first', () => {
+    const ids = fillTargets({
+      ...base,
+      attempts: { ...base.attempts, hot: { day: '2026-10-01' } },
+    }).map((t) => t.id);
+    expect(ids[0]).toBe('curated');
+    expect(ids.slice(1, 3).sort()).toEqual(['tail-a', 'tail-b']);
+    expect(ids.slice(3)).toEqual(['tried-long-ago', 'hot']);
+  });
 });
