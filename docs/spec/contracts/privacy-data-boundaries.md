@@ -55,11 +55,11 @@ every rule.
    pageview/event analytics (GoatCounter) carries no cookies, no user IDs, no
    query text, no track titles, no full stream URLs (see
    [`../operations.md`](../../operations.md) §Telemetry / GoatCounter). iOS and
-   Android ship **no** analytics SDK. iOS sends one anonymous play ping per
+   Android ship **no** analytics SDK. Each sends one anonymous play ping per
    catalog-station play (row 16): station name + catalog id only, after 30 s of
    listening, on by default with a Settings switch, never for custom stations,
    no identifier of any kind. It lands in the same aggregate `play: <name>`
-   count as the web app, and a second time as `play-ios: <name>` so the
+   count as the web app, and iOS plays a second time as `play-ios: <name>` so the
    public stats sheet can show the web and iOS shares apart. Both are
    counts per station name; neither says who played. The Worker adds the
    listener's **country** (two letters, read at the edge from the IP as
@@ -128,7 +128,7 @@ every rule.
 | 13 | `mailto:support@rrradio.org` (Add Station catalog submission; broken-station email fallback) | station name + stream URL + the user's own email return address — composed in the OS Mail app, **sent only if the user taps Send** | user submits a catalog request, or emails a broken-station report after the HTTP path fails | **Yes** (explicit send) | Yes (first-party inbox) | maintainer inbox |
 | 14 | iCloud / CloudKit (iOS only) | favorites, station lists, custom stations, preferences, and listening-history sessions when history is enabled — in the **user's own** private database | when iCloud sync is enabled | per-user iCloud (system) | n/a (Apple, user-owned) | until user disables/removes; recents, diagnostics, one-shot intents NOT synced |
 | 15 | `https://stats.rrradio.org/api/public/report-status?ids=…` | the device's locally-stored report receipt tokens (random, Worker-minted — see [broken-reports](broken-reports.md)), comma-joined in one batched GET (+ IP) | app polls while unresolved receipts are held — on foreground (scene-active, debounced) | follows from row 4's explicit report | Yes (subdomain) | none intended; receipts dropped client-side once resolved/expired or aged out |
-| 16 | `https://stats.rrradio.org/api/public/play` (iOS only) | `stationName` (≤90 chars), `stationId`, `platform=ios` (+ IP via TCP; the Worker reads the country from it at the edge and keeps only a daily-salted rate-limit hash) | once per play of a **catalog** station after 30 s of listening; never for custom stations | No — on by default, switch in Settings › Station statistics | Yes (subdomain) | aggregate per-station count (GoatCounter `play: <name>`) and aggregate per-country count (GoatCounter locations); rate-limit hash purged daily |
+| 16 | `https://stats.rrradio.org/api/public/play` (iOS and Android) | `stationName` (≤90 chars), `stationId`, `platform=ios` or `platform=android` (+ IP via TCP; the Worker reads the country from it at the edge and keeps only a daily-salted rate-limit hash) | once per play of a **catalog** station after 30 s of listening; never for custom stations | No — on by default, switch in Settings › Station statistics | Yes (subdomain) | aggregate per-station count (GoatCounter `play: <name>`) and aggregate per-country count (GoatCounter locations); rate-limit hash purged daily |
 
 Rows 2–6, 15 and 16 are the **IP-bearing, rrradio-operated** flows that MUST be
 declared on the App Store privacy nutrition label and the Play Store Data Safety
@@ -315,7 +315,7 @@ Diagnostics export line (always redacted form):
 |---|---|---|---|
 | No account / no app-minted user ID | Supported | Reference | Supported |
 | No analytics SDK linked | Not planned (GoatCounter only) | Reference | Supported |
-| First-party telemetry anonymous + aggregate (GoatCounter) | Reference | Supported (play ping via Worker, row 16; no SDK) | Not planned (no SDK) |
+| First-party telemetry anonymous + aggregate (GoatCounter) | Reference | Supported (play ping via Worker, row 16; no SDK) | Supported (play ping via Worker, row 16; no SDK) |
 | All rrradio-operated calls under `rrradio.org` | Supported | Reference | Supported (catalog → `rrradio.org`; broken-report → `stats.rrradio.org`; no `*.workers.dev`) |
 | Region/GeoIP resolution, fail-open, 24h cache | Supported | Reference | Planned |
 | Diagnostics opt-in, capped, redacted on export, cleared on disable | Planned | Reference | Partial (opt-in + count-cap 200 + write-time URL/length redaction + export, but disabling does not auto-clear — a separate "Clear" action does — and the cap is count-only with no 14-day time prune) |
