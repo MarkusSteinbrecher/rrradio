@@ -697,23 +697,11 @@ Serving gotchas (Apple is strict, and a future change could silently break this)
 - **No `.json` extension, no signing** — modern AASA is raw JSON.
 - Universal Links only fire from a *tapped* link (Messages, Mail, Safari long-press → Open), never from typing the URL into Safari's address bar.
 
-## Admin dashboard
+## Stats Worker admin endpoints
 
-Private page that surfaces GoatCounter stats in our visual style. Lives at `https://<host>/rrradio/dashboard.html`. Source files:
+The public station dashboard at `/dashboard` (see [station-health](station-health.md)) is the one dashboard page. The old token-gated admin page (`public/dashboard.html`) was removed in December 2026; `/catalog-health` redirects to `/dashboard`.
 
-```
-public/dashboard.html     — self-contained: HTML + inline CSS + inline JS
-worker/                   — Cloudflare Worker that proxies the GC API
-  src/index.ts            — endpoints + CORS + auth
-  wrangler.toml           — non-secret config (GC site host, allowed origin)
-  README.md               — setup steps (one-time)
-```
-
-The browser never sees the GoatCounter API token. The Worker holds it as a Cloudflare secret along with `ADMIN_TOKEN`, the bearer that the dashboard sends. Dashboard prompts for the admin token on first load and stores it in localStorage; the page is open to anyone but reveals nothing without the token.
-
-Endpoints: `/api/totals`, `/api/top-stations`, `/api/errors`, `/api/reports`, `/api/tabs`, `/api/genres`, `/api/favorites`. All accept `?days=N` (1–90, default 7). Responses cached 5 min at the Cloudflare edge.
-
-The operational cards on the dashboard (Station health — from `/station-health.json`, see [station-health](station-health.md); Station backlog) render from static same-origin JSON and don't depend on the Worker. When GoatCounter is unreachable or the admin token is invalid, those cards still render — only the telemetry tiles show a fallback message. The per-source inventory lives on `station-tracker.html` (Sources tab), not here.
+The Worker still serves the admin endpoints that page used, behind the `ADMIN_TOKEN` bearer: `/api/everything`, `/api/totals`, `/api/top-stations`, `/api/errors`, `/api/reports`, `/api/tabs`, `/api/genres`, `/api/favorites`. All accept `?days=N` (1–90). No page reads them now; call them with `curl -H "Authorization: Bearer $ADMIN_TOKEN"`. The browser never sees the GoatCounter API token.
 
 To re-deploy the Worker after editing `src/index.ts`:
 
@@ -722,4 +710,3 @@ cd worker
 npx wrangler deploy
 ```
 
-Dashboard pulls fresh data on next refresh.

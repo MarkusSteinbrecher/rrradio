@@ -13,7 +13,7 @@ describe('listenerFigures', () => {
     const f = listenerFigures({
       range_days: 7,
       days: ['2026-12-19'],
-      totals: { total: 900 },
+      totals: { total: 900, total_events: 300 },
       top_stations: { items: [], total: 1200, distinct_stations: 80 },
       platforms: {
         totals: { all: 1200, ios: 200 },
@@ -26,7 +26,7 @@ describe('listenerFigures', () => {
     expect(f.map((x) => [x.key, x.value])).toEqual([
       ['plays', 1200],
       ['plays-long', null],
-      ['visits', 900],
+      ['visits', 600],
       ['stations', 85],
       ['downloads', 3210],
     ]);

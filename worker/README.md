@@ -2,11 +2,10 @@
 
 Cloudflare Worker that solves four problems for the rrradio app:
 
-1. **GoatCounter token shielding** — the admin dashboard at
-   `https://<host>/rrradio/dashboard.html` reads aggregated stats
-   without ever seeing the GC API token. The token stays as a
-   Cloudflare secret on the Worker side; the dashboard authenticates
-   with a separate `ADMIN_TOKEN`.
+1. **GoatCounter token shielding** — the app's Stats sheet and the
+   station dashboard at `/dashboard` read aggregated stats without ever
+   seeing the GC API token. The token stays as a Cloudflare secret on
+   the Worker side; the admin endpoints need a separate `ADMIN_TOKEN`.
 2. **Broadcaster CORS workaround** — many now-playing JSON APIs are
    useful but don't ship `Access-Control-Allow-Origin`. A generic
    `/api/public/proxy?url=…` route with a regex allowlist gives the
@@ -262,15 +261,7 @@ secret set to the Worker's `ADMIN_TOKEN` value.
    Wrangler prints the deployed URL — something like
    `https://rrradio-stats.<your-subdomain>.workers.dev`.
 
-6. **Wire the dashboard**
-   - Open `../public/dashboard.html`
-   - Replace the `WORKER_URL` constant with the URL from step 5
-   - Commit and push (GH Pages redeploys automatically)
-
-7. **Open the dashboard**
-   - Visit `https://<your-host>/rrradio/dashboard.html`
-   - Paste the admin token from step 2 → unlock
-   - Token persists in localStorage
+6. **Point the app at it** — set the Worker URL in `src/config.ts` (`STATS_WORKER_BASE`), commit and push.
 
 ---
 

@@ -97,6 +97,6 @@ matter.
 - Not answered → stays in the queue. Unjudged candidates expire after 21
   days; the finder stops queueing at 400 waiting.
 
-The public dashboard (`/catalog-health`, under "Logo issues") shows how many
+The public dashboard (`/dashboard`, under "Logo issues") shows how many
 candidates are waiting and since when — a number that only grows means this
 session is not running.

@@ -1,7 +1,7 @@
 import { expect, test } from 'playwright/test';
 
 /**
- * Station dashboard at /catalog-health (docs/station-health.md, "Station dashboard").
+ * Station dashboard at /dashboard (docs/station-health.md, "Station dashboard").
  *
  * The data behind the page lives on the health-data branch and is fetched at
  * runtime, so this smoke deliberately asserts only what the built bundle
@@ -15,7 +15,7 @@ test.describe('station dashboard', () => {
     page.on('console', (msg) => {
       if (msg.type() === 'error' && /Content Security Policy/i.test(msg.text())) violations.push(msg.text());
     });
-    await page.goto('/catalog-health.html');
+    await page.goto('/dashboard.html');
     await expect(page).toHaveTitle(/Station dashboard/);
     await expect(page.locator('#theme-toggle svg')).toBeVisible();
 
@@ -37,7 +37,7 @@ test.describe('station dashboard', () => {
   });
 
   test('filters round-trip through the URL', async ({ page }) => {
-    await page.goto('/catalog-health.html?tier=curated&sort=plays&issue=any');
+    await page.goto('/dashboard.html?tier=curated&sort=plays&issue=any');
     const loaded = page.locator('#f-tier-curated');
     const failed = page.locator('#load-status.is-error');
     await expect(loaded.or(failed)).toBeVisible({ timeout: 20_000 });
@@ -50,7 +50,7 @@ test.describe('station dashboard', () => {
   });
 
   test('picking a count in a check lists those stations and shows a chip', async ({ page }) => {
-    await page.goto('/catalog-health.html');
+    await page.goto('/dashboard.html');
     const key = page.locator('#checks .check__key:not(:disabled):not(.check__key--static)').first();
     const failed = page.locator('#load-status.is-error');
     await expect(key.or(failed)).toBeVisible({ timeout: 20_000 });
@@ -64,7 +64,7 @@ test.describe('station dashboard', () => {
   });
 
   test('picking a listener country scopes the page to its stations', async ({ page }) => {
-    await page.goto('/catalog-health.html');
+    await page.goto('/dashboard.html');
     const loaded = page.locator('#f-q');
     const failed = page.locator('#load-status.is-error');
     await expect(loaded.or(failed)).toBeVisible({ timeout: 20_000 });
@@ -78,7 +78,7 @@ test.describe('station dashboard', () => {
   });
 
   test('the info button opens the station-info card', async ({ page }) => {
-    await page.goto('/catalog-health.html');
+    await page.goto('/dashboard.html');
     const loaded = page.locator('#f-q');
     const failed = page.locator('#load-status.is-error');
     await expect(loaded.or(failed)).toBeVisible({ timeout: 20_000 });

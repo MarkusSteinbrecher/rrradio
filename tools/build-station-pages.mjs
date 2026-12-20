@@ -720,7 +720,7 @@ const coreEntries = [
     priority: '0.8',
   })),
   { loc: `${SITE}/recently-added/`, lastmod: today, changefreq: 'daily', priority: '0.7' },
-  { loc: `${SITE}/catalog-health`, lastmod: today, changefreq: 'daily', priority: '0.6' },
+  { loc: `${SITE}/dashboard`, lastmod: today, changefreq: 'daily', priority: '0.6' },
 ];
 const stationSitemapEntries = stations
   .filter((s) => indexableIds.has(s.id))

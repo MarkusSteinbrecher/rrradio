@@ -109,7 +109,7 @@ Shared sheet parts: `.sheet-head` (title or tabs, close button), `.sheet-body`, 
 
 ## Other pages
 
-Separate HTML pages with their own stylesheets, not part of the app shell: the station tracker (`station-tracker.html`, `src/tracker/`), the catalog health dashboard (`catalog-health.html`, `src/health/`), the static station and genre pages (`tools/build-station-pages.mjs`), and `public/privacy.html`.
+Separate HTML pages with their own stylesheets, not part of the app shell: the station tracker (`station-tracker.html`, `src/tracker/`), the station dashboard at `/dashboard` (`dashboard.html`, `src/health/`), the static station and genre pages (`tools/build-station-pages.mjs`), and `public/privacy.html`.
 
 ## Token mapping
 
