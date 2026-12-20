@@ -124,6 +124,7 @@ describe('appStoreView', () => {
         downloads: 40,
         redownloads: 6,
         through: '2026-12-18',
+        since: '2026-11-30',
         recent: { days: 30, downloads: 12, redownloads: 3, updates: 20 },
         per_day: [{ day: '2026-12-18', downloads: 12, redownloads: 3, updates: 20 }],
         countries: [
@@ -135,12 +136,12 @@ describe('appStoreView', () => {
     };
     const v = appStoreView(payload);
     expect(v?.countries).toEqual([
-      { cc: 'DE', total: 35 },
-      { cc: 'AT', total: 5 },
+      { cc: 'DE', total: 35, first: 30, again: 5 },
+      { cc: 'AT', total: 5, first: 4, again: 1 },
     ]);
     expect(v?.days).toHaveLength(1);
     const tile = listenerFigures(payload).find((f) => f.key === 'downloads');
     expect(tile?.value).toBe(46);
-    expect(tile?.sub).toBe('all time · 15 in the last 30 days');
+    expect(tile?.sub).toBe('since 30 Nov 2026 · 15 in the last 30 days');
   });
 });

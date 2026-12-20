@@ -248,6 +248,11 @@ export class FakeStatement {
         return result([{ downloads, through: days[days.length - 1] }]);
       }
 
+      case APP_STORE_SQL.selectSince: {
+        const days = db.units.filter((u) => u.units > 0).map((u) => u.day).sort();
+        return result([{ since: days[0] ?? null }]);
+      }
+
       case APP_STORE_SQL.selectKinds: {
         const sums = new Map<string, number>();
         for (const u of db.units) sums.set(u.kind, (sums.get(u.kind) ?? 0) + u.units);

@@ -72,6 +72,7 @@ import {
   type Grade,
 } from './score';
 import { STATS_WORKER_BASE } from '../config';
+import { dayLabel } from '../dashboard';
 import { flagEmoji } from '../station-display';
 import { appStoreView, totalDownloads, listenerCharts, listenerCountries, listenerFigures, type ListenerFigure, type ListenerPayload } from './listeners';
 import { bootstrapTheme, wireThemeToggle } from './theme';
@@ -594,24 +595,35 @@ function renderAppStore(): void {
   must('downloads-note').textContent =
     `Last ${r.days} days: ${fmtInt(totalDownloads(r))} downloads (${fmtInt(r.downloads)} first-time, ${fmtInt(r.redownloads)} redownloads) ` +
     `and ${fmtInt(r.updates)} updates. From Apple's sales reports, through ${fmtDay(store.through)}.`;
+  const key = (): HTMLElement[] => [platformKey('web', 'First-time'), platformKey('ios', 'Redownloads')];
+  must('downloads-legend').replaceChildren(...key());
+  must('download-countries-legend').replaceChildren(...key());
+  // Drawn like the plays: first-time downloads below, redownloads on top.
   must('downloads-chart').replaceChildren(
-    columnChart(
+    platformColumns(
       store.days.map((d) => ({
         day: d.day,
-        label: fmtDay(d.day),
-        value: Math.max(0, totalDownloads(d)),
-        detail: [`${fmtInt(d.downloads)} first-time`, `${fmtInt(d.redownloads)} redownloads`, `${fmtInt(d.updates)} updates`],
+        label: dayLabel(d.day, store.days.length),
+        web: Math.max(0, d.downloads),
+        ios: Math.max(0, d.redownloads),
       })),
-      'downloads',
+      true,
+      { unit: 'downloads', web: 'first-time', ios: 'redownloads', dense: true },
     ),
   );
   must('download-countries-chart').replaceChildren(
     hbarChart(
-      store.countries.slice(0, LISTENER_COUNTRIES).map((c) => ({ key: c.cc, label: countryName(c.cc), value: c.total })),
+      store.countries.slice(0, LISTENER_COUNTRIES).map((c) => ({
+        key: c.cc,
+        label: countryName(c.cc),
+        value: c.total,
+        platform: { web: Math.max(0, c.first), ios: Math.max(0, c.again) },
+      })),
       {
         selected: view.f.cc === 'all' ? null : view.f.cc,
         onSelect: (cc) => pick('cc', cc),
         unit: 'downloads',
+        platformLabels: { web: 'first-time', ios: 'redownloads' },
         empty: 'No downloads reported yet.',
       },
     ),

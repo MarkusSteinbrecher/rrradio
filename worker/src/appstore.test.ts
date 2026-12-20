@@ -157,6 +157,7 @@ describe('syncAppStoreDownloads', () => {
       redownloads: 0,
       updates: 30,
       through: '2026-12-05',
+      since: '2026-12-04',
       recent: { days: 30, downloads: 12, redownloads: 0, updates: 30 },
       countries: [{ code: 'DE', downloads: 12, redownloads: 0 }],
     });

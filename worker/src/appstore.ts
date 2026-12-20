@@ -59,6 +59,7 @@ export const APP_STORE_SQL = {
   deleteUnits: 'DELETE FROM app_store_units WHERE day = ?',
   insertUnits: 'INSERT INTO app_store_units (day, country, kind, units) VALUES (?, ?, ?, ?)',
   selectTotal: 'SELECT SUM(units) AS downloads, MAX(day) AS through FROM app_store_downloads',
+  selectSince: 'SELECT MIN(day) AS since FROM app_store_units WHERE units > 0',
   selectKinds: 'SELECT kind, SUM(units) AS units FROM app_store_units GROUP BY kind',
   selectPerDay: 'SELECT day, kind, SUM(units) AS units FROM app_store_units WHERE day >= ? GROUP BY day, kind',
   selectCountries:
@@ -77,6 +78,9 @@ export interface UnitCounts {
 export interface AppStoreTotals extends UnitCounts {
   /** Last day counted, YYYY-MM-DD. */
   through: string;
+  /** Earliest stored day with any units; null when there is none.
+   *  Moves back while the first backfill runs. */
+  since: string | null;
   /** The last RECENT_DAYS days up to `through`, summed. */
   recent: UnitCounts & { days: number };
   /** Those days one by one, oldest first, days without units included. */
@@ -275,6 +279,7 @@ export async function appStoreTotals(env: Env): Promise<AppStoreTotals | null> {
     recent[key] += d.units;
   }
 
+  const earliest = await env.DB.prepare(APP_STORE_SQL.selectSince).first<{ since: string | null }>();
   const countries = await env.DB.prepare(APP_STORE_SQL.selectCountries)
     .bind(MAX_COUNTRIES)
     .all<{ country: string; downloads: number; redownloads: number }>();
@@ -286,6 +291,7 @@ export async function appStoreTotals(env: Env): Promise<AppStoreTotals | null> {
     redownloads: all.redownloads,
     updates: all.updates,
     through: row.through,
+    since: earliest?.since ?? null,
     recent,
     per_day: [...perDay.values()],
     countries: countries.results

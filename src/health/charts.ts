@@ -80,12 +80,15 @@ export interface HBarOptions {
   /** What one unit is, for tooltips and screen readers ("stations"). */
   unit: string;
   splitLabels?: Record<keyof Split, string>;
+  /** Names of the two `platform` parts, when they are not web and iOS. */
+  platformLabels?: { web: string; ios: string };
   empty?: string;
 }
 
 export function hbarChart(items: HBarItem[], opts: HBarOptions): HTMLElement {
   if (items.length === 0) return el('p', { class: 'chart-empty' }, opts.empty ?? 'Nothing matches the filters.');
   const max = Math.max(...items.map((i) => i.value), 1);
+  const parts = opts.platformLabels ?? { web: 'web', ios: 'iOS' };
   const list = el('ul', { class: `hbars${opts.selected ? ' has-pick' : ''}` });
   for (const item of items) {
     const picked = item.key === opts.selected;
@@ -130,7 +133,7 @@ export function hbarChart(items: HBarItem[], opts: HBarOptions): HTMLElement {
     if (item.split && opts.splitLabels) {
       for (const g of ['good', 'weak', 'bad'] as const) words.push(`${fmtInt(item.split[g])} ${opts.splitLabels[g]}`);
     }
-    if (item.platform) words.push(`${fmtInt(item.platform.web)} web`, `${fmtInt(item.platform.ios)} iOS`);
+    if (item.platform) words.push(`${fmtInt(item.platform.web)} ${parts.web}`, `${fmtInt(item.platform.ios)} ${parts.ios}`);
     button.setAttribute('aria-label', `${words.join(', ')}. ${picked ? 'Selected; press to clear.' : 'Press to filter.'}`);
     button.addEventListener('click', () => {
       hideTip();
@@ -144,7 +147,10 @@ export function hbarChart(items: HBarItem[], opts: HBarOptions): HTMLElement {
         }
       }
       if (item.platform) {
-        lines.push(platformKey('web', `${fmtInt(item.platform.web)} web`), platformKey('ios', `${fmtInt(item.platform.ios)} iOS`));
+        lines.push(
+          platformKey('web', `${fmtInt(item.platform.web)} ${parts.web}`),
+          platformKey('ios', `${fmtInt(item.platform.ios)} ${parts.ios}`),
+        );
       }
       lines.push(picked ? 'Click to clear' : 'Click to filter');
       return lines;
@@ -205,10 +211,17 @@ export interface PlatformDay {
 
 /** One stacked column per day, web below and iOS on top, with the
  *  day's total above it (the Stats sheet's "Plays per day"). */
-export function platformColumns(days: PlatformDay[], split: boolean): HTMLElement {
-  if (days.length === 0) return el('p', { class: 'chart-empty' }, 'No plays to show.');
+export function platformColumns(
+  days: PlatformDay[],
+  split: boolean,
+  /** Other wording for charts that reuse the two-part column, and
+   *  `dense` for a month of days instead of a week. */
+  opts: { unit?: string; web?: string; ios?: string; dense?: boolean } = {},
+): HTMLElement {
+  const unit = opts.unit ?? 'plays';
+  if (days.length === 0) return el('p', { class: 'chart-empty' }, `No ${unit} to show.`);
   const max = Math.max(...days.map((d) => d.web + d.ios), 1);
-  const plot = el('div', { class: 'pcols', role: 'img' });
+  const plot = el('div', { class: `pcols${opts.dense ? ' pcols--dense' : ''}`, role: 'img' });
   for (const d of days) {
     const total = d.web + d.ios;
     const stack = el('span', { class: 'pcol__stack' });
@@ -226,14 +239,19 @@ export function platformColumns(days: PlatformDay[], split: boolean): HTMLElemen
       el('span', { class: 'pcol__day sd-num' }, d.label),
     );
     hover(col, () => {
-      const lines: (string | Node)[] = [`${d.day} · ${fmtInt(total)} plays`];
-      if (split) lines.push(platformKey('web', `${fmtInt(d.web)} web`), platformKey('ios', `${fmtInt(d.ios)} iOS`));
+      const lines: (string | Node)[] = [`${d.day} · ${fmtInt(total)} ${unit}`];
+      if (split) {
+        lines.push(
+          platformKey('web', `${fmtInt(d.web)} ${opts.web ?? 'web'}`),
+          platformKey('ios', `${fmtInt(d.ios)} ${opts.ios ?? 'iOS'}`),
+        );
+      }
       return lines;
     });
     plot.append(col);
   }
   const sum = days.reduce((n, d) => n + d.web + d.ios, 0);
-  plot.setAttribute('aria-label', `${fmtInt(sum)} plays over ${days.length} days, at most ${fmtInt(max)} on one day.`);
+  plot.setAttribute('aria-label', `${fmtInt(sum)} ${unit} over ${days.length} days, at most ${fmtInt(max)} on one day.`);
   return plot;
 }
 
