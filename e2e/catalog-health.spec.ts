@@ -91,4 +91,16 @@ test.describe('station dashboard', () => {
     await expect(card.locator('.info__cell')).toHaveCount(3);
     await expect(card.locator('a.info__row', { hasText: 'Tracker' })).toHaveAttribute('href', /station-tracker\.html#\/station\//);
   });
+
+  test('the built page keeps its palette (colours survive the CSS build)', async ({ page }) => {
+    // The build lowers light-dark(); a missing color-scheme rule once left
+    // every colour invalid in production while the dev server looked fine.
+    await page.goto('/dashboard.html');
+    await expect(page.locator('#kpis .tile').first()).toBeVisible();
+    const colours = await page.evaluate(() => {
+      const bg = (sel: string): string => getComputedStyle(document.querySelector(sel) as Element).backgroundColor;
+      return [bg('#masthead'), bg('#kpis .tile')];
+    });
+    for (const c of colours) expect(c).not.toBe('rgba(0, 0, 0, 0)');
+  });
 });

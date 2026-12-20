@@ -10,6 +10,15 @@
 
 @import '../fonts.css';
 
+/* Stated here as well as in SteinerDesign: the build lowers light-dark()
+   into a pair of helper variables, and it only defines those variables
+   where it sees color-scheme in this file. Without these rules every
+   palette colour below is invalid in the built page (no backgrounds, no
+   borders, no bars). */
+:root { color-scheme: light dark; }
+[data-theme='light'] { color-scheme: light; }
+[data-theme='dark'] { color-scheme: dark; }
+
 :root {
   /* The app's two palettes. light-dark() follows color-scheme, which
      SteinerDesign switches from the OS or from <html data-theme>. */
@@ -952,8 +961,10 @@ html { scroll-behavior: smooth; }
   padding-inline: var(--space-gutter);
 }
 @media (max-width: 760px) {
-  /* Three rows of controls are too much to pin on a phone. */
-  .filterbar { position: static; }
+  /* Three rows of controls are too much to pin on a phone. There the
+     bar sits in the Stations section (placeFilterBar in main.ts). */
+  .filterbar { position: static; padding-block: 0 var(--space-3); border-bottom: 0; }
+  .stations .filterbar__inner { padding-inline: 0; }
 }
 
 /* ── Section headlines ───────────────────────────────────────────── */
@@ -1033,7 +1044,7 @@ html { scroll-behavior: smooth; }
 .donut__web { stroke: var(--plat-web); }
 .donut__ios { stroke: var(--plat-ios); }
 @media (max-width: 760px) {
-  /* No room beside the number on a phone; the split stays as text. */
-  .tile--donut { padding-right: var(--space-4); }
-  .donut { display: none; }
+  /* A half-width tile has no room for the ring, so the plays tiles
+     take the full row on a phone. */
+  #listener-kpis .tile--donut { grid-column: 1 / -1; }
 }
