@@ -366,7 +366,9 @@ DataStore receipt store (`rrradio.broken-receipts.v1`), an on-foreground
 batched status poll (`MainActivity.onStart`), the per-station status line in
 the station-info details, a resolved notice via the root Snackbar (dismissal
 marks seen; the seen flag persists), 90d/7d retention, and the `mailto:`
-fallback on POST failure. `BrokenStationReporter` is the POST/GET integration
+fallback on POST failure. With an open report for the station the sheet opens
+as an update and sends the receipt id as `reportId` (follow-ups, #863).
+`BrokenStationReporter` is the POST/GET integration
 point; only the station id/name + category reach the local diagnostics
 breadcrumb (never user-authored text). Receipts are excluded from the SAF
 backup.
@@ -379,7 +381,7 @@ backup.
 | Category single-select in the report sheet | Supported | Reference | Supported |
 | Optional comment (`other` requires it) | Supported | Reference | Supported |
 | Store the `reportId` receipt locally | Supported (localStorage) | Reference | Supported (DataStore) |
-| Add to an open report instead of sending a second one (follow-ups) | Supported (report popup; no sent-reports list, the status line covers the report) | Reference | Planned |
+| Add to an open report instead of sending a second one (follow-ups) | Supported (report popup; no sent-reports list, the status line covers the report) | Reference | Supported (report sheet opens as an update; sent-reports page) |
 | Poll `report-status` on foreground | Supported (page load + tab visible) | Reference | Supported |
 | Per-station status line (received/confirmed/resolved) | Supported (station-info popup) | Reference | Supported |
 | Resolved notification (toast) | Supported (seen when shown) | Reference | Supported (root Snackbar; dismissal marks seen) |
@@ -430,9 +432,10 @@ backup.
 
 - iOS now ships the full client loop (sheet → receipt → poll → resolved toast),
   so the protocol is exercised end-to-end against the live server pipeline
-  (ingest → confirm → issue → resolve). Web ships the same loop (#614).
-  Android also sends the pre-#507 payload
-  fire-and-forget (single report button, no category sheet, no receipt loop).
+  (ingest → confirm → issue → resolve). Web ships the same loop (#614), and
+  so does Android (category sheet and receipts since 2026-07-02, follow-ups
+  since the 2026-11-28 rebuild: `openReceiptForStation` in `BrokenReports.kt`,
+  `reportId` sent from `RrradioViewModel`).
 - **Web marks a resolution seen when the toast is shown**, not on tap or after
   ~7 s on screen. It reuses the shared ~4 s toast (no tap target), so a
   resolution the user looked away from is not shown again.
