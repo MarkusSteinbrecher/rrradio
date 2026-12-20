@@ -4940,6 +4940,57 @@ body.is-playing .np-bottom .live-dot  {
   :root:not([data-theme]) .snow { color: #8fa6bd; }
 }
 
+/* ─── Seasonal top nav: Santa hat and sleigh ───
+   Pixel art to match the logo's blocks, shown while body.xmas is set
+   (snow season and the Season switch on). The colours are the drawing's
+   own, not roles: Santa red, fur white (a cool grey on the light page,
+   where white would vanish), skin, reindeer and sleigh browns, gold. */
+.xmas-hat, .xmas-sleigh { display: none; }
+.xr { fill: #d21f3c; } .xw { fill: #fff; } .xf { fill: #f1c9a5; }
+.xb { fill: #9a6a3a; } .xa { fill: #c9a36a; } .xn { fill: #ff3b30; }
+.xs { fill: #6b4423; } .xg { fill: #d4a017; } .xk { fill: #2a2a2a; }
+[data-theme="light"] .xw { fill: #c3ced9; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .xw { fill: #c3ced9; }
+}
+.wordmark { position: relative; }
+body.xmas .xmas-hat {
+  display: block;
+  position: absolute;
+  width: 15px;
+  left: -3px;
+  top: 7px;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.topnav { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  body.xmas .xmas-sleigh {
+    display: block;
+    position: absolute;
+    left: -70px;
+    top: calc(var(--safe-top) + 1px);
+    width: 62px;
+    pointer-events: none;
+    z-index: 3;
+    /* One pass a minute: 11s across, then out of sight until the next. */
+    animation: xmas-fly 60s linear 2s infinite both;
+  }
+  .xmas-sleigh__art {
+    display: block;
+    width: 100%;
+    animation: xmas-bob 1.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes xmas-fly {
+  0% { transform: translateX(0); }
+  18%, 100% { transform: translateX(calc(100vw + 140px)); }
+}
+@keyframes xmas-bob {
+  from { transform: translateY(0) rotate(-3deg); }
+  to { transform: translateY(3px) rotate(1deg); }
+}
+
 /* ─── Reduced motion ─── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
