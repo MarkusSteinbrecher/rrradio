@@ -20,6 +20,7 @@ import { MetadataPoller, icyFetcher } from './metadata';
 import { AudioPlayer } from './player';
 import { track } from './telemetry';
 import { pseudoFrequency } from './radioBrowser';
+import { withoutListed } from './rbBindings';
 import { PAGE_SIZE, fetchStations, searchStations } from './stations';
 import { GENRES, findGenre, stationMatchesGenre } from './genre-taxonomy';
 import { stationQualityBucket, type QualityBucket } from './quality';
@@ -2381,7 +2382,12 @@ function renderContent(): void {
         textQuery: query,
         featuredFirst: true,
       });
-      const results = refine(lastBrowseStations, { textQuery: query, featuredFirst: false });
+      // A Radio Browser row swapped for its curated station (#895) may
+      // already be listed under "My stations"; show it once.
+      const results = refine(withoutListed(lastBrowseStations, myFiltered), {
+        textQuery: query,
+        featuredFirst: false,
+      });
       $content.append(resultsRow(myFiltered.length + results.length));
       // Games whose teams or competition match ("DFB-Pokal", "Bayern").
       const games = searchSportItems(sportGames(), query);

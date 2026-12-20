@@ -4,6 +4,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { injectReviewsTranscript, loadAppReviews, reviewSlides } from './tools/lib/app-reviews.mjs';
+import { loadRbBindings } from './tools/lib/rb-bindings.mjs';
 
 // Build version stamp — short git SHA + ISO date. Audit #76: surfaces
 // in runtime error events so a regression can be tied back to a commit
@@ -282,6 +283,45 @@ function appReviewsPlugin(): Plugin {
   };
 }
 
+// Radio Browser bindings map (stationuuid → catalog id), served as
+// /rb-bindings.json. The web search fetches it the first time Radio
+// Browser returns results and shows the curated station in place of a raw
+// record bound to it (#895, src/rbBindings.ts). Derived here from
+// data/stations.yaml on every build, and on first request in the dev
+// server, so it is never committed and cannot lag behind the catalog a
+// deploy publishes.
+const RB_BINDINGS_FILE = 'rb-bindings.json';
+const rbBindingsSource = resolve(__dirname, 'data/stations.yaml');
+
+function rbBindingsPlugin(): Plugin {
+  let cached: { mtimeMs: number; body: string } | null = null;
+  const body = (): string => {
+    const mtimeMs = statSync(rbBindingsSource).mtimeMs;
+    if (!cached || cached.mtimeMs !== mtimeMs) {
+      cached = { mtimeMs, body: JSON.stringify(loadRbBindings(__dirname)) };
+    }
+    return cached.body;
+  };
+  return {
+    name: 'rrradio-rb-bindings',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: RB_BINDINGS_FILE, source: body() });
+    },
+    configureServer(server) {
+      server.middlewares.use(`/${RB_BINDINGS_FILE}`, (_req, res) => {
+        try {
+          const text = body();
+          res.statusCode = 200;
+          res.setHeader('content-type', 'application/json; charset=utf-8');
+          res.end(text);
+        } catch (err) {
+          sendJson(res, 500, { ok: false, error: err instanceof Error ? err.message : String(err) });
+        }
+      });
+    },
+  };
+}
+
 // rrradio is served from a custom domain root (https://rrradio.org), so
 // the base path is '/' in both production and development.
 export default defineConfig({
@@ -292,6 +332,7 @@ export default defineConfig({
     specSitePlugin(),
     versionFilePlugin(),
     appReviewsPlugin(),
+    rbBindingsPlugin(),
   ],
   define: {
     __BUILD_VERSION__: JSON.stringify(BUILD_VERSION),

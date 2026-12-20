@@ -155,6 +155,19 @@ Stations *without* a `stationuuid` (e.g. Grrif, anything RB doesn't index) keep 
 
 `auto-curate.mjs` is the natural place to populate these fields when importing a new station from RB; existing curated entries can be migrated one-by-one as drift PRs cycle through.
 
+### Search prefers the bound station (`rb-bindings.json`)
+
+Web text search also asks Radio Browser. A raw result whose `stationuuid` is bound to a published catalog station is the same station, usually with a worse stream, so search shows the catalog station in its place, once (#895, `src/rbBindings.ts`).
+
+`public/stations.json` does not carry `stationuuid`, so the app reads a separate map, `/rb-bindings.json`: `{ "<stationuuid>": "<catalog id>" }` for every published bound station (about 28,500 entries, 1.8 MB, about 0.9 MB gzipped). A station the catalog collapse folded into another maps to the id it publishes under. The app fetches the map the first time a Radio Browser search returns results, never at boot. If the fetch fails, search shows the raw results.
+
+The map is **not committed and needs no manual step**. `rbBindingsPlugin` in `vite.config.ts` derives it from `data/stations.yaml`, `public/stations.json` and `public/dedup-report.json` (`tools/lib/rb-bindings.mjs`, no network) on every `vite build`, and on first request in the dev server. Every deploy therefore publishes a map that matches the catalog of the same commit, including commits from the catalog automation.
+
+```bash
+npm run rb-bindings                              # inspect: writes .cache/rb-bindings.json
+npm run rb-bindings -- --lookup <stationuuid>    # which catalog id a record resolves to
+```
+
 ## Per-station curation process
 
 See `docs/curation-checklist.md` for the full per-activity playbook. The standard sequence for promoting a `stream-only` station toward `working`:

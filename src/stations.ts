@@ -1,6 +1,7 @@
-import { BUILTIN_STATIONS } from './builtins';
+import { BUILTIN_STATIONS, loadBuiltinStations } from './builtins';
 import { findGenre } from './genre-taxonomy';
 import { normalizeStreamUrl, radioBrowser } from './radioBrowser';
+import { loadRbBindings, preferCurated } from './rbBindings';
 import type { Station } from './types';
 
 /** Hide Radio Browser rows that point at a stream URL we already curate:
@@ -16,6 +17,17 @@ export function hideCuratedCollisions(stations: Station[], curatedStations: read
     for (const v of s.streams ?? []) curated.add(normalizeStreamUrl(v.url));
   }
   return stations.filter((s) => !curated.has(normalizeStreamUrl(s.streamUrl)));
+}
+
+/** Radio Browser results as search shows them: rows for a stream the
+ *  catalog already plays are hidden, and a row for a Radio Browser record
+ *  a catalog station is bound to becomes that station (#895). The
+ *  bindings map is only fetched once there are results to check. */
+async function curatedView(results: Station[]): Promise<Station[]> {
+  const visible = hideCuratedCollisions(results);
+  if (visible.length === 0) return visible;
+  const [bindings, curated] = await Promise.all([loadRbBindings(), loadBuiltinStations()]);
+  return preferCurated(visible, bindings, curated);
 }
 
 /**
@@ -75,7 +87,7 @@ export async function fetchStations(offset = 0): Promise<Station[]> {
     });
     // SEED_STATIONS is the offline fallback; only use it for the
     // first page when Radio Browser returned nothing.
-    if (stations.length > 0) return hideCuratedCollisions(stations);
+    if (stations.length > 0) return await curatedView(stations);
     return offset === 0 ? SEED_STATIONS : [];
   } catch {
     return offset === 0 ? SEED_STATIONS : [];
@@ -147,7 +159,7 @@ export async function searchStations(filter: StationFilter): Promise<Station[]> 
       limit: PAGE_SIZE,
       offset: filter.offset,
     });
-    return hideCuratedCollisions(stations);
+    return await curatedView(stations);
   } catch {
     return [];
   }
