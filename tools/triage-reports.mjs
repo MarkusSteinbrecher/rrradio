@@ -21,6 +21,12 @@
  *     held reports as `not-reproducible` once they are older than
  *     HOLD_MAX_DAYS and have been listed for DIGEST_GRACE_DAYS (#819).
  *
+ * A report for a station outside the catalog (#822) names a Radio Browser
+ * record or a station the reporter added themself. The first is looked up
+ * by uuid and its stream probed; the second, and a record Radio Browser no
+ * longer has, cannot be checked by anyone: held reports for those are
+ * resolved as `not-reproducible` at once.
+ *
  * P1 built ingest + receipts + manual resolve; P3 will have a curation
  * agent propose the catalog-fix PR. This sits in between: it is the
  * "received → confirmed → an issue exists" step. A human still merges
@@ -116,6 +122,39 @@ export function streamProbeFailed({ verdict, errored }) {
 export function faviconProbeFailed({ status, errored }) {
   if (errored) return true;
   return status === 404;
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** What a station id outside the catalog refers to: a Radio Browser record
+ *  (the web app reports the bare uuid, the iOS app `rb-<uuid>`), a station
+ *  the reporter added themself (`custom-…`), or neither. */
+export function externalStationRef(stationId) {
+  const id = String(stationId ?? '');
+  const uuid = id.startsWith('rb-') ? id.slice(3) : id;
+  if (UUID_RE.test(uuid)) return { kind: 'radio-browser', uuid: uuid.toLowerCase() };
+  if (id.startsWith('custom-')) return { kind: 'custom' };
+  return { kind: 'unknown' };
+}
+
+function hostOf(url) {
+  try {
+    return new URL(url).hostname.toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+/** A line for the issue when the reporter's app played the station from a
+ *  host the catalog does not list for it (its own stream or a variant):
+ *  an old catalog copy on the device, or a redirect. Null when they agree
+ *  or either side is unknown. */
+export function streamHostNote(reportedHost, entry) {
+  const reported = String(reportedHost ?? '').trim().toLowerCase();
+  if (!reported || !entry?.streamUrl) return null;
+  const hosts = [entry.streamUrl, ...(entry.streams ?? []).map((v) => v.url)].map(hostOf).filter(Boolean);
+  if (!hosts.length || hosts.includes(reported)) return null;
+  return `The reporter's app played it from \`${reported}\`; the catalog lists \`${[...new Set(hosts)].join('`, `')}\`.`;
 }
 
 /** Confirm a (station, category) group when the probe failed or enough
@@ -218,7 +257,11 @@ export function planStation(station, probes, { threshold = DEFAULT_THRESHOLD } =
     const willConfirm = decideConfirm({ probeFailed, count: cat.count, threshold });
     const alreadyConfirmed = cat.confirmedCount > 0;
     const comments = cat.comments.map(sanitizeComment).filter(Boolean);
-    const probeEvidence = probe ? probe.evidence : kind ? 'not probed (no catalog entry)' : 'not probe-able';
+    const probeEvidence = probe
+      ? probe.evidence
+      : kind
+        ? `not probed (${(kind === 'stream' && probes.streamUnprobed) || 'no catalog entry'})`
+        : 'not probe-able';
     // A category nothing can probe never confirms below the threshold, so
     // a reporter's words would be read by nobody. Hand them to a human
     // without confirming anything (#820).
@@ -372,15 +415,20 @@ export function buildDigestComment(newEntries, expiredCount) {
   return lines.join('\n');
 }
 
-export function buildIssueBody(station, plan, { catalogPresent, generatedAt, runUrl } = {}) {
+export function buildIssueBody(station, plan, { catalogPresent, external, hostNote, generatedAt, runUrl } = {}) {
   const lines = [];
   lines.push(stationMarker(station.stationId));
   lines.push('');
   lines.push(`**Station:** ${station.stationName} · \`${station.stationId}\``);
   if (station.streamHost) lines.push(`**Stream host:** \`${station.streamHost}\``);
+  if (hostNote) lines.push(hostNote);
   if (catalogPresent === false) {
     lines.push('');
-    lines.push('> ⚠️ Not found in the bundled catalog (custom or unknown id) — stream/logo could not be auto-probed; confirmation is report-threshold only.');
+    lines.push(
+      external
+        ? `> ⚠️ Not in the catalog: ${external}`
+        : '> ⚠️ Not found in the bundled catalog (custom or unknown id) — stream/logo could not be auto-probed; confirmation is report-threshold only.',
+    );
   }
   lines.push('');
   lines.push('_Automated triage — confirmed by stream/favicon probe or report threshold. A human merges the fix and closes this issue with a `resolved:*` label to notify reporters._');
@@ -434,6 +482,30 @@ async function probeStream(streamUrl, timeoutMs) {
   } catch (err) {
     void timeoutMs;
     return { failed: true, evidence: `connection failed: ${String(err?.message ?? err).slice(0, 160)}` };
+  }
+}
+
+const RB_BASE = 'https://de1.api.radio-browser.info';
+
+/** The stream of a Radio Browser record, by uuid. `{url}` when the record
+ *  exists, `{gone: true}` when Radio Browser answers without it, and
+ *  `{error}` when it could not be asked. */
+async function radioBrowserStream(uuid, timeoutMs) {
+  const t = withTimeout(timeoutMs);
+  try {
+    const res = await fetch(`${RB_BASE}/json/stations/byuuid/${uuid}`, {
+      signal: t.signal,
+      headers: { 'User-Agent': 'rrradio-triage/1.0 (+https://rrradio.org)' },
+    });
+    if (!res.ok) return { error: `Radio Browser answered HTTP ${res.status}` };
+    const list = await res.json();
+    const rec = Array.isArray(list) ? list[0] : null;
+    const url = rec?.url_resolved || rec?.url || '';
+    return rec && url ? { url } : { gone: true };
+  } catch (err) {
+    return { error: `Radio Browser lookup failed: ${String(err?.message ?? err).slice(0, 100)}` };
+  } finally {
+    t.done();
   }
 }
 
@@ -605,6 +677,7 @@ async function main() {
   let issuesOpened = 0;
   let issuesUpdated = 0;
   const heldStations = []; // stations with no issue this run → digest
+  const uncheckableIds = []; // held reports nobody can check → resolved now
 
   for (const station of stations.values()) {
     if (processed >= MAX_STATIONS_PER_RUN) {
@@ -619,6 +692,35 @@ async function main() {
     const needFavicon = cats.some((c) => CATEGORY_PROBE[c] === 'favicon');
     const probes = {};
     if (needStream && entry?.streamUrl) probes.stream = await probeStream(entry.streamUrl, timeoutMs);
+    // Outside the catalog (#822): a Radio Browser record still has a
+    // stream to probe; a custom station, or a record that is gone, has
+    // nothing anyone but the reporter can check.
+    let external = null;
+    let uncheckable = false;
+    if (!entry) {
+      const ref = externalStationRef(station.stationId);
+      if (ref.kind === 'radio-browser') {
+        const rb = await radioBrowserStream(ref.uuid, timeoutMs);
+        if (rb.url) {
+          external = 'a Radio Browser record; its stream was probed.';
+          if (needStream) {
+            const probe = await probeStream(rb.url, timeoutMs);
+            probes.stream = { ...probe, evidence: `Radio Browser stream on ${hostOf(rb.url) || 'unknown host'}: ${probe.evidence}`.slice(0, 240) };
+          }
+        } else if (rb.gone) {
+          external = 'Radio Browser no longer has this record; nothing to probe.';
+          probes.streamUnprobed = 'Radio Browser no longer has the record';
+          uncheckable = true;
+        } else {
+          external = `a Radio Browser record that could not be looked up (${rb.error}).`;
+          probes.streamUnprobed = rb.error;
+        }
+      } else if (ref.kind === 'custom') {
+        external = 'a station the reporter added themself; only they can check it.';
+        probes.streamUnprobed = "the reporter's own station";
+        uncheckable = true;
+      }
+    }
     const favUrl = entry ? faviconUrl(entry.favicon) : null;
     if (needFavicon && favUrl) probes.favicon = await probeFavicon(favUrl, timeoutMs);
 
@@ -627,6 +729,12 @@ async function main() {
       console.log(
         `  ${station.stationId}: ${cats.join(',')} → ${plan.shouldOpenIssue ? `${plan.confirmCategories.length || !plan.needsReview ? 'confirm' : 'review'}[${plan.labelCategories.join(',')}]` : 'hold (no confirmation yet)'}`,
       );
+    }
+    if (!plan.shouldOpenIssue && uncheckable) {
+      // Nothing will ever confirm these: answer the reporters now and
+      // keep them out of the digest.
+      uncheckableIds.push(...plan.held.flatMap((c) => (c.rows ?? []).map((r) => r.id)));
+      continue;
     }
     if (!plan.shouldOpenIssue) {
       // Held categories of a station that does get an issue ride along
@@ -641,7 +749,13 @@ async function main() {
     }
 
     const title = buildIssueTitle(station);
-    const body = buildIssueBody(station, plan, { catalogPresent: Boolean(entry), generatedAt, runUrl });
+    const body = buildIssueBody(station, plan, {
+      catalogPresent: Boolean(entry),
+      external,
+      hostNote: streamHostNote(station.streamHost, entry),
+      generatedAt,
+      runUrl,
+    });
     const labels = issueLabels(plan.labelCategories, { needsReview: plan.needsReview });
 
     if (dryRun) {
@@ -701,6 +815,14 @@ async function main() {
   }
   const newIds = new Set(newlyHeld(previous, [...listedSince.keys()]));
   const newEntries = entries.filter((e) => newIds.has(e.stationId));
+
+  if (uncheckableIds.length) {
+    if (dryRun) console.log(`  [dry-run] would resolve ${uncheckableIds.length} held report(s) for stations outside the catalog`);
+    else {
+      const done = await workerResolve(base, adminToken, uncheckableIds, 'not-reproducible');
+      console.log(`  resolved ${done} held report(s) for stations nobody can check (not-reproducible)`);
+    }
+  }
 
   if (dryRun) {
     console.log(`  [dry-run] would list ${entries.length} station(s) in the digest issue`);
