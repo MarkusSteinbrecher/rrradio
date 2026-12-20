@@ -18,6 +18,8 @@ import {
   newlyHeld,
   buildDigestBody,
   buildDigestComment,
+  externalStationRef,
+  streamHostNote,
 } from './triage-reports.mjs';
 
 // The exact marker regex the resolve-reports.yml workflow greps with.
@@ -434,5 +436,39 @@ describe('held reports digest (#819)', () => {
     expect(buildDigestComment([], 0)).toBe('');
     expect(buildDigestComment([entry], 0)).toContain('**New on hold (1):**');
     expect(buildDigestComment([], 2)).toContain('2 held report(s) aged out');
+  });
+});
+
+describe('stations outside the catalog (#822)', () => {
+  const uuid = 'fd35b7de-99a6-4257-ba41-fe85c9fc2966';
+  it('reads what a station id refers to', () => {
+    expect(externalStationRef(uuid)).toEqual({ kind: 'radio-browser', uuid });
+    expect(externalStationRef(`rb-${uuid.toUpperCase()}`)).toEqual({ kind: 'radio-browser', uuid });
+    expect(externalStationRef('custom-abc')).toEqual({ kind: 'custom' });
+    expect(externalStationRef('ch-gds-fm')).toEqual({ kind: 'unknown' });
+    expect(externalStationRef(undefined)).toEqual({ kind: 'unknown' });
+  });
+
+  it('notes a reported stream host the catalog does not list', () => {
+    const entry = { streamUrl: 'https://live.gds.fm/main.mp3', streams: [{ url: 'https://cdn.gds.fm/low.aac' }] };
+    expect(streamHostNote('LIVE.gds.fm', entry)).toBeNull();
+    expect(streamHostNote('cdn.gds.fm', entry)).toBeNull();
+    expect(streamHostNote('old.example.com', entry)).toContain('`old.example.com`');
+    expect(streamHostNote('old.example.com', entry)).toContain('`live.gds.fm`, `cdn.gds.fm`');
+    expect(streamHostNote('', entry)).toBeNull();
+    expect(streamHostNote('old.example.com', null)).toBeNull();
+  });
+
+  it('says why a stream was not probed, and shows the external note in the issue', () => {
+    const station = aggregate([{ id: 1, stationId: 'custom-1', stationName: 'Mine', category: 'no-audio', status: 'received' }]).get('custom-1');
+    const plan = planStation(station, { streamUnprobed: "the reporter's own station" }, { threshold: 2 });
+    expect(plan.shouldOpenIssue).toBe(false);
+    expect(plan.held[0].probeEvidence).toBe("not probed (the reporter's own station)");
+
+    const open = planStation(station, { stream: { failed: true, evidence: 'Radio Browser stream on a.example: broken-4xx: HTTP 404' } });
+    const body = buildIssueBody(station, open, { catalogPresent: false, external: 'a Radio Browser record; its stream was probed.' });
+    expect(body).toContain('Not in the catalog: a Radio Browser record; its stream was probed.');
+    expect(body).toContain('Radio Browser stream on a.example');
+    expect(buildIssueBody(station, open, { catalogPresent: false })).toContain('Not found in the bundled catalog');
   });
 });
