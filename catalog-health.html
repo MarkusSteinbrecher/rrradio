@@ -67,7 +67,6 @@
     <nav class="secnav" id="secnav" aria-label="Dashboard sections">
       <a class="secnav__link" href="#sec-listeners">Listeners</a>
       <a class="secnav__link" href="#sec-health">Health</a>
-      <a class="secnav__link" href="#sec-quality">Quality</a>
       <a class="secnav__link" href="#stations">Stations</a>
       <a class="secnav__link" href="#sec-history">History</a>
     </nav>
@@ -137,16 +136,16 @@
         <section class="kpis" id="sec-health" aria-labelledby="health-kpi-title">
           <h2 id="health-kpi-title" class="kpis__heading">Station health</h2>
           <ul id="kpis" class="kpis__list"></ul>
+          <div class="panels panels--quality">
+            <article class="panel" id="sec-quality" aria-labelledby="checks-title">
+              <header class="panel__head"><h3 id="checks-title" class="panel__title">Quality by check</h3></header>
+              <p class="panel__note">Share of checked stations that pass. Pick a count to list those stations.</p>
+              <ul id="checks" class="checks"></ul>
+            </article>
+
+          </div>
         </section>
 
-        <section class="panels panels--quality" aria-label="Quality">
-          <article class="panel" id="sec-quality" aria-labelledby="checks-title">
-            <header class="panel__head"><h2 id="checks-title" class="panel__title">Quality by check</h2></header>
-            <p class="panel__note">Share of checked stations that pass. Pick a count to list those stations.</p>
-            <ul id="checks" class="checks"></ul>
-          </article>
-
-        </section>
 
         <section class="stations" id="stations" aria-labelledby="stations-title">
           <header class="panel__head">

@@ -632,7 +632,7 @@ healthy the catalog is, and what to fix next. It is public. (The older
   (`/`, `/?tab=fav`, `/?tab=library`). The dashboard itself is a small chart
   icon, lit on this page; the same icon sits in the app's nav as
   `#dashboard-link`, `hidden` until the dashboard is announced there. Under
-  the nav is the page's section nav (Listeners, Health, Quality, Stations,
+  the nav is the page's section nav (Listeners, Health, Stations,
   History), centred, which marks the section in view. Both stay pinned. The
   filter bar sits under them and is pinned too on desktop (not on phones),
   and the table head pins under whatever is pinned.
@@ -646,7 +646,7 @@ healthy the catalog is, and what to fix next. It is public. (The older
 - **Station health** figures: stations playing; plays in the last 30 days; the share of
   those plays that went to a station whose stream works; and how many played
   stations have something to fix, with a button that opens them as a work list.
-- **Quality by check**: stream, now playing, logo, homepage. Each row has the
+- **Quality by check** (part of Station health, under its figures): stream, now playing, logo, homepage. Each row has the
   share that passes, a meter, when the check last ran, and its weak and bad
   counts as buttons that list those stations.
 - **Where listeners are** (in the Listeners section): listener countries (visits and plays, site-wide),

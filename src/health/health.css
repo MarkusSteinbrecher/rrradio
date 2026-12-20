@@ -1005,3 +1005,7 @@ html { scroll-behavior: smooth; }
   .listeners-top .tile:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
   .panel--fill .pcols { min-height: 0; }
 }
+
+/* Quality by check is part of Station health: same card gap as above. */
+#sec-health .kpis__list { padding-bottom: 0; }
+#sec-health .panels--quality { margin-top: var(--space-3); }
