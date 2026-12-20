@@ -2,7 +2,7 @@
 /**
  * Find stations without advertising, from what their websites say.
  *
- *   node tools/ads-scan.mjs gather --out DIR [--max 200] [--ids a,b] [--data HEALTH_DATA_DIR]
+ *   node tools/ads-scan.mjs gather --out DIR [--max 200] [--offset 0] [--ids a,b] [--data HEALTH_DATA_DIR]
  *   node tools/ads-scan.mjs record --out DIR [--single] [--dry-run]
  *
  * `gather` reads each station website once (homepage plus up to three
@@ -45,6 +45,7 @@ function parseArgs(argv) {
     const a = argv[i];
     if (a === '--out') out.out = argv[++i];
     else if (a === '--max') out.max = Math.max(0, Number(argv[++i]) || 0);
+    else if (a === '--offset') out.offset = Math.max(0, Number(argv[++i]) || 0);
     else if (a === '--ids') out.ids = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--data') out.data = argv[++i];
     else if (a === '--state') out.state = argv[++i];
@@ -133,7 +134,7 @@ async function gather(args) {
   const checked = readJson(args.state, {});
   const plays = args.data ? readJson(join(args.data, 'plan.json'), {}).plays ?? {} : {};
   const day = today();
-  const targets = scanTargets({ stations: catalog, checked, plays, day, max: args.max, only: args.ids ?? undefined });
+  const targets = scanTargets({ stations: catalog, checked, plays, day, max: args.max, only: args.ids ?? undefined, offset: args.offset ?? 0 });
   const scanned = await pool(targets, 12, readSite);
   const items = scanned.filter((s) => s.outcome === 'judge').map((s, i) => ({ n: i + 1, site: s.site, homepage: s.homepage, name: s.name, country: s.country, ids: s.ids, evidence: s.evidence }));
 

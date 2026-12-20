@@ -31,7 +31,7 @@ export const MAX_SITE_STATIONS = 40;
 /** Characters of context kept either side of a match. */
 const CONTEXT = 160;
 /** Snippets kept per kind per site. */
-const PER_KIND = 4;
+const PER_KIND = 3;
 
 /** The station says it has no advertising. */
 const CLAIM = /(ad[- ]free|no ads\b|no commercials|no advertis(ing|ements)|commercial[- ]free|without (ads|commercials|advertising)|free of (ads|commercials|advertising)|werbefrei|ohne werbung|keine werbung|sans pub(licité)?\b|sin (anuncios|publicidad)|senza pubblicit|sem (publicidade|anúncios)|zonder reclame|reclamevrij|reklamfri|reklamefri|uten reklame|bez reklam)/gi;
@@ -129,10 +129,11 @@ const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86_40
  *
  * @param {{stations: {id: string, name?: string, country?: string, homepage?: string, ads?: string}[],
  *          checked?: Record<string, {day: string}>, plays?: Record<string, number>,
- *          day: string, max: number, only?: string[]}} input
+ *          day: string, max: number, only?: string[], offset?: number}} input  `offset` skips that many
+ *          targets first, so several batches can be gathered before any is recorded
  * @returns {{site: string, homepage: string, ids: string[], name: string, country: string}[]}
  */
-export function scanTargets({ stations, checked = {}, plays = {}, day, max, only }) {
+export function scanTargets({ stations, checked = {}, plays = {}, day, max, only, offset = 0 }) {
   const bySite = new Map();
   for (const s of stations) {
     if (typeof s.homepage !== 'string' || !s.homepage.startsWith('https://') || isAggregatorHomepage(s.homepage)) continue;
@@ -160,7 +161,7 @@ export function scanTargets({ stations, checked = {}, plays = {}, day, max, only
     out.push(g);
   }
   out.sort((a, b) => b.plays - a.plays || spread(a.site) - spread(b.site) || a.site.localeCompare(b.site));
-  return out.slice(0, Math.max(0, max)).map(({ site, homepage, open, name, country }) => ({ site, homepage, ids: open, name, country }));
+  return out.slice(offset, offset + Math.max(0, max)).map(({ site, homepage, open, name, country }) => ({ site, homepage, ids: open, name, country }));
 }
 
 /**
