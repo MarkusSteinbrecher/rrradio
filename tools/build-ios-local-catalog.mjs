@@ -331,6 +331,7 @@ for (const candidate of rbCandidates) {
     metadataUrl: matchedCatalog?.metadataUrl,
     status: matchedCatalog?.status || 'stream-only',
     availableIn: matchedCatalog?.availableIn,
+    ads: matchedCatalog?.ads,
     stationuuid: candidate.stationuuid,
     changeuuid: raw.changeuuid,
     localPlayableSource: source,
