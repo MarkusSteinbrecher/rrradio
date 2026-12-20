@@ -47,8 +47,9 @@ Request body (JSON, ≤4096 bytes; pre-#507 fields unchanged):
 - `stationId` (required), `stationName`, `streamHost`, `platform`,
   `appVersion`, `reason`, `source` — as before.
 - `category` — one of `no-audio | interruptions | wrong-station | wrong-logo |
-  wrong-info | other`. Absent or unrecognized → stored as `unspecified`, so
-  old clients keep working unchanged.
+  wrong-info | other`. Absent → stored as `no-audio`: only web builds from
+  before October 2026 omit it, and their one button meant "this station does
+  not play" (#823). Unrecognized → stored as `unspecified`.
 - `comment` — optional plain text, ≤500 chars. Control characters (except
   newline) are stripped on ingest; rendering surfaces escape at the output
   edge. Never forwarded to analytics.
@@ -252,7 +253,7 @@ own chrome.
 
 | Field | Type | Optional? | Meaning | Default |
 |---|---|---|---|---|
-| `category` | enum (6 values) | yes | user's classification of the breakage | `unspecified` |
+| `category` | enum (6 values) | yes | user's classification of the breakage | `no-audio` when absent, `unspecified` when unknown |
 | `comment` | string ≤500 | yes | user-authored free text, plain text only | `''` |
 | `reportId` | UUID string | server-minted | anonymous receipt; sole link between device and report | — |
 | `status` | `received \| confirmed \| resolved` | no | lifecycle state | `received` |

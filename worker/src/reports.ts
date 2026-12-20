@@ -150,9 +150,13 @@ function cleanComment(value: unknown): string {
 }
 
 function parseCategory(value: unknown): string {
-  // Absent or unrecognized → 'unspecified' so pre-category clients
-  // keep working unchanged.
+  // No category at all is the web app before October 2026 (#823): one
+  // "Report broken station" button, pressed when the station would not
+  // play. Copies of those builds still run from caches, so their reports
+  // count as `no-audio`, which triage can probe. A value this Worker
+  // does not know (a newer client) stays `unspecified`.
   const raw = cleanToken(value, '', 24);
+  if (!raw) return 'no-audio';
   return (CATEGORIES as readonly string[]).includes(raw) ? raw : 'unspecified';
 }
 
