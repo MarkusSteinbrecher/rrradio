@@ -629,7 +629,12 @@ healthy the catalog is, and what to fix next. It is public. (The older
 
 - **Top nav**: the app's own (wordmark, Browse / Favorites / Library on
   desktop, iOS app, Ko-fi, theme). The sections are links into the app
-  (`/`, `/?tab=fav`, `/?tab=library`); Dashboard is the fourth, current one.
+  (`/`, `/?tab=fav`, `/?tab=library`). The dashboard itself is a small chart
+  icon, lit on this page; the same icon sits in the app's nav as
+  `#dashboard-link`, `hidden` until the dashboard is announced there. Under
+  the nav is the page's section nav (Listeners, Health, Quality, Countries,
+  Stations, History), which marks the section in view. Both stay pinned, and
+  the table head pins under them; the filter bar scrolls with the page.
 - **Listeners**: plays (web and iOS), web visits and stations played over the
   last 7 days, and iOS downloads once known. The same figures as the app's
   Stats sheet, read live from the stats Worker (`/api/public/dashboard`);

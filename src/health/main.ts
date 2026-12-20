@@ -996,18 +996,56 @@ function wireStaticControls(): void {
   window.addEventListener('scroll', hideTip, { passive: true });
 }
 
-/** The table head sticks just under the filter bar, whose height
- *  changes with the active-filter chips and the window width. */
+/** Everything that sticks or scrolls to an anchor clears the masthead
+ *  (top nav + section nav), whose height changes with the window width. */
 function trackStickyTop(): void {
-  const bar = document.querySelector<HTMLElement>('.filterbar');
-  if (!bar) return;
+  const mast = must('masthead');
   const set = (): void => {
-    const sticky = getComputedStyle(bar).position === 'sticky';
-    document.documentElement.style.setProperty('--sticky-top', `${sticky ? bar.offsetHeight : 0}px`);
+    document.documentElement.style.setProperty('--sticky-top', `${mast.offsetHeight}px`);
   };
-  new ResizeObserver(set).observe(bar);
-  window.addEventListener('resize', set);
+  new ResizeObserver(set).observe(mast);
   set();
+}
+
+/** Section nav: mark the section in view, and open History when asked
+ *  for (it sits in a closed disclosure). */
+function initSectionNav(): void {
+  const links = [...must('secnav').querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+  const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
+  const mark = (): void => {
+    const line = must('masthead').offsetHeight + 24;
+    let current = 0;
+    let top = -Infinity;
+    targets.forEach((t, i) => {
+      if (!t) return;
+      const y = t.getBoundingClientRect().top;
+      // Side-by-side sections share a top: the first of them keeps the mark.
+      if (y <= line && y > top + 1) {
+        current = i;
+        top = y;
+      }
+    });
+    // At the very bottom the last section may never reach the line.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      targets.forEach((t, i) => {
+        if (t && t.getBoundingClientRect().top < window.innerHeight) current = i;
+      });
+    }
+    links.forEach((a, i) => {
+      if (i === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark);
+  for (const a of links) {
+    if (a.hash !== '#sec-history') continue;
+    a.addEventListener('click', () => {
+      const d = document.querySelector<HTMLDetailsElement>('#sec-history details');
+      if (d) d.open = true;
+    });
+  }
+  mark();
 }
 
 async function boot(): Promise<void> {
@@ -1024,13 +1062,14 @@ async function boot(): Promise<void> {
   renderMeta();
   void loadListeners();
   initFilterBar();
-  trackStickyTop();
   initTable();
   initInfoCard();
   wireStaticControls();
   renderTrend();
   renderAutomation();
   render();
+  trackStickyTop();
+  initSectionNav();
   // Logos and the info column arrive after the first paint.
   await loadDetails();
   renderTable();

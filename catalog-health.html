@@ -40,7 +40,9 @@
   <body>
     <!-- The app's top nav (index.html .topnav): wordmark, the section
          links on desktop, then the action buttons. Here the sections are
-         links into the app, and this page is the fourth, current one. -->
+         links into the app. The section nav under it is this page's own;
+         both stay at the top while the page scrolls. -->
+    <div class="masthead" id="masthead">
     <header class="topnav">
       <a class="wordmark" href="/" aria-label="rrradio home">
         <img class="wordmark-logo wordmark-logo--dark" src="/rrradio-logo-app-dark.svg" alt="" />
@@ -50,15 +52,27 @@
         <a class="tab-btn" href="/" data-nav="browse"><span>Browse</span></a>
         <a class="tab-btn" href="/?tab=fav" data-nav="fav"><span>Favorites</span></a>
         <a class="tab-btn" href="/?tab=library" data-nav="library"><span>Library</span></a>
-        <a class="tab-btn active" href="/catalog-health" aria-current="page" data-nav="dashboard"><span>Dashboard</span></a>
       </nav>
       <span class="topnav__spacer"></span>
+      <!-- This page: the icon the app's nav will carry once the dashboard
+           is announced there (index.html #dashboard-link, hidden for now). -->
+      <a class="toolbar-btn topnav-dash is-current" href="/catalog-health" aria-current="page" aria-label="Station dashboard" title="Station dashboard" data-nav="dashboard"></a>
       <a class="toolbar-btn topnav-ios" href="/ios" aria-label="Get the iOS app" title="Get the iOS app" data-nav="ios"><span class="topnav-ios__label">Get the iOS app</span></a>
       <a class="toolbar-btn topnav-kofi" href="https://ko-fi.com/rrradio" target="_blank" rel="noopener noreferrer" aria-label="Support rrradio on Ko-fi" title="Support rrradio on Ko-fi">
         <img src="/kofi-cup.png" alt="Ko-fi" width="22" height="18" />
       </a>
       <button type="button" class="toolbar-btn" id="theme-toggle" aria-label="Switch theme"></button>
     </header>
+    <!-- The page's own sections; main.ts marks the one in view. -->
+    <nav class="secnav" id="secnav" aria-label="Dashboard sections">
+      <a class="secnav__link" href="#sec-listeners">Listeners</a>
+      <a class="secnav__link" href="#sec-health">Health</a>
+      <a class="secnav__link" href="#sec-quality">Quality</a>
+      <a class="secnav__link" href="#sec-countries">Countries</a>
+      <a class="secnav__link" href="#stations">Stations</a>
+      <a class="secnav__link" href="#sec-history">History</a>
+    </nav>
+    </div>
 
     <main class="page">
       <p id="load-status" class="load-status" aria-live="polite">Loading today’s checks…</p>
@@ -71,7 +85,7 @@
 
         <!-- Site-wide listener figures, the same as the app's Stats sheet.
              Not narrowed by the filters below. -->
-        <section class="kpis kpis--listeners" aria-labelledby="listeners-kpi-title">
+        <section class="kpis kpis--listeners" id="sec-listeners" aria-labelledby="listeners-kpi-title">
           <h2 id="listeners-kpi-title" class="kpis__heading">Listeners</h2>
           <ul id="listener-kpis" class="kpis__list"></ul>
         </section>
@@ -96,19 +110,19 @@
           </div>
         </div>
 
-        <section class="kpis" aria-labelledby="health-kpi-title">
+        <section class="kpis" id="sec-health" aria-labelledby="health-kpi-title">
           <h2 id="health-kpi-title" class="kpis__heading">Station health</h2>
           <ul id="kpis" class="kpis__list"></ul>
         </section>
 
         <section class="panels" aria-label="Quality and listeners">
-          <article class="panel" aria-labelledby="checks-title">
+          <article class="panel" id="sec-quality" aria-labelledby="checks-title">
             <header class="panel__head"><h2 id="checks-title" class="panel__title">Quality by check</h2></header>
             <p class="panel__note">Share of checked stations that pass. Pick a count to list those stations.</p>
             <ul id="checks" class="checks"></ul>
           </article>
 
-          <article class="panel" aria-labelledby="listeners-title">
+          <article class="panel" id="sec-countries" aria-labelledby="listeners-title">
             <header class="panel__head"><h2 id="listeners-title" class="panel__title">Where listeners are</h2></header>
             <p class="panel__note" id="listeners-note"></p>
             <div id="listeners-chart" class="panel__body"></div>
@@ -148,7 +162,7 @@
           </nav>
         </section>
 
-        <section class="section" aria-labelledby="history-title">
+        <section class="section" id="sec-history" aria-labelledby="history-title">
           <h2 id="history-title" class="sd-visually-hidden">History</h2>
           <details class="sd-disclosure">
             <summary>Trend and automatic fixes</summary>
