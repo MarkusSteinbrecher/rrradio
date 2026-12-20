@@ -7,6 +7,8 @@
 #
 # Required: name, country, homepage
 # Optional: family (umbrella org like ARD), metadata (fetcher key),
+#           ads (none | sponsors — set only when it holds for every
+#           channel of the broadcaster; see docs/operations.md),
 #           notes (free-form context)
 #
 # Status of metadata work is tracked per-station in stations.yaml.
@@ -157,6 +159,7 @@ rb:
 
 dlf:
   name: Deutschlandradio
+  ads: none
   country: DE
   homepage: https://www.deutschlandradio.de/
   notes: Deutschlandfunk + DLF Kultur + DLF Nova share an API
@@ -309,6 +312,7 @@ energy:
 
 srf:
   name: SRF
+  ads: sponsors
   fullName: Schweizer Radio und Fernsehen
   country: CH
   family: SRG-SSR
@@ -322,6 +326,7 @@ srf:
 
 rts:
   name: RTS
+  ads: sponsors
   fullName: Radio Télévision Suisse
   country: CH
   family: SRG-SSR
@@ -336,6 +341,7 @@ rts:
 
 rsi:
   name: RSI
+  ads: sponsors
   fullName: Radiotelevisione svizzera
   country: CH
   family: SRG-SSR
@@ -365,6 +371,7 @@ swiss-radio:
 
 rtr:
   name: RTR
+  ads: sponsors
   fullName: Radiotelevisiun Svizra Rumantscha
   country: CH
   family: SRG-SSR
@@ -545,6 +552,7 @@ rtbf:
 
 sveriges-radio:
   name: Sveriges Radio
+  ads: none
   fullName: Sveriges Radio AB
   country: SE
   homepage: https://sverigesradio.se/
@@ -556,6 +564,7 @@ sveriges-radio:
 
 nrk:
   name: NRK
+  ads: none
   fullName: Norsk rikskringkasting
   country: NO
   homepage: https://radio.nrk.no/
@@ -567,6 +576,7 @@ nrk:
 
 yle:
   name: YLE
+  ads: none
   fullName: Yleisradio Oy
   country: FI
   homepage: https://yle.fi/aihe/radio
@@ -600,6 +610,7 @@ rtp:
 
 dr:
   name: DR
+  ads: none
   fullName: Danmarks Radio
   country: DK
   homepage: https://www.dr.dk/lyd
@@ -613,6 +624,7 @@ dr:
 
 abc:
   name: ABC
+  ads: none
   fullName: Australian Broadcasting Corporation
   country: AU
   homepage: https://www.abc.net.au/listen
@@ -636,6 +648,7 @@ sbs:
 
 cbc:
   name: CBC / Radio-Canada
+  ads: none
   fullName: Canadian Broadcasting Corporation
   country: CA
   homepage: https://www.cbc.ca/listen
@@ -663,6 +676,7 @@ ccma:
 
 npr:
   name: NPR
+  ads: sponsors
   country: US
   homepage: https://www.npr.org/
   notes: |
@@ -671,6 +685,7 @@ npr:
 
 soma-fm:
   name: SomaFM
+  ads: none
   country: US
   homepage: https://somafm.com/
   metadata: soma-fm
@@ -686,6 +701,7 @@ nts:
 
 kexp:
   name: KEXP 90.3 FM
+  ads: sponsors
   country: US
   homepage: https://www.kexp.org/
   metadata: kexp
@@ -694,6 +710,7 @@ kexp:
 
 kcrw:
   name: KCRW
+  ads: sponsors
   country: US
   homepage: https://www.kcrw.com/
 
@@ -729,6 +746,7 @@ tbs-tw:
 
 rnz:
   name: RNZ
+  ads: none
   fullName: Radio New Zealand
   country: NZ
   homepage: https://www.rnz.co.nz/

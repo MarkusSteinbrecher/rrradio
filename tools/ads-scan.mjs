@@ -189,7 +189,7 @@ function record(args) {
     writeFileSync(args.state, `${JSON.stringify(checked, null, 1)}\n`);
   }
 
-  console.log(`ads-scan: ${batch.items.length} site(s) judged — none ${tally.none}, sponsors ${tally.sponsors}, carries advertising ${tally.ads}, unsure ${tally.unsure}; ${result.applied.length} station(s) ${args.dryRun ? 'would be' : ''} marked, ${result.skipped.length} skipped`);
+  console.log(`ads-scan: ${batch.items.length} site(s) judged — none ${tally.none}, sponsors ${tally.sponsors}, carries advertising ${tally.ads}, unsure ${tally.unsure}; ${result.applied.length} station(s) ${args.dryRun ? 'would be marked' : 'marked'}, ${result.skipped.length} skipped`);
   for (const s of result.skipped) console.log(`  skipped ${s.id}: ${s.why}`);
   for (const it of batch.items) {
     const v = verdicts[it.site];

@@ -45,6 +45,8 @@ const KINDS = Object.freeze([['claim', CLAIM], ['funding', FUNDING], ['sales', S
 /** Link text or path that points to a page likely to say how the station is funded. */
 const ABOUT_LINK = /(about|über[- ]uns|ueber[- ]uns|a[- ]propos|qui[- ]sommes|chi[- ]siamo|sobre|quienes|support|donat|spende|mitglied|member|soutenir|werbung|advertis|mediadaten|sponsor|faq|verein|mission)/i;
 
+const ENTITIES = Object.freeze({ amp: '&', quot: '"', apos: "'", lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß', eacute: 'é', egrave: 'è', agrave: 'à', ccedil: 'ç', copy: '©' });
+
 /** Visible text of an HTML page: no scripts, styles or tags, whitespace collapsed. */
 export function pageText(html) {
   return String(html ?? '')
@@ -52,7 +54,7 @@ export function pageText(html) {
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;|&#160;/gi, ' ')
-    .replace(/&amp;/gi, '&')
+    .replace(/&(amp|quot|apos|[lr]squo|[lr]dquo|ndash|mdash|[aouAOU]uml|szlig|e(?:acute|grave)|agrave|ccedil|copy);/g, (m, n) => ENTITIES[n] ?? m)
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/\s+/g, ' ')
     .trim();

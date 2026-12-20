@@ -5,6 +5,9 @@ describe('pageText and evidenceOf', () => {
   it('keeps visible text only', () => {
     expect(pageText('<p>Hello&nbsp;<b>world</b></p><script>ad-free</script><style>x{}</style>')).toBe('Hello world');
   });
+  it('decodes the entities German and French pages use', () => {
+    expect(pageText('H&ouml;rer&nbsp;&amp; Mitglieder &ndash; the BBC&rsquo;s')).toBe('Hörer & Mitglieder – the BBC’s');
+  });
   it('finds claims, funding and sales with their context', () => {
     const e = evidenceOf('Radio X is listener-supported and commercial-free since 2001. Advertise with us: see the rate card.');
     expect(e.map((x) => x.kind)).toEqual(['claim', 'funding', 'sales']);
