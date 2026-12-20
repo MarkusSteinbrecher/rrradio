@@ -59,6 +59,8 @@ export interface ListenerFigure {
   /** Null when the Worker gave no number. */
   value: number | null;
   sub: string;
+  /** Web and iOS parts of `value`, when the Worker split them. */
+  split?: { web: number; ios: number };
 }
 
 function viewOf(payload: ListenerPayload | null, limit: number): PlaysView {
@@ -110,6 +112,7 @@ export function listenerFigures(
       title: `Plays, last ${days} days`,
       value: view.plays > 0 ? view.plays : null,
       sub: view.hasSplit && view.plays > 0 ? `Web ${n(view.web)} · iOS ${n(view.ios)}` : 'Web and iOS app',
+      split: view.hasSplit && view.plays > 0 ? { web: view.web, ios: view.ios } : undefined,
     },
     (() => {
       const lv = viewOf(long, 0);
@@ -119,6 +122,7 @@ export function listenerFigures(
         title: `Plays, last ${days30} days`,
         value: lv.plays > 0 ? lv.plays : null,
         sub: lv.hasSplit && lv.plays > 0 ? `Web ${n(lv.web)} · iOS ${n(lv.ios)}` : 'Web and iOS app',
+        split: lv.hasSplit && lv.plays > 0 ? { web: lv.web, ios: lv.ios } : undefined,
       };
     })(),
     {

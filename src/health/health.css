@@ -1025,3 +1025,15 @@ html { scroll-behavior: smooth; }
   .cc__name { display: inline; }
   .cc__flag { font-size: 1rem; }
 }
+
+/* ── Web / iOS ring on a figure ──────────────────────────────────── */
+
+.tile--donut { position: relative; padding-right: calc(var(--space-5) + 4rem); }
+.donut { position: absolute; right: var(--space-5); top: 50%; width: 3.5rem; height: 3.5rem; transform: translateY(-50%); }
+.donut__web { stroke: var(--plat-web); }
+.donut__ios { stroke: var(--plat-ios); }
+@media (max-width: 760px) {
+  /* No room beside the number on a phone; the split stays as text. */
+  .tile--donut { padding-right: var(--space-4); }
+  .donut { display: none; }
+}

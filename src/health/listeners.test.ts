@@ -102,6 +102,12 @@ describe('listenerFigures', () => {
         stations: [],
       },
     });
-    expect(f[1]).toEqual({ key: 'plays-long', title: 'Plays, last 30 days', value: 3405, sub: 'Web 2,334 · iOS 1,071' });
+    expect(f[1]).toEqual({
+      key: 'plays-long',
+      title: 'Plays, last 30 days',
+      value: 3405,
+      sub: 'Web 2,334 · iOS 1,071',
+      split: { web: 2334, ios: 1071 },
+    });
   });
 });

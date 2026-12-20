@@ -20,7 +20,7 @@
  */
 
 import { byCountry, playFigures } from './aggregate';
-import { columnChart, hbarChart, hideTip, keyed, platformBars, platformColumns, platformKey, type HBarItem } from './charts';
+import { columnChart, hbarChart, hideTip, keyed, platformBars, platformColumns, platformDonut, platformKey, type HBarItem } from './charts';
 import {
   DEFAULT_FILTERS,
   ISSUES,
@@ -132,6 +132,7 @@ function renderListenerFigures(payload: ListenerPayload | null, failed = false):
         title: f.title,
         value: f.value == null ? '—' : fmtInt(f.value),
         sub: failed && f.value == null ? 'Could not be loaded just now' : f.sub,
+        split: f.split,
       }),
     ),
   );
@@ -351,6 +352,8 @@ interface Figure {
   title: string;
   value: string;
   sub: string;
+  /** Web / iOS parts of the value: drawn as a small ring on the right. */
+  split?: { web: number; ios: number };
   /** A way into the table for this figure. */
   action?: { label: string; run: () => void };
 }
@@ -363,7 +366,8 @@ function figureTile(fig: Figure): HTMLElement {
   }
   return el(
     'li',
-    { class: 'tile' },
+    { class: fig.split ? 'tile tile--donut' : 'tile' },
+    fig.split ? platformDonut(fig.split.web, fig.split.ios) : null,
     el('h2', { class: 'tile__title' }, icon(fig.icon), fig.title),
     el('p', { class: 'tile__value sd-num' }, fig.value),
     el('p', { class: 'tile__sub sd-num' }, fig.sub),

@@ -288,3 +288,32 @@ export function platformBars(items: PlatformBar[], split: boolean, onSelect: (na
   }
   return list;
 }
+
+/** A small ring: the web share drawn over the iOS remainder. The numbers
+ *  stand beside it as text, so the ring is decoration with a label. */
+export function platformDonut(web: number, ios: number): SVGSVGElement {
+  const NS = 'http://www.w3.org/2000/svg';
+  const total = web + ios;
+  const share = total > 0 ? (web / total) * 100 : 0;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 40 40');
+  svg.setAttribute('class', 'donut');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', `${Math.round(share)}% web, ${100 - Math.round(share)}% iOS`);
+  for (const side of ['ios', 'web'] as const) {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', '20');
+    c.setAttribute('cy', '20');
+    c.setAttribute('r', '15');
+    c.setAttribute('fill', 'none');
+    c.setAttribute('stroke-width', '7');
+    c.setAttribute('pathLength', '100');
+    c.setAttribute('class', `donut__${side}`);
+    if (side === 'web') {
+      c.setAttribute('stroke-dasharray', `${share} 100`);
+      c.setAttribute('transform', 'rotate(-90 20 20)');
+    }
+    svg.append(c);
+  }
+  return svg;
+}
