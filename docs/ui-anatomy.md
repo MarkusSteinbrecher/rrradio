@@ -107,6 +107,7 @@ While a station plays, the tab title is "<station> · rrradio" (`documentTitle()
 | settings sheet | Three tabs: Preferences (theme, accent colour, landing page, music services, your data, more), About, Add Station | `#settings-sheet`, `.settings-section`, `.settings-row`, `.seg` |
 | filter sheet | See Browse | `#filter-sheet` |
 | add-list sheet | See Library | `#list-sheet` |
+| contact sheet | "Is this your station?": message, links to a logo, a now-playing feed and a schedule feed, optional email. Opened by the staff link on a station landing page or by `/station/<id>/#station`. Page-level, so it shows without the Now Playing view; uses the report popup's card | `#contact-sheet`, `src/contactSheet.ts`, `.station-landing__staff-link` |
 | stats sheet | Retired on the web (December 2026). Listener figures live on the station dashboard at `/dashboard`, reached from the chart icon in the top nav (`#dashboard-link`) and the Station dashboard row in Settings (`#settings-dashboard`). The iOS app keeps its own stats screen. |
 
 Shared sheet parts: `.sheet-head` (title or tabs, close button), `.sheet-body`, `.sheet-foot`, `.sheet-title`, `.sheet-lede`, `.sheet-tab`. A **segmented control** is `.seg` with `.seg__btn`.

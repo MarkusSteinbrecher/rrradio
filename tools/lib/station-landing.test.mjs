@@ -35,6 +35,7 @@ describe('renderStationLanding', () => {
     expect(html).not.toMatch(/<article[^>]*aria-hidden/);
     expect(html).toContain('<h1 class="station-landing__title">Grrif</h1>');
     expect(html).toContain('id="station-landing-play"');
+    expect(html).toContain('id="station-landing-contact" data-station-id="builtin-grrif" data-station-name="Grrif"');
     expect(html).toContain('href="/country/ch/"');
     expect(html).toContain('href="/genre/rock/"');
     expect(html).toContain('Independent Swiss rock and alternative station.');

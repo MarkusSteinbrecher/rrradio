@@ -3622,6 +3622,35 @@ body.is-playing .np-play .icon-pause { display: block; }
   cursor: default;
 }
 
+/* ─── Station contact sheet ("Is this your station?") ───
+   The report sheet's card, but page-level: it opens from the station
+   landing, where the Now Playing view is not on screen. */
+.contact-sheet { position: fixed; z-index: 300; }
+.contact-sheet__hint { margin: 0; text-align: center; font-size: 13px; color: var(--ink-3); }
+.contact-sheet__fields { display: flex; flex-direction: column; gap: 14px; }
+.contact-sheet__fields[hidden] { display: none; }
+.contact-sheet__input { min-height: 44px; resize: none; }
+.contact-sheet__status { margin: 0; text-align: center; font-size: 14px; color: var(--ink); }
+.contact-sheet__status.is-error { color: var(--ink-2); }
+@media (pointer: coarse) {
+  /* 16px keeps iOS Safari from zooming the page on focus. */
+  .contact-sheet .np-report__comment { font-size: 16px; }
+}
+.station-landing__staff { margin: 0; text-align: center; }
+.station-landing__staff-link {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.station-landing__staff-link:hover { color: var(--ink); }
+
 /* Streaming indicator — a single sine-wave hairline that drifts one
    cycle (24px) every 3.6s while playing. Dim and static otherwise. */
 .np-eq {

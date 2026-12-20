@@ -1048,6 +1048,37 @@
       </div>
     </div>
 
+    <!-- Station contact sheet ("Is this your station?"), opened from the
+         station landing or by /station/<id>/#station. Wired in
+         src/contactSheet.ts; contract: docs/spec/contracts/station-contact.md. -->
+    <div class="np-info np-report contact-sheet" id="contact-sheet" hidden>
+      <div class="np-info__scrim" id="contact-sheet-scrim"></div>
+      <form class="np-info__card np-report__card" id="contact-sheet-form" role="dialog" aria-modal="true" aria-labelledby="contact-sheet-title" novalidate>
+        <h2 class="np-report__title" id="contact-sheet-title">Is this your station?</h2>
+        <div class="np-report__station" id="contact-sheet-station"></div>
+        <p class="contact-sheet__hint" id="contact-sheet-hint">Tell us what to correct. No account needed.</p>
+        <div class="contact-sheet__fields" id="contact-sheet-fields">
+          <label class="np-report__comment-label" for="contact-sheet-message">Message</label>
+          <textarea class="np-report__comment" id="contact-sheet-message" rows="4" maxlength="2000" placeholder="What should we change?"></textarea>
+          <label class="np-report__comment-label" for="contact-sheet-logo">Logo</label>
+          <input class="np-report__comment contact-sheet__input" id="contact-sheet-logo" type="url" inputmode="url" maxlength="300" placeholder="Link to your logo (optional)">
+          <label class="np-report__comment-label" for="contact-sheet-titles">Song titles</label>
+          <input class="np-report__comment contact-sheet__input" id="contact-sheet-titles" type="url" inputmode="url" maxlength="300" placeholder="Link to your now-playing feed (optional)">
+          <label class="np-report__comment-label" for="contact-sheet-program">Programme</label>
+          <input class="np-report__comment contact-sheet__input" id="contact-sheet-program" type="url" inputmode="url" maxlength="300" placeholder="Link to your schedule feed (optional)">
+          <label class="np-report__comment-label" for="contact-sheet-contact">Your email</label>
+          <input class="np-report__comment contact-sheet__input" id="contact-sheet-contact" type="email" autocomplete="email" maxlength="200" placeholder="For our reply (optional)">
+        </div>
+        <p class="contact-sheet__status" id="contact-sheet-status" role="status" hidden></p>
+        <div class="np-report__foot">
+          <button type="button" class="np-report__close" id="contact-sheet-close" aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+          <button type="submit" class="np-report__send" id="contact-sheet-send" disabled>Send</button>
+        </div>
+      </form>
+    </div>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

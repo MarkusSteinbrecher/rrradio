@@ -28,6 +28,11 @@
  *                                    stats sheet always shows a
  *                                    consistent snapshot (?days=N).
  *
+ * Station contact (see src/contact.ts):
+ *   POST /api/public/station-contact — message from station staff
+ *   GET  /api/station-contacts       — rows for the maintainer (admin)
+ *   POST /api/admin/station-contacts — mark rows handled (admin)
+ *
  * Report triage (Bearer ADMIN_TOKEN, see src/reports.ts):
  *   GET  /api/broken-reports        — recent report rows from D1
  *   POST /api/admin/resolve-reports — mark reports resolved (called by
@@ -65,6 +70,12 @@ import {
   handleTriageReports,
   purgeExpiredReports,
 } from './reports';
+import {
+  handleAdminContactsList,
+  handleContactsHandled,
+  handleStationContact,
+  purgeExpiredContacts,
+} from './contact';
 
 /** UTC hour of the hourly cron tick that also purges old reports. */
 const REPORT_PURGE_UTC_HOUR = 3;
@@ -544,6 +555,13 @@ export default {
             return noStoreJsonResponse({ error: 'method not allowed' }, 405, publicCors);
           }
           return await handleReportBroken(req, env, publicCors);
+        }
+
+        if (url.pathname === '/api/public/station-contact') {
+          if (req.method !== 'POST') {
+            return noStoreJsonResponse({ error: 'method not allowed' }, 405, publicCors);
+          }
+          return await handleStationContact(req, env, publicCors);
         }
 
         if (req.method !== 'GET') {
@@ -1027,6 +1045,7 @@ export default {
     > = {
       '/api/admin/resolve-reports': handleResolveReports,
       '/api/admin/triage-reports': handleTriageReports,
+      '/api/admin/station-contacts': handleContactsHandled,
     };
     const adminPostHandler = adminPost[url.pathname];
     if (adminPostHandler) {
@@ -1066,6 +1085,19 @@ export default {
 
     // Report triage reads come from D1, not GoatCounter, and want live
     // state — handled outside the cached GC switch below.
+    // Messages from station staff: D1, live, never cached.
+    if (url.pathname === '/api/station-contacts') {
+      try {
+        return await handleAdminContactsList(url, env, cors);
+      } catch (err) {
+        return noStoreJsonResponse(
+          { error: 'fetch failed', message: err instanceof Error ? err.message : String(err) },
+          502,
+          cors,
+        );
+      }
+    }
+
     if (url.pathname === '/api/broken-reports') {
       try {
         return await handleAdminReportsList(url, env, cors);
@@ -1200,6 +1232,13 @@ export default {
             if (r.resolved + r.old > 0) console.log('[report-retention]', JSON.stringify(r));
           })
           .catch((err) => console.error('[report-retention]', err instanceof Error ? err.message : String(err))),
+      );
+      ctx.waitUntil(
+        purgeExpiredContacts(env)
+          .then((r) => {
+            if (r.handled + r.old > 0) console.log('[contact-retention]', JSON.stringify(r));
+          })
+          .catch((err) => console.error('[contact-retention]', err instanceof Error ? err.message : String(err))),
       );
     }
     ctx.waitUntil(

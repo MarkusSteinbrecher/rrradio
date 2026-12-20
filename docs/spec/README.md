@@ -64,6 +64,7 @@ mechanics into web or Android without an explicit platform note.
 - [Library sync & merge](contracts/sync-merge.md)
 - [Privacy & data boundaries](contracts/privacy-data-boundaries.md)
 - [Broken-station reports](contracts/broken-reports.md)
+- [Station contact](contracts/station-contact.md)
 - [Watch remote protocol](contracts/watch-protocol.md)
 - [Localization](contracts/localization.md)
 - [Genre art](contracts/genre-art.md)

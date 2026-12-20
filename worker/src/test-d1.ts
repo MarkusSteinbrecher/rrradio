@@ -6,6 +6,7 @@
  * deployed entry point.
  */
 import { APP_STORE_SQL } from './appstore';
+import { CONTACT_SQL } from './contact';
 import { SQL } from './reports';
 
 export interface FakeReportRow {
@@ -26,6 +27,20 @@ export interface FakeReportRow {
   parent_id: string | null;
 }
 
+export interface FakeContactRow {
+  id: string;
+  station_id: string;
+  station_name: string;
+  message: string;
+  contact: string;
+  logo_url: string;
+  titles_url: string;
+  program_url: string;
+  status: string;
+  created_at: string;
+  handled_at: string | null;
+}
+
 interface FakeResult {
   results: unknown[];
   success: true;
@@ -42,6 +57,8 @@ export class FakeD1 {
   plainDays = new Set<string>();
   /** app_store_units rows. */
   units: Array<{ day: string; country: string; kind: string; units: number }> = [];
+  /** station_contacts rows, newest last. */
+  contacts: FakeContactRow[] = [];
   /** Simulates a D1 outage on the report INSERT path. */
   failInserts = false;
 
@@ -310,6 +327,61 @@ export class FakeStatement {
           (x, y) => y.downloads + y.redownloads - (x.downloads + x.redownloads) || x.country.localeCompare(y.country),
         );
         return result(rows.slice(0, limit));
+      }
+
+      case CONTACT_SQL.insert: {
+        if (db.failInserts) throw new Error('D1 unavailable');
+        const [id, stationId, stationName, message, contact, logoUrl, titlesUrl, programUrl, createdAt] = b as string[];
+        db.contacts.push({
+          id,
+          station_id: stationId,
+          station_name: stationName,
+          message,
+          contact,
+          logo_url: logoUrl,
+          titles_url: titlesUrl,
+          program_url: programUrl,
+          status: 'new',
+          created_at: createdAt,
+          handled_at: null,
+        });
+        return result([], 1);
+      }
+
+      case CONTACT_SQL.selectRecent:
+      case CONTACT_SQL.selectRecentByStatus: {
+        const byStatus = this.sql === CONTACT_SQL.selectRecentByStatus;
+        const limit = Number(b[byStatus ? 1 : 0]);
+        const rows = db.contacts
+          .filter((row) => !byStatus || row.status === b[0])
+          .sort((x, y) => y.created_at.localeCompare(x.created_at))
+          .slice(0, limit);
+        return result(rows);
+      }
+
+      case CONTACT_SQL.markHandled: {
+        const [now, id] = b as string[];
+        const row = db.contacts.find((r) => r.id === id && r.status !== 'handled');
+        if (!row) return result([], 0);
+        row.status = 'handled';
+        row.handled_at = now;
+        return result([], 1);
+      }
+
+      case CONTACT_SQL.purgeHandled: {
+        const [cutoff] = b as string[];
+        const before = db.contacts.length;
+        db.contacts = db.contacts.filter(
+          (r) => !(r.status === 'handled' && r.handled_at !== null && r.handled_at < cutoff),
+        );
+        return result([], before - db.contacts.length);
+      }
+
+      case CONTACT_SQL.purgeOld: {
+        const [cutoff] = b as string[];
+        const before = db.contacts.length;
+        db.contacts = db.contacts.filter((r) => r.created_at >= cutoff);
+        return result([], before - db.contacts.length);
       }
 
       default:

@@ -136,6 +136,7 @@ import {
   type ReportReceipt,
 } from './brokenReports';
 import { fetchReportStatuses, reportBrokenStation } from './reportBroken';
+import { initContactSheet } from './contactSheet';
 import { SHORTCUTS, shortcutFor, type ShortcutAction } from './shortcuts';
 import { normalizeForSearch } from './format';
 import {
@@ -5857,6 +5858,13 @@ function resolveStationIdFromUrl(): string | undefined {
     new URLSearchParams(window.location.search).get('play')?.trim() || undefined;
   return fromGlobal ?? fromPath ?? fromQuery;
 }
+
+// "Is this your station?" sheet: the landing's button, or #station.
+initContactSheet(() => {
+  const id = resolveStationIdFromUrl();
+  if (!id) return null;
+  return { id, name: BUILTIN_STATIONS.find((s) => s.id === id)?.name ?? id };
+});
 
 function setStationLandingPlayLabel(text: string): void {
   const label = $stationLandingPlay?.querySelector<HTMLElement>('.station-landing__play-label');
