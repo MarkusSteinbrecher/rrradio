@@ -415148,28 +415148,28 @@
   reviewedAt: 2026-06-10
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
+# Curated 2026-12-20: the probe unpublished this on 2026-12-09 when the
+# old airtime.pro host disappeared. GDS.FM (Zürich, "Radio Gegen Den
+# Strom") moved its stream to live.gds.fm; that address sends track
+# titles in-stream with open CORS. Rebound to the station's current
+# Radio Browser record. Logo is the og:image from gds.fm.
 - id: ch-gds-fm
-  brokenSince: 2026-12-09
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: dns ×3 · 2026-12-07→2026-12-09
-  faviconBlocked: true
-  faviconBlockedBy: station-probe
-  faviconBlockedReason: HTTP 404 ×7 · 2026-09-14→2026-10-26
   source: radio-browser
   broadcaster: independent
   name: GDS.FM
-  streamUrl: "https://gdsfm.out.airtime.pro:8000/gdsfm_a"
+  streamUrl: "https://live.gds.fm/main.mp3"
   bitrate: 320
   codec: MP3
   tags: [acid-house, experimental, hiphop, indie rock, nu-jazz, trip hop]
-  homepage: "http://www.gds.fm/"
+  favicon: "https://gds.fm/icon.png"
+  faviconSource: broadcaster-site
+  homepage: "https://gds.fm/"
   country: CH
-  geo: [0, 0]
-  status: broken
-  stationuuid: 96147651-0601-11e8-ae97-52543be04c81
-  changeuuid: 1ef37edb-8955-47e7-a7d7-8a4504885407
-  reviewedAt: 2026-06-10
+  geo: [47.377, 8.54]
+  status: icy-only
+  stationuuid: fd35b7de-99a6-4257-ba41-fe85c9fc2966
+  changeuuid: ef896689-6c1f-8cff-8c14-8c28c084e3ee
+  reviewedAt: 2026-12-20
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: ru-fm-90e

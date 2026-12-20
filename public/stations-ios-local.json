@@ -144453,8 +144453,8 @@
       "id": "rb-ch-gds-fm-96147651",
       "name": "GDS.FM",
       "broadcaster": "independent",
-      "streamUrl": "http://gdsfm.out.airtime.pro:8000/gdsfm_a",
-      "homepage": "http://www.gds.fm/",
+      "streamUrl": "https://live.gds.fm/main.mp3",
+      "homepage": "https://gds.fm/",
       "country": "CH",
       "tags": [
         "acid-house",
@@ -144464,14 +144464,16 @@
         "nu-jazz",
         "trip hop"
       ],
+      "favicon": "https://gds.fm/icon.png",
+      "faviconSource": "broadcaster-site",
       "bitrate": 320,
       "codec": "MP3",
       "listeners": 8,
       "geo": [
-        0,
-        0
+        47.377,
+        8.54
       ],
-      "status": "stream-only",
+      "status": "icy-only",
       "stationuuid": "96147651-0601-11e8-ae97-52543be04c81",
       "changeuuid": "1ef37edb-8955-47e7-a7d7-8a4504885407",
       "localPlayableSource": "imported",
