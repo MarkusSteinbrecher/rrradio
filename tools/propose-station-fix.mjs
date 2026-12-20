@@ -94,7 +94,12 @@ const NOT_REPRODUCIBLE = 'resolved:not-reproducible';
 // on the fix branch itself (workflow_dispatch is exempt from that rule).
 const CI_WORKFLOW = 'deploy.yml';
 // Run before a fix branch is pushed; the cheap part of CI's catalog job.
-const GATE_CHECKS = ['tools/check-catalog.mjs', 'tools/check-highlights.mjs'];
+// check-duplicates is the one that catches a replacement stream or uuid
+// another station already has (#828).
+const GATE_CHECKS = ['tools/check-catalog.mjs', 'tools/check-highlights.mjs', 'tools/check-duplicates.mjs'];
+// check-duplicates rewrites these tracked reports; restore them after the
+// gate so they cannot leak into the next station's branch.
+const GATE_SIDE_EFFECTS = ['public/station-duplicates.json', 'public/station-health.json'];
 const REMOVED_LABEL = 'resolved:removed';
 // lenientProbe verdicts that mean "plays" — a replacement must hit one.
 const STREAM_PASS = new Set(['ok', 'ok-hls', 'needs-playlist']);
@@ -189,12 +194,16 @@ export function fixPrsWithoutChecks(prs) {
 }
 
 /** The first line of a failed check's output that names the problem
- *  (skips the "N validation error(s):" header), trimmed for a comment. */
+ *  (skips the "N validation error(s):" header), trimmed for a comment.
+ *  check-duplicates prints its summary and review-tier groups first, so
+ *  its blocking `[stationuuid]` / `[streamUrl]` group line wins when present. */
 export function gateFailureLine(output) {
   const lines = String(output || '')
     .split('\n')
     .map((l) => l.trim())
     .filter(Boolean);
+  const collision = lines.find((l) => /^\[(stationuuid|streamUrl)\]/.test(l));
+  if (collision) return `duplicate ${collision}`.slice(0, 240);
   const detail = lines.find((l) => !/validation error\(s\):?$/.test(l) && !/^>/.test(l));
   return (detail ?? lines[0] ?? '').slice(0, 240);
 }
@@ -840,6 +849,11 @@ async function main() {
         gateFailure = { check, output: String(err.stdout || '') + String(err.stderr || '') };
         break;
       }
+    }
+    try {
+      git(['checkout', '--', ...GATE_SIDE_EFFECTS]);
+    } catch {
+      // Not rewritten (an earlier gate failed first) — nothing to restore.
     }
     if (gateFailure) {
       console.error(`  #${issue.number} ${stationId}: ${gateFailure.check} failed — no PR, asking the approver`);
