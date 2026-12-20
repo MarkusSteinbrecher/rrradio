@@ -257,6 +257,20 @@ export function platformColumns(
   return plot;
 }
 
+/** A legend entry that filters: pressed shows only that side. */
+export function platformToggle(side: 'web' | 'ios', text: string, active: 'all' | 'web' | 'ios', onToggle: (side: 'web' | 'ios') => void): HTMLElement {
+  const pressed = active === side;
+  const button = el(
+    'button',
+    { type: 'button', class: `keyed keyed--toggle${active !== 'all' && !pressed ? ' is-off' : ''}`, 'aria-pressed': String(pressed) },
+    el('i', { class: `swatch swatch--${side}`, 'aria-hidden': 'true' }),
+    text,
+  );
+  button.title = pressed ? `Showing ${text} only. Press to show both.` : `Show ${text} only`;
+  button.addEventListener('click', () => onToggle(side));
+  return button;
+}
+
 export function platformKey(side: 'web' | 'ios', text: string): HTMLElement {
   return el('span', { class: 'keyed' }, el('i', { class: `swatch swatch--${side}`, 'aria-hidden': 'true' }), text);
 }
@@ -309,9 +323,10 @@ export function platformBars(items: PlatformBar[], split: boolean, onSelect: (na
   return list;
 }
 
-/** A small ring: the web share drawn over the iOS remainder. The numbers
- *  stand beside it as text, so the ring is decoration with a label. */
-export function platformDonut(web: number, ios: number): SVGSVGElement {
+/** A small ring in two arcs, web then iOS, with a gap between them like
+ *  the gap between the parts of a column. The numbers stand beside it as
+ *  text, so the ring is decoration with a label. */
+export function platformDonut(web: number, ios: number, labels: { web: string; ios: string } = { web: 'web', ios: 'iOS' }): SVGSVGElement {
   const NS = 'http://www.w3.org/2000/svg';
   const total = web + ios;
   const share = total > 0 ? (web / total) * 100 : 0;
@@ -319,8 +334,12 @@ export function platformDonut(web: number, ios: number): SVGSVGElement {
   svg.setAttribute('viewBox', '0 0 40 40');
   svg.setAttribute('class', 'donut');
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', `${Math.round(share)}% web, ${100 - Math.round(share)}% iOS`);
+  svg.setAttribute('aria-label', `${Math.round(share)}% ${labels.web}, ${100 - Math.round(share)}% ${labels.ios}`);
+  // Gap between the arcs, in hundredths of the ring; none when one side is all of it.
+  const gap = web > 0 && ios > 0 ? 1.6 : 0;
   for (const side of ['ios', 'web'] as const) {
+    const part = side === 'web' ? share : 100 - share;
+    if (total > 0 && part <= 0) continue;
     const c = document.createElementNS(NS, 'circle');
     c.setAttribute('cx', '20');
     c.setAttribute('cy', '20');
@@ -329,9 +348,11 @@ export function platformDonut(web: number, ios: number): SVGSVGElement {
     c.setAttribute('stroke-width', '7');
     c.setAttribute('pathLength', '100');
     c.setAttribute('class', `donut__${side}`);
-    if (side === 'web') {
-      c.setAttribute('stroke-dasharray', `${share} 100`);
-      c.setAttribute('transform', 'rotate(-90 20 20)');
+    if (total > 0) {
+      // Web starts at twelve o'clock; iOS takes over where web ends.
+      const start = side === 'web' ? 0 : share;
+      c.setAttribute('stroke-dasharray', `${Math.max(0.5, part - gap)} 100`);
+      c.setAttribute('transform', `rotate(${-90 + (start + gap / 2) * 3.6} 20 20)`);
     }
     svg.append(c);
   }

@@ -145,3 +145,33 @@ describe('appStoreView', () => {
     expect(tile?.sub).toBe('since 30 Nov 2026 · 15 in the last 30 days');
   });
 });
+
+describe('the Web / iOS legend filter', () => {
+  const payload = {
+    days: ['2026-12-19'],
+    top_stations: { items: [], total: 10, distinct_stations: 2 },
+    platforms: {
+      totals: { all: 10, ios: 4 },
+      distinct: { all: 2, ios: 1, web: 2 },
+      plays_per_day: { all: [10], ios: [4] },
+      stations: [
+        { name: 'A', count: 6, ios: 0 },
+        { name: 'B', count: 4, ios: 4 },
+      ],
+    },
+    locations: { items: [{ code: 'CH', name: 'Switzerland', count: 5 }, { code: 'DE', name: 'Germany', count: 3 }] },
+    locations_ios: { items: [{ code: 'DE', name: 'Germany', count: 3 }] },
+  };
+
+  it('keeps one side of the plays', () => {
+    const ios = listenerCharts(payload, 10, 'ios');
+    expect(ios.days[0]).toMatchObject({ web: 0, ios: 4 });
+    expect(ios.stations).toEqual([{ name: 'B', web: 0, ios: 4 }]);
+    expect(listenerCharts(payload, 10, 'web').stations).toEqual([{ name: 'A', web: 6, ios: 0 }]);
+  });
+
+  it('drops countries with nothing on that side', () => {
+    expect(listenerCountries(payload, 'ios')?.items).toEqual([{ cc: 'DE', web: 0, ios: 3 }]);
+    expect(listenerCountries(payload, 'web')?.items).toEqual([{ cc: 'CH', web: 5, ios: 0 }]);
+  });
+});
