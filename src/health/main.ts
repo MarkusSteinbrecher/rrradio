@@ -212,6 +212,9 @@ function renderListenerFigures(payload: ListenerPayload | null, failed = false):
   const legend = must('listener-legend');
   legend.hidden = !charts.split;
   legend.replaceChildren(...platformLegend());
+  const topLegend = must('top-legend');
+  topLegend.hidden = !charts.split;
+  topLegend.replaceChildren(...platformLegend());
   must('daily-chart').replaceChildren(platformColumns(charts.days, charts.split));
   must('top-chart').replaceChildren(topStationsChart(10));
   must('top-expand').hidden = charts.stations.length === 0;
@@ -426,6 +429,22 @@ interface Figure {
   action?: { label: string; run: () => void };
 }
 
+/** The web / iOS ring of a figure with its two numbers underneath:
+ *  web on the left, iOS on the right, each in its colour. */
+function splitRing(split: { web: number; ios: number }): HTMLElement {
+  const part = (side: 'web' | 'ios', n: number, name: string): HTMLElement => {
+    const span = el('span', { class: `tile__part tile__part--${side}` }, fmtInt(n));
+    span.title = `${fmtInt(n)} ${name}`;
+    return span;
+  };
+  return el(
+    'div',
+    { class: 'tile__ring' },
+    platformDonut(split.web, split.ios),
+    el('p', { class: 'tile__parts sd-num' }, part('web', split.web, 'web'), part('ios', split.ios, 'iOS')),
+  );
+}
+
 function figureTile(fig: Figure): HTMLElement {
   let action: HTMLElement | null = null;
   if (fig.action) {
@@ -435,10 +454,11 @@ function figureTile(fig: Figure): HTMLElement {
   return el(
     'li',
     { class: fig.split ? 'tile tile--donut' : 'tile' },
-    fig.split ? platformDonut(fig.split.web, fig.split.ios) : null,
+    fig.split ? splitRing(fig.split) : null,
     el('h2', { class: 'tile__title' }, icon(fig.icon), fig.title),
     el('p', { class: 'tile__value sd-num' }, fig.value),
-    el('p', { class: 'tile__sub sd-num' }, fig.sub),
+    // With a ring the two parts stand under it, so the line is not repeated.
+    fig.split ? null : el('p', { class: 'tile__sub sd-num' }, fig.sub),
     action,
   );
 }
@@ -672,7 +692,8 @@ function renderAppStore(): void {
   if (!store) return;
   const r = store.recent;
   must('downloads-note').textContent =
-    `Last ${r.days} days, plus ${fmtInt(r.updates)} updates. Through ${fmtDay(store.through)}.`;
+    `Last ${r.days} days, plus ${fmtInt(r.updates)} updates. Through ${fmtDay(store.through)}.` +
+    (store.deletions ? ' Deletions: devices sharing analytics only.' : '');
   // The window's total and its two parts, as a ring above the days.
   must('downloads-summary').replaceChildren(
     platformDonut(Math.max(0, r.downloads), Math.max(0, r.redownloads), { web: 'first-time', ios: 'redownloads' }),
@@ -683,13 +704,14 @@ function renderAppStore(): void {
       el(
         'p',
         { class: 'donut-figure__parts sd-num' },
-        platformKey('web', `${fmtInt(r.downloads)} first-time`),
-        platformKey('ios', `${fmtInt(r.redownloads)} redownloads`),
+        platformKey('web', `${fmtInt(r.downloads)} first-time`, 'downloads'),
+        platformKey('ios', `${fmtInt(r.redownloads)} redownloads`, 'downloads'),
+        store.deletions ? keyed('gone', `${fmtInt(r.deletions ?? 0)} deletions`) : null,
       ),
     ),
   );
-  const key = (): HTMLElement[] => [platformKey('web', 'First-time'), platformKey('ios', 'Redownloads')];
-  must('downloads-legend').replaceChildren(...key());
+  const key = (): HTMLElement[] => [platformKey('web', 'First-time', 'downloads'), platformKey('ios', 'Redownloads', 'downloads')];
+  must('downloads-legend').replaceChildren(...key(), ...(store.deletions ? [keyed('gone', 'Deletions')] : []));
   must('download-countries-legend').replaceChildren(...key());
   // Drawn like the plays: first-time downloads below, redownloads on top.
   must('downloads-chart').replaceChildren(
@@ -699,9 +721,10 @@ function renderAppStore(): void {
         label: dayLabel(d.day, store.days.length),
         web: Math.max(0, d.downloads),
         ios: Math.max(0, d.redownloads),
+        below: Math.max(0, d.deletions ?? 0),
       })),
       true,
-      { unit: 'downloads', web: 'first-time', ios: 'redownloads', dense: true },
+      { unit: 'downloads', web: 'first-time', ios: 'redownloads', dense: true, scheme: 'downloads', below: store.deletions ? 'deletions' : undefined },
     ),
   );
   must('download-countries-chart').replaceChildren(
@@ -717,6 +740,7 @@ function renderAppStore(): void {
         onSelect: (cc) => pick('cc', cc),
         unit: 'downloads',
         platformLabels: { web: 'first-time', ios: 'redownloads' },
+        scheme: 'downloads',
         empty: 'No downloads reported yet.',
       },
     ),

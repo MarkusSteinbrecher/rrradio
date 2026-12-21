@@ -6,6 +6,7 @@
  * deployed entry point.
  */
 import { APP_STORE_SQL } from './appstore';
+import { DELETIONS_SQL } from './appstore-deletions';
 import { SQL } from './reports';
 
 export interface FakeReportRow {
@@ -36,6 +37,10 @@ export class FakeD1 {
   reports = new Map<string, FakeReportRow>();
   /** `${ip_hash}|${day}` → count */
   rate = new Map<string, number>();
+  /** day → deletions and the instance they are from (app_store_deletions). */
+  deletions = new Map<string, { deletions: number; processed: string }>();
+  /** Report instance id → processing date (app_store_report_instances). */
+  reportInstances = new Map<string, string>();
   /** day → first downloads (app_store_downloads). */
   downloads = new Map<string, number>();
   /** Days stored before the per-country rows existed (detail = 0). */
@@ -311,6 +316,38 @@ export class FakeStatement {
         );
         return result(rows.slice(0, limit));
       }
+
+      case DELETIONS_SQL.selectInstances: {
+        const [cutoff] = b as string[];
+        return result([...db.reportInstances].filter(([, p]) => p >= cutoff).map(([id]) => ({ id })));
+      }
+
+      case DELETIONS_SQL.insertInstance: {
+        const [id, processed] = b as string[];
+        db.reportInstances.set(id, processed);
+        return result([], 1);
+      }
+
+      case DELETIONS_SQL.upsertDay: {
+        const [day, n, processed] = b as [string, number, string];
+        const old = db.deletions.get(day);
+        if (old && processed < old.processed) return result([], 0);
+        db.deletions.set(day, { deletions: n, processed });
+        return result([], 1);
+      }
+
+      case DELETIONS_SQL.selectSince: {
+        const [since] = b as string[];
+        return result(
+          [...db.deletions]
+            .filter(([day]) => day >= since)
+            .sort(([x], [y]) => x.localeCompare(y))
+            .map(([day, v]) => ({ day, deletions: v.deletions })),
+        );
+      }
+
+      case DELETIONS_SQL.count:
+        return result([{ n: db.deletions.size }]);
 
       default:
         throw new Error(`FakeD1: unrecognized statement: ${this.sql}`);
