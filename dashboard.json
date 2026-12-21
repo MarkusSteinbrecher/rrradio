@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-21T12:45:55.548Z",
+ "generatedAt": "2026-12-21T14:14:53.424Z",
  "counts": {
   "published": 28264,
   "curated": 538,
@@ -1584,17 +1584,6 @@
  ],
  "automation": [
   {
-   "day": "2026-11-19",
-   "retired": 82,
-   "recovered": 36,
-   "urlSwapped": 6,
-   "logoCleared": 76,
-   "logoUpgraded": 0,
-   "logoFilled": 0,
-   "review": 5,
-   "held": false
-  },
-  {
    "day": "2026-11-20",
    "retired": 95,
    "recovered": 46,
@@ -1912,28 +1901,39 @@
    "logoFilled": 65,
    "review": 1,
    "held": false
+  },
+  {
+   "day": "2026-12-21",
+   "retired": 30,
+   "recovered": 43,
+   "urlSwapped": 0,
+   "logoCleared": 62,
+   "logoUpgraded": 0,
+   "logoFilled": 38,
+   "review": 1,
+   "held": false
   }
  ],
  "logoFill": {
-  "proposed": 1178,
+  "proposed": 1216,
   "landed": 1165,
   "graded": 955,
   "ok": 934,
   "survival": 0.978,
-  "pending": 14,
+  "pending": 272,
   "oldestPending": "2026-12-20"
  },
  "plays": {
   "days": 30,
-  "at": "2026-12-21T12:45:55.024Z",
-  "total": 3404,
-  "matched": 3277,
+  "at": "2026-12-21T14:14:52.881Z",
+  "total": 3408,
+  "matched": 3281,
   "unmatched": 127,
   "capped": true,
   "countries": [
    [
     "US",
-    2945
+    2949
    ],
    [
     "NL",
@@ -1953,7 +1953,7 @@
    ],
    [
     "IL",
-    643
+    644
    ],
    [
     "CH",
@@ -1961,15 +1961,15 @@
    ],
    [
     "PL",
-    526
+    532
    ],
    [
     "ES",
-    502
+    503
    ],
    [
     "RU",
-    383
+    384
    ],
    [
     "CA",
@@ -6716,8 +6716,8 @@
 ["ch-kanalk","kanalk","CH","long-tail","stream-only","ok","audio/mpeg","2026-06-14",0,"","2026-12-18","silent","bad","missing","ok",0,"na"],
 ["ch-kiss-collector-radio","Kiss Collector Radio","CH","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-21","icy","ok","good","ok",0,"na"],
 ["ch-klassik-radio-switzerland","Klassik Radio (Switzerland)","CH","long-tail","stream-only","ok","audio/mpeg","2026-06-14",0,"","2026-12-19","silent","bad","missing","ok",0,"na"],
-["ch-kontrafunk","Kontrafunk","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-21","api","ok","good","warn",3,"warn"],
-["ch-kontrafunk-35e8de69","Kontrafunk","CH","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-16","icy","ok","good","warn",2,"na"],
+["ch-kontrafunk","Kontrafunk","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-21","api","ok","good","warn",4,"warn"],
+["ch-kontrafunk-35e8de69","Kontrafunk","CH","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-16","icy","ok","good","warn",3,"na"],
 ["ch-kontrafunk-aac-64","Kontrafunk (AAC 64)","CH","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-21","icy","ok","good","ok",0,"na"],
 ["ch-kontrafunk-mobil","Kontrafunk (Mobil)","CH","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-21","icy","warn","third-party","warn",0,"na"],
 ["ch-ktfm-geneva-the-best-of-70-s-and-80-s","KTfm Geneva - THE BEST OF 70'S AND 80'S","CH","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-18","icy","warn","poor","ok",0,"na"],
@@ -21163,7 +21163,7 @@
 ["ndr-ndr-2","NDR 2","DE","curated","working","ok","audio/mpeg","2026-09-03",0,"","2026-12-21","api","ok","vector","ok",7,"warn"],
 ["ndr-ndr-90-3","NDR 90,3","DE","curated","working","ok","audio/mpeg","2026-09-03",0,"","2026-12-21","api","ok","acceptable","ok",0,"warn"],
 ["ndr-ndr-blue","NDR Blue","DE","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-21","api","ok","vector","ok",4,"warn"],
-["ndr-ndr-info","NDR Info","DE","curated","icy-only","ok","audio/mpeg","2026-09-03",0,"","2026-12-21","icy","ok","vector","ok",5,"na"],
+["ndr-ndr-info","NDR Info","DE","curated","icy-only","ok","audio/mpeg","2026-09-03",0,"","2026-12-21","icy","ok","vector","ok",6,"na"],
 ["ndr-ndr-kultur","NDR Kultur","DE","curated","working","ok","audio/mpeg","2026-09-03",0,"","2026-12-21","api","ok","acceptable","ok",0,"warn"],
 ["ndr-ndr-schlager","NDR Schlager","DE","curated","working","ok","audio/mpeg","2026-09-03",0,"","2026-12-21","api","ok","acceptable","ok",0,"warn"],
 ["ne-wadata-radio-107-4-niamey","Wadata Radio 107.4 Niamey","NE","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-16","icy","bad","missing","ok",0,"na"],
@@ -27182,7 +27182,7 @@
 ["us-corona-fm","Corona FM","US","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-19","icy","warn","poor","ok",0,"na"],
 ["us-cosy-103-7","Cosy 103.7","US","long-tail","stream-only","ok","audio/aacp","2026-06-11",0,"","2026-12-20","api","warn","poor","ok",0,"warn"],
 ["us-country-107-3-wrwd","Country 107.3 WRWD","US","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-19","icy","ok","acceptable","ok",6,"na"],
-["us-country-108","Country 108","US","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-20","icy","bad","missing","ok",9,"na"],
+["us-country-108","Country 108","US","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-20","icy","bad","missing","ok",10,"na"],
 ["us-country-axe-radio","Country Axe Radio","US","long-tail","stream-only","ok","audio/aacp","2026-11-11",0,"","2026-12-19","icy","ok","good","ok",0,"na"],
 ["us-country-classics-kouu-1290-am-96-5-fm","Country Classics KOUU 1290 AM 96.5 FM","US","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-17","icy","bad","tls","bad",0,"na"],
 ["us-country-gospel-radio","Country Gospel Radio","US","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-20","icy","ok","good","ok",0,"na"],
