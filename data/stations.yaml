@@ -4617,6 +4617,9 @@
   homepage: https://www.br.de/radio/br24/index.html
   status: working
 - id: de-m945
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: HTTP 404 ×4 · 2026-12-18→2026-12-21
   broadcaster: independent
   name: M94.5
   streamUrl: https://streams.mediaschool.bayern/m945-hq.mp3
@@ -4629,8 +4632,6 @@
     - student
     - public
     - alternative
-  favicon: https://www.m945.de/wp-content/uploads/sites/2/2018/11/cropped-Icon_Browser_M945_neu_2-192x192.png
-  faviconSource: broadcaster-site
   homepage: https://www.m945.de/
   country: DE
   geo:
