@@ -5,11 +5,10 @@ import { readFileSync } from 'node:fs';
 import {
   APP_STORE_ID,
   formatReviewDate,
-  injectReviewsTranscript,
+  injectReviews,
   listingUrl,
   loadAppReviews,
-  reviewSlides,
-  reviewsTranscriptHtml,
+  reviewsHtml,
   storefrontName,
   validateAppReviews,
 } from './app-reviews.mjs';
@@ -73,49 +72,40 @@ describe('rendering', () => {
     expect(formatReviewDate('2026-06-25')).toBe('25 Jun 2026');
   });
 
-  it('builds one slide per review with attribution, stars and link', () => {
-    const [slide] = reviewSlides([review({ rating: 4 })]);
-    expect(slide.head).toBe('“Great”');
-    expect(slide.name).toBe('Listeners 1/1');
-    expect(slide.copy).toContain('Plays radio.');
-    expect(slide.html).toContain('aria-label="4 out of 5 stars"');
-    expect(slide.html).toContain('★★★★☆');
-    expect(slide.html).toContain('Listener');
-    expect(slide.html).toContain(`href="${listingUrl('ch')}"`);
-    expect(slide.html).toContain('App Store Switzerland');
-    expect(slide.html).toContain('25 Jun 2026');
+  it('shows each review with its rating, author, store link and date', () => {
+    const html = reviewsHtml([review({ rating: 4 })]);
+    expect(html).toContain('<strong>Great</strong>');
+    expect(html).toContain('Plays radio.');
+    expect(html).toContain('Listener, 4 out of 5 stars');
+    expect(html).toContain(`href="${listingUrl('ch')}"`);
+    expect(html).toContain('App Store Switzerland');
+    expect(html).toContain('25 Jun 2026');
+    expect(reviewsHtml([])).toBe('');
   });
 
   it('escapes whatever a reviewer wrote', () => {
-    const evil = review({ title: '<b>x</b>', text: '<img src=x onerror=alert(1)> & "q"', author: '<i>me</i>' });
-    const [slide] = reviewSlides([evil]);
-    const transcript = reviewsTranscriptHtml([evil]);
-    for (const html of [slide.html, transcript]) {
-      expect(html).not.toContain('<img');
-      expect(html).not.toContain('<i>');
-      expect(html).not.toContain('<b>');
-      expect(html).toContain('&lt;img src=x onerror=alert(1)&gt; &amp; &quot;q&quot;');
-    }
+    const html = reviewsHtml([review({ title: '<b>x</b>', text: '<img src=x onerror=alert(1)> & "q"', author: '<i>me</i>' })]);
+    expect(html).not.toContain('<img');
+    expect(html).not.toContain('<i>');
+    expect(html).not.toContain('<b>');
+    expect(html).toContain('&lt;img src=x onerror=alert(1)&gt; &amp; &quot;q&quot;');
   });
 
-  it('fills the transcript between the page markers and nowhere else', () => {
+  it('fills the reviews between the page markers and nowhere else', () => {
     const page = 'a <!-- #app-reviews: note --> old <!-- /#app-reviews --> b';
-    const out = injectReviewsTranscript(page, [review({ lang: 'es' })]);
+    const out = injectReviews(page, [review({ lang: 'es' })]);
     expect(out).toContain('<blockquote lang="es">');
     expect(out).not.toContain(' old ');
     expect(out.startsWith('a <!-- #app-reviews: note -->')).toBe(true);
     expect(out.endsWith('<!-- /#app-reviews --> b')).toBe(true);
-    expect(injectReviewsTranscript('no markers', [review()])).toBe('no markers');
+    expect(injectReviews('no markers', [review()])).toBe('no markers');
   });
 });
 
 describe('/ios landing page', () => {
-  it('has the transcript markers and loads the quotes at build time only', () => {
+  it('has the review markers and never asks Apple for the reviews', () => {
     expect(read('ios/index.html')).toMatch(/<!--\s*#app-reviews\b[\s\S]*?<!--\s*\/#app-reviews\s*-->/);
-    const js = read('ios/tunein.js');
-    expect(js).toContain("from 'virtual:app-reviews'");
-    // No request to Apple from the page: the feed is only read by the helper.
-    for (const file of ['ios/tunein.js', 'ios/index.html']) {
+    for (const file of ['ios/page.js', 'ios/index.html']) {
       expect(read(file)).not.toMatch(/itunes\.apple\.com|fetch\(/);
     }
   });

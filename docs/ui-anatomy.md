@@ -115,6 +115,23 @@ Shared sheet parts: `.sheet-head` (title or tabs, close button), `.sheet-body`, 
 
 Separate HTML pages with their own stylesheets, not part of the app shell: the station tracker (`station-tracker.html`, `src/tracker/`), the station dashboard at `/dashboard` (`dashboard.html`, `src/health/`), the static station and genre pages (`tools/build-station-pages.mjs`), and `public/privacy.html`.
 
+### iOS app page (`/ios`)
+
+`ios/index.html`, `ios/page.css`, `ios/page.js`. Uses the app's colours and the system font.
+
+| Name | What it is | Code |
+|---|---|---|
+| headline | What is on now: "It's 07:37 in Port Louis. Radio Plus is on." Follows the dial | `h1#now` |
+| live phone | Drawn Now Playing screen that shows the tuned station | `.phone--live` |
+| tuner | Player row and dial | `.tuner` |
+| player row | Play button, station name, state line, previous / next | `.readout` |
+| dial › glass, needle, city label | 24-hour tape coloured by daylight; red needle in the middle; one label and dot per station | `#dial`, `.glass`, `.needle`, `.city` |
+| day row | One feature: hour, name, one line, screenshot | `.day article` |
+| terms list | Money, ads, account, data | `.terms dl` |
+| reviews | App Store reviews, written in at build time | `.said` |
+
+Copy on this page is plain and factual, never a slogan.
+
 ## Token mapping
 
 The web app has its own established look, not SteinerDesign. Its tokens are the custom properties at the top of `src/style.css`; they mirror the iOS `RrradioTheme` values, and each has a dark and a light value.

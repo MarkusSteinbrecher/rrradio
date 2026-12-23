@@ -3,7 +3,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
-import { injectReviewsTranscript, loadAppReviews, reviewSlides } from './tools/lib/app-reviews.mjs';
+import { injectReviews, loadAppReviews } from './tools/lib/app-reviews.mjs';
+import { loadDialStations } from './tools/lib/dial-stations.mjs';
 import { loadRbBindings } from './tools/lib/rb-bindings.mjs';
 
 // Build version stamp — short git SHA + ISO date. Audit #76: surfaces
@@ -254,31 +255,40 @@ function specSitePlugin(): Plugin {
   };
 }
 
-// App Store review quotes on the /ios landing page. The curated list in
-// data/app-reviews.yaml is read here, at build (and dev-server) time, and
-// reaches the page two ways: as the `virtual:app-reviews` module that
-// ios/tunein.js imports for the quote stops of its NO CATCH station, and as plain markup in
-// the page's transcript. The published page therefore holds the quotes as
-// static content and makes no request to Apple. A file that fails
+// App Store reviews on the /ios page. The curated list in
+// data/app-reviews.yaml is written into the page at build (and dev-server)
+// time, between its `#app-reviews` markers, so the published page holds them
+// as static content and makes no request to Apple. A file that fails
 // validation fails the build.
 const appReviewsPath = resolve(__dirname, 'data/app-reviews.yaml');
-const APP_REVIEWS_MODULE = 'virtual:app-reviews';
 
 function appReviewsPlugin(): Plugin {
   return {
     name: 'rrradio-app-reviews',
-    resolveId(id) {
-      return id === APP_REVIEWS_MODULE ? `\0${APP_REVIEWS_MODULE}` : null;
-    },
-    load(id) {
-      if (id !== `\0${APP_REVIEWS_MODULE}`) return null;
-      this.addWatchFile(appReviewsPath);
-      const { reviews } = loadAppReviews(appReviewsPath);
-      return `export default ${JSON.stringify(reviewSlides(reviews))};`;
-    },
     transformIndexHtml(html) {
       if (!html.includes('#app-reviews')) return html;
-      return injectReviewsTranscript(html, loadAppReviews(appReviewsPath).reviews);
+      return injectReviews(html, loadAppReviews(appReviewsPath).reviews);
+    },
+  };
+}
+
+// Stations on the live dial of the /ios page: the hand-picked list joined with
+// the published catalog (see tools/lib/dial-stations.mjs), as the
+// `virtual:dial-stations` module that ios/page.js imports.
+const DIAL_STATIONS_MODULE = 'virtual:dial-stations';
+const dialPicksPath = resolve(__dirname, 'ios/dial-stations.json');
+
+function dialStationsPlugin(): Plugin {
+  return {
+    name: 'rrradio-dial-stations',
+    resolveId(id) {
+      return id === DIAL_STATIONS_MODULE ? `\0${DIAL_STATIONS_MODULE}` : null;
+    },
+    load(id) {
+      if (id !== `\0${DIAL_STATIONS_MODULE}`) return null;
+      this.addWatchFile(dialPicksPath);
+      const stations = loadDialStations(dialPicksPath, resolve(__dirname, 'public/stations.json'));
+      return `export default ${JSON.stringify(stations)};`;
     },
   };
 }
@@ -332,6 +342,7 @@ export default defineConfig({
     specSitePlugin(),
     versionFilePlugin(),
     appReviewsPlugin(),
+    dialStationsPlugin(),
     rbBindingsPlugin(),
   ],
   define: {

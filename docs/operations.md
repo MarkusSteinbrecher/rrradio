@@ -792,12 +792,22 @@ The tag is plain metadata: no script, no request from our page, nothing for the 
 
 ## App Store review quotes on `/ios`
 
-The landing page shows a few written App Store reviews: after the NO CATCH station's own copy, each quote is one further scroll stop of that station (the dial has six presets, so the quotes have no station of their own). Each shows the review's title, its text, the star rating, the reviewer's nickname, "App Store" plus the storefront country as a link to the listing there, and the date.
+The landing page shows a few written App Store reviews in its reviews section. Each has the review's title, its text, the reviewer's nickname, the star rating, "App Store" plus the storefront country as a link to the listing there, and the date.
 
 - **Curated, not live.** The quotes are the `reviews` list in `data/app-reviews.yaml`. Only what is listed appears, and the site changes only with a commit. Keep the original language and wording (set `lang`), shorten only with a visible ellipsis. A review that was looked at and left out goes under `ignored`, so the helper stops printing it.
-- **Built in, never fetched.** `appReviewsPlugin` in `vite.config.ts` reads the file when the page is built (and in `npm run dev`). `tools/lib/app-reviews.mjs` validates it and renders it twice: as the `virtual:app-reviews` module that `ios/tunein.js` imports, and as plain markup between the `#app-reviews` comments of the page's transcript, for screen readers and for readers without JavaScript. The page makes no request to Apple. A file that fails validation fails the build.
+- **Built in, never fetched.** `appReviewsPlugin` in `vite.config.ts` reads the file when the page is built (and in `npm run dev`). `tools/lib/app-reviews.mjs` validates it and writes it as markup between the `#app-reviews` comments of `ios/index.html`. The page makes no request to Apple. A file that fails validation fails the build.
 - **Finding new reviews.** `npm run app-reviews` asks Apple's public customer-reviews feed (`https://itunes.apple.com/<cc>/rss/customerreviews/id=<app id>/sortBy=mostRecent/json`, one request per storefront; `--storefronts ch,es` to choose, `--all` to print everything) and prints the reviews that are neither listed nor ignored, each as a block to paste into the data file. It only prints. The feed holds the newest 50 written reviews per storefront and does not say which language a review is in, so check `lang` when pasting.
 - **No structured data.** No `Review` / `AggregateRating` JSON-LD: review markup about one's own product is against Google's guidelines. `tools/lib/app-reviews.test.mjs` checks this, the data file, the escaping, and that neither the page nor its script names Apple's feed.
+
+## Live dial on `/ios`
+
+The page opens with a dial of real stations, each placed at its current local time. It starts at the station nearest 07:30, and pressing play streams it straight from the broadcaster (`media-src https:` in the page's CSP). Nothing connects to a broadcaster before that.
+
+- **The list** is `ios/dial-stations.json`: catalog id, short name, city, time zone, one plain line about the station (`kind`), and a logo file in `ios/dial-logos/` (at most 344 px, served from our own site). One station per time zone, so two never sit on the same spot. `darkPlate: true` is for white logos.
+- **Streams come from the catalog.** `dialStationsPlugin` joins the list with `public/stations.json` at build time. A station that has left the catalog is left out of the dial. `stream` in the list overrides the catalog address.
+- **Adding one:** check in a browser that the stream plays and the logo is visible on white. A stream that `curl` reaches can still fail in `<audio>`.
+- **App screenshots** (`ios/screen-*-dark.webp`) come from the App Store set in rrradio-ios, `internal/app-store/screenshots/` (720 px wide, `cwebp -q 82`). Replace them, and the drawn phone at the top (`.phone--live`), when a release changes those screens.
+- **The page before this one** (radio photo, scrambled screen) is kept at the git tag `ios-page-tuner-2026`. To see it: `git worktree add ../rrradio-old-ios ios-page-tuner-2026`, then `npm ci` and `npm run dev` there, and open `/ios/`.
 
 ## Universal Links handoff (`apple-app-site-association`)
 
