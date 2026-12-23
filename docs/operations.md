@@ -807,6 +807,7 @@ The page opens with a dial of real stations, each placed at its current local ti
 - **Streams come from the catalog.** `dialStationsPlugin` joins the list with `public/stations.json` at build time. A station that has left the catalog is left out of the dial. `stream` in the list overrides the catalog address.
 - **Adding one:** check in a browser that the stream plays and the logo is visible on white. A stream that `curl` reaches can still fail in `<audio>`.
 - **App screenshots** (`ios/screen-*-dark.webp`) come from the App Store set in rrradio-ios, `internal/app-store/screenshots/` (720 px wide, `cwebp -q 82`). Replace them, and the drawn phone at the top (`.phone--live`), when a release changes those screens.
+- **The page before this one** (radio photo, scrambled screen) is kept at the git tag `ios-page-tuner-2026`. To see it: `git worktree add ../rrradio-old-ios ios-page-tuner-2026`, then `npm ci` and `npm run dev` there, and open `/ios/`.
 
 ## Universal Links handoff (`apple-app-site-association`)
 
