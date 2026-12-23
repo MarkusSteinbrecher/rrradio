@@ -85,15 +85,18 @@
     </div>
     <div class="phone phone--live" aria-hidden="true">
       <div class="screen">
+        <img class="np-back" data-logo alt="">
         <div class="status"><span data-clock></span><i></i></div>
-        <div class="sheet">
-          <div class="np-head"><img data-logo alt=""><b data-name></b><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.300a4.200 4.200 0 0 1 7.500 2.700C19.500 15.400 12 20 12 20z"/></svg></div>
-          <div class="np-tabs"><span>Album</span></div>
-          <div class="np-art"><img data-logo alt=""></div>
-          <b class="np-title" data-kind></b>
-          <span class="np-city" data-city></span>
-          <span class="np-live" data-state>Live</span>
+        <div class="np-head">
+          <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>
+          <img data-logo alt=""><b data-name></b>
+          <svg class="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.300a4.200 4.200 0 0 1 7.500 2.700C19.500 15.400 12 20 12 20z"/></svg>
+          <svg class="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
         </div>
+        <div class="np-art"><img data-logo alt=""></div>
+        <b class="np-title" data-kind></b>
+        <span class="np-city" data-city></span>
+        <span class="np-live" data-state>Live</span>
       </div>
     </div>
   </section>
@@ -115,10 +118,10 @@
 
   <section class="day">
     <h2>What it does</h2>
-    <article>
+    <article class="tall">
       <time>07:00</time>
       <div><h3>Alarm</h3><p>Pick a station and a time. It alerts you and can start the station.</p></div>
-      <div class="phone"><img src="./screen-wake-alarm-dark.webp" alt="Wake alarm list with four stations and their times" loading="lazy"></div>
+      <div class="phone"><img src="./screen-wake-alarm-dark.webp" alt="Setting a wake alarm: FM4 at 07:00" loading="lazy"></div>
     </article>
     <article>
       <time>08:15</time>
