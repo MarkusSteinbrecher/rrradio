@@ -6,7 +6,6 @@ dist
 .cache
 .local
 internal/
-ios/
 *.log
 .DS_Store
 .env
@@ -35,9 +34,7 @@ notes/
 design_handoff_rrradio/
 design_handoff_rrradio_logo/
 
-# iOS landing-page source/reference radio photos (multi-MB scratch art).
-# Only radio-photo-reference-clean.png (the cropped shell actually used by the
-# page) and radio-button-cap.png are tracked; the raw references stay local.
+# Raw radio photos of the former iOS landing page (multi-MB scratch art).
 rrradio-ios/radio-photo-reference.png
 rrradio-ios/radio-photo-reference2.png
 rrradio-ios/radio-photo-reference3*.png

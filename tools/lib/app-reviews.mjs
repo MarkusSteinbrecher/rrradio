@@ -104,56 +104,29 @@ export function loadAppReviews(path) {
   return validateAppReviews(parseYaml(readFileSync(path, 'utf8')));
 }
 
-const stars = (rating) => '★'.repeat(rating) + '☆'.repeat(5 - rating);
 const starsLabel = (rating) => `${rating} out of 5 stars`;
 
-/**
- * One slide per review (they follow the NO CATCH station's own copy), in the shape ios/tunein.js
- * renders: `head` and `copy` are plain text (the tuning effect scrambles
- * them), `html` is the same content with the attribution and the link to the
- * listing, shown once the station is locked in.
- */
-export function reviewSlides(reviews) {
-  return reviews.map((r, i) => {
-    const store = `App Store ${storefrontName(r.storefront)}`;
-    const date = formatReviewDate(r.date);
-    return {
-      name: `Listeners ${i + 1}/${reviews.length}`,
-      head: `“${r.title}”`,
-      lang: r.lang,
-      copy: `${r.text} ${stars(r.rating)} ${r.author}, ${store}, ${date}`,
-      html:
-        `<span class="quote" lang="${escapeHtml(r.lang)}">${escapeHtml(r.text)}</span>` +
-        `<span class="cite">` +
-        `<span class="hl" role="img" aria-label="${starsLabel(r.rating)}">${stars(r.rating)}</span> ` +
-        `${escapeHtml(r.author)} · ` +
-        `<a class="bodylink" href="${escapeHtml(listingUrl(r.storefront))}" target="_blank" rel="noopener">${escapeHtml(store)}</a>` +
-        ` · ${escapeHtml(date)}</span>`,
-    };
-  });
-}
-
-/** The quotes as plain markup for the page's screen-reader / no-script transcript. */
-export function reviewsTranscriptHtml(reviews) {
+/** The reviews section of the page: heading plus one figure per review. */
+export function reviewsHtml(reviews) {
   if (reviews.length === 0) return '';
   const items = reviews
     .map((r) => {
       const store = `App Store ${storefrontName(r.storefront)}`;
       return (
-        `    <figure>\n` +
-        `      <blockquote lang="${escapeHtml(r.lang)}"><p><strong>${escapeHtml(r.title)}</strong></p><p>${escapeHtml(r.text)}</p></blockquote>\n` +
-        `      <figcaption>${starsLabel(r.rating)}. ${escapeHtml(r.author)}, ` +
-        `<a href="${escapeHtml(listingUrl(r.storefront))}">${escapeHtml(store)}</a>, ${escapeHtml(formatReviewDate(r.date))}.</figcaption>\n` +
-        `    </figure>`
+        `      <figure>\n` +
+        `        <blockquote lang="${escapeHtml(r.lang)}"><strong>${escapeHtml(r.title)}</strong><p>${escapeHtml(r.text)}</p></blockquote>\n` +
+        `        <figcaption>${escapeHtml(r.author)}, ${starsLabel(r.rating)}, ` +
+        `<a href="${escapeHtml(listingUrl(r.storefront))}">${escapeHtml(store)}</a>, ${escapeHtml(formatReviewDate(r.date))}</figcaption>\n` +
+        `      </figure>`
       );
     })
     .join('\n');
-  return `    <h2>What listeners say</h2>\n${items}`;
+  return `    <h2>App Store reviews</h2>\n    <div class="quotes">\n${items}\n    </div>`;
 }
 
 /** Replace what sits between the `#app-reviews` markers of the page. */
-export function injectReviewsTranscript(html, reviews) {
+export function injectReviews(html, reviews) {
   const rx = /(<!--\s*#app-reviews\b[^>]*-->)([\s\S]*?)(<!--\s*\/#app-reviews\s*-->)/;
   if (!rx.test(html)) return html;
-  return html.replace(rx, (_m, open, _old, close) => `${open}\n${reviewsTranscriptHtml(reviews)}\n    ${close}`);
+  return html.replace(rx, (_m, open, _old, close) => `${open}\n${reviewsHtml(reviews)}\n    ${close}`);
 }
