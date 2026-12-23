@@ -47,6 +47,7 @@ import { appStoreTotals, syncAppStoreDownloads } from './appstore';
 import { requestAnalyticsReports, syncAppStoreDeletions } from './appstore-deletions';
 import { handleAdminProbe } from './probe';
 import { handlePlay } from './plays';
+import { handleDjSets } from './djsets';
 import { handleRac1 } from './rac1';
 import { handleSportschau } from './sportschau';
 import { nativePathIds, platformSplit } from './platforms';
@@ -961,6 +962,11 @@ export default {
         // Sportschau event channels: which game is on which channel.
         if (url.pathname === '/api/public/sportschau') {
           return await handleSportschau(req, publicCors);
+        }
+
+        // Live DJ shows on the independent stations, now and next.
+        if (url.pathname === '/api/public/dj-sets') {
+          return await handleDjSets(req, publicCors);
         }
 
         // RAC1 (Catalonia): the Barça and Espanyol commentaries of the week.

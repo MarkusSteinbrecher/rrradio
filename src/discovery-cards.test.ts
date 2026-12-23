@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { countryCard, genreCard, highlightCard, sportCard } from './discovery-cards';
+import { countryCard, djCard, genreCard, highlightCard, sportCard } from './discovery-cards';
 import type { ResolvedHighlight } from './highlights';
 import type { Station } from './types';
 
@@ -127,5 +127,42 @@ describe('sportCard', () => {
     expect(card.classList.contains('is-live')).toBe(true);
     expect(card.querySelector('.sport-card__when')?.textContent).toBe('Live');
     expect(card.querySelector('.sport-card__sub')?.textContent).toBe('Football');
+  });
+});
+
+describe('djCard', () => {
+  const item = {
+    title: 'Circuits w/ Olly Chubb',
+    genres: ['Detroit House', 'Chicago House'],
+    image: 'https://media.ntslive.co.uk/resize/400x400/a.jpeg',
+    station: station('nts1', { name: 'NTS Radio 1', country: 'GB' }),
+    from: 0,
+    to: 1,
+    live: true,
+  };
+
+  it('shows the artwork, the live badge, the show, its genres and the station', () => {
+    const onPlay = vi.fn();
+    const card = djCard(item, 'Tue 23:00', onPlay);
+    expect(card.classList.contains('is-live')).toBe(true);
+    expect(card.querySelector('.dj-card__art')?.getAttribute('src')).toBe(item.image);
+    expect(card.querySelector('.dj-card__when')?.textContent).toBe('Live');
+    expect(card.querySelector('.dj-card__title')?.textContent).toBe('Circuits w/ Olly Chubb');
+    expect(card.querySelector('.dj-card__sub')?.textContent).toBe('Detroit House · Chicago House');
+    expect(card.querySelector('.dj-card__station-name')?.textContent).toBe('NTS Radio 1');
+    expect(card.querySelector('.dj-card__flag')?.textContent).toBe('🇬🇧');
+    expect(card.getAttribute('aria-label')).toBe('Live, Circuits w/ Olly Chubb, Detroit House · Chicago House, NTS Radio 1');
+    card.click();
+    expect(onPlay).toHaveBeenCalledOnce();
+  });
+
+  it('shows the start time for a show that is next, and copes without artwork or genres', () => {
+    const card = djCard({ ...item, image: undefined, genres: [], live: false }, 'Wed 01:00', () => {});
+    expect(card.classList.contains('is-live')).toBe(false);
+    expect(card.querySelector('.dj-card__when')?.textContent).toBe('Wed 01:00');
+    expect(card.querySelector('.dj-card__art')).toBeNull();
+    expect(card.querySelector('.dj-card__sub')).toBeNull();
+    expect(card.querySelector('.dj-card__logo')).not.toBeNull();
+    expect(card.querySelector('.dj-card__panel')?.classList.contains('dj-card__panel--logo')).toBe(true);
   });
 });
