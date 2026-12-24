@@ -1,7 +1,6 @@
 import type { ParsedTitle } from './icyMetadata';
 import type { ScheduleBroadcast, ScheduleDay } from './metadata';
-import { whenLabel, type SportGame } from './sport-events';
-import type { Station } from './types';
+import { whenLabel } from './strips';
 
 /** Sportschau event channels (Bundesliga, 2. Bundesliga, DFB-Pokal).
  *  The 20 stream addresses are permanent; the games on them change. The
@@ -74,26 +73,4 @@ export function sportschauSchedule(data: SportschauResponse, channel: string, no
   }
   if (byDay.size === 0) return null;
   return [...byDay.entries()].sort((a, b) => a[0] - b[0]).map(([date, broadcasts]) => ({ date, broadcasts }));
-}
-
-/** Every game of the schedule with the catalog station on its channel.
- *  A game on a channel the catalog does not carry is left out. */
-export function sportschauGames(data: SportschauResponse, stations: readonly Station[]): SportGame[] {
-  const byChannel = new Map<string, Station>();
-  for (const s of stations) {
-    for (const url of [s.streamUrl, ...(s.streams ?? []).map((v) => v.url)]) {
-      const channel = sportschauChannel(url);
-      if (channel && !byChannel.has(channel)) byChannel.set(channel, s);
-    }
-  }
-  const out: SportGame[] = [];
-  for (const e of data.events ?? []) {
-    const station = byChannel.get(e.channel);
-    const from = Date.parse(e.start);
-    const to = Date.parse(e.end);
-    if (!station || typeof e.title !== 'string' || e.title.trim() === '') continue;
-    if (!Number.isFinite(from) || !Number.isFinite(to) || to <= from) continue;
-    out.push({ title: e.title, subtitle: e.subtitle, sport: 'football', station, from, to });
-  }
-  return out;
 }

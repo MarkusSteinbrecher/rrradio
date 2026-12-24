@@ -49,6 +49,7 @@ import { handleAdminProbe } from './probe';
 import { handlePlay } from './plays';
 import { handleRac1 } from './rac1';
 import { handleSportschau } from './sportschau';
+import { handleStrips } from './strips';
 import { nativePathIds, platformSplit } from './platforms';
 import {
   STATION_COUNTRY_LIMIT,
@@ -503,7 +504,7 @@ async function fetchStatGroup(
 }
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const origin = req.headers.get('Origin') ?? '';
     const cors = corsHeaders(origin, env.ALLOWED_ORIGIN);
     const url = new URL(req.url);
@@ -966,6 +967,11 @@ export default {
         // RAC1 (Catalonia): the Barça and Espanyol commentaries of the week.
         if (url.pathname === '/api/public/rac1') {
           return await handleRac1(req, publicCors);
+        }
+
+        // Browse strips: the rows (live sport, editorial) every app shows.
+        if (url.pathname === '/api/public/strips') {
+          return await handleStrips(req, publicCors, ctx);
         }
 
         // BBC proxy. rms.api.bbc.co.uk gates by Origin: a non-bbc.co.uk

@@ -46,18 +46,10 @@ src/
   sportschau.ts       — Sportschau event channels: which game is on a
                         channel now or next, and its schedule, from the
                         Worker's /api/public/sportschau answer.
-  sport-events.ts     — live sport across sources: the merged game list
-                        behind the Browse "Live sport" rail and the game
-                        search (which games are near, which match a query).
-  nrkSport.ts         — NRK Sport (Norway): games and races out of its open
-                        programme guide (psapi.nrk.no/epg/sport).
-  bbcSport.ts         — BBC 5 Live, Sports Extra, Radio Scotland, Radio
-                        Cymru: commentaries out of the schedule the
-                        Worker's BBC proxy passes on.
-  raiSport.ts         — Rai Radio 1 (Italy): Serie A fixtures out of its
-                        open programme guide (raiplaysound.it/palinsesto).
-  rac1Sport.ts        — RAC1 (Catalonia): Barça and Espanyol games from the
-                        Worker's /api/public/rac1 answer.
+  strips.ts           — Browse strips ("Live sport"): reads the Worker's
+                        /api/public/strips, picks the cards that count
+                        now, finds events for a search. Contract:
+                        docs/spec/contracts/browse-strips.md.
   sport-icons.ts      — one line icon per sport for the sport card.
   telemetry.ts        — track() wrapper around GoatCounter's count API.
   queue.ts            — active playback queue: resolveQueue (list /
@@ -281,6 +273,11 @@ worker/                — Cloudflare Worker that proxies broadcaster
                              event channel, read off sportschau.de)
                            /api/public/rac1 (RAC1's football commentaries
                              of the week, read off rac1.cat/graella)
+                           /api/public/strips (the Browse strips for the
+                             web and the apps, composed in
+                             worker/src/strips/ from sportschau, NRK,
+                             BBC, Rai and RAC1 schedules, plus
+                             hand-written ones in editorial.ts)
                          Adding a new CORS-blocked broadcaster: extend
                          the allowlist in /api/public/proxy.
 

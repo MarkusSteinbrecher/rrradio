@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { raiSportDates, raiSportEvent, raiSportGames, zonedMs, type RaiGuideDay } from './raiSport';
-import type { Station } from './types';
+import { raiSportDates, raiSportEvent, raiSportGames, type RaiGuideDay } from './raiSport';
 
-const station = { id: 'builtin-rai-radio-1', name: 'Rai Radio 1', streamUrl: 'https://example.com/1.mp3' } as Station;
+const station = 'builtin-rai-radio-1';
 const ev = (name: string, hour: string, duration: string, date = '05/12/2026') => ({ name, date, hour, duration });
 
 const DAYS: RaiGuideDay[] = [
@@ -19,13 +18,6 @@ const DAYS: RaiGuideDay[] = [
   { events: [ev('TUTTO IL CALCIO MINUTO PER MINUTO - SERIE A', '14:50', '02:10:00', '06/12/2026'), ev('SERIE A - ANTICIPO CAMPIONATO (FROSINONE - INTER)', '18:00', '01:52:00')] },
   {},
 ];
-
-describe('zonedMs', () => {
-  it('reads a wall-clock time in its zone, winter and summer', () => {
-    expect(zonedMs(2026, 12, 5, 18, 0, 'Europe/Rome')).toBe(Date.parse('2026-12-05T17:00:00Z'));
-    expect(zonedMs(2026, 7, 5, 18, 0, 'Europe/Rome')).toBe(Date.parse('2026-07-05T16:00:00Z'));
-  });
-});
 
 describe('raiSportEvent', () => {
   it('takes the fixture out of the brackets and the league before it', () => {

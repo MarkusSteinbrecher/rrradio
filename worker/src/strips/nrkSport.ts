@@ -1,13 +1,11 @@
-import type { Sport, SportGame } from './sport-events';
-import type { Station } from './types';
+import type { Sport, SportGame } from './sports';
 
 /** NRK Sport (Norway): one station whose programme guide names each
  *  live broadcast, "Premier League: Liverpool - Leeds" or "V-cup,
  *  langrenn: Sprint, finale". The guide is open JSON, one day per call:
- *  https://psapi.nrk.no/epg/sport?date=YYYY-MM-DD, read through the
- *  Worker's proxy. Pure helpers here, fetch glue in src/builtins.ts. */
+ *  https://psapi.nrk.no/epg/sport?date=YYYY-MM-DD. Pure helpers here,
+ *  fetch glue in liveSport.ts. */
 
-export const NRK_SPORT_STATION_ID = 'no-nrk-sport';
 export const NRK_SPORT_EPG = 'https://psapi.nrk.no/epg/sport';
 /** Days of guide to read, today included. */
 export const NRK_SPORT_DAYS = 7;
@@ -38,9 +36,11 @@ const SERIES_SPORT: Array<[RegExp, Sport]> = [
   [/^friidrett/, 'athletics'],
 ];
 
-function sportOf(seriesId: string | undefined): Sport {
-  const id = (seriesId ?? '').toLowerCase();
-  return SERIES_SPORT.find(([re]) => re.test(id))?.[1] ?? 'other';
+/** By the series, else by the competition: hockey games come under a
+ *  general series as "Ishockey: Storhamar - Vålerenga". */
+function sportOf(seriesId: string | undefined, title: string): Sport {
+  const find = (text: string) => SERIES_SPORT.find(([re]) => re.test(text.toLowerCase().replace(/å/g, 'aa').replace(/ø/g, 'o')))?.[1];
+  return find(seriesId ?? '') ?? find(title) ?? 'other';
 }
 
 function msOf(date: string | undefined): number {
@@ -70,7 +70,7 @@ export function splitNrkTitle(raw: string): { title: string; subtitle?: string }
 /** The live broadcasts of the given guide days. Only first-run sport
  *  programmes that name an event ("…: …") count; magazines such as
  *  "Sportslørdag", news and the music mix are left out. */
-export function nrkSportGames(days: readonly NrkEpgDay[], station: Station): SportGame[] {
+export function nrkSportGames(days: readonly NrkEpgDay[], stationId: string): SportGame[] {
   const out: SportGame[] = [];
   const seen = new Set<number>();
   for (const day of days) {
@@ -81,7 +81,7 @@ export function nrkSportGames(days: readonly NrkEpgDay[], station: Station): Spo
       const to = from + durationMs(e.duration);
       if (!Number.isFinite(from) || !Number.isFinite(to) || to <= from || seen.has(from)) continue;
       seen.add(from);
-      out.push({ ...splitNrkTitle(raw), sport: sportOf(e.seriesId), station, from, to });
+      out.push({ ...splitNrkTitle(raw), sport: sportOf(e.seriesId, raw), stationId, from, to });
     }
   }
   return out.sort((a, b) => a.from - b.from);
