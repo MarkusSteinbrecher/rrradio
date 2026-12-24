@@ -417,6 +417,11 @@ not found and has to be set by hand; a website that will not load for a
 script is skipped; a website shared by more than forty stations is treated
 as a platform and skipped.
 
+Before recording, open the sponsor, partner and donation pages of every site
+both judges call `none`. The scan reads only a few pages, and a station that
+calls itself commercial-free may still thank underwriters on air (WEFT, Lift
+Worship): that is `sponsors`.
+
 ### Rubric for the judges
 
 Each entry is one radio station's website, with passages copied from it.
