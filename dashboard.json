@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T12:24:31.234Z",
+ "generatedAt": "2026-12-24T13:16:34.378Z",
  "counts": {
   "published": 28216,
   "curated": 14463,
@@ -1584,17 +1584,6 @@
  ],
  "automation": [
   {
-   "day": "2026-11-22",
-   "retired": 0,
-   "recovered": 49,
-   "urlSwapped": 0,
-   "logoCleared": 151,
-   "logoUpgraded": 0,
-   "logoFilled": 0,
-   "review": 3,
-   "held": false
-  },
-  {
    "day": "2026-11-23",
    "retired": 2,
    "recovered": 50,
@@ -1912,6 +1901,17 @@
    "logoFilled": 0,
    "review": 45,
    "held": false
+  },
+  {
+   "day": "2026-12-24",
+   "retired": 20,
+   "recovered": 47,
+   "urlSwapped": 0,
+   "logoCleared": 52,
+   "logoUpgraded": 1,
+   "logoFilled": 0,
+   "review": 79,
+   "held": false
   }
  ],
  "logoFill": {
@@ -1920,14 +1920,14 @@
   "graded": 1156,
   "ok": 1139,
   "survival": 0.9853,
-  "pending": 791,
+  "pending": 900,
   "oldestPending": "2026-12-20"
  },
  "plays": {
   "days": 30,
-  "at": "2026-12-24T12:24:30.826Z",
-  "total": 3498,
-  "matched": 3363,
+  "at": "2026-12-24T13:16:33.882Z",
+  "total": 3504,
+  "matched": 3369,
   "unmatched": 135,
   "capped": true,
   "countries": [
@@ -1937,7 +1937,7 @@
    ],
    [
     "NL",
-    978
+    980
    ],
    [
     "DE",
@@ -1945,7 +1945,7 @@
    ],
    [
     "GB",
-    873
+    879
    ],
    [
     "IE",
@@ -1957,11 +1957,11 @@
    ],
    [
     "CH",
-    579
+    581
    ],
    [
     "ES",
-    572
+    574
    ],
    [
     "PL",
@@ -1989,15 +1989,15 @@
    ],
    [
     "CZ",
-    260
+    263
+   ],
+   [
+    "RO",
+    263
    ],
    [
     "MX",
     254
-   ],
-   [
-    "RO",
-    250
    ],
    [
     "IN",
@@ -2008,12 +2008,12 @@
     235
    ],
    [
-    "UA",
-    176
+    "KR",
+    180
    ],
    [
-    "KR",
-    174
+    "UA",
+    176
    ],
    [
     "TR",
@@ -2187,11 +2187,11 @@
      8
     ],
     [
-     "AU",
-     5
+     "GB",
+     6
     ],
     [
-     "GB",
+     "AU",
      5
     ]
    ],
@@ -2355,6 +2355,12 @@
      4
     ]
    ],
+   "ro-pescobar-radio": [
+    [
+     "RO",
+     25
+    ]
+   ],
    "rs-radio-karolina": [
     [
      "RS",
@@ -2377,12 +2383,6 @@
     [
      "IE",
      23
-    ]
-   ],
-   "ro-pescobar-radio": [
-    [
-     "RO",
-     24
     ]
    ]
   }
@@ -5552,7 +5552,7 @@
 ["builtin-antena-2","Antena 2","PT","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-19","none","ok","acceptable","ok",0,"na"],
 ["builtin-antena-3","Antena 3","PT","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-21","none","ok","acceptable","ok",0,"na"],
 ["builtin-bbc-asian-network","BBC Asian Network","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-23","api","warn","third-party","ok",7,"ok"],
-["builtin-bbc-radio-1","BBC Radio 1","GB","curated","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-24","api","warn","third-party","ok",46,"ok"],
+["builtin-bbc-radio-1","BBC Radio 1","GB","curated","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-24","api","warn","third-party","ok",47,"ok"],
 ["builtin-bbc-radio-1-dance","BBC Radio 1 Dance","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-24","api","ok","acceptable","ok",33,"ok"],
 ["builtin-bbc-radio-1xtra","BBC Radio 1Xtra","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-22","api","warn","third-party","ok",14,"ok"],
 ["builtin-bbc-radio-2","BBC Radio 2","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-24","api","warn","third-party","ok",18,"ok"],
@@ -12646,7 +12646,7 @@
 ["dk-x-fm-k","X FM K","DK","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","bad","missing","ok",0,"na"],
 ["dlf-deutschlandfunk","Deutschlandfunk","DE","curated","icy-only","ok","audio/aac","2026-09-03",0,"","2026-12-24","icy","ok","acceptable","ok",4,"na"],
 ["dlf-deutschlandfunk-kultur","Deutschlandfunk Kultur","DE","curated","icy-only","ok","audio/aac","2026-09-03",0,"","2026-12-24","icy","ok","acceptable","ok",5,"na"],
-["dlf-deutschlandfunk-nova","Deutschlandfunk Nova","DE","curated","icy-only","ok","audio/aac","2026-05-04",0,"","2026-12-24","icy","ok","acceptable","ok",10,"na"],
+["dlf-deutschlandfunk-nova","Deutschlandfunk Nova","DE","curated","icy-only","ok","audio/aac","2026-05-04",0,"","2026-12-24","icy","ok","acceptable","ok",11,"na"],
 ["dm-dbs-radio","DBS Radio","DM","long-tail","stream-only","ok","audio/mpeg","2026-09-15",0,"","2026-12-21","icy","warn","poor","ok",0,"na"],
 ["dm-dominica-catholic-radio","Dominica Catholic Radio","DM","long-tail","stream-only","ok","audio/aacp","2026-12-23",0,"","2026-12-23","silent","bad","missing","bad",0,"na"],
 ["dm-en-ba-mango","En Ba Mango","DM","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-18","icy","bad","missing","ok",0,"na"],
@@ -15405,7 +15405,7 @@
 ["gb-heart-suffolk","Heart Suffolk","GB","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","ok","acceptable","ok",0,"na"],
 ["gb-heart-sussex-102-4-103-5","Heart Sussex 102.4 &103.5","GB","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-22","icy","ok","acceptable","ok",0,"na"],
 ["gb-heart-torbay-96-4","Heart Torbay 96.4","GB","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2026-12-24","icy","ok","acceptable","ok",0,"na"],
-["gb-heart-uk","Heart UK","GB","curated","icy-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-24","icy","ok","acceptable","ok",21,"na"],
+["gb-heart-uk","Heart UK","GB","curated","icy-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-24","icy","ok","acceptable","ok",22,"na"],
 ["gb-heart-west-midlands","Heart West Midlands","GB","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","ok","acceptable","ok",0,"na"],
 ["gb-heart-west-wales","Heart West Wales","GB","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-19","icy","ok","acceptable","ok",0,"na"],
 ["gb-heart-wiltshire","Heart Wiltshire","GB","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","ok","acceptable","ok",0,"na"],
@@ -23431,7 +23431,7 @@
 ["ro-oneradio-oradea","OneRadio -Oradea","RO","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","warn","generic","ok",0,"na"],
 ["ro-oxo-radio","OXO Radio","RO","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2026-12-24","icy","ok","good","ok",0,"na"],
 ["ro-party-mix","Party Mix","RO","long-tail","stream-only","ok","audio/mpeg","2026-10-24",0,"","2026-12-18","icy","warn","poor","ok",0,"na"],
-["ro-pescobar-radio","Pescobar Radio","RO","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","api","ok","good","ok",24,"warn"],
+["ro-pescobar-radio","Pescobar Radio","RO","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","api","ok","good","ok",25,"warn"],
 ["ro-play-90-constanta","Play 90 Constanta","RO","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2026-12-24","icy","ok","good","ok",0,"na"],
 ["ro-play-radio","Play Radio","RO","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2026-12-24","icy","bad","missing","ok",0,"na"],
 ["ro-playradio-urban","PlayRadio Urban","RO","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2026-12-24","icy","warn","poor","bad",0,"na"],
@@ -23445,7 +23445,7 @@
 ["ro-radio-90-hit","Radio 90 Hit","RO","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","ok","good","ok",0,"na"],
 ["ro-radio-a-tentat","Radio A-Tentat","RO","curated","icy-only","ok","audio/mpeg","2026-12-06",0,"","2026-12-24","icy","ok","acceptable","ok",0,"na"],
 ["ro-radio-alpin-romania","Radio Alpin Romania","RO","curated","icy-only","ok","audio/mpeg","2026-12-20",0,"","2026-12-24","icy","ok","acceptable","ok",0,"na"],
-["ro-radio-apm-romania","Radio APM Romania","RO","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","ok","acceptable","ok",21,"na"],
+["ro-radio-apm-romania","Radio APM Romania","RO","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","ok","acceptable","ok",22,"na"],
 ["ro-radio-aquila","Radio Aquila","RO","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","ok","acceptable","ok",0,"na"],
 ["ro-radio-armonia-romania","Radio Armonia Romania","RO","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","ok","acceptable","ok",0,"na"],
 ["ro-radio-as-fm-petrecere-buzau","Radio AS fm petrecere -Buzău","RO","curated","icy-only","ok","audio/mpeg","2026-09-08",0,"","2026-12-24","icy","ok","acceptable","ok",0,"na"],
@@ -28418,7 +28418,7 @@
 ["us-nat-tv","NAT TV","US","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-06-11",0,"","2026-12-20","none","warn","poor","ok",0,"na"],
 ["us-national-alliance-radio-network","National Alliance Radio Network","US","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2026-12-24","icy","ok","acceptable","warn",0,"na"],
 ["us-native-bible-radio","Native Bible Radio","US","curated","icy-only","ok","audio/mpeg","2026-09-08",0,"","2026-12-24","icy","warn","poor","ok",0,"na"],
-["us-nbc-news-radio-https","NBC News Radio (https)","US","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-24","icy","ok","good","ok",9,"na"],
+["us-nbc-news-radio-https","NBC News Radio (https)","US","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-24","icy","ok","good","ok",10,"na"],
 ["us-ncpr-north-country-public-radio","NCPR - North Country Public Radio","US","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-20","icy","warn","poor","ok",0,"na"],
 ["us-neon-90","Neon 90","US","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","bad","HTTP 404","ok",0,"na"],
 ["us-nepa-s-espn-radio","NEPA's ESPN Radio","US","long-tail","stream-only","ok","audio/aacp","2026-06-11",0,"","2026-12-24","icy","ok","acceptable","ok",0,"na"],
