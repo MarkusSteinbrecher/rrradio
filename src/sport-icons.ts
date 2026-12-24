@@ -1,4 +1,4 @@
-import type { Sport } from './sport-events';
+import type { Sport } from '../worker/src/strips/sports';
 
 /** One line icon per sport for the sport card, 24×24, drawn in the
  *  current colour. Trusted SVG constants, never user data. */
@@ -26,3 +26,8 @@ export const SPORT_ICONS: Record<Sport, string> = {
   athletics: svg('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 3h4M12 3v3M18.5 6.5l1.3-1.3"/>'),
   other: svg('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>'),
 };
+
+/** The icon a strip names; the cup for one this version does not have. */
+export function sportIcon(name: string | undefined): string {
+  return (name !== undefined && Object.hasOwn(SPORT_ICONS, name) ? SPORT_ICONS[name as Sport] : undefined) ?? SPORT_ICONS.other;
+}

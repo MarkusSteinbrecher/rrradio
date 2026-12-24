@@ -1,8 +1,8 @@
 import type { Station } from './types';
 import { coverSrc, type Cover } from './genre-art';
 import type { ResolvedHighlight } from './highlights';
-import { sportLabel, type LiveSportItem } from './sport-events';
-import { SPORT_ICONS } from './sport-icons';
+import { sportIcon } from './sport-icons';
+import type { EventItem, StationItem } from './strips';
 import { flagEmoji, stationInitials } from './station-display';
 
 // Cards of the Browse discovery landing, after the iOS discovery surface
@@ -191,21 +191,39 @@ export function highlightCard(item: ResolvedHighlight, covers: Cover[], onPlay: 
   return card;
 }
 
+/** Logo, name and country flag at the foot of a strip card. */
+function stationFoot(station: Station): HTMLSpanElement {
+  const foot = document.createElement('span');
+  foot.className = 'sport-card__station';
+  const label = document.createElement('span');
+  label.className = 'sport-card__station-name';
+  label.textContent = station.shortName ?? station.name;
+  foot.append(logoTile(station, 'disc-tile sport-card__logo'), label);
+  const flag = flagEmoji(station.country);
+  if (flag) {
+    const glyph = document.createElement('span');
+    glyph.className = 'sport-card__flag';
+    glyph.textContent = flag;
+    glyph.setAttribute('aria-hidden', 'true');
+    foot.append(glyph);
+  }
+  return foot;
+}
+
 /** A game on a sports channel. `when` is the start time, already in the
  *  listener's words ("Sat 15:15"); a game on air shows "Live" instead.
  *  The sport is drawn as an icon in the top trailing corner and named on
  *  the line under the title; the station's country flag closes the foot.
  *  The whole card plays the channel. */
-export function sportCard(item: LiveSportItem, when: string, onPlay: () => void): HTMLButtonElement {
+export function sportCard(item: EventItem, when: string, onPlay: () => void): HTMLButtonElement {
   const card = document.createElement('button');
   card.type = 'button';
   card.className = 'disc-card sport-card';
   card.dataset.id = item.station.id;
-  card.dataset.sport = item.sport;
+  if (item.icon) card.dataset.sport = item.icon;
   if (item.live) card.classList.add('is-live');
   const station = item.station.shortName ?? item.station.name;
-  const subtitle = [sportLabel(item.sport), item.subtitle].filter(Boolean).join(' · ');
-  card.setAttribute('aria-label', [item.live ? 'Live' : when, item.title, subtitle, station].filter(Boolean).join(', '));
+  card.setAttribute('aria-label', [item.live ? 'Live' : when, item.title, item.subtitle, station].filter(Boolean).join(', '));
 
   const head = document.createElement('span');
   head.className = 'sport-card__head';
@@ -214,7 +232,7 @@ export function sportCard(item: LiveSportItem, when: string, onPlay: () => void)
   badge.textContent = item.live ? 'Live' : when;
   const icon = document.createElement('span');
   icon.className = 'sport-card__icon';
-  icon.innerHTML = SPORT_ICONS[item.sport];
+  icon.innerHTML = sportIcon(item.icon);
   head.append(badge, icon);
 
   const name = document.createElement('span');
@@ -222,23 +240,25 @@ export function sportCard(item: LiveSportItem, when: string, onPlay: () => void)
   name.textContent = item.title;
   const sub = document.createElement('span');
   sub.className = 'sport-card__sub';
-  sub.textContent = subtitle;
+  sub.textContent = item.subtitle;
 
-  const foot = document.createElement('span');
-  foot.className = 'sport-card__station';
-  const label = document.createElement('span');
-  label.className = 'sport-card__station-name';
-  label.textContent = station;
-  foot.append(logoTile(item.station, 'disc-tile sport-card__logo'), label);
-  const flag = flagEmoji(item.station.country);
-  if (flag) {
-    const glyph = document.createElement('span');
-    glyph.className = 'sport-card__flag';
-    glyph.textContent = flag;
-    glyph.setAttribute('aria-hidden', 'true');
-    foot.append(glyph);
-  }
-  card.append(head, name, sub, foot);
+  card.append(head, name, sub, stationFoot(item.station));
+  card.addEventListener('click', onPlay);
+  return card;
+}
+
+/** A station a strip points at, with its line of text. */
+export function stripStationCard(item: StationItem, onPlay: () => void): HTMLButtonElement {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'disc-card sport-card';
+  card.dataset.id = item.station.id;
+  const station = item.station.shortName ?? item.station.name;
+  card.setAttribute('aria-label', [station, item.text].filter(Boolean).join(', '));
+  const text = document.createElement('span');
+  text.className = 'sport-card__title';
+  text.textContent = item.text ?? station;
+  card.append(text, stationFoot(item.station));
   card.addEventListener('click', onPlay);
   return card;
 }

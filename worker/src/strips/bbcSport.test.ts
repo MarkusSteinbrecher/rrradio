@@ -1,21 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { bbcSportEvent, bbcSportGames, bbcSportLaterDates, bbcSportStations, mergeBbcSchedules, type BbcSchedule } from './bbcSport';
-import type { Station } from './types';
+import { bbcSportEvent, bbcSportGames, bbcSportLaterDates, mergeBbcSchedules, type BbcSchedule } from './bbcSport';
 
-const st = (id: string, metadataUrl?: string, metadata = 'bbc'): Station =>
-  ({ id, name: id, streamUrl: `https://example.com/${id}`, metadata, metadataUrl }) as Station;
 const row = (start: string, end: string, primary: string, secondary = '', tertiary = '') => ({
   start,
   end,
   titles: { primary, secondary, tertiary },
 });
 
-const STATIONS = [
-  st('five', 'bbc_radio_five_live'),
-  st('extra', 'bbc_radio_five_live_sports_extra'),
-  st('six', 'bbc_6music'),
-  st('fake', 'bbc_radio_five_live', 'icy'),
-];
+const STATIONS = { bbc_radio_five_live: 'five', bbc_radio_five_live_sports_extra: 'extra' };
 
 const FIVE: BbcSchedule = {
   data: [
@@ -42,15 +34,6 @@ const EXTRA: BbcSchedule = {
   ],
 };
 
-describe('bbcSportStations', () => {
-  it('finds the stations wired to a sport service', () => {
-    expect([...bbcSportStations(STATIONS)].map(([slug, s]) => [slug, s.id])).toEqual([
-      ['bbc_radio_five_live', 'five'],
-      ['bbc_radio_five_live_sports_extra', 'extra'],
-    ]);
-  });
-});
-
 describe('bbcSportEvent', () => {
   it('reads a fixture as the title, the programme as the competition', () => {
     expect(bbcSportEvent(EXTRA.data![0].data![2], true)).toEqual({
@@ -71,13 +54,15 @@ describe('bbcSportEvent', () => {
     expect(bbcSportEvent(EXTRA.data![0].data![0], true)).toBeNull();
     expect(bbcSportEvent(FIVE.data![0].data![0], false)).toBeNull();
     expect(bbcSportEvent(FIVE.data![0].data![1], false)).toBeNull();
+    expect(bbcSportEvent({ titles: { primary: '5 Live Sport', secondary: 'Pre-match', tertiary: 'Leeds v Hull' } }, false)).toBeNull();
+    expect(bbcSportEvent({ titles: { primary: 'Test Match Special Podcast', secondary: 'South Africa v England', tertiary: 'Day 3 review' } }, false)).toBeNull();
     expect(bbcSportEvent({}, true)).toBeNull();
   });
 });
 
 describe('Radio Scotland', () => {
   it('reads the Sportsound fixture, and only fixtures', () => {
-    const scot = [st('scot', 'bbc_radio_scotland_fm')];
+    const scot = { bbc_radio_scotland_fm: 'scot' };
     const schedule: BbcSchedule = {
       data: [{ data: [
         row('2026-12-05T12:00:00Z', '2026-12-05T14:00:00Z', 'Off the Ball', '05/12/2026'),
@@ -93,7 +78,7 @@ describe('Radio Scotland', () => {
 describe('bbcSportGames', () => {
   it('lists the commentaries of every wired service in time order', () => {
     const games = bbcSportGames(new Map([['bbc_radio_five_live', FIVE], ['bbc_radio_five_live_sports_extra', EXTRA]]), STATIONS);
-    expect(games.map((g) => [g.station.id, g.title, g.sport])).toEqual([
+    expect(games.map((g) => [g.stationId, g.title, g.sport])).toEqual([
       ['extra', 'Melbourne Renegades v Brisbane Heat', 'cricket'],
       ['extra', 'Ukraine v England', 'football'],
       ['five', 'Arsenal v Chelsea', 'football'],
@@ -108,9 +93,9 @@ describe('bbcSportGames', () => {
     ]);
   });
 
-  it('copes with a missing schedule and an empty catalog', () => {
+  it('copes with a missing schedule and no stations', () => {
     expect(bbcSportGames(new Map(), STATIONS)).toEqual([]);
-    expect(bbcSportGames(new Map([['bbc_radio_five_live', FIVE]]), [])).toEqual([]);
+    expect(bbcSportGames(new Map([['bbc_radio_five_live', FIVE]]), {})).toEqual([]);
   });
 });
 

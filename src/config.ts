@@ -30,9 +30,9 @@ export const STATS_PROXY = `${STATS_WORKER_BASE}/api/public/proxy`;
  *  sportschau.de by the Worker (worker/src/sportschau.ts). */
 export const STATS_SPORTSCHAU = `${STATS_WORKER_BASE}/api/public/sportschau`;
 
-/** RAC1's football commentaries of the week, read off its schedule page
- *  by the Worker (worker/src/rac1.ts). */
-export const STATS_RAC1 = `${STATS_WORKER_BASE}/api/public/rac1`;
+/** Browse strips (live sport and editorial rows), composed by the Worker
+ *  (worker/src/strips/). */
+export const STATS_STRIPS = `${STATS_WORKER_BASE}/api/public/strips`;
 
 /** BBC-specific proxy base (Origin-gated by upstream). Append
  *  `/schedule/<service>` or `/play/<service>`. */

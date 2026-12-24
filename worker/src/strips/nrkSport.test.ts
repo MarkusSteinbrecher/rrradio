@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { nrkSportDates, nrkSportGames, splitNrkTitle, type NrkEpgDay } from './nrkSport';
-import type { Station } from './types';
 
-const station = { id: 'no-nrk-sport', name: 'NRK Sport', streamUrl: 'https://example.com/sport' } as Station;
+const station = 'no-nrk-sport';
 const date = (iso: string) => `/Date(${Date.parse(iso)}+0100)/`;
 const sport = { id: 'sport' };
 
@@ -42,7 +41,12 @@ describe('nrkSportGames', () => {
     ]);
     expect(games[0].from).toBe(Date.parse('2026-12-05T11:30:00Z'));
     expect(games[0].to).toBe(Date.parse('2026-12-05T13:10:00Z'));
-    expect(games.every((g) => g.station === station)).toBe(true);
+    expect(games.every((g) => g.stationId === station)).toBe(true);
+  });
+
+  it('tells the sport from the competition when the series does not', () => {
+    const entry = { title: 'Ishockey: Storhamar - Vålerenga', seriesId: 'radiosporten', category: sport, actualStart: date('2026-12-30T18:00:00Z'), duration: 'PT1H30M' };
+    expect(nrkSportGames([{ entries: [entry] }], station)[0].sport).toBe('icehockey');
   });
 
   it('copes with nothing', () => {

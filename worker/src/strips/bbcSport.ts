@@ -1,23 +1,10 @@
-import type { Sport, SportGame } from './sport-events';
-import type { Station } from './types';
+import type { Sport, SportGame } from './sports';
+import { BBC_SPORT_STATIONS } from './stations';
 
 /** BBC live sport: Radio 5 Live, 5 Sports Extra, Radio Scotland
  *  ("Sportsound") and Radio Cymru. The BBC's schedule
  *  names each commentary ("Women's International Football / 2026-27 /
- *  Ukraine v England"); the Worker's BBC proxy passes it on
- *  (`/api/public/bbc/schedule/<service>[/YYYY-MM-DD]`). Pure helpers
- *  here, fetch glue in src/builtins.ts. */
-
-/** Services read for live sport. A service counts only when the catalog
- *  has a station wired to it (`metadataUrl` holds the service slug). */
-export const BBC_SPORT_SERVICES = [
-  'bbc_radio_five_live',
-  'bbc_radio_five_live_sports_extra',
-  'bbc_radio_five_sports_extra_2',
-  'bbc_radio_five_sports_extra_3',
-  'bbc_radio_scotland_fm',
-  'bbc_radio_cymru',
-];
+ *  Ukraine v England"). Pure helpers here, fetch glue in liveSport.ts. */
 
 export interface BbcScheduleItem {
   start?: string;
@@ -27,16 +14,6 @@ export interface BbcScheduleItem {
 
 export interface BbcSchedule {
   data?: Array<{ data?: BbcScheduleItem[] }>;
-}
-
-/** The catalog stations of the sport services, by service slug. */
-export function bbcSportStations(stations: readonly Station[]): Map<string, Station> {
-  const out = new Map<string, Station>();
-  for (const s of stations) {
-    const slug = /([a-z0-9_]+)$/i.exec(s.metadataUrl ?? '')?.[1];
-    if (s.metadata === 'bbc' && slug && BBC_SPORT_SERVICES.includes(slug) && !out.has(slug)) out.set(slug, s);
-  }
-  return out;
 }
 
 const SPORT_WORDS: Array<[RegExp, Sport]> = [
@@ -69,6 +46,8 @@ export function bbcSportEvent(
     .filter((p) => p !== '' && !DATE_ONLY.test(p));
   const [primary] = parts;
   if (!primary || /^This Is Sports Extra/i.test(primary)) return null;
+  // Talk around a game is not the game.
+  if (parts.some((p) => /\b(pre-match|podcast|review|preview)\b/i.test(p))) return null;
   const sport = sportOf(parts.join(' '));
   const fixture = [...parts].reverse().find((p) => FIXTURE.test(p));
   if (fixture) {
@@ -89,16 +68,19 @@ export function bbcSportEvent(
 }
 
 /** The commentaries of the given schedules, each on its catalog station. */
-export function bbcSportGames(schedules: ReadonlyMap<string, BbcSchedule>, stations: readonly Station[]): SportGame[] {
+export function bbcSportGames(
+  schedules: ReadonlyMap<string, BbcSchedule>,
+  stations: Readonly<Record<string, string>> = BBC_SPORT_STATIONS,
+): SportGame[] {
   const out: SportGame[] = [];
-  for (const [service, station] of bbcSportStations(stations)) {
+  for (const [service, stationId] of Object.entries(stations)) {
     const extra = /sports_extra/.test(service);
     for (const item of (schedules.get(service)?.data ?? []).flatMap((m) => m.data ?? [])) {
       const event = bbcSportEvent(item, extra);
       const from = Date.parse(item.start ?? '');
       const to = Date.parse(item.end ?? '');
       if (!event || !Number.isFinite(from) || !Number.isFinite(to) || to <= from) continue;
-      out.push({ ...event, station, from, to });
+      out.push({ ...event, stationId, from, to });
     }
   }
   return out.sort((a, b) => a.from - b.from);

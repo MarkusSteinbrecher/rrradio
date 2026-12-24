@@ -67,6 +67,7 @@ mechanics into web or Android without an explicit platform note.
 - [Watch remote protocol](contracts/watch-protocol.md)
 - [Localization](contracts/localization.md)
 - [Genre art](contracts/genre-art.md)
+- [Browse strips](contracts/browse-strips.md)
 
 **Authoring** - see [STYLE.md](STYLE.md) (voice, the feature/contract templates,
 and the reconciliation ritual) and [COVERAGE.md](COVERAGE.md) (the master
