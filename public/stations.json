@@ -20924,27 +20924,6 @@
       "status": "stream-only"
     },
     {
-      "id": "cn-500-classics",
-      "name": "500首华语经典",
-      "broadcaster": "independent",
-      "streamUrl": "https://lhttp.qtfm.cn/live/5022308/64k.mp3",
-      "homepage": "https://www.qingting.fm/",
-      "country": "CN",
-      "tags": [
-        "classics",
-        "mandarin",
-        "chinese"
-      ],
-      "favicon": "https://sss.qtfm.cn/favicon.ico",
-      "faviconSource": "radio-browser",
-      "codec": "MP3",
-      "geo": [
-        39.9042,
-        116.4074
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "cn-lianggangzhisheng",
       "name": "两广之声音乐台",
       "broadcaster": "independent",
@@ -67724,22 +67703,6 @@
       "status": "stream-only"
     },
     {
-      "id": "us-big-98-7",
-      "name": "Big 98.7",
-      "broadcaster": "independent",
-      "streamUrl": "https://ice3.securenetsystems.net/KLTA",
-      "homepage": "https://www.big987.com/",
-      "country": "US",
-      "tags": [
-        "adult contemporary"
-      ],
-      "favicon": "https://media-cdn.socastsrm.com/uploads/station/1288/squareIcon.png?r=45858",
-      "faviconSource": "radio-browser",
-      "bitrate": 32,
-      "codec": "AAC+",
-      "status": "stream-only"
-    },
-    {
       "id": "us-kiis-fm-46ebabf0",
       "name": "KIIS FM",
       "broadcaster": "independent",
@@ -94758,10 +94721,6 @@
       "streamUrl": "https://amber.streamguys1.com:6095/livehd1.mp3",
       "homepage": "https://www.radionorthland.org/",
       "country": "US",
-      "favicon": "https://www.radionorthland.org/wp-content/themes/pioneer-mobile/images/logo.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceUrl": "https://www.radionorthland.org/",
-      "faviconLicense": "broadcaster-implicit",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only",
@@ -104020,8 +103979,6 @@
       "streamUrl": "https://mrwolfman2.radioca.st/;",
       "homepage": "https://hypedem-radio.com/",
       "country": "GB",
-      "favicon": "https://hypedem-radio.com/wp-content/uploads/2025/08/cropped-cropped-newlogo-180x180.png",
-      "faviconSource": "broadcaster-site",
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
@@ -121364,8 +121321,6 @@
       "streamUrl": "https://rcast.pro-fhi.net:9006/stream",
       "homepage": "http://www.marseillettefm.com/",
       "country": "FR",
-      "favicon": "https://www.marseillettefm.com/upload/design/5fb2b8c9ef7578.99339700.png",
-      "faviconSource": "http-upgraded",
       "bitrate": 192,
       "codec": "MP3",
       "status": "stream-only"
@@ -129418,8 +129373,6 @@
       "streamUrl": "https://live.radioradicale.it/live.mp3",
       "homepage": "https://www.radioradicale.it/",
       "country": "IT",
-      "favicon": "https://www.radioradicale.it/sites/www.radioradicale.it/files/favicon_0.ico",
-      "faviconSource": "broadcaster-site",
       "codec": "MP3",
       "status": "stream-only"
     },
@@ -141996,23 +141949,6 @@
       ],
       "bitrate": 128,
       "codec": "MP3",
-      "status": "stream-only"
-    },
-    {
-      "id": "es-rtvce",
-      "name": "RTVCE",
-      "broadcaster": "independent",
-      "streamUrl": "https://5924d3ad0efcf.streamlock.net/ceutaradio/ceutaradiolive/playlist.m3u8",
-      "homepage": "https://www.rtvce.es/",
-      "country": "ES",
-      "favicon": "https://www.rtvce.es/media/rtvce/images/2022/09/20/2022092011521134210.jpg",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 258,
-      "codec": "AAC",
-      "geo": [
-        35.8895,
-        -5.303
-      ],
       "status": "stream-only"
     },
     {
@@ -155443,6 +155379,27 @@
       "status": "stream-only"
     },
     {
+      "id": "pl-kcht",
+      "name": "KChT",
+      "broadcaster": "independent",
+      "streamUrl": "https://listen.radioking.com/radio/274180/stream/320404",
+      "homepage": "https://www.kcht.eu/",
+      "country": "PL",
+      "tags": [
+        "audycje pułkownika piotra wrońskiego",
+        "kcht czyli kuchenna charakterystyka terenu.",
+        "piotr wroński",
+        "radio dla ludzi rozsądnych",
+        "radio kcht",
+        "wieczorna audycja z komentarzem"
+      ],
+      "favicon": "https://www.kcht.eu/wp-content/uploads/2020/01/cropped-00-KChT-logo-B-blck-222-180x180.png",
+      "faviconSource": "broadcaster-site",
+      "bitrate": 192,
+      "codec": "MP3",
+      "status": "stream-only"
+    },
+    {
       "id": "pl-radio-cyganeczka",
       "name": "Radio Cyganeczka",
       "broadcaster": "independent",
@@ -164828,6 +164785,25 @@
       "faviconSource": "broadcaster-site",
       "bitrate": 48,
       "codec": "AAC+",
+      "status": "stream-only"
+    },
+    {
+      "id": "au-indian-link-radio",
+      "name": "Indian link radio",
+      "broadcaster": "independent",
+      "streamUrl": "https://indianlink1.radioca.st/",
+      "homepage": "https://indianlink1.radioca.st/",
+      "country": "AU",
+      "tags": [
+        "music"
+      ],
+      "favicon": "https://radio.indianlink.com.au/wp-content/uploads/2020/10/Favicon-Radio.png",
+      "faviconSource": "broadcaster-site",
+      "faviconSourceType": "cdn",
+      "faviconSourceUrl": "https://radio.indianlink.com.au/",
+      "faviconLicense": "broadcaster-implicit",
+      "bitrate": 128,
+      "codec": "MP3",
       "status": "stream-only"
     },
     {
@@ -175966,19 +175942,6 @@
       "status": "stream-only"
     },
     {
-      "id": "id-mercury-fm",
-      "name": "Mercury FM",
-      "broadcaster": "independent",
-      "streamUrl": "https://svara-stream.radioddns.net/surabaya_mercuryfm-aac",
-      "homepage": "https://mercuryfm.id/",
-      "country": "ID",
-      "favicon": "https://mercuryfm.id/wp-content/uploads/2024/08/LOGO-PUTIH.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 128,
-      "codec": "AAC",
-      "status": "stream-only"
-    },
-    {
       "id": "id-kaj-radioline",
       "name": "KAJ Radioline",
       "broadcaster": "independent",
@@ -185025,6 +184988,19 @@
       "faviconSource": "broadcaster-site",
       "bitrate": 64,
       "codec": "AAC",
+      "status": "stream-only"
+    },
+    {
+      "id": "ph-radyong-sira",
+      "name": "Radyong Sira!",
+      "broadcaster": "independent",
+      "streamUrl": "https://a7.asurahosting.com:9110/radio.mp3",
+      "homepage": "https://radyongsira.ltg.network/",
+      "country": "PH",
+      "favicon": "https://radyongsira.ltg.network/favicons/web-app-manifest-512x512.png",
+      "faviconSource": "broadcaster-site",
+      "bitrate": 128,
+      "codec": "MP3",
       "status": "stream-only"
     },
     {
@@ -198869,6 +198845,24 @@
       "status": "stream-only"
     },
     {
+      "id": "ie-mpb-radio-1",
+      "name": "MPB Radio 1",
+      "broadcaster": "independent",
+      "streamUrl": "https://sc.mpbnl.nl/radio1.mp3",
+      "homepage": "https://mpbradio1.com",
+      "country": "IE",
+      "tags": [
+        "pop music",
+        "pop",
+        "hit music"
+      ],
+      "favicon": "https://radiodns.mpbnl.nl/logos/mpb/radio1.png",
+      "faviconSource": "radio-browser",
+      "bitrate": 384,
+      "codec": "AAC+",
+      "status": "stream-only"
+    },
+    {
       "id": "ie-biggest-disco-radio",
       "name": "Biggest Disco Radio",
       "broadcaster": "independent",
@@ -204611,6 +204605,24 @@
         -46.4843
       ],
       "status": "icy-only"
+    },
+    {
+      "id": "br-nova-brasil-fm-maceio",
+      "name": "Nova Brasil FM - Maceió",
+      "shortName": "Maceió",
+      "broadcaster": "independent",
+      "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/NOVABRASIL_MACAAC.aac",
+      "homepage": "https://novabrasilfm.com.br/",
+      "country": "BR",
+      "favicon": "https://novabrasilfm.com.br/app/uploads/2025/03/cropped-favicon-1-180x180.png",
+      "faviconSource": "broadcaster-site",
+      "bitrate": 48,
+      "codec": "AAC+",
+      "geo": [
+        -9.6675,
+        -35.7376
+      ],
+      "status": "stream-only"
     },
     {
       "id": "br-radio-bandeirantes-85-7-fm",
@@ -238404,25 +238416,6 @@
       "status": "icy-only"
     },
     {
-      "id": "ua-radio-shanson",
-      "name": "Radio Shanson",
-      "broadcaster": "independent",
-      "streamUrl": "https://cast.brg.ua/newshanson_main_public_mp3_hq",
-      "homepage": "https://brg.ua/radio-shanson/",
-      "country": "UA",
-      "tags": [
-        "music",
-        "oldies",
-        "other",
-        "pop"
-      ],
-      "favicon": "https://brg.ua/wp-content/uploads/2019/05/cropped-%D0%91%D0%B5%D0%B7-%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8-180x180.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 256,
-      "codec": "MP3",
-      "status": "stream-only"
-    },
-    {
       "id": "ua-djfm-dance",
       "name": "DJFM DANCE",
       "broadcaster": "independent",
@@ -242811,30 +242804,6 @@
       "status": "stream-only"
     },
     {
-      "id": "hu-droid-radio",
-      "name": "Droid Radio",
-      "broadcaster": "independent",
-      "streamUrl": "https://s41.radiolize.com/radio/8140/radio.mp3",
-      "homepage": "http://dreamofdroid.com/",
-      "country": "HU",
-      "tags": [
-        "alternative rock",
-        "prog rock"
-      ],
-      "favicon": "https://c-p.rmcdn.net/53fb082130e4844c7733c6f0/Favicon-3c56dcde-9de8-4f8b-89ae-4101ee8ca398_144.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://dreamofdroid.com/",
-      "faviconLicense": "broadcaster-implicit",
-      "bitrate": 64,
-      "codec": "AAC",
-      "geo": [
-        47.752,
-        19.0897
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "hu-sunshine-fm-pop",
       "name": "Sunshine FM POP",
       "broadcaster": "independent",
@@ -246567,26 +246536,6 @@
       "geo": [
         10.3746,
         -66.9645
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "ve-kys-fm",
-      "name": "KYS FM",
-      "broadcaster": "independent",
-      "streamUrl": "https://server6.globalhostla.com:9068/stream",
-      "homepage": "http://kysfm.com/",
-      "country": "VE",
-      "tags": [
-        "adult contemporary"
-      ],
-      "favicon": "https://kysfm.com/streaming/logo.png",
-      "faviconSource": "http-upgraded",
-      "bitrate": 160,
-      "codec": "MP3",
-      "geo": [
-        10.4828,
-        -66.8421
       ],
       "status": "stream-only"
     },
@@ -257680,6 +257629,23 @@
       "status": "stream-only"
     },
     {
+      "id": "ca-ciog-fm-harvesters-fm",
+      "name": "CIOG-FM harvesters.fm",
+      "broadcaster": "independent",
+      "streamUrl": "https://harvestersciog.radioca.st/CIOG",
+      "homepage": "https://harvesters.fm/",
+      "country": "CA",
+      "tags": [
+        "christian",
+        "music",
+        "talk",
+        "uplifting"
+      ],
+      "bitrate": 128,
+      "codec": "AAC+",
+      "status": "stream-only"
+    },
+    {
       "id": "ca-civh-95-9-fm-the-goat-vanderhoof-bc",
       "name": "CIVH \"95.9 FM The Goat\" Vanderhoof, BC",
       "broadcaster": "independent",
@@ -260170,26 +260136,6 @@
       "bitrate": 320,
       "codec": "MP3",
       "status": "icy-only"
-    },
-    {
-      "id": "nrj",
-      "name": "NRJ",
-      "broadcaster": "independent",
-      "streamUrl": "https://edge01.cdn.bitflip.ee:8888/NRJ?_i=5b8169cb",
-      "homepage": "https://sky.ee/nrj",
-      "country": "Estonia",
-      "tags": [
-        "dance"
-      ],
-      "favicon": "https://upload.wikimedia.org/wikipedia/en/5/54/Logo_NRJ_2016.png",
-      "faviconSource": "wiki",
-      "bitrate": 320,
-      "codec": "MP3",
-      "geo": [
-        59.4107,
-        24.7366
-      ],
-      "status": "stream-only"
     },
     {
       "id": "power-hit-radio",
@@ -285988,6 +285934,28 @@
       "status": "icy-only"
     },
     {
+      "id": "in-ar-rahman-lite-radio",
+      "name": "AR Rahman Lite Radio",
+      "shortName": "Lite Radio",
+      "broadcaster": "independent",
+      "streamUrl": "https://psrlive2.listenon.in/arrlite?ah=0e81749e37789e5fb8c290926ce87e3f",
+      "homepage": "https://southradios.com/",
+      "country": "IN",
+      "tags": [
+        "tamil cinema music",
+        "tamil music"
+      ],
+      "favicon": "https://southradios.com/assets/images/logo/logo90.webp",
+      "faviconSource": "radio-browser",
+      "bitrate": 64,
+      "codec": "AAC+",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
       "id": "cn-station-6420a400",
       "name": "广东新闻广播",
       "broadcaster": "independent",
@@ -286945,6 +286913,23 @@
       "status": "stream-only"
     },
     {
+      "id": "in-indianlinkradio",
+      "name": "indianlinkradio",
+      "broadcaster": "independent",
+      "streamUrl": "https://indianlink1.radioca.st/;",
+      "homepage": "https://www.radio-browser.info/",
+      "country": "IN",
+      "favicon": "https://radiosindia.com/images/indianlinkradio.jpg",
+      "faviconSource": "radio-browser",
+      "bitrate": 128,
+      "codec": "MP3",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
       "id": "gr-hot-fm-104-6-greece",
       "name": "Hot FM 104.6 Greece",
       "broadcaster": "independent",
@@ -287529,6 +287514,22 @@
       "faviconSource": "radio-browser",
       "bitrate": 32,
       "codec": "AAC+",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
+      "id": "cn-90-7mixfm",
+      "name": "90.7mixfm",
+      "broadcaster": "independent",
+      "streamUrl": "https://lhttp.qingting.fm/live/15318146/64k.mp3",
+      "homepage": "https://tingfm.com/radio/976",
+      "country": "CN",
+      "favicon": "https://tingfm.com/wp-content/themes/radio-hub/static/images/favicon-64.png",
+      "faviconSource": "radio-browser",
+      "codec": "MP3",
       "geo": [
         0,
         0
@@ -295826,26 +295827,6 @@
       "status": "working"
     },
     {
-      "id": "ru-lightradio",
-      "name": "LightRadio",
-      "broadcaster": "independent",
-      "streamUrl": "https://lightradio.radiostream.pro/mp3",
-      "homepage": "https://www.radio-browser.info/",
-      "country": "RU",
-      "tags": [
-        "pop"
-      ],
-      "favicon": "https://cdn.onlineradiobox.com/img/l/9/80149.v2.png",
-      "faviconSource": "radio-browser",
-      "bitrate": 192,
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "lt-play-radio",
       "name": "Play Radio",
       "broadcaster": "independent",
@@ -296971,6 +296952,27 @@
       "favicon": "https://www.static.rtbf.be/rtbf/home/images/ico/favicon-info-32x32.png",
       "faviconSource": "radio-browser",
       "codec": "MP3",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
+      "id": "in-anirudh-radio",
+      "name": "Anirudh Radio",
+      "broadcaster": "independent",
+      "streamUrl": "https://psrlive2.listenon.in/anirud?ah=0e81749e37789e5fb8c290926ce87e3f",
+      "homepage": "https://southradios.com/",
+      "country": "IN",
+      "tags": [
+        "tamil cinema music",
+        "tamil music"
+      ],
+      "favicon": "https://southradios.com/assets/images/logo/logo90.webp",
+      "faviconSource": "radio-browser",
+      "bitrate": 64,
+      "codec": "AAC+",
       "geo": [
         0,
         0
@@ -301439,25 +301441,6 @@
       "status": "icy-only"
     },
     {
-      "id": "cl-super45-fm",
-      "name": "Super45.fm",
-      "broadcaster": "independent",
-      "streamUrl": "https://s4.radio.co/s421105570/listen",
-      "homepage": "https://super45.fm/",
-      "country": "CL",
-      "tags": [
-        "experimental",
-        "indie"
-      ],
-      "bitrate": 192,
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "in-tamilrockyfm",
       "name": "tamilrockyfm",
       "broadcaster": "independent",
@@ -302293,6 +302276,26 @@
       "status": "icy-only"
     },
     {
+      "id": "cn-station-2c5b06bb",
+      "name": "听·越剧",
+      "broadcaster": "independent",
+      "streamUrl": "https://lhttp.qtfm.cn/live/20500178/64k.mp3",
+      "homepage": "http://www.ajmide.com/home/contact.html",
+      "country": "CN",
+      "tags": [
+        "opera",
+        "traditional opera"
+      ],
+      "favicon": "https://pic.qtfm.cn/sso/48/1680485022212_lNhTeE2C0.jpeg",
+      "faviconSource": "radio-browser",
+      "codec": "MP3",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
       "id": "ru-anima-amoris-dt",
       "name": "Anima Amoris DT",
       "shortName": "DT",
@@ -302713,6 +302716,29 @@
       "favicon": "https://www.kvegas.com/favicons/apple-touch-icon.png",
       "faviconSource": "radio-browser",
       "codec": "FLV",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
+      "id": "gr-rock-and-blues-athens",
+      "name": "Rock and Blues Athens",
+      "broadcaster": "independent",
+      "streamUrl": "https://tls-chrome.live24.gr/3253?http://78.129.132.7:35663/",
+      "homepage": "http://www.facebook.com/rocknblues.athens/?ref=br_rs",
+      "country": "GR",
+      "tags": [
+        "blues",
+        "progressive rock",
+        "reggae",
+        "rock"
+      ],
+      "favicon": "https://resources.live24.gr/resources/images/stations/bb59ed73-801d-473b-84d6-da8368f769b3.png",
+      "faviconSource": "radio-browser",
+      "bitrate": 128,
+      "codec": "MP3",
       "geo": [
         0,
         0
@@ -314683,10 +314709,23 @@
         "education",
         "educational"
       ],
-      "favicon": "https://myradio.com.tw/_next/image?url=https://image.myradio.com.tw/A4801.jpg&w=256&q=75",
-      "faviconSource": "radio-browser",
       "bitrate": 65,
       "codec": "AAC",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
+      "id": "cn-8",
+      "name": "测试8",
+      "broadcaster": "independent",
+      "streamUrl": "https://s1-fmt2.liveatc.net/vhhh5?nocache=2022041008372197157",
+      "homepage": "https://www.fqxww.cn/",
+      "country": "CN",
+      "bitrate": 32,
+      "codec": "MP3",
       "geo": [
         0,
         0
@@ -322818,24 +322857,6 @@
       "status": "stream-only"
     },
     {
-      "id": "cn-station-441af6bf",
-      "name": "哈尔滨文艺广播",
-      "broadcaster": "independent",
-      "streamUrl": "https://stream.hrbtv.net/wypl/playlist.m3u8",
-      "homepage": "https://www.hrbtv.net/",
-      "country": "CN",
-      "tags": [
-        "entertainment"
-      ],
-      "bitrate": 55,
-      "codec": "UNKNOWN",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "cn-station-56fac279",
       "name": "河南信息广播",
       "broadcaster": "independent",
@@ -323232,24 +323253,6 @@
         "music"
       ],
       "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "cn-station-1bb42d3d",
-      "name": "哈尔滨综合广播",
-      "broadcaster": "independent",
-      "streamUrl": "https://stream.hrbtv.net/xwpl/playlist.m3u8",
-      "homepage": "https://www.hrbtv.net/",
-      "country": "CN",
-      "tags": [
-        "news"
-      ],
-      "bitrate": 53,
-      "codec": "UNKNOWN",
       "geo": [
         0,
         0
@@ -324449,8 +324452,6 @@
         "pop",
         "rock"
       ],
-      "favicon": "https://www.flash90s.at/images/logo.png",
-      "faviconSource": "radio-browser",
       "codec": "MP3",
       "geo": [
         48.3036,
@@ -327692,24 +327693,6 @@
         0
       ],
       "status": "icy-only"
-    },
-    {
-      "id": "cn-station-154addd8",
-      "name": "宿豫人民广播电台",
-      "broadcaster": "independent",
-      "streamUrl": "https://lhttp.qingting.fm/live/5005/64k.mp3",
-      "homepage": "https://www.sytv88.com/",
-      "country": "CN",
-      "tags": [
-        "music",
-        "经典调频"
-      ],
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
     },
     {
       "id": "cn-station-0de0cc38",
@@ -331699,24 +331682,6 @@
         "news"
       ],
       "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "cn-station-e85de2a8",
-      "name": "哈尔滨经济广播",
-      "broadcaster": "independent",
-      "streamUrl": "https://stream.hrbtv.net/876pl/playlist.m3u8",
-      "homepage": "https://www.hrbtv.net/",
-      "country": "CN",
-      "tags": [
-        "economics"
-      ],
-      "bitrate": 49,
-      "codec": "UNKNOWN",
       "geo": [
         0,
         0
@@ -336866,6 +336831,21 @@
       "status": "stream-only"
     },
     {
+      "id": "cn-11",
+      "name": "测试11",
+      "broadcaster": "independent",
+      "streamUrl": "https://s1-fmt2.liveatc.net/rjoo1?nocache=2022041005004784106",
+      "homepage": "https://www.fqxww.cn/",
+      "country": "CN",
+      "bitrate": 16,
+      "codec": "MP3",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
       "id": "cn-station-e2b82262",
       "name": "辛集综合广播",
       "broadcaster": "independent",
@@ -339728,24 +339708,6 @@
       "status": "stream-only"
     },
     {
-      "id": "cn-station-ad084779",
-      "name": "宣城综合广播",
-      "broadcaster": "independent",
-      "streamUrl": "https://lhttp.qingting.fm/live/5022/64k.mp3",
-      "homepage": "http://www.newsxc.com/",
-      "country": "CN",
-      "tags": [
-        "news"
-      ],
-      "favicon": "http://www.newsxc.com/favicon.ico",
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "cn-station-60a1f143",
       "name": "山西卫视伴音",
       "broadcaster": "independent",
@@ -340541,6 +340503,20 @@
       "status": "stream-only"
     },
     {
+      "id": "cn-13",
+      "name": "测试13",
+      "broadcaster": "independent",
+      "streamUrl": "https://s1-fmt2.liveatc.net/rjaa_atis?nocache=2022041005060023921",
+      "homepage": "https://www.fqxww.cn/",
+      "country": "CN",
+      "codec": "MP3",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
       "id": "cn-station-c7aa5188",
       "name": "烟台交通广播",
       "broadcaster": "independent",
@@ -340703,6 +340679,25 @@
       "tags": [
         "music"
       ],
+      "codec": "MP3",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
+      "id": "cn-station-4811e008",
+      "name": "长治综合广播",
+      "broadcaster": "independent",
+      "streamUrl": "https://lhttp.qtfm.cn/live/5021874/64k.mp3",
+      "homepage": "https://weibo.com/cznrt",
+      "country": "CN",
+      "tags": [
+        "public radio"
+      ],
+      "favicon": "https://weibo.com/favicon.ico",
+      "faviconSource": "radio-browser",
       "codec": "MP3",
       "geo": [
         0,
@@ -362004,27 +361999,6 @@
       "status": "stream-only"
     },
     {
-      "id": "cn-1079",
-      "name": "固安综合广播 1079音乐有话说",
-      "broadcaster": "independent",
-      "streamUrl": "https://lhttp-hw.qtfm.cn/live/20211619/64k.mp3",
-      "homepage": "https://www.guan.gov.cn/",
-      "country": "CN",
-      "tags": [
-        "107.9",
-        "107.9 fm",
-        "music"
-      ],
-      "favicon": "https://pic.qtfm.cn/2024/1230/20241230035451.png",
-      "faviconSource": "radio-browser",
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "cn-fm98-9",
       "name": "宁海新闻综合广播 FM98.9",
       "broadcaster": "independent",
@@ -366919,25 +366893,6 @@
         "music"
       ],
       "favicon": "https://pic.qtfm.cn/sso/48/1646619165885_YlPPV8qX9.png",
-      "faviconSource": "radio-browser",
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "cn-913-d30b9ea3",
-      "name": "唐县经典913",
-      "broadcaster": "independent",
-      "streamUrl": "https://lhttp-hw.qtfm.cn/live/20500222/64k.mp3",
-      "homepage": "https://www.tangxian.gov.cn/",
-      "country": "CN",
-      "tags": [
-        "oldies"
-      ],
-      "favicon": "https://pic.qtfm.cn/sso/48/1727059647546_p2VWrr4LH.png",
       "faviconSource": "radio-browser",
       "codec": "MP3",
       "geo": [
@@ -372294,27 +372249,6 @@
       "status": "stream-only"
     },
     {
-      "id": "gr-102",
-      "name": "Ράδιο Σάμος 102",
-      "broadcaster": "independent",
-      "streamUrl": "https://everest.streams.ovh:1855/stream",
-      "homepage": "https://radiosamos.gr/",
-      "country": "GR",
-      "tags": [
-        "greek music",
-        "news talk"
-      ],
-      "favicon": "https://resources.live24.gr/resources/images/stations/20dba8e8-f01b-4daa-a255-35c98fb13fb0.jpg",
-      "faviconSource": "radio-browser",
-      "bitrate": 160,
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "gr-89-8",
       "name": "Στορκ 89.8",
       "broadcaster": "independent",
@@ -375783,30 +375717,6 @@
       "status": "stream-only"
     },
     {
-      "id": "it-monkey-s-radio",
-      "name": "Monkey's Radio",
-      "broadcaster": "independent",
-      "streamUrl": "https://nr12.newradio.it:8718/stream",
-      "homepage": "https://www.monkeysradio.it/",
-      "country": "IT",
-      "tags": [
-        "club dance",
-        "edm"
-      ],
-      "favicon": "https://www.monkeysradio.it/wp-content/uploads/2024/01/cropped-monkeysRadio_favicon-180x180.png",
-      "faviconSource": "broadcaster-site",
-      "faviconSourceType": "cdn",
-      "faviconSourceUrl": "https://www.monkeysradio.it/",
-      "faviconLicense": "broadcaster-implicit",
-      "bitrate": 128,
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "gr-mousikotherapia",
       "name": "Mousikotherapia",
       "broadcaster": "independent",
@@ -377453,6 +377363,24 @@
       ],
       "favicon": "https://pic.qtfm.cn/2018/0504/20180504035705.png",
       "faviconSource": "radio-browser",
+      "codec": "MP3",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
+      "id": "cn-station-46ab29d9",
+      "name": "泸州综合广播",
+      "broadcaster": "independent",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/5021557/64k.mp3",
+      "homepage": "http://m.luzhoubs.com/",
+      "country": "CN",
+      "tags": [
+        "full service"
+      ],
+      "favicon": "https://pic.qingting.fm/2015/0210/20150210161151593.jpg",
       "codec": "MP3",
       "geo": [
         0,
@@ -382521,8 +382449,6 @@
       "tags": [
         "full service"
       ],
-      "favicon": "https://myradio.com.tw/_next/image?url=https%3A%2F%2Fimages.myradio.com.tw%2Fimages%2FA11501.jpg&w=256&q=75",
-      "faviconSource": "radio-browser",
       "codec": "AAC",
       "geo": [
         0,
@@ -388498,27 +388424,6 @@
       "status": "icy-only"
     },
     {
-      "id": "it-radio-metropolis",
-      "name": "Radio Metropolis",
-      "broadcaster": "independent",
-      "streamUrl": "https://sr14.inmystream.it/stream/citypress",
-      "homepage": "https://www.metropolisweb.it/radio/",
-      "country": "IT",
-      "tags": [
-        "italian pop",
-        "musica italiana"
-      ],
-      "favicon": "https://www.metropolisweb.it/metropolisweb/news/wp-content/uploads/sites/2/2018/01/favicon.png",
-      "faviconSource": "radio-browser",
-      "bitrate": 192,
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "si-radio-mmr",
       "name": "Radio MMR",
       "broadcaster": "independent",
@@ -391328,22 +391233,6 @@
       "faviconSource": "radio-browser",
       "bitrate": 128,
       "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "co-carnavalxsiempre",
-      "name": "Carnavalxsiempre",
-      "broadcaster": "independent",
-      "streamUrl": "https://streaming.radiosenlinea.com.ar/8880/stream",
-      "homepage": "https://www.radio-browser.info/",
-      "country": "CO",
-      "favicon": "https://cdn-radiotime-logos.tunein.com/s230348d.png",
-      "bitrate": 128,
-      "codec": "AAC+",
       "geo": [
         0,
         0
@@ -403891,6 +403780,25 @@
         95.706
       ],
       "status": "icy-only"
+    },
+    {
+      "id": "cn-station-b68d76b4",
+      "name": "东港新东港广播",
+      "broadcaster": "independent",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/5022186/64k.mp3",
+      "homepage": "https://www.donggang.gov.cn/",
+      "country": "CN",
+      "tags": [
+        "full service"
+      ],
+      "favicon": "https://www.tvyan.com/uploads/dianshi/donggangtv.jpg",
+      "faviconSource": "radio-browser",
+      "codec": "MP3",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
     },
     {
       "id": "cn-station-beb381a2",
@@ -417057,24 +416965,6 @@
       "status": "stream-only"
     },
     {
-      "id": "tr-keyf-station",
-      "name": "KEYF STATION",
-      "broadcaster": "independent",
-      "streamUrl": "https://yayin.radyomadyo.com:8002/stream",
-      "homepage": "https://www.radio-browser.info/",
-      "country": "TR",
-      "tags": [
-        "pop"
-      ],
-      "bitrate": 128,
-      "codec": "AAC+",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "de-antenne-bayern-rockantenne",
       "name": "Antenne Bayern - Rockantenne",
       "broadcaster": "independent",
@@ -428818,24 +428708,6 @@
       "status": "stream-only"
     },
     {
-      "id": "cn-964-0db19a22",
-      "name": "高阳县怀旧金曲964",
-      "broadcaster": "independent",
-      "streamUrl": "https://lhttp.qingting.fm/live/5021555/64k.mp3?",
-      "homepage": "https://www.qingting.fm/radios/5021555/",
-      "country": "CN",
-      "tags": [
-        "music",
-        "oldies"
-      ],
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "de-defjay-urban",
       "name": "DefJay Urban",
       "broadcaster": "independent",
@@ -433231,7 +433103,7 @@
       "tags": [
         "christian"
       ],
-      "favicon": "http://www.radio74.org/p/imgs/favicon.ico",
+      "favicon": "https://www.radio74.org/p/imgs/favicon.ico",
       "bitrate": 128,
       "codec": "AAC",
       "geo": [
@@ -433392,7 +433264,6 @@
       "tags": [
         "literature"
       ],
-      "favicon": "http://www.hfbtv.com/favicon.ico",
       "codec": "MP3",
       "geo": [
         0,
@@ -453112,6 +452983,22 @@
       "status": "icy-only"
     },
     {
+      "id": "gr-ellinikos-90-3",
+      "name": "Ellinikos 90.3",
+      "broadcaster": "independent",
+      "streamUrl": "https://live.sugarweb.gr/903.aac",
+      "homepage": "http://www.ellinikos.gr/",
+      "country": "GR",
+      "favicon": "https://www.ellinikos.gr/favicon.ico",
+      "bitrate": 96,
+      "codec": "AAC+",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
       "id": "de-laut-fm-ghostdog-radio",
       "name": "Laut.FM GhostDog Radio",
       "broadcaster": "independent",
@@ -461551,6 +461438,24 @@
       "status": "icy-only"
     },
     {
+      "id": "cn-station-d756825d",
+      "name": "光山人民广播电台",
+      "broadcaster": "independent",
+      "streamUrl": "https://lhttp.qingting.fm/live/20500029/64k.mp3",
+      "homepage": "http://m.guangshan.gov.cn/",
+      "country": "CN",
+      "tags": [
+        "music",
+        "news"
+      ],
+      "codec": "MP3",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
       "id": "cn-station-745ca70b",
       "name": "涿州人民广播电台",
       "broadcaster": "independent",
@@ -467233,23 +467138,6 @@
       "country": "CN",
       "tags": [
         "public radio"
-      ],
-      "codec": "MP3",
-      "geo": [
-        0,
-        0
-      ],
-      "status": "stream-only"
-    },
-    {
-      "id": "cn-station-1d4b2a45",
-      "name": "邵阳综合广播",
-      "broadcaster": "independent",
-      "streamUrl": "https://lhttp.qingting.fm/live/20148/64k.mp3",
-      "homepage": "http://www.sytv.net.cn/",
-      "country": "CN",
-      "tags": [
-        "news"
       ],
       "codec": "MP3",
       "geo": [
@@ -475753,6 +475641,23 @@
       "broadcaster": "independent",
       "streamUrl": "https://lhttp.qingting.fm/live/20987/64k.mp3",
       "homepage": "http://www.0730news.com/",
+      "country": "CN",
+      "tags": [
+        "news"
+      ],
+      "codec": "MP3",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
+    },
+    {
+      "id": "cn-station-0dae5048",
+      "name": "林州人民广播电台",
+      "broadcaster": "independent",
+      "streamUrl": "https://lhttp.qingting.fm/live/20211604/64k.mp3",
+      "homepage": "http://www.hnlztv.com/",
       "country": "CN",
       "tags": [
         "news"
@@ -499530,23 +499435,6 @@
       "status": "icy-only"
     },
     {
-      "id": "fr-beaub-fm",
-      "name": "Beaub'FM",
-      "broadcaster": "independent",
-      "streamUrl": "https://beaubfm2.ice.infomaniak.ch/beaubfm2-96.mp3",
-      "homepage": "http://www.beaubfm.org/",
-      "country": "FR",
-      "favicon": "https://beaubfm.org/wordpress/wp-content/uploads/2024/11/logo-violet.png",
-      "faviconSource": "radio-browser",
-      "bitrate": 192,
-      "codec": "MP3",
-      "geo": [
-        44.9398,
-        1.9009
-      ],
-      "status": "stream-only"
-    },
-    {
       "id": "ae-c-r-joan-sutherland",
       "name": "C.R - Joan Sutherland",
       "shortName": "Joan Sutherland",
@@ -500954,6 +500842,24 @@
         0
       ],
       "status": "icy-only"
+    },
+    {
+      "id": "us-knnb-88-1-apache-radio-whiteriver-az",
+      "name": "KNNB 88.1 - Apache Radio Whiteriver, AZ",
+      "broadcaster": "independent",
+      "streamUrl": "https://streaming.radio.co/sb460c9fda/listen",
+      "homepage": "http://knnb.online/",
+      "country": "US",
+      "tags": [
+        "misc"
+      ],
+      "bitrate": 192,
+      "codec": "AAC",
+      "geo": [
+        0,
+        0
+      ],
+      "status": "stream-only"
     },
     {
       "id": "us-kuyi-88-1-hopi-radio-hotevilla-az",
