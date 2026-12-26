@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T11:45:59.649Z",
+ "generatedAt": "2026-12-26T12:26:30.053Z",
  "counts": {
   "published": 28201,
   "curated": 14463,
@@ -1584,17 +1584,6 @@
  ],
  "automation": [
   {
-   "day": "2026-11-24",
-   "retired": 17,
-   "recovered": 51,
-   "urlSwapped": 2,
-   "logoCleared": 130,
-   "logoUpgraded": 0,
-   "logoFilled": 0,
-   "review": 2,
-   "held": false
-  },
-  {
    "day": "2026-11-25",
    "retired": 13,
    "recovered": 64,
@@ -1912,6 +1901,17 @@
    "logoFilled": 0,
    "review": 106,
    "held": false
+  },
+  {
+   "day": "2026-12-26",
+   "retired": 25,
+   "recovered": 43,
+   "urlSwapped": 0,
+   "logoCleared": 52,
+   "logoUpgraded": 0,
+   "logoFilled": 0,
+   "review": 108,
+   "held": false
   }
  ],
  "logoFill": {
@@ -1925,15 +1925,15 @@
  },
  "plays": {
   "days": 30,
-  "at": "2026-12-26T11:45:59.230Z",
-  "total": 3442,
-  "matched": 3313,
+  "at": "2026-12-26T12:26:29.527Z",
+  "total": 3446,
+  "matched": 3317,
   "unmatched": 129,
   "capped": true,
   "countries": [
    [
     "US",
-    2880
+    2882
    ],
    [
     "GB",
@@ -1953,7 +1953,7 @@
    ],
    [
     "IE",
-    628
+    630
    ],
    [
     "CH",
@@ -1965,7 +1965,7 @@
    ],
    [
     "PL",
-    438
+    440
    ],
    [
     "RU",
@@ -1981,7 +1981,7 @@
    ],
    [
     "CA",
-    291
+    293
    ],
    [
     "RO",
@@ -2160,7 +2160,7 @@
    "ch-spoon-radio-rock-ballads": [
     [
      "IE",
-     31
+     32
     ],
     [
      "DE",
@@ -2202,7 +2202,7 @@
    "pl-vox-dj-mix": [
     [
      "US",
-     45
+     46
     ]
    ],
    "builtin-br-bayern1": [
@@ -5676,7 +5676,7 @@
 ["builtin-srf-1","SRF 1","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-26","api","warn","poor","ok",0,"warn"],
 ["builtin-srf-2-kultur","SRF 2 Kultur","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-26","api","warn","poor","ok",0,"warn"],
 ["builtin-srf-3","SRF 3","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-26","api","warn","poor","ok",12,"warn"],
-["builtin-srf-4-news","SRF 4 News","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-26","api","warn","poor","ok",12,"warn"],
+["builtin-srf-4-news","SRF 4 News","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-26","api","warn","poor","ok",13,"warn"],
 ["builtin-srf-musikwelle","SRF Musikwelle","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-26","api","warn","poor","ok",0,"warn"],
 ["builtin-srf-virus","SRF Virus","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-26","api","bad","HTTP 429","ok",8,"warn"],
 ["builtin-vrt-klara","Klara","BE","long-tail","stream-only","ok","audio/mpeg","2026-06-14",0,"","2026-12-21","silent","ok","vector","ok",0,"na"],
@@ -6702,7 +6702,7 @@
 ["ch-kanalk","kanalk","CH","long-tail","stream-only","ok","audio/mpeg","2026-06-14",0,"","2026-12-25","silent","bad","missing","ok",0,"na"],
 ["ch-kiss-collector-radio","Kiss Collector Radio","CH","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-26","icy","ok","good","ok",0,"na"],
 ["ch-klassik-radio-switzerland","Klassik Radio (Switzerland)","CH","long-tail","stream-only","ok","audio/mpeg","2026-06-14",0,"","2026-12-26","silent","bad","missing","ok",0,"na"],
-["ch-kontrafunk","Kontrafunk","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-26","api","ok","good","warn",4,"warn"],
+["ch-kontrafunk","Kontrafunk","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-26","api","ok","good","warn",5,"warn"],
 ["ch-kontrafunk-35e8de69","Kontrafunk","CH","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-23","icy","ok","good","warn",4,"na"],
 ["ch-kontrafunk-aac-64","Kontrafunk (AAC 64)","CH","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-21","icy","ok","good","ok",0,"na"],
 ["ch-kontrafunk-mobil","Kontrafunk (Mobil)","CH","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-21","icy","warn","third-party","warn",0,"na"],
@@ -6849,7 +6849,7 @@
 ["ch-spoon-radio-classic-rock","Spoon Radio - Classic Rock","CH","curated","icy-only","ok","audio/aacp","2026-12-11",0,"","2026-12-26","icy","ok","good","ok",37,"na"],
 ["ch-spoon-radio-hard-rock","Spoon Radio - Hard Rock","CH","curated","icy-only","ok","audio/aacp","2026-06-11",0,"","2026-12-26","icy","ok","good","ok",35,"na"],
 ["ch-spoon-radio-modern-rock","Spoon Radio - Modern Rock","CH","curated","icy-only","ok","audio/aacp","2026-06-11",0,"","2026-12-26","icy","ok","good","ok",24,"na"],
-["ch-spoon-radio-rock-ballads","Spoon Radio - Rock Ballads","CH","curated","icy-only","ok","audio/aacp","2026-06-11",0,"","2026-12-26","icy","ok","good","ok",66,"na"],
+["ch-spoon-radio-rock-ballads","Spoon Radio - Rock Ballads","CH","curated","icy-only","ok","audio/aacp","2026-06-11",0,"","2026-12-26","icy","ok","good","ok",67,"na"],
 ["ch-spoon-rock","Spoon Rock","CH","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-20","icy","ok","good","ok",0,"na"],
 ["ch-srf1-radio","SRF1 Radio","CH","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2026-12-26","icy","ok","acceptable","ok",0,"na"],
 ["ch-srf1-regionaljournal-aargau-solothurn","SRF1 Regionaljournal Aargau Solothurn","CH","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2026-12-26","icy","ok","acceptable","ok",0,"na"],
@@ -22938,7 +22938,7 @@
 ["pl-u-radio-trance","U-RADIO TRANCE","PL","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-26","icy","bad","missing","bad",0,"na"],
 ["pl-ujot-fm","UJOT FM","PL","curated","icy-only","ok","audio/mpeg","2026-09-04",0,"","2026-12-26","icy","ok","acceptable","ok",0,"na"],
 ["pl-vibefm","VibeFM","PL","curated","icy-only","ok","audio/aacp","2026-06-11",0,"","2026-12-26","icy","ok","acceptable","ok",0,"na"],
-["pl-vox-dj-mix","VOX DJ Mix","PL","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-26","icy","ok","acceptable","ok",45,"na"],
+["pl-vox-dj-mix","VOX DJ Mix","PL","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-26","icy","ok","acceptable","ok",46,"na"],
 ["pl-vox-fm-128","VOX FM 128","PL","curated","icy-only","ok","audio/mpeg","2026-06-14",0,"","2026-12-26","icy","ok","acceptable","ok",0,"na"],
 ["pl-vox-fm-128kbps","VOX FM 128kbps","PL","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-26","icy","ok","good","ok",0,"na"],
 ["pl-vox-fm-best-lista","VOX FM BEST LISTA","PL","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-26","icy","ok","good","ok",0,"na"],
