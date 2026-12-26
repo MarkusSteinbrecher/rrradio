@@ -59394,6 +59394,10 @@
   changeuuid: de4ad18e-ee61-4b2d-b79b-a93336411885
   reviewedAt: 2026-05-04
 - id: us-bob-95-fm
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 404 ×3 · 2026-12-24→2026-12-26
   tags: [country]
   favicon: "https://media-cdn.socastsrm.com/uploads/station/1290/squareIcon.png?r=41319"
   faviconSource: radio-browser
@@ -59404,7 +59408,7 @@
   codec: AAC+
   homepage: https://www.bob95fm.com/
   country: US
-  status: stream-only
+  status: broken
   stationuuid: a82f32d8-9832-4b23-903a-c26e1aa69530
   changeuuid: 6cb95882-17db-4c34-a288-495040ccc2c8
   reviewedAt: 2026-05-04
@@ -59949,6 +59953,10 @@
   changeuuid: bcc5a778-7b34-4ec1-8f84-54dba7509177
   reviewedAt: 2026-05-04
 - id: us-103-7-the-oasis
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 404 ×3 · 2026-12-24→2026-12-26
   tags: [jazz]
   favicon: "https://cdnrf.securenetsystems.net/file_radio/v5/logo_default.png"
   faviconSource: radio-browser
@@ -59959,7 +59967,7 @@
   codec: MP3
   homepage: https://streamdb9web.securenetsystems.net/cirrusencore/KOAZAM
   country: US
-  status: stream-only
+  status: broken
   stationuuid: ef70d70f-e888-4ad8-b76a-3b62e4812697
   changeuuid: 8ae01fa2-696f-42d7-ae5c-2ee1090bb4eb
   reviewedAt: 2026-05-04
@@ -60946,9 +60954,10 @@
   changeuuid: 5a7bdccb-9962-4940-9f89-e305f3b44ccd
   reviewedAt: 2026-05-04
 - id: us-sun-sounds-of-arizona
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: HTTP 404 ×3 · 2026-12-12→2026-12-26
   tags: [radio for the print handicapped, radio reading service]
-  favicon: "https://sunsounds.org/sites/all/themes/sunsounds_subtheme/images/ipad-retina-152x152.png"
-  faviconSource: broadcaster-site
   broadcaster: independent
   name: Sun Sounds of Arizona
   streamUrl: https://kjzz.streamguys1.com/sunsounds_aac_256
@@ -134403,6 +134412,10 @@
   changeuuid: 4b881246-e70c-4afa-a853-b99f2e955e03
   reviewedAt: 2026-05-04
 - id: es-play-radio-valencia
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 404 ×3 · 2026-12-24→2026-12-26
   broadcaster: independent
   name: Play Radio Valencia
   streamUrl: https://radio1.serviciosderadio.com/listen/playradio/web.mp3
@@ -134412,7 +134425,7 @@
   faviconSource: broadcaster-site
   homepage: https://playradiovalencia.es/
   country: ES
-  status: stream-only
+  status: broken
   stationuuid: f2983c4c-573e-4042-b24d-cd3953429d1a
   changeuuid: 8055d236-ebbb-4458-93a9-0d9e1355237f
   reviewedAt: 2026-05-04
@@ -150854,6 +150867,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ar-radio-futura-fm-90-5-mhz
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: timeout ×5 · 2026-12-22→2026-12-26 · edge agrees
   tags: [argentina]
   favicon: "https://fmfutura.com.ar/wp-content/uploads/2020/09/logo_futura-256px-1.png"
   faviconSource: broadcaster-site
@@ -150863,7 +150880,7 @@
   codec: MP3
   homepage: https://fmfutura.com.ar/
   country: AR
-  status: stream-only
+  status: broken
   stationuuid: 751ee93f-6be7-481a-a887-081d9176311d
   changeuuid: bf6fb1b3-757a-4e5a-b7da-287f8ea368b0
   reviewedAt: "2026-05-04"
@@ -168120,8 +168137,9 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: tr-bursa-fm
-  favicon: "https://radyo.yayin.com.tr:1055/images/favicon.ico"
-  faviconSource: broadcaster-site
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: not-image ×3 · 2026-12-12→2026-12-26
   broadcaster: independent
   name: BURSA FM
   streamUrl: https://radyo.yayin.com.tr:1055/
@@ -168517,6 +168535,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: tr-karma-turk-slow
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: refused ×3 · 2026-12-24→2026-12-26
   broadcaster: independent
   name: KARMA TÜRK SLOW
   streamUrl: https://yayin.radyomadyo.com:8004/stream
@@ -168524,7 +168546,7 @@
   codec: AAC+
   homepage: https://yayin.radyomadyo.com:8004/stream
   country: TR
-  status: stream-only
+  status: broken
   stationuuid: ea6bf52b-e8b8-497c-a39c-ebd2d477d63d
   changeuuid: 34cbff3f-7816-47f4-b42b-98d4a56e723d
   reviewedAt: "2026-05-04"
@@ -170343,6 +170365,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: id-radio-indah-siar-cirebon
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: tls ×5 · 2026-12-22→2026-12-26 · edge agrees
   tags: [dakwah, islam, quran]
   broadcaster: independent
   name: Radio Indah Siar Cirebon
@@ -170354,7 +170380,7 @@
   faviconLicense: broadcaster-implicit
   homepage: https://www.salafycirebon.com/
   country: ID
-  status: stream-only
+  status: broken
   stationuuid: 0ec5f129-e885-49e0-85f2-b7bb55b135e2
   changeuuid: cbb68f35-cee7-4568-9873-e14bcf190aa5
   reviewedAt: "2026-05-04"
@@ -185850,6 +185876,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ro-radio-gmusic-soft
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: timeout ×5 · 2026-12-22→2026-12-26 · edge agrees
   tags: [soft music]
   broadcaster: independent
   name: Radio GMusic Soft
@@ -185860,7 +185890,7 @@
   faviconSource: radio-browser
   homepage: https://radiogmusic.com/
   country: RO
-  status: stream-only
+  status: broken
   stationuuid: 6d65bdbd-fa4f-4e36-af56-f6bb6f4f5992
   changeuuid: 6deb99de-1ec8-41ca-9c3a-5f6075a86337
   reviewedAt: "2026-05-04"
@@ -187794,6 +187824,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ro-antenna-web-oradea
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: timeout ×5 · 2026-12-22→2026-12-26 · edge agrees
   ads: none
   adsSource: https://antennaweb.it/donate/
   adsCheckedAt: 2026-12-24
@@ -187807,7 +187841,7 @@
   faviconSource: broadcaster-site
   homepage: https://antennaweb.it/antenna-web-oradea/
   country: RO
-  status: stream-only
+  status: broken
   stationuuid: f67bb30c-4e11-44b6-bd94-e5b2862bd325
   changeuuid: 8a960b44-f89d-4692-905e-b717894eb426
   reviewedAt: "2026-05-04"
@@ -193904,6 +193938,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: pt-radio-meio-do-mato
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: tls ×5 · 2026-12-22→2026-12-26 · edge agrees
   tags: [radio]
   broadcaster: independent
   name: Radio Meio Do Mato
@@ -193913,7 +193951,7 @@
   faviconSource: radio-browser
   homepage: https://radio.meiodomato.com/
   country: PT
-  status: stream-only
+  status: broken
   stationuuid: e1630f99-1069-4555-b28a-cedcd17e6d0a
   changeuuid: ffc6d116-f888-4558-a54a-bd339f729894
   reviewedAt: "2026-05-04"
@@ -202155,6 +202193,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: pe-radio-estrella-trujillo-102-7-trujillo
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: tls ×5 · 2026-12-22→2026-12-26 · edge agrees
   tags: [generalist]
   broadcaster: independent
   name: Radio Estrella Trujillo (102.7 Trujillo)
@@ -202165,7 +202207,7 @@
   faviconSource: radio-browser
   homepage: http://radioestrellaperu.com/Trujillo/
   country: PE
-  status: stream-only
+  status: broken
   stationuuid: 8a4ef5d5-b316-4341-ae9a-56597387a12c
   changeuuid: 1739b64f-c25f-49dc-8cb3-dfee8f33d1b1
   reviewedAt: "2026-05-04"
@@ -207805,6 +207847,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: br-radio-justica-104-7-fm
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 404 ×3 · 2026-12-24→2026-12-26
   tags: [jornalismo, news, news talk, noticias]
   broadcaster: independent
   name: Rádio Justiça 104.7 FM
@@ -207815,7 +207861,7 @@
   faviconSource: radio-browser
   homepage: "https://www.radiojustica.jus.br/"
   country: BR
-  status: stream-only
+  status: broken
   stationuuid: 95610d19-0cfb-4a98-b2dc-faa27fbec3ec
   changeuuid: aabfcbd2-93d3-4fe5-84df-403c1a54823c
   reviewedAt: "2026-05-04"
@@ -218389,6 +218435,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: mx-la-ke-buena-san-luis-potosi-105-7-fm-xhbm-fm-glo
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 401 ×5 · 2026-12-22→2026-12-26 · edge agrees
   tags: ["105.7", 105.7 fm, banda, fm, globalmedia, grupera, la ke buena, mex]
   favicon: "https://www.globalmedia.mx/assets/favicon/apple-touch-icon-e3be40001a772e7d3c8486aedd7b55cf7211916d6fc9ce7fac6ed6efe8b7688d.png"
   faviconSource: broadcaster-site
@@ -218399,7 +218449,7 @@
   codec: MP3
   homepage: "https://www.globalmedia.mx/kebuena"
   country: MX
-  status: stream-only
+  status: broken
   stationuuid: 4d15ac7e-0cb4-4c5a-826a-38e55f0b660e
   changeuuid: 91651acf-2a09-4c73-a602-25f57fb4f62d
   reviewedAt: "2026-05-04"
@@ -243010,6 +243060,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ve-frecuencia-feeling-97-1-fm
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 404 ×3 · 2026-12-24→2026-12-26
   tags: [balada pop, latina]
   broadcaster: independent
   name: Frecuencia Feeling 97.1 FM
@@ -243020,7 +243074,7 @@
   faviconSource: broadcaster-site
   homepage: https://www.frecuenciafeling.com/
   country: VE
-  status: stream-only
+  status: broken
   stationuuid: ba7b2e71-a018-4df1-ba0a-31950d6631a5
   changeuuid: 7f557f2d-0c1d-40c3-8567-53c0e39eb612
   reviewedAt: "2026-05-04"
@@ -256915,6 +256969,10 @@
 
 # Auto-imported from Radio Browser (2026-05-11)
 - id: raadio-7
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: timeout ×5 · 2026-12-22→2026-12-26 · edge agrees
   ads: sponsors
   adsSource: https://raadio7.ee/donate/
   adsCheckedAt: 2026-12-23
@@ -256928,7 +256986,7 @@
   homepage: https://raadio7.ee/
   country: Estonia
   countryCode: EE
-  status: stream-only
+  status: broken
   stationuuid: cc242589-6948-4e3c-948a-ef20195805c5
   changeuuid: 51d5c5f2-f1cd-4e95-a045-189f2ea9b25b
   reviewedAt: "2026-05-11"
@@ -259655,6 +259713,10 @@
   reviewedAt: "2026-05-11"
 
 - id: py-radio-mix-90-1-fm
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 404 ×3 · 2026-12-24→2026-12-26
   faviconBlocked: true
   broadcaster: independent
   name: "Radio Mix 90.1 FM"
@@ -259662,7 +259724,7 @@
   bitrate: 250
   homepage: "https://radiomix.com.py/"
   country: PY
-  status: stream-only
+  status: broken
   stationuuid: 1aaff5b3-6d65-4eb5-827a-505c1f9ec8c5
   changeuuid: a2ece48e-7f8c-4c17-a268-f45b3edfa8f7
   reviewedAt: "2026-05-11"
@@ -274516,10 +274578,6 @@
 
 # Auto-imported from Radio Browser (2026-05-11)
 - id: np-radio-nepal
-  brokenSince: 2026-12-13
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: tls ×5 · 2026-12-09→2026-12-13 · edge agrees
   favicon: "https://radionepal.gov.np/wp-content/uploads/2025/01/logo-en1.png"
   faviconSource: broadcaster-site
   broadcaster: independent
@@ -274529,7 +274587,7 @@
   tags: [news]
   homepage: "https://radionepal.gov.np/"
   country: NP
-  status: broken
+  status: stream-only
   stationuuid: d9b11ab6-74f0-4be0-a104-2e68c1ee3c4f
   changeuuid: 8bd02b14-c763-467e-8afb-44affa1e854e
   reviewedAt: "2026-05-11"
@@ -275438,10 +275496,6 @@
 
 # Auto-imported from Radio Browser (2026-05-11)
 - id: jo-radio-dahab
-  brokenSince: 2026-12-21
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 404 ×3 · 2026-12-19→2026-12-21
   broadcaster: independent
   name: Radio Dahab
   stationuuid: 42f0f2b1-a1fc-4252-9e94-5a5e6c467c2d
@@ -275452,7 +275506,7 @@
   codec: MP3
   tags: [classical]
   country: JO
-  status: broken
+  status: stream-only
 
 # Auto-imported from Radio Browser (2026-05-11)
 - id: jo-abdulbasit-abdulsamad
@@ -286533,6 +286587,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, byte-ok)
 - id: pk-radio-one-fm-91
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 401 ×5 · 2026-12-22→2026-12-26 · edge agrees
   source: radio-browser
   broadcaster: independent
   name: Radio One FM 91
@@ -286543,7 +286601,7 @@
   homepage: "https://fm91.com.pk/"
   country: PK
   geo: [31.5202, 74.328]
-  status: stream-only
+  status: broken
   stationuuid: 47efdce4-809f-4cd3-8e3c-85a2eabce1ef
   changeuuid: 9005cdb6-0e97-4e53-9c0b-a8bfe4137b4e
   reviewedAt: 2026-05-21
@@ -345982,6 +346040,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: cn-station-6bd0a3ef
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 404 ×3 · 2026-12-24→2026-12-26
   source: radio-browser
   broadcaster: independent
   name: 蒙自市广播电台
@@ -345991,7 +346053,7 @@
   homepage: "https://www.mz.yn.cn/"
   country: CN
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: 6bd0a3ef-543f-4207-acbe-0b0e5e165e41
   changeuuid: 9324e235-87fe-4ec6-adfc-ad8936ab6eaf
   reviewedAt: 2026-05-21
@@ -354527,10 +354589,6 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: cn-station-a35b986d
-  brokenSince: 2026-12-23
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: timeout ×5 · 2026-12-19→2026-12-23 · edge agrees
   source: radio-browser
   broadcaster: independent
   name: 抗大之声
@@ -354540,7 +354598,7 @@
   homepage: "http://hbxtkd.cn/"
   country: CN
   geo: [0, 0]
-  status: broken
+  status: stream-only
   stationuuid: a35b986d-15a9-46a9-a4b8-fbf9f36562e1
   changeuuid: 8431ff3e-c166-4412-8ac7-f06d412a1d78
   reviewedAt: 2026-05-21
@@ -377882,6 +377940,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: gr-figaro-discotheque
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 502 ×5 · 2026-12-22→2026-12-26 · edge agrees
   source: radio-browser
   broadcaster: independent
   name: Figaro Discotheque
@@ -377894,7 +377956,7 @@
   homepage: "https://www.figarodisco.com/"
   country: GR
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: 4294c182-946f-4a64-9a6d-13d5fcb0f83d
   changeuuid: 0f3f3191-d184-4f43-b9d7-bfe435d44e90
   reviewedAt: 2026-05-21
@@ -387439,6 +387501,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: gr-rock-station-gr
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: tls ×5 · 2026-12-22→2026-12-26 · edge agrees
   source: radio-browser
   broadcaster: independent
   name: Rock Station GR
@@ -387451,7 +387517,7 @@
   homepage: "https://rockstationgr.blogspot.com/"
   country: GR
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: 752762d2-3ccd-4452-9b19-3fc59a36bac8
   changeuuid: e7c47789-fff6-499b-8537-c67fea19b196
   reviewedAt: 2026-05-21
@@ -407916,6 +407982,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: nl-henk-s-streaming-audio
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: timeout ×5 · 2026-12-22→2026-12-26 · edge agrees
   source: radio-browser
   broadcaster: independent
   name: "Henk's Streaming Audio."
@@ -407927,7 +407997,7 @@
   homepage: "https://home.henksplace.nl:8443/HSA"
   country: NL
   geo: [51.4853, 5.1355]
-  status: stream-only
+  status: broken
   stationuuid: 972bc4ea-58ee-4df6-bffe-3591e4229ee2
   changeuuid: d670220d-7cb2-41bb-9fee-6edf0bd31921
   reviewedAt: 2026-05-21
@@ -432252,6 +432322,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: it-rmc-sport-network
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: tls ×5 · 2026-12-22→2026-12-26 · edge agrees
   faviconBlocked: true
   faviconBlockedBy: station-probe
   faviconBlockedReason: HTTP 404 ×6 · 2026-09-08→2026-10-13
@@ -432265,7 +432339,7 @@
   homepage: "http://www.tmwradio.com/"
   country: IT
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: 9628aa3d-0601-11e8-ae97-52543be04c81
   changeuuid: 5be2720a-5758-4b6c-8297-ebb3ac0fc52d
   reviewedAt: 2026-06-10
@@ -455194,6 +455268,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: ph-xfm-davao-city
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 404 ×3 · 2026-12-24→2026-12-26
   source: radio-browser
   broadcaster: independent
   name: XFM Davao City
@@ -455203,7 +455281,7 @@
   homepage: "https://www.amfmph.com/"
   country: PH
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: aa7e8adc-ed3c-49fb-b8a4-a5965f8831c1
   changeuuid: 1f18b8c3-b768-4983-a17d-b832aa82573e
   reviewedAt: 2026-06-10
@@ -457311,6 +457389,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: cn-station-af63fa32
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: dns ×3 · 2026-12-24→2026-12-26
   source: radio-browser
   broadcaster: independent
   name: 哈尔滨电视台 新闻综合频道
@@ -457320,7 +457402,7 @@
   tags: [tv, 地方台, 新闻, 电视, 电视伴音, 综合]
   country: CN
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: af63fa32-f76a-4ca8-b0f2-bb4f8d1f4687
   changeuuid: 56725a5a-e371-435f-ad06-f35506aeb96d
   reviewedAt: 2026-06-10
@@ -458414,6 +458496,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: cn-station-dd44011d
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: dns ×3 · 2026-12-24→2026-12-26
   source: radio-browser
   broadcaster: independent
   name: 哈尔滨电视台 影视频道
@@ -458423,7 +458509,7 @@
   tags: [tv, 哈尔滨, 哈尔滨电视台, 地方台, 影视, 电影]
   country: CN
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: dd44011d-3a95-4c23-a794-55dbcbce834d
   changeuuid: 894f0796-c824-4772-b518-4e7a3330e496
   reviewedAt: 2026-06-10
@@ -508519,10 +508605,6 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: ru-91-5-fm-623da267
-  brokenSince: 2026-10-17
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 404 ×5 · 2026-10-12→2026-10-16
   source: radio-browser
   broadcaster: independent
   name: Болгар Радиосы Казань 91.5 FM
@@ -508532,7 +508614,7 @@
   homepage: "https://top-radio.ru/kazan/bolgar-radiosyi"
   country: RU
   geo: [0, 0]
-  status: broken
+  status: stream-only
   stationuuid: 623da267-50e1-4972-b17c-2445a87178e9
   changeuuid: c8c80943-943f-4b19-a317-fdb90e49058f
   reviewedAt: 2026-06-10
@@ -541695,6 +541777,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-11, analyzer-ok)
 - id: gr-ellinadiko-fm
+  brokenSince: 2026-12-26
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: tls ×5 · 2026-12-22→2026-12-26 · edge agrees
   source: radio-browser
   broadcaster: independent
   name: Ellinadiko FM
@@ -541707,7 +541793,7 @@
   homepage: "https://ellinadikofm.gr/"
   country: GR
   geo: [37.913, 23.6955]
-  status: stream-only
+  status: broken
   stationuuid: e3355b31-c4af-4d3f-a94b-909b4370057a
   changeuuid: 64b2d87c-3201-4196-afdc-9ff95043e2ca
   reviewedAt: 2026-06-11
