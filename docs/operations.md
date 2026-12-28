@@ -359,8 +359,8 @@ Do not set `availableIn` speculatively — it dims and labels the row for everyo
 ## Advertising (`ads`)
 
 Some stations carry no advertising at all (GDS.FM, SomaFM, Radio Paradise).
-Browse filters on it: the "Without ads" switch in the filter sheet and the card
-at the end of the genre rail keep to `ads: none` (`src/ad-free.ts`). The page
+Browse filters on it: the "Without ads" switch in the filter sheet and the
+permanent first card of the Featured rail keep to `ads: none` (`src/ad-free.ts`). The page
 `/ad-free/` opens Browse with that filter on, over a pre-rendered list by country
 (`tools/lib/ad-free-page.mjs`), without those whose stream the health
 record marks bad (SomaFM, which refuses the probe, stays in). The station views do not show the label.

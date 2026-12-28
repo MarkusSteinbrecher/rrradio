@@ -5024,6 +5024,7 @@ body.newyear .ny-hat {
   background: none;
   color: var(--ink);
   text-align: left;
+  text-decoration: none;
 }
 .feat-card__panel {
   position: relative;
@@ -5049,6 +5050,9 @@ body.newyear .ny-hat {
   height: 100%;
   object-fit: cover;
 }
+/* The ad-free card has a station logo in each cell instead of a cover. */
+.feat-card--ad-free .feat-card__cover { display: grid; place-items: center; }
+.feat-card__cell-logo { width: 60px; font-size: 15px; }
 .feat-card__logo {
   position: absolute;
   left: 8px;

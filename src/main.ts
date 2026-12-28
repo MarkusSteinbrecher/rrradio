@@ -35,7 +35,7 @@ import {
 } from './discovery';
 import { loadDiscoverySummary, getDiscoverySummary } from './discovery-summary';
 import { coversForRail, currentCovers, getGenreArt, loadGenreArt } from './genre-art';
-import { countryCard, genreCard, highlightCard, sportCard, stripStationCard } from './discovery-cards';
+import { adFreeCard, countryCard, genreCard, highlightCard, sportCard, stripStationCard, type AdFreeCardData } from './discovery-cards';
 import { fetchStrips, searchStrips, stripView, stripsAt, whenLabel, type StripView } from './strips';
 import type { Strip, StripPlacement } from '../worker/src/strips/types';
 import {
@@ -589,6 +589,8 @@ let filterNews = false;
 // "Without ads": only stations labelled as carrying no advertising. On from
 // the start on /ad-free/.
 let filterAdFree = isAdFreePath(window.location.pathname);
+// Set by opening /ad-free/, not by the filter sheet: browser Back undoes it.
+let adFreeFromPage = filterAdFree;
 // The channel list /ad-free/ carries in its HTML, shown until the catalog lands.
 const $adFreeList = document.getElementById('ad-free');
 // Stops the on-screen watch behind the ad-free cards' cover poll.
@@ -614,6 +616,7 @@ let discoveryCountsForLen = -1;
 // Memoised logo stations for the country cards (and for genre cards
 // without published pictures), recomputed when the catalog size changes.
 let discoveryLogosForLen = -1;
+let discoveryAdFree: AdFreeCardData = { count: 0, logos: [] };
 let discoveryCountryLogos = new Map<string, Station[]>();
 let discoveryGenreLogos = new Map<string, Station[]>();
 
@@ -2027,6 +2030,10 @@ function renderDiscovery(): void {
     const ordered = orderFeaturedFirst(BUILTIN_STATIONS);
     discoveryCountryLogos = countryLogoStations(ordered, cChips.map((c) => c.id));
     discoveryGenreLogos = genreLogoStations(ordered, gChips.filter((c) => !covers.has(c.id)).map((c) => c.id));
+    discoveryAdFree = {
+      count: BUILTIN_STATIONS.filter(isAdFree).length,
+      logos: adFreeLogoStations(ordered),
+    };
     discoveryLogosForLen = BUILTIN_STATIONS.length;
   }
 
@@ -2045,15 +2052,6 @@ function renderDiscovery(): void {
           { ...c, covers: covers.get(c.id) ?? [], fallback: discoveryGenreLogos.get(c.id) ?? [] },
           () => selectGenreChip(c.id),
         ),
-      );
-    }
-    // Last in the rail: not a genre, but the same one-tap way in. Needs the
-    // catalog, which carries the label.
-    const adFreeCount = BUILTIN_STATIONS.filter(isAdFree).length;
-    if (adFreeCount > 0) {
-      const logos = adFreeLogoStations(orderFeaturedFirst(BUILTIN_STATIONS));
-      rail.append(
-        genreCard({ id: 'ad-free', label: 'Without ads', count: adFreeCount, covers: [], fallback: logos }, selectAdFreeCard),
       );
     }
     $content.append(rail);
@@ -2075,16 +2073,16 @@ function renderDiscovery(): void {
 
   appendStrips('afterCountries');
 
-  if (featured.length > 0) {
-    $content.append(discoverySection('Featured'));
-    const rail = discoveryRail('feat-rail');
-    // Chosen for the whole rail so no album shows on two cards.
-    const railCovers = coversForRail(featured.map((f) => f.station), covers);
-    for (const f of featured) {
-      rail.append(highlightCard(f, railCovers.get(f.station.id) ?? [], () => onRowPlay(f.station)));
-    }
-    $content.append(rail);
+  $content.append(discoverySection('Featured'));
+  const featRail = discoveryRail('feat-rail');
+  // Always there, whatever the editorial feed holds.
+  featRail.append(adFreeCard(discoveryAdFree, selectAdFreeCard));
+  // Chosen for the whole rail so no album shows on two cards.
+  const railCovers = coversForRail(featured.map((f) => f.station), covers);
+  for (const f of featured) {
+    featRail.append(highlightCard(f, railCovers.get(f.station.id) ?? [], () => onRowPlay(f.station)));
   }
+  $content.append(featRail);
 
   appendStrips('afterFeatured');
   $content.append(browseAllSection(featured));
@@ -2271,22 +2269,30 @@ function selectCountryChip(code: string): void {
   void runQuery();
 }
 
-/** The "Without ads" card at the end of the genre rail: the filter sheet's
- *  switch, in one tap. */
+/** The "Radio without ads" card in the Featured rail: /ad-free/ in place, so
+ *  audio keeps playing. */
 function selectAdFreeCard(): void {
+  window.history.pushState({}, '', '/ad-free/');
+  track('discovery/ad-free');
+  showAdFreePage();
+}
+
+function showAdFreePage(): void {
   filterGenres.clear();
   filterCountries.clear();
   filterNews = false;
   filterAdFree = true;
+  adFreeFromPage = true;
   browseAll = false;
   syncFilterDot();
-  track('discovery/ad-free');
   void runQuery();
+  $content.scrollTo({ top: 0 });
 }
 
 /** Turn the filter off; the address stops naming the page it came from. */
 function leaveAdFree(): void {
   filterAdFree = false;
+  adFreeFromPage = false;
   if (isAdFreePath(window.location.pathname)) window.history.pushState({}, '', '/');
 }
 
@@ -6027,4 +6033,10 @@ window.addEventListener('popstate', () => {
   // are long-running and a page navigation shouldn't interrupt
   // playback. If the user wants to switch they can click another
   // row. We just keep the URL state coherent.
+  // /ad-free/ is a view, so Back and Forward do close and open it.
+  if (isAdFreePath(window.location.pathname)) {
+    if (!filterAdFree) showAdFreePage();
+  } else if (window.location.pathname === '/' && filterAdFree && adFreeFromPage) {
+    resetToDiscovery();
+  }
 });

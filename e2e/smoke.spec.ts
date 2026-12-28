@@ -272,8 +272,18 @@ test.describe('cold-boot UI', () => {
 
   test('"Without ads": the card turns the filter on, the sheet combines it', async ({ page }) => {
     await page.goto('/');
-    await page.locator('.disc-genre[data-genre="ad-free"]').click({ timeout: 15_000 });
+    const card = page.locator('.feat-rail .feat-card--ad-free');
+    await expect(card).toContainText(/\d+ stations/, { timeout: 15_000 });
+    await card.click();
     const count = page.locator('.results-row__count');
+    await expect(count).toHaveText(/^Without ads · \d+$/);
+    await expect(page).toHaveURL(/\/ad-free\/$/);
+    await expect(page.getByRole('heading', { name: 'Radio without ads' })).toBeInViewport();
+
+    // Browser Back and Forward close and open it.
+    await page.goBack();
+    await expect(card).toBeAttached();
+    await page.goForward();
     await expect(count).toHaveText(/^Without ads · \d+$/);
 
     await page.locator('#filter-btn').click();

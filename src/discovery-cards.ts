@@ -11,6 +11,8 @@ import { flagEmoji, stationInitials } from './station-display';
 //   country card    a 2×2 collage of station logos, flag + name under it
 //   highlight card  a panel of three album covers with the station's
 //                   logo tile on it, then badge, name and blurb
+//   ad-free card    the same panel with three station logos, a link to
+//                   /ad-free/ (web only)
 //   sport card      a game: "Live" or its start time and the sport's
 //                   icon, the two teams, sport + competition, the
 //                   station that carries it and its flag (web only)
@@ -188,6 +190,53 @@ export function highlightCard(item: ResolvedHighlight, covers: Cover[], onPlay: 
   }
   card.append(body);
   card.addEventListener('click', onPlay);
+  return card;
+}
+
+export interface AdFreeCardData {
+  /** 0 until the catalog, which carries the label, has loaded. */
+  count: number;
+  logos: Station[];
+}
+
+/** First card of the Featured rail. A real link, so it opens in a new tab
+ *  and can be copied; a plain click stays in the app. */
+export function adFreeCard(data: AdFreeCardData, onOpen: () => void): HTMLAnchorElement {
+  const card = document.createElement('a');
+  card.className = 'feat-card feat-card--ad-free';
+  card.href = '/ad-free/';
+
+  const panel = document.createElement('span');
+  panel.className = 'feat-card__panel';
+  panel.setAttribute('aria-hidden', 'true');
+  const strip = document.createElement('span');
+  strip.className = 'feat-card__covers';
+  for (let i = 0; i < 3; i++) {
+    const cell = document.createElement('span');
+    cell.className = 'feat-card__cover';
+    if (data.logos[i]) cell.append(logoTile(data.logos[i], 'disc-tile feat-card__cell-logo'));
+    strip.append(cell);
+  }
+  panel.append(strip);
+
+  const body = document.createElement('span');
+  body.className = 'feat-card__body';
+  const line = (className: string, text: string): void => {
+    const el = document.createElement('span');
+    el.className = className;
+    el.textContent = text;
+    body.append(el);
+  };
+  line('feat-card__badge', data.count > 0 ? `${data.count} stations` : 'Stations');
+  line('feat-card__name', 'Radio without ads');
+  line('feat-card__blurb', 'Based on the broadcasters’ own statements.');
+
+  card.append(panel, body);
+  card.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onOpen();
+  });
   return card;
 }
 
