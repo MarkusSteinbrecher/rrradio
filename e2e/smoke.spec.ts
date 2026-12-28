@@ -248,4 +248,25 @@ test.describe('cold-boot UI', () => {
     await expect(landing).toBeHidden();
     await expect(page.locator('.disc-genre').first()).toBeVisible({ timeout: 10_000 });
   });
+
+  test('/ad-free/ opens the app on the channels without advertising', async ({ page }) => {
+    await page.goto('/ad-free/');
+    const rows = page.locator('#content .rows .row');
+    await expect(rows.first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('#content h1')).toHaveText('Radio without ads');
+    await expect(page.locator('.results-row__count')).toHaveText(/^Ad-free · \d+$/);
+    await expect(page.locator('#search')).toBeVisible();
+
+    // Search stays inside the set: FM4 carries advertising, GDS.FM does not.
+    await page.locator('#search').fill('fm4');
+    await expect(page.locator('.empty')).toBeVisible();
+    await page.locator('#search').fill('gds.fm');
+    await expect(page.locator('#content .row[data-id="ch-gds-fm"]')).toBeVisible();
+
+    // Back leaves the set and the address.
+    await page.locator('.results-row__back').click();
+    await expect(page.locator('.disc-genre').first()).toBeVisible();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page).not.toHaveURL(/ad-free/);
+  });
 });

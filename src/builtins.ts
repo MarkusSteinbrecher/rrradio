@@ -1982,6 +1982,7 @@ function normaliseStation(raw: unknown): Station | null {
       ? r.status
       : undefined,
     streams: normaliseStreams(r.streams),
+    ads: r.ads === 'none' || r.ads === 'sponsors' ? r.ads : undefined,
   };
 }
 

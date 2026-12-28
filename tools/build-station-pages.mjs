@@ -586,6 +586,42 @@ function renderStationPage(s) {
   return html;
 }
 
+/** `/ad-free/`: the app's page with its own head and the channel list in
+ *  `#content`, where the app picks it up (src/ad-free.ts). */
+function renderAdFreeHtml(channels) {
+  const { url, title, description, jsonld, html: list } = renderAdFreePage(channels, { site: SITE });
+  const image = `${SITE}/og-image.png`;
+  const blocks = {
+    title: `    <title>${escapeHtml(title)}</title>`,
+    description: `    <meta name="description" content="${escapeAttr(description)}" />`,
+    canonical: `    <link rel="canonical" href="${url}" />`,
+    robots: `    <meta name="robots" content="index, follow" />`,
+    og: [
+      `    <meta property="og:type" content="website" />`,
+      `    <meta property="og:site_name" content="rrradio" />`,
+      `    <meta property="og:title" content="${escapeAttr(title)}" />`,
+      `    <meta property="og:description" content="${escapeAttr(description)}" />`,
+      `    <meta property="og:url" content="${url}" />`,
+      `    <meta property="og:image" content="${image}" />`,
+      `    <meta property="og:image:width" content="1200" />`,
+      `    <meta property="og:image:height" content="630" />`,
+    ].join('\n'),
+    twitter: [
+      `    <meta name="twitter:card" content="summary_large_image" />`,
+      `    <meta name="twitter:title" content="${escapeAttr(title)}" />`,
+      `    <meta name="twitter:description" content="${escapeAttr(description)}" />`,
+      `    <meta name="twitter:image" content="${image}" />`,
+    ].join('\n'),
+    jsonld: jsonld
+      .map((b) => `    <script type="application/ld+json">${JSON.stringify(b).replace(/</g, '\\u003c')}</script>`)
+      .join('\n'),
+    prose: '',
+    'recently-added': '',
+    'home-footer': list,
+  };
+  return Object.entries(blocks).reduce((html, [name, inner]) => replaceBlock(html, name, inner), template);
+}
+
 // ─── 3a. CSP hashing ───────────────────────────────────────────────
 //
 // Audit #75 follow-up: replace `script-src 'unsafe-inline'` with a
@@ -721,7 +757,7 @@ if (hasChristmasHub) {
 // channels too, and more thin station pages in the index hurt the site (#963).
 const adFree = selectAdFreeChannels(stations, { countryName, isStreamBad });
 mkdirSync(join(DIST, 'ad-free'), { recursive: true });
-writeFileSync(join(DIST, 'ad-free', 'index.html'), renderAdFreePage(adFree, { site: SITE }), 'utf8');
+writeFileSync(join(DIST, 'ad-free', 'index.html'), applyCspHashes(renderAdFreeHtml(adFree)), 'utf8');
 
 // ─── 5. Tiered Sitemaps (sitemapindex + core + stations) ────────────
 const today = new Date().toISOString().slice(0, 10);
