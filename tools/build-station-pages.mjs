@@ -45,6 +45,7 @@ import {
   renderCountryPage,
 } from './lib/country-pages.mjs';
 import { renderAdFreePage, selectAdFreeChannels } from './lib/ad-free-page.mjs';
+import { isProbeBlockedHost } from './lib/health-policy.mjs';
 import {
   renderChristmasPage,
   selectChristmasStations,
@@ -712,7 +713,13 @@ if (hasChristmasHub) {
 // ─── 4e. Ad-free channels (`ads: none`) ─────────────────────────────
 // Its stations are not added to `hubStationIds`: the page lists long-tail
 // channels too, and more thin station pages in the index hurt the site (#963).
-const adFree = selectAdFreeChannels(stations, { countryName, isStreamBad });
+// SomaFM answers the health probe with 403 but plays for listeners, so its
+// verdict does not count here.
+const probeBlockedIds = new Set(stations.filter((s) => isProbeBlockedHost(s.streamUrl)).map((s) => s.id));
+const adFree = selectAdFreeChannels(stations, {
+  countryName,
+  isStreamBad: (id) => isStreamBad(id) && !(probeBlockedIds.has(id) && healthStations[id].stream.d === 'HTTP 403'),
+});
 mkdirSync(join(DIST, 'ad-free'), { recursive: true });
 writeFileSync(join(DIST, 'ad-free', 'index.html'), renderAdFreePage(adFree, { site: SITE }), 'utf8');
 
