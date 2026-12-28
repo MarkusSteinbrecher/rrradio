@@ -28,6 +28,8 @@
   /* iOS RrradioTheme.cardFill — warm top→bottom gradient + card elevation
      (RrradioCardShadowModifier: black @ 0.40 dark / 0.10 light, r5 y2). */
   --card-fill:   linear-gradient(180deg, #292822, #25241e);
+  /* Sport and strip cards: lit at the top, in shade behind the station line. */
+  --card-fill-shaded: linear-gradient(180deg, #3d3c35, #34332d 45%, #141310);
   --card-shadow: 0 2px 5px rgba(0,0,0,0.40);
 }
 
@@ -46,6 +48,7 @@
   --dial-overlay:    linear-gradient(180deg, rgba(0,0,0,0.02), transparent 30%, rgba(0,0,0,0.10));
   --live-on: #00a040;
   --card-fill:   linear-gradient(180deg, #fffefb, #fbfaf6);
+  --card-fill-shaded: linear-gradient(180deg, #ffffff, #fbfaf6 45%, #dcdbd5);
   --card-shadow: 0 2px 5px rgba(0,0,0,0.10);
 }
 
@@ -65,6 +68,7 @@
     --dial-overlay: linear-gradient(180deg, rgba(0,0,0,0.02), transparent 30%, rgba(0,0,0,0.10));
     --live-on: #00a040;
     --card-fill:   linear-gradient(180deg, #fffefb, #fbfaf6);
+    --card-fill-shaded: linear-gradient(180deg, #ffffff, #fbfaf6 45%, #dcdbd5);
     --card-shadow: 0 2px 5px rgba(0,0,0,0.10);
   }
 }
@@ -5097,6 +5101,8 @@ body.xmas .xmas-hat {
   flex-direction: column;
   gap: 4px;
   padding: 12px;
+  /* From the border edge, or the gradient starts over under the border. */
+  background: var(--card-fill-shaded) border-box;
   color: var(--ink);
   text-align: left;
   transition: border-color 0.14s;
