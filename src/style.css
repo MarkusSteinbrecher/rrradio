@@ -4431,13 +4431,15 @@ body.is-playing .np-bottom .live-dot  {
 .backup-toast[hidden] { display: none; }
 .backup-toast[data-tone="err"] { color: var(--accent, #c44); }
 
-/* ─── Seasonal snow (src/snow.ts) ───
+/* ─── Seasonal canvases: snow, fireworks, confetti (src/season.ts) ───
    A page canvas sits at the bottom of its stacking context (the app's,
    and Now Playing's own): above the page colour, below every surface, so
    flakes show only where the page itself shows through. The mini-player canvas lies over the
    bar's content and takes no pointer events. Flake colour is this
    element's `color`: white on dark; on the light page white would not
-   show, so a cool grey (#8fa6bd — no token for it, snow is not a role). */
+   show, so a cool grey (#8fa6bd — no token for it, snow is not a role).
+   Firework and confetti colours are the `--sparks` list, again deeper on
+   the light page. */
 .app { isolation: isolate; }
 .snow {
   position: absolute;
@@ -4446,24 +4448,28 @@ body.is-playing .np-bottom .live-dot  {
   height: 100%;
   pointer-events: none;
   color: #fff;
+  --sparks: #ffff00, #ff7eb6, #7fd4ff, #ffb84d;
 }
 .snow[hidden] { display: none; }
 .snow--page { z-index: -1; }
 .snow--mini { z-index: 2; opacity: 0.75; }
-[data-theme="light"] .snow { color: #8fa6bd; }
+[data-theme="light"] .snow { color: #8fa6bd; --sparks: #d99a00, #d6337c, #1f8fd0, #00a040; }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .snow { color: #8fa6bd; }
+  :root:not([data-theme]) .snow { color: #8fa6bd; --sparks: #d99a00, #d6337c, #1f8fd0, #00a040; }
 }
 
-/* ─── Seasonal top nav: Santa hat and sleigh ───
-   Pixel art to match the logo's blocks, shown while body.xmas is set
-   (snow season and the Season switch on). The colours are the drawing's
+/* ─── Seasonal top nav: hat on the logo, sleigh or rocket ───
+   Pixel art to match the logo's blocks, shown while body.xmas or
+   body.newyear is set (in season and the Season switch on). The colours are the drawing's
    own, not roles: Santa red, fur white (a cool grey on the light page,
-   where white would vanish), skin, reindeer and sleigh browns, gold. */
-.xmas-hat, .xmas-sleigh { display: none; }
+   where white would vanish), skin, reindeer and sleigh browns, gold; for New Year
+   party pink, cyan, gold and flame orange. */
+.xmas-hat, .xmas-sleigh, .ny-hat, .ny-rocket { display: none; }
 .xr { fill: #d21f3c; } .xw { fill: #fff; } .xf { fill: #f1c9a5; }
 .xb { fill: #9a6a3a; } .xa { fill: #c9a36a; } .xn { fill: #ff3b30; }
 .xs { fill: #6b4423; } .xg { fill: #d4a017; } .xk { fill: #2a2a2a; }
+.ny-p { fill: #e0409a; } .ny-c { fill: #3fb6e8; } .ny-g { fill: #f0b400; } .ny-o { fill: #ff7a1a; }
+.ny-year { fill: var(--accent); }
 [data-theme="light"] .xw { fill: #c3ced9; }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) .xw { fill: #c3ced9; }
@@ -4478,9 +4484,19 @@ body.xmas .xmas-hat {
   transform: rotate(-12deg);
   pointer-events: none;
 }
+body.newyear .ny-hat {
+  display: block;
+  position: absolute;
+  width: 14px;
+  left: -2px;
+  top: 3px;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
 .topnav { position: relative; }
 @media (prefers-reduced-motion: no-preference) {
-  body.xmas .xmas-sleigh {
+  body.xmas .xmas-sleigh,
+  body.newyear .ny-rocket {
     display: block;
     position: absolute;
     left: -70px;
@@ -4489,19 +4505,20 @@ body.xmas .xmas-hat {
     pointer-events: none;
     z-index: 3;
     /* One pass a minute: 11s across, then out of sight until the next. */
-    animation: xmas-fly 60s linear 2s infinite both;
+    animation: season-fly 60s linear 2s infinite both;
   }
-  .xmas-sleigh__art {
+  .xmas-sleigh__art,
+  .ny-rocket__art {
     display: block;
     width: 100%;
-    animation: xmas-bob 1.6s ease-in-out infinite alternate;
+    animation: season-bob 1.6s ease-in-out infinite alternate;
   }
 }
-@keyframes xmas-fly {
+@keyframes season-fly {
   0% { transform: translateX(0); }
   18%, 100% { transform: translateX(calc(100vw + 140px)); }
 }
-@keyframes xmas-bob {
+@keyframes season-bob {
   from { transform: translateY(0) rotate(-3deg); }
   to { transform: translateY(3px) rotate(1deg); }
 }

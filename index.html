@@ -223,7 +223,7 @@
       <!-- /#seo:recently-added -->
     </aside>
     <div class="app">
-      <!-- Seasonal snow behind the page (src/snow.ts); shown 1 Dec – 6 Jan. -->
+      <!-- Seasonal: snow or fireworks behind the page (src/season.ts), 1 Dec – 6 Jan. -->
       <canvas class="snow snow--page" id="snow-page" aria-hidden="true" hidden></canvas>
       <!-- ====== TOP NAV — full-width: logo + search + actions (mirrors iOS TopBrandRow) ====== -->
       <header class="topnav">
@@ -232,10 +232,15 @@
           <img class="wordmark-logo wordmark-logo--light" src="/rrradio-logo-app-light.svg" alt="" aria-hidden="true" />
           <!-- Seasonal: a pixel Santa hat on the logo (shown by body.xmas). -->
           <svg class="xmas-hat" viewBox="0 0 10 7" aria-hidden="true" shape-rendering="crispEdges"><rect class="xr" x="4" y="0" width="3" height="1"/><rect class="xr" x="3" y="1" width="5" height="1"/><rect class="xr" x="2" y="2" width="6" height="1"/><rect class="xw" x="8" y="2" width="2" height="1"/><rect class="xr" x="2" y="3" width="6" height="1"/><rect class="xw" x="8" y="3" width="2" height="1"/><rect class="xr" x="1" y="4" width="7" height="1"/><rect class="xw" x="0" y="5" width="9" height="1"/><rect class="xw" x="0" y="6" width="9" height="1"/></svg>
+          <!-- New Year: a party hat instead (shown by body.newyear). -->
+          <svg class="ny-hat" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><rect class="ny-g" x="3" y="0" width="3" height="2"/><rect class="ny-p" x="4" y="2" width="1" height="1"/><rect class="ny-p" x="3" y="3" width="3" height="2"/><rect class="ny-p" x="2" y="5" width="5" height="2"/><rect class="ny-p" x="1" y="7" width="7" height="2"/><rect class="ny-c" x="4" y="4" width="1" height="1"/><rect class="ny-c" x="3" y="6" width="1" height="1"/><rect class="ny-c" x="6" y="6" width="1" height="1"/><rect class="ny-c" x="2" y="8" width="1" height="1"/><rect class="ny-c" x="5" y="8" width="1" height="1"/></svg>
         </button>
         <!-- Seasonal: Santa's sleigh crosses the top nav now and then
              (shown by body.xmas; not under Reduce Motion). -->
         <span class="xmas-sleigh" aria-hidden="true"><svg class="xmas-sleigh__art" viewBox="0 0 31 11" aria-hidden="true" shape-rendering="crispEdges"><rect class="xw" x="5" y="0" width="2" height="1"/><rect class="xa" x="27" y="0" width="1" height="1"/><rect class="xa" x="29" y="0" width="1" height="1"/><rect class="xr" x="4" y="1" width="3" height="1"/><rect class="xa" x="28" y="1" width="2" height="1"/><rect class="xr" x="3" y="2" width="5" height="1"/><rect class="xb" x="27" y="2" width="3" height="1"/><rect class="xw" x="3" y="3" width="5" height="1"/><rect class="xb" x="26" y="3" width="2" height="1"/><rect class="xk" x="28" y="3" width="1" height="1"/><rect class="xb" x="29" y="3" width="1" height="1"/><rect class="xn" x="30" y="3" width="1" height="1"/><rect class="xf" x="3" y="4" width="1" height="1"/><rect class="xk" x="4" y="4" width="1" height="1"/><rect class="xf" x="5" y="4" width="1" height="1"/><rect class="xk" x="6" y="4" width="1" height="1"/><rect class="xf" x="7" y="4" width="1" height="1"/><rect class="xb" x="21" y="4" width="9" height="1"/><rect class="xw" x="3" y="5" width="5" height="1"/><rect class="xa" x="12" y="5" width="9" height="1"/><rect class="xb" x="21" y="5" width="7" height="1"/><rect class="xs" x="0" y="6" width="1" height="1"/><rect class="xr" x="2" y="6" width="2" height="1"/><rect class="xw" x="4" y="6" width="3" height="1"/><rect class="xr" x="7" y="6" width="2" height="1"/><rect class="xs" x="10" y="6" width="1" height="1"/><rect class="xb" x="21" y="6" width="7" height="1"/><rect class="xs" x="0" y="7" width="1" height="1"/><rect class="xr" x="2" y="7" width="2" height="1"/><rect class="xk" x="4" y="7" width="3" height="1"/><rect class="xr" x="7" y="7" width="2" height="1"/><rect class="xs" x="10" y="7" width="1" height="1"/><rect class="xb" x="21" y="7" width="1" height="1"/><rect class="xb" x="23" y="7" width="1" height="1"/><rect class="xb" x="26" y="7" width="1" height="1"/><rect class="xb" x="28" y="7" width="1" height="1"/><rect class="xs" x="0" y="8" width="11" height="1"/><rect class="xb" x="21" y="8" width="1" height="1"/><rect class="xb" x="23" y="8" width="1" height="1"/><rect class="xb" x="26" y="8" width="1" height="1"/><rect class="xb" x="28" y="8" width="1" height="1"/><rect class="xg" x="1" y="9" width="1" height="1"/><rect class="xg" x="9" y="9" width="1" height="1"/><rect class="xg" x="0" y="10" width="12" height="1"/></svg></span>
+        <!-- New Year: a rocket trailing the year, which main.ts draws
+             (shown by body.newyear; not under Reduce Motion). -->
+        <span class="ny-rocket" aria-hidden="true"><svg class="ny-rocket__art" viewBox="0 0 31 11" aria-hidden="true" shape-rendering="crispEdges"><path class="ny-year" id="ny-year" transform="translate(0 3)" d=""/><rect class="ny-g" x="17" y="5" width="2" height="1"/><rect class="ny-o" x="19" y="4" width="2" height="3"/><rect class="ny-g" x="20" y="5" width="1" height="1"/><rect class="xr" x="21" y="1" width="2" height="1"/><rect class="xr" x="21" y="2" width="3" height="1"/><rect class="xr" x="21" y="8" width="3" height="1"/><rect class="xr" x="21" y="9" width="2" height="1"/><rect class="xw" x="21" y="3" width="6" height="5"/><rect class="ny-c" x="24" y="4" width="2" height="2"/><rect class="xr" x="27" y="3" width="1" height="5"/><rect class="xr" x="28" y="4" width="1" height="3"/><rect class="xr" x="29" y="5" width="1" height="1"/></svg></span>
         <!-- Desktop section nav — Browse / Favorites / Library live in the top
              bar (≥1024px). On mobile these hide; the bottom tab bar carries
              them. Same data-tab values as the tab bar so one handler + the
@@ -336,7 +341,7 @@
         <!-- /#seo:station-landing -->
 
         <section class="np" id="np" aria-label="Now playing">
-          <!-- Seasonal snow behind the Now Playing content (src/snow.ts). -->
+          <!-- Seasonal: snow or fireworks behind the Now Playing content. -->
           <canvas class="snow snow--page" id="snow-np" aria-hidden="true" hidden></canvas>
           <!-- Desktop: close the player so browse fills the full width.
                Audio keeps playing via the mini-player bar, which doubles as
@@ -636,7 +641,7 @@
 
       <!-- ============== MINI PLAYER ============== -->
       <div class="mini" id="mini" hidden>
-        <!-- Seasonal snow drifting across the bar (src/snow.ts). -->
+        <!-- Seasonal: snow or confetti across the bar. -->
         <canvas class="snow snow--mini" id="snow-mini" aria-hidden="true" hidden></canvas>
         <!-- Swipe-to-close reveal (iOS parity): the sliding content moves left
              to expose this red zone; tap the X (or fling past the threshold)
@@ -970,11 +975,11 @@
             </div>
           </div>
 
-          <!-- Only in the snow season; main.ts unhides it. -->
+          <!-- Only in season; main.ts unhides it and sets the label. -->
           <div class="settings-section" id="snow-section" hidden>
             <div class="settings-section__title">Season</div>
             <button type="button" class="settings-row settings-row--toggle" id="snow-toggle" aria-pressed="true">
-              <span class="settings-row__label">Christmas decorations</span>
+              <span class="settings-row__label" id="season-label">Christmas decorations</span>
               <span class="switch" aria-hidden="true"></span>
             </button>
           </div>
