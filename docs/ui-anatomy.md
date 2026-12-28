@@ -14,7 +14,7 @@ Behaviour lives in the spec (`docs/spec/features/*.md`, "Layout" sections). Writ
 | wordmark | The logo button; goes home | `#wordmark` |
 | section nav | Browse / Favorites / Library links in the top nav, from 1024px up | `nav.topnav-nav` |
 | search field | Text field with clear button | `#search-wrap`, `#search` |
-| toolbar | Surprise me pill (desktop), filter button with its dot, iOS app link, Ko-fi link, settings button | `.toolbar-btn`, `#filter-btn`, `#settings-btn` |
+| toolbar | Surprise me pill (desktop), filter button with its dot, iOS app link, Instagram link (from 1200px), Ko-fi link, settings button | `.toolbar-btn`, `#filter-btn`, `#settings-btn` |
 | content | The scrolling area that shows the active screen | `main#content`, `renderContent()` |
 | mini player | Pinned bar above the tab bar while a station is loaded; opens Now Playing | `#mini`, `src/render-mini.ts` |
 | tab bar | Bottom switcher between Browse, Favorites and Library, below 1024px | `nav#tabbar`, `renderTabBar()` |
@@ -35,7 +35,7 @@ Screens are tabs of one page, not routes: `browse`, `fav`, `library` (`Tab` in `
 | strip | A row the server composes, such as "Live sport": section title, optional mark ("Beta", `.disc-beta`), one rail of sport or station cards. Sits where the feed says (default: after the country rail); absent with no card to show. Matching events head the text-search results the same way | `appendStrip()`, `appendStrips()`, `.feat-rail`; data: `src/strips.ts`, contract `docs/spec/contracts/browse-strips.md` |
 | featured rail | Section "Featured": one rail of highlight cards | `.feat-rail`, `highlightCard()` |
 | browse-all section | Last rail on the page: header row with the catalog count, over a rail of station logos | `browseAllSection()`, `.disc-browse-all`, `.disc-browse-all-rail` |
-| directory footer | Quiet link row below browse-all to `/genre/`, `/country/`, `/ad-free/`, `/christmas/`, `/recently-added/`, and `/ios/` | `discoveryFooter()`, `.disc-footer` |
+| directory footer | Quiet link row below browse-all to `/genre/`, `/country/`, `/ad-free/`, `/christmas/`, `/recently-added/`, `/ios/`, and Instagram | `discoveryFooter()`, `.disc-footer` |
 | sort row | Above the results: back-to-discovery button, sort button, result count, shuffle | `resultsRow()`, `.results-row`, `.results-row__back`, `.results-row__sort`, `.results-row__count` |
 | station list | Search or filter results as station rows | `renderRows()`, `buildRow()` |
 | ad-free page | `/ad-free/`: Browse kept to the channels without advertising. Heading and note, results row, then station rows with the tags, the current track where known and the trailing cover-art slot. The back button leaves it | `src/ad-free.ts`, `.ad-free__intro`, `armCoversOnScreen()` |
