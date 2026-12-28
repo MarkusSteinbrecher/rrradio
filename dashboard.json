@@ -1,9 +1,9 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T14:15:39.909Z",
+ "generatedAt": "2026-12-28T15:33:53.711Z",
  "counts": {
-  "published": 28161,
-  "curated": 14463,
+  "published": 28162,
+  "curated": 14464,
   "longTail": 13698,
   "countries": 209
  },
@@ -1584,17 +1584,6 @@
  ],
  "automation": [
   {
-   "day": "2026-11-26",
-   "retired": 16,
-   "recovered": 65,
-   "urlSwapped": 1,
-   "logoCleared": 118,
-   "logoUpgraded": 0,
-   "logoFilled": 63,
-   "review": 0,
-   "held": false
-  },
-  {
    "day": "2026-11-27",
    "retired": 22,
    "recovered": 56,
@@ -1912,6 +1901,17 @@
    "logoFilled": 0,
    "review": 119,
    "held": false
+  },
+  {
+   "day": "2026-12-28",
+   "retired": 19,
+   "recovered": 43,
+   "urlSwapped": 0,
+   "logoCleared": 47,
+   "logoUpgraded": 0,
+   "logoFilled": 0,
+   "review": 123,
+   "held": false
   }
  ],
  "logoFill": {
@@ -1925,15 +1925,15 @@
  },
  "plays": {
   "days": 30,
-  "at": "2026-12-28T14:15:39.483Z",
-  "total": 3594,
-  "matched": 3478,
+  "at": "2026-12-28T15:33:53.355Z",
+  "total": 3611,
+  "matched": 3495,
   "unmatched": 116,
   "capped": true,
   "countries": [
    [
     "US",
-    3317
+    3325
    ],
    [
     "GB",
@@ -1941,11 +1941,11 @@
    ],
    [
     "DE",
-    871
+    877
    ],
    [
     "NL",
-    717
+    720
    ],
    [
     "IL",
@@ -1961,7 +1961,7 @@
    ],
    [
     "CH",
-    585
+    591
    ],
    [
     "PL",
@@ -1969,7 +1969,7 @@
    ],
    [
     "RU",
-    404
+    406
    ],
    [
     "TR",
@@ -1981,11 +1981,11 @@
    ],
    [
     "CA",
-    338
+    349
    ],
    [
     "MK",
-    326
+    331
    ],
    [
     "CZ",
@@ -1997,19 +1997,19 @@
    ],
    [
     "FR",
-    273
+    275
    ],
    [
     "RO",
     229
    ],
    [
-    "MX",
-    210
+    "JP",
+    228
    ],
    [
-    "JP",
-    207
+    "MX",
+    210
    ],
    [
     "UA",
@@ -2045,7 +2045,7 @@
    ],
    [
     "HK",
-    99
+    101
    ],
    [
     "CO",
@@ -2178,7 +2178,7 @@
    "us-tu-94-9": [
     [
      "US",
-     61
+     62
     ]
    ],
    "pl-vox-dj-mix": [
@@ -2231,6 +2231,24 @@
      4
     ]
    ],
+   "builtin-npr-247": [
+    [
+     "JP",
+     12
+    ],
+    [
+     "CN",
+     6
+    ],
+    [
+     "NZ",
+     5
+    ],
+    [
+     "SG",
+     3
+    ]
+   ],
    "ch-spoon-radio-classic-rock": [
     [
      "US",
@@ -2249,24 +2267,6 @@
     [
      "US",
      36
-    ]
-   ],
-   "builtin-npr-247": [
-    [
-     "JP",
-     11
-    ],
-    [
-     "CN",
-     6
-    ],
-    [
-     "NZ",
-     5
-    ],
-    [
-     "SG",
-     3
     ]
    ],
    "ch-spoon-radio-hard-rock": [
@@ -2290,7 +2290,7 @@
    "de-rock-antenne": [
     [
      "DE",
-     18
+     19
     ]
    ],
    "ch-80s-forever-we-keep-the-80s-alive": [
@@ -3999,7 +3999,7 @@
 ["au-gnfm-goulburn-107-7-fm-aac","GNFM - Goulburn - 107.7 FM (AAC)","AU","curated","working","ok","audio/aacp","2026-06-11",0,"","2026-12-28","api","ok","good","ok",0,"warn"],
 ["au-gold-101-7-sydney-101-7-fm-mp3","GOLD 101.7 - Sydney - 101.7 FM (MP3)","AU","curated","icy-only","ok","audio/mpeg","2026-06-14",0,"","2026-12-28","api","ok","good","ok",0,"warn"],
 ["au-gold-104-3-melbourne-104-3-fm-mp3","GOLD 104.3 - Melbourne - 104.3 FM (MP3)","AU","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","api","ok","good","ok",0,"warn"],
-["au-gold-1043","Gold 104.3","AU","curated","icy-only","ok","audio/aacp","2026-10-17",0,"","2026-12-28","icy","ok","acceptable","ok",14,"na"],
+["au-gold-1043","Gold 104.3","AU","curated","icy-only","ok","audio/aacp","2026-10-17",0,"","2026-12-28","icy","ok","acceptable","ok",15,"na"],
 ["au-gold-central-victoria","Gold Central Victoria","AU","curated","icy-only","ok","audio/aacp","2026-06-11",0,"","2026-12-28","api","warn","poor","ok",0,"warn"],
 ["au-golden-days-radio","Golden Days Radio","AU","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-27","icy","bad","HTTP 415","ok",0,"na"],
 ["au-good-vibes-4635abdb","Good Vibes","AU","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-06-11",0,"","2026-12-26","none","bad","missing","ok",0,"na"],
@@ -5581,13 +5581,13 @@
 ["builtin-bbc-asian-network","BBC Asian Network","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-23","api","warn","third-party","ok",7,"ok"],
 ["builtin-bbc-radio-1","BBC Radio 1","GB","curated","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-28","api","warn","third-party","ok",56,"ok"],
 ["builtin-bbc-radio-1-dance","BBC Radio 1 Dance","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-28","api","ok","acceptable","ok",26,"ok"],
-["builtin-bbc-radio-1xtra","BBC Radio 1Xtra","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-22","api","warn","third-party","ok",12,"ok"],
+["builtin-bbc-radio-1xtra","BBC Radio 1Xtra","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-22","api","warn","third-party","ok",13,"ok"],
 ["builtin-bbc-radio-2","BBC Radio 2","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-28","api","warn","third-party","ok",17,"ok"],
 ["builtin-bbc-radio-3","BBC Radio 3","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-23","api","warn","third-party","ok",14,"ok"],
 ["builtin-bbc-radio-4","BBC Radio 4","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-28","api","warn","third-party","ok",25,"ok"],
 ["builtin-bbc-radio-4-extra","BBC Radio 4 Extra","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-22","api","warn","third-party","ok",5,"ok"],
 ["builtin-bbc-radio-5-live","BBC Radio 5 Live","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-22","api","warn","third-party","ok",8,"ok"],
-["builtin-bbc-radio-6-music","BBC Radio 6 Music","GB","curated","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-28","api","ok","acceptable","ok",21,"ok"],
+["builtin-bbc-radio-6-music","BBC Radio 6 Music","GB","curated","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-28","api","ok","acceptable","ok",22,"ok"],
 ["builtin-bbc-radio-london","BBC Radio London","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-28","api","ok","acceptable","ok",6,"ok"],
 ["builtin-bbc-radio-scotland","BBC Radio Scotland","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-23","api","ok","acceptable","ok",4,"ok"],
 ["builtin-bbc-radio-ulster","BBC Radio Ulster","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-28","api","ok","acceptable","ok",0,"ok"],
@@ -5608,7 +5608,7 @@
 ["builtin-dr-p5","DR P5 København","DK","long-tail","stream-only","ok","application/x-mpegurl","2026-05-04",0,"","2026-12-23","none","ok","good","ok",0,"na"],
 ["builtin-dr-p6-beat","DR P6 BEAT","DK","curated","stream-only","ok","application/x-mpegurl","2026-05-04",0,"","2026-12-28","none","ok","good","ok",0,"na"],
 ["builtin-dr-p8-jazz","DR P8 JAZZ","DK","long-tail","stream-only","ok","application/x-mpegurl","2026-05-04",0,"","2026-12-28","none","ok","good","ok",0,"na"],
-["builtin-fip","FIP","FR","curated","working","ok","audio/aac","2026-05-04",0,"","2026-12-28","api","ok","good","ok",23,"ok"],
+["builtin-fip","FIP","FR","curated","working","ok","audio/aac","2026-05-04",0,"","2026-12-28","api","ok","good","ok",24,"ok"],
 ["builtin-fip-electro","FIP Electro","FR","curated","working","ok","audio/aac","2026-05-04",0,"","2026-12-28","api","ok","good","ok",0,"ok"],
 ["builtin-fip-groove","FIP Groove","FR","curated","working","ok","audio/aac","2026-05-04",0,"","2026-12-28","api","ok","good","ok",8,"ok"],
 ["builtin-fip-jazz","FIP Jazz","FR","curated","working","ok","audio/aac","2026-05-04",0,"","2026-12-28","api","ok","good","ok",3,"ok"],
@@ -5639,7 +5639,7 @@
 ["builtin-npo-radio-2","NPO Radio 2","NL","curated","working","ok","audio/mpeg","2026-09-03",0,"","2026-12-28","api","ok","acceptable","ok",0,"ok"],
 ["builtin-npo-radio-4","NPO Radio 4","NL","curated","working","ok","audio/mpeg","2026-09-03",0,"","2026-12-28","api","ok","acceptable","ok",0,"ok"],
 ["builtin-npo-radio-5","NPO Radio 5","NL","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","api","ok","acceptable","ok",0,"ok"],
-["builtin-npr-247","NPR 24-Hour Program Stream","US","curated","stream-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","icy","ok","acceptable","ok",36,"na"],
+["builtin-npr-247","NPR 24-Hour Program Stream","US","curated","stream-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","icy","ok","acceptable","ok",37,"na"],
 ["builtin-nrk-jazz","NRK Jazz","NO","curated","icy-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","icy","ok","acceptable","ok",0,"na"],
 ["builtin-nrk-klassisk","NRK Klassisk","NO","curated","icy-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","icy","ok","acceptable","ok",0,"na"],
 ["builtin-nrk-mp3","NRK MP3","NO","curated","icy-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","icy","ok","acceptable","ok",0,"na"],
@@ -5664,7 +5664,7 @@
 ["builtin-pr-trojka","Polskie Radio Trójka","PL","curated","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-28","none","ok","vector","ok",5,"na"],
 ["builtin-radio-swiss-classic-de","Radio Swiss Classic","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","api","ok","good","ok",19,"warn"],
 ["builtin-radio-swiss-jazz","Radio Swiss Jazz","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","api","ok","good","ok",27,"warn"],
-["builtin-radio-swiss-pop","Radio Swiss Pop","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","api","ok","good","ok",21,"warn"],
+["builtin-radio-swiss-pop","Radio Swiss Pop","CH","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","api","ok","good","ok",22,"warn"],
 ["builtin-rai-radio-1","Rai Radio 1","IT","curated","stream-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","icy","ok","good","ok",6,"na"],
 ["builtin-rai-radio-2","Rai Radio 2","IT","long-tail","stream-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-24","icy","ok","good","ok",0,"na"],
 ["builtin-rai-radio-3","Rai Radio 3","IT","long-tail","stream-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-22","icy","ok","good","ok",4,"na"],
@@ -9950,7 +9950,7 @@
 ["de-campusradio-karlsruhe","Campusradio Karlsruhe","DE","curated","icy-only","ok","audio/mpeg","2026-11-16",0,"","2026-12-28","icy","ok","good","ok",0,"na"],
 ["de-can-and-more-radio","Can and More Radio","DE","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-22","icy","bad","HTTP 403","ok",0,"na"],
 ["de-caravan-fm","CARAVAN.fm","DE","long-tail","stream-only","ok","audio/mpeg","2026-06-14",0,"","2026-12-26","silent","ok","acceptable","ok",0,"na"],
-["de-cashmere-radio","Cashmere Radio","DE","curated","stream-only","warn","content-type \"application/ogg\"","2026-06-11",0,"","2026-12-28","none","ok","acceptable","ok",4,"na"],
+["de-cashmere-radio","Cashmere Radio","DE","curated","stream-only","warn","content-type \"application/ogg\"","2026-06-11",0,"","2026-12-28","none","ok","acceptable","ok",5,"na"],
 ["de-cashmere-radio-show","Cashmere Radio Show","DE","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-23","icy","ok","acceptable","ok",0,"na"],
 ["de-castlefm","CastleFM","DE","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","warn","poor","bad",0,"na"],
 ["de-cd-cafe","CD Cafe","DE","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","bad","missing","ok",0,"na"],
@@ -11931,7 +11931,7 @@
 ["de-ritus","Ritus","DE","curated","icy-only","ok","audio/mpeg","2026-09-08",0,"","2026-12-28","icy","ok","good","ok",0,"na"],
 ["de-rni","RNI","DE","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","ok","acceptable","ok",0,"na"],
 ["de-rock","rock","DE","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","ok","good","ok",0,"na"],
-["de-rock-antenne","Rock Antenne","DE","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","api","ok","good","ok",31,"warn"],
+["de-rock-antenne","Rock Antenne","DE","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","api","ok","good","ok",32,"warn"],
 ["de-rock-antenne-70er-rock","Rock Antenne 70er-Rock","DE","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","api","ok","good","ok",0,"warn"],
 ["de-rock-antenne-70er-rock-2","Rock Antenne - 70er Rock","DE","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-23","icy","ok","good","ok",0,"na"],
 ["de-rock-antenne-70er-rock-mp3","ROCK ANTENNE 70er Rock (MP3)","DE","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-25","icy","ok","good","ok",0,"na"],
@@ -12239,7 +12239,7 @@
 ["de-sudstadt-radio","Südstadt Radio","DE","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","api","warn","third-party","bad",0,"warn"],
 ["de-suedstadt-techno","SUEDSTADT TECHNO","DE","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","ok","good","ok",0,"na"],
 ["de-sunray-fm","Sunray FM","DE","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","ok","acceptable","ok",0,"na"],
-["de-sunshine-live","Sunshine Live","DE","curated","stream-only","ok","audio/mpeg","2026-06-14",0,"","2026-12-28","silent","ok","good","ok",13,"na"],
+["de-sunshine-live","Sunshine Live","DE","curated","stream-only","ok","audio/mpeg","2026-06-14",0,"","2026-12-28","silent","ok","good","ok",14,"na"],
 ["de-sunshine-live-2000er","Sunshine Live 2000er","DE","long-tail","stream-only","ok","audio/mpeg","2026-06-14",0,"","2026-12-23","silent","bad","missing","bad",0,"na"],
 ["de-sunshine-live-2000s","SUNSHINE LIVE - 2000s","DE","long-tail","stream-only","ok","audio/mpeg","2026-10-07",0,"","2026-12-22","silent","bad","missing","ok",0,"na"],
 ["de-sunshine-live-90s-anthems","Sunshine Live - 90s Anthems","DE","long-tail","stream-only","ok","audio/mpeg","2026-09-08",0,"","2026-12-22","silent","ok","good","ok",0,"na"],
@@ -14803,7 +14803,7 @@
 ["fr-rlocale-radio","Rlocale Radio","FR","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2026-12-28","icy","ok","acceptable","ok",0,"na"],
 ["fr-rmc","RMC","FR","long-tail","stream-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-23","silent","warn","poor","ok",0,"na"],
 ["fr-rmc-da5f481e","RMC","FR","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-09-04",0,"","2026-12-25","none","ok","good","ok",0,"na"],
-["fr-rmc-gold","RMC GOLD","FR","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-06-11",0,"","2026-12-28","none","ok","acceptable","ok",17,"na"],
+["fr-rmc-gold","RMC GOLD","FR","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-06-11",0,"","2026-12-28","none","ok","acceptable","ok",18,"na"],
 ["fr-rmf-radio","RMF Radio","FR","curated","icy-only","ok","audio/aacp","2026-06-11",0,"","2026-12-28","api","ok","acceptable","ok",0,"warn"],
 ["fr-rmn","RMN","FR","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","warn","third-party","ok",0,"na"],
 ["fr-rock-attack","Rock Attack","FR","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","api","bad","missing","ok",0,"warn"],
@@ -20217,7 +20217,7 @@
 ["mx-exa-fm-99-3-merida-99-3-fm-xhmra-fm-mvs-radio-me","EXA FM 99.3 (Mérida) - 99.3 FM - XHMRA-FM - MVS Radio - Mérida, Yucatán","MX","long-tail","stream-only","ok","audio/aacp","2026-06-11",0,"","2026-12-25","api","warn","third-party","warn",0,"warn"],
 ["mx-exa-fm-99-7-ciudad-del-carmen-99-7-fm-1070-am-xh","EXA FM 99.7 (Ciudad del Carmen) - 99.7 FM / 1070 AM - XHIT-FM / XEIT-AM - Radiorama - Ciudad del Carmen, Campeche","MX","long-tail","stream-only","ok","audio/mpeg","2026-11-26",0,"","2026-12-27","silent","bad","HTTP 403","warn",0,"na"],
 ["mx-exa-fm-acapulco-99-3-fm-xhnq-fm-mvs-radio-acapul","Exa FM Acapulco - 99.3 FM - XHNQ-FM - MVS Radio - Acapulco, Guerrero","MX","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-27","api","warn","third-party","warn",0,"warn"],
-["mx-exa-fm-aguascalientes-97-3-fm-xhagc-fm-radio-uni","Exa FM Aguascalientes - 97.3 FM - XHAGC-FM - Radio Universal - Aguascalientes, Aguascalientes","MX","curated","working","ok","audio/aacp","2026-06-11",0,"","2026-12-28","api","ok","good","warn",4,"warn"],
+["mx-exa-fm-aguascalientes-97-3-fm-xhagc-fm-radio-uni","Exa FM Aguascalientes - 97.3 FM - XHAGC-FM - Radio Universal - Aguascalientes, Aguascalientes","MX","curated","working","ok","audio/aacp","2026-06-11",0,"","2026-12-28","api","ok","good","warn",5,"warn"],
 ["mx-exa-fm-campeche-100-3-fm-xhmi-fm-ncs-nucleo-comu","Exa FM Campeche - 100.3 FM - XHMI-FM - NCS (Núcleo Comunicación del Sureste) - Campeche, CM","MX","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-26","api","warn","poor","warn",0,"warn"],
 ["mx-exa-fm-chihuahua-100-9-fm-xhlo-fm-sistema-radio-","Exa FM Chihuahua - 100.9 FM - XHLO-FM - Sistema Radio Lobo - Chihuahua, Chihuahua","MX","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","api","warn","third-party","warn",0,"warn"],
 ["mx-exa-fm-ciudad-de-mexico-104-9-fm-xhexa-fm-mvs-ra","Exa FM Ciudad de México - 104.9 FM - XHEXA-FM - MVS Radio - Ciudad de México","MX","long-tail","stream-only","ok","audio/aacp","2026-06-11",0,"","2026-12-23","api","bad","HTTP 403","warn",0,"warn"],
@@ -25238,7 +25238,7 @@
 ["soma-groove-salad","SomaFM Groove Salad","US","curated","working","bad","HTTP 403","2026-10-26",1,"soft","2026-12-28","api","ok","good","ok",16,"warn"],
 ["soma-indie-pop","SomaFM Indie Pop Rocks","US","curated","working","bad","HTTP 403","2026-10-26",7,"soft","2026-12-28","api","ok","good","ok",12,"warn"],
 ["soma-secret-agent","SomaFM Secret Agent","US","curated","working","bad","HTTP 403","2026-10-26",1,"soft","2026-12-28","api","ok","good","ok",5,"warn"],
-["soma-space-station","SomaFM Space Station Soma","US","curated","working","bad","HTTP 403","2026-10-26",1,"soft","2026-12-28","api","ok","good","ok",0,"warn"],
+["soma-space-station","SomaFM Space Station Soma","US","curated","working","bad","HTTP 403","2026-10-26",1,"soft","2026-12-28","api","ok","good","ok",4,"warn"],
 ["soma-underground-80s","SomaFM Underground 80s","US","curated","working","bad","HTTP 403","2026-10-26",1,"soft","2026-12-28","api","ok","good","ok",5,"warn"],
 ["sr-antenne-saar","AntenneSaar","DE","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","api","ok","vector","bad",0,"ok"],
 ["sr-radio-10-magic-fm","Radio 10 Magic FM","SR","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2026-12-28","icy","bad","HTTP 403","warn",0,"na"],
@@ -27415,7 +27415,7 @@
 ["us-gotradio-the-60s","GotRadio - The 60s","US","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","ok","acceptable","ok",0,"na"],
 ["us-gotradio-the-80-s","GotRadio The 80's","US","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","ok","acceptable","ok",0,"na"],
 ["us-gotradio-themix","GotRadio TheMix","US","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","ok","acceptable","ok",0,"na"],
-["us-gotradio-today-s-country","GotRadio - Today's Country","US","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","bad","tls","bad",18,"na"],
+["us-gotradio-today-s-country","GotRadio - Today's Country","US","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","bad","tls","bad",19,"na"],
 ["us-gotradio-top-40","GotRadio - Top 40","US","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","bad","missing","bad",0,"na"],
 ["us-gpb","GPB","US","curated","icy-only","ok","audio/aacp","2026-06-11",0,"","2026-12-28","icy","ok","acceptable","ok",0,"na"],
 ["us-grace-fm","GRACE Fm","US","long-tail","stream-only","ok","audio/aacp","2026-12-26",0,"","2026-12-26","icy","ok","good","ok",0,"na"],
@@ -28215,6 +28215,7 @@
 ["us-la-mejor-90-7","La Mejor 90.7","US","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","api","ok","acceptable","warn",0,"warn"],
 ["us-la-mejor-orlando-96-1-fm-1340-am-wwfl-omr-group-","La Mejor Orlando - 96.1 FM / 1340 AM - WWFL - OMR Group - Orlando, Florida","US","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","silent","warn","poor","warn",0,"na"],
 ["us-la-movidita-1500-am","La Movidita 1500 AM","US","long-tail","stream-only","ok","audio/aac","2026-11-01",0,"","2026-12-25","icy","bad","missing","ok",0,"na"],
+["us-la-pegadera-digital","La Pegadera Digital","US","curated","icy-only","","","",0,"","","","","","",0,""],
 ["us-la-preciosa-105-7","La Preciosa 105.7","US","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-28","icy","warn","poor","ok",0,"na"],
 ["us-la-primera-104-1-fm-1190-am","La Primera 104.1 fm & 1190 am","US","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","bad","missing","ok",0,"na"],
 ["us-la-raza-102-3-107-1","La Raza 102.3/107.1","US","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","bad","missing","ok",0,"na"],
@@ -29305,7 +29306,7 @@
 ["us-truth-fm","Truth fm","US","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-24","icy","bad","missing","ok",0,"na"],
 ["us-truth-network-triad-wtru","Truth Network Triad - WTRU","US","long-tail","stream-only","ok","audio/mpeg","2026-10-30",0,"","2026-12-23","silent","warn","poor","ok",0,"na"],
 ["us-truth-radio-1470-wbcr","Truth Radio 1470 WBCR","US","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","silent","ok","good","ok",0,"na"],
-["us-tu-94-9","Tu 94.9","US","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-28","icy","ok","acceptable","ok",61,"na"],
+["us-tu-94-9","Tu 94.9","US","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-28","icy","ok","acceptable","ok",62,"na"],
 ["us-tu-fiesta-radio","Tu Fiesta Radio","US","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","warn","poor","ok",0,"na"],
 ["us-tube-city-online-radio-mckeesport","Tube City Online Radio - McKeesport","US","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","bad","missing","warn",0,"na"],
 ["us-turbo80s-com","Turbo80s.com","US","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-28","icy","ok","acceptable","ok",0,"na"],
