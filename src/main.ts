@@ -177,7 +177,17 @@ import {
 import { bootstrapAccent, readAccent, setAccent, DEFAULT_ACCENT } from './accent';
 import { safeUrl, urlDisplay } from './url';
 import { SLEEP_FADE_MS, SleepFade } from './sleepFade';
-import { isSnowSeason, prefersReducedMotion, setSnowEnabled, snowEnabled, startSnow } from './snow';
+import { startConfetti, startFireworks } from './fireworks';
+import {
+  currentSeason,
+  decorationsEnabled,
+  pixelNumberPath,
+  prefersReducedMotion,
+  setDecorationsEnabled,
+  yearWelcomed,
+  type Season,
+} from './season';
+import { startSnow } from './snow';
 import type { NowPlaying, Station } from './types';
 import { statsStationName } from './statsStation';
 
@@ -4471,45 +4481,68 @@ bindMusicToggle($msApple, 'apple');
 bindMusicToggle($msSpotify, 'spotify');
 bindMusicToggle($msYoutube, 'youtube');
 
-// ─── Seasonal snow (src/snow.ts) ───
+// ─── Seasonal decorations (src/season.ts) ───
 // Three canvases: behind the page, behind Now Playing, and across the
-// mini player. `?snow` in the URL forces the season on, for a look
-// outside December.
+// mini player. Snow at Christmas; fireworks and confetti at New Year.
+// `?snow` or `?newyear` in the URL forces a season, for a look at any date.
 const $snowPage = document.getElementById('snow-page') as HTMLCanvasElement;
 const $snowNp = document.getElementById('snow-np') as HTMLCanvasElement;
 const $snowMini = document.getElementById('snow-mini') as HTMLCanvasElement;
 const $snowSection = document.getElementById('snow-section') as HTMLElement;
 const $snowToggle = document.getElementById('snow-toggle') as HTMLButtonElement;
-const snowSeason =
-  isSnowSeason(new Date()) || new URLSearchParams(location.search).has('snow');
-let stopSnow: Array<() => void> = [];
-function syncSnow(): void {
-  const on = snowSeason && snowEnabled() && !prefersReducedMotion();
-  $snowToggle.setAttribute('aria-pressed', String(snowEnabled()));
-  // The Santa hat and sleigh in the top nav follow the same switch; the
-  // stylesheet keeps the sleigh still-free under Reduce Motion.
-  document.body.classList.toggle('xmas', snowSeason && snowEnabled());
-  if (on === stopSnow.length > 0) return;
-  for (const stop of stopSnow) stop();
-  stopSnow = [];
-  $snowPage.hidden = !on;
-  $snowNp.hidden = !on;
-  $snowMini.hidden = !on;
+const $seasonLabel = document.getElementById('season-label') as HTMLElement;
+const $rocketYear = document.getElementById('ny-year') as unknown as SVGPathElement;
+const SEASON_LABELS: Record<Season, string> = {
+  christmas: 'Christmas decorations',
+  newyear: 'New Year decorations',
+};
+let runningSeason: Season | null = null;
+let stopDecorations: Array<() => void> = [];
+function syncSeason(): void {
+  const now = new Date();
+  const season = currentSeason(now, location.search);
+  const enabled = decorationsEnabled();
+  $snowSection.hidden = season === null;
+  if (season) $seasonLabel.textContent = SEASON_LABELS[season];
+  $snowToggle.setAttribute('aria-pressed', String(enabled));
+  // The hat on the logo and the sleigh or rocket in the top nav follow the
+  // same switch; the stylesheet leaves the moving ones out under Reduce Motion.
+  document.body.classList.toggle('xmas', enabled && season === 'christmas');
+  document.body.classList.toggle('newyear', enabled && season === 'newyear');
+  $rocketYear.setAttribute('d', pixelNumberPath(yearWelcomed(now)));
+
+  const next = enabled && !prefersReducedMotion() ? season : null;
+  if (next === runningSeason) return;
+  runningSeason = next;
+  for (const stop of stopDecorations) stop();
+  stopDecorations = [];
+  $snowPage.hidden = !next;
+  $snowNp.hidden = !next;
+  $snowMini.hidden = !next;
   // px² of canvas per flake: sparse behind the page, denser on the small bar.
-  if (on) {
-    stopSnow = [
+  if (next === 'christmas') {
+    stopDecorations = [
       startSnow($snowPage, 7000),
       startSnow($snowNp, 7000),
       startSnow($snowMini, 3200),
     ];
+  } else if (next === 'newyear') {
+    stopDecorations = [
+      startFireworks($snowPage),
+      startFireworks($snowNp),
+      startConfetti($snowMini, 3200),
+    ];
   }
 }
-$snowSection.hidden = !snowSeason;
 $snowToggle.addEventListener('click', () => {
-  setSnowEnabled(!snowEnabled());
-  syncSnow();
+  setDecorationsEnabled(!decorationsEnabled());
+  syncSeason();
 });
-syncSnow();
+// An installed app can stay open for days: check the date again on return.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) syncSeason();
+});
+syncSeason();
 
 $settingsBackup.addEventListener('click', () => {
   openSettingsSheet(false);
