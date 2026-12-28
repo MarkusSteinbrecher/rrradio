@@ -128,7 +128,13 @@ try {
 } catch {
   // Non-fatal: missing record keeps all stations eligible.
 }
-const isStreamBad = (id) => healthStations[id]?.stream?.v === 'bad';
+// Some hosts (SomaFM) answer the probe with 403 but play for listeners; that
+// verdict does not count.
+const probeBlockedIds = new Set(stations.filter((s) => isProbeBlockedHost(s.streamUrl)).map((s) => s.id));
+const isStreamBad = (id) => {
+  const stream = healthStations[id]?.stream;
+  return stream?.v === 'bad' && !(stream.d === 'HTTP 403' && probeBlockedIds.has(id));
+};
 
 // Editorial highlights (public/highlights.json → dist/highlights.json):
 // highlighted stations (including windowed seasonal picks) earn indexable
@@ -713,13 +719,7 @@ if (hasChristmasHub) {
 // ─── 4e. Ad-free channels (`ads: none`) ─────────────────────────────
 // Its stations are not added to `hubStationIds`: the page lists long-tail
 // channels too, and more thin station pages in the index hurt the site (#963).
-// SomaFM answers the health probe with 403 but plays for listeners, so its
-// verdict does not count here.
-const probeBlockedIds = new Set(stations.filter((s) => isProbeBlockedHost(s.streamUrl)).map((s) => s.id));
-const adFree = selectAdFreeChannels(stations, {
-  countryName,
-  isStreamBad: (id) => isStreamBad(id) && !(probeBlockedIds.has(id) && healthStations[id].stream.d === 'HTTP 403'),
-});
+const adFree = selectAdFreeChannels(stations, { countryName, isStreamBad });
 mkdirSync(join(DIST, 'ad-free'), { recursive: true });
 writeFileSync(join(DIST, 'ad-free', 'index.html'), renderAdFreePage(adFree, { site: SITE }), 'utf8');
 
