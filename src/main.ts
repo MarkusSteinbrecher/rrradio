@@ -35,7 +35,7 @@ import {
 } from './discovery';
 import { loadDiscoverySummary, getDiscoverySummary } from './discovery-summary';
 import { coversForRail, currentCovers, getGenreArt, loadGenreArt } from './genre-art';
-import { adFreeCard, countryCard, genreCard, highlightCard, sportCard, stripStationCard, type AdFreeCardData } from './discovery-cards';
+import { adFreeCard, countryCard, genreCard, highlightCard, sportCard, stripStationCard } from './discovery-cards';
 import { fetchStrips, searchStrips, stripView, stripsAt, whenLabel, type StripView } from './strips';
 import type { Strip, StripPlacement } from '../worker/src/strips/types';
 import {
@@ -175,7 +175,7 @@ import {
   effectiveTheme,
 } from './theme';
 import { bootstrapAccent, readAccent, setAccent, DEFAULT_ACCENT } from './accent';
-import { adFreeIntro, adFreeLogoStations, isAdFree, isAdFreePath } from './ad-free';
+import { adFreeIntro, isAdFree, isAdFreePath } from './ad-free';
 import { watchOnScreen } from './on-screen';
 import { safeUrl, urlDisplay } from './url';
 import { SLEEP_FADE_MS, SleepFade } from './sleepFade';
@@ -616,7 +616,7 @@ let discoveryCountsForLen = -1;
 // Memoised logo stations for the country cards (and for genre cards
 // without published pictures), recomputed when the catalog size changes.
 let discoveryLogosForLen = -1;
-let discoveryAdFree: AdFreeCardData = { count: 0, logos: [] };
+let discoveryAdFreeCount = 0;
 let discoveryCountryLogos = new Map<string, Station[]>();
 let discoveryGenreLogos = new Map<string, Station[]>();
 
@@ -2030,10 +2030,7 @@ function renderDiscovery(): void {
     const ordered = orderFeaturedFirst(BUILTIN_STATIONS);
     discoveryCountryLogos = countryLogoStations(ordered, cChips.map((c) => c.id));
     discoveryGenreLogos = genreLogoStations(ordered, gChips.filter((c) => !covers.has(c.id)).map((c) => c.id));
-    discoveryAdFree = {
-      count: BUILTIN_STATIONS.filter(isAdFree).length,
-      logos: adFreeLogoStations(ordered),
-    };
+    discoveryAdFreeCount = BUILTIN_STATIONS.filter(isAdFree).length;
     discoveryLogosForLen = BUILTIN_STATIONS.length;
   }
 
@@ -2075,10 +2072,12 @@ function renderDiscovery(): void {
 
   $content.append(discoverySection('Featured'));
   const featRail = discoveryRail('feat-rail');
+  // Chosen for the whole rail so no album shows on two cards. The ad-free
+  // card picks last, as a station of mixed genres.
+  const adFreePick: Station = { id: 'ad-free', name: '', streamUrl: '' };
+  const railCovers = coversForRail([...featured.map((f) => f.station), adFreePick], covers);
   // Always there, whatever the editorial feed holds.
-  featRail.append(adFreeCard(discoveryAdFree, selectAdFreeCard));
-  // Chosen for the whole rail so no album shows on two cards.
-  const railCovers = coversForRail(featured.map((f) => f.station), covers);
+  featRail.append(adFreeCard(discoveryAdFreeCount, railCovers.get(adFreePick.id) ?? [], selectAdFreeCard));
   for (const f of featured) {
     featRail.append(highlightCard(f, railCovers.get(f.station.id) ?? [], () => onRowPlay(f.station)));
   }

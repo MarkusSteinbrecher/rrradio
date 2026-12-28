@@ -69,9 +69,9 @@ describe('countryCard', () => {
 });
 
 describe('adFreeCard', () => {
-  it('links to the page, with three logos and the count', () => {
+  it('links to the page, with three covers and the count', () => {
     const onOpen = vi.fn();
-    const card = adFreeCard({ count: 307, logos: [station('a'), station('b'), station('c')] }, onOpen);
+    const card = adFreeCard(307, [cover(0), cover(1), cover(2)], onOpen);
     expect(card.getAttribute('href')).toBe('/ad-free/');
     expect(card.querySelectorAll('.feat-card__cover img')).toHaveLength(3);
     expect(card.querySelector('.feat-card__badge')?.textContent).toBe('307 stations');
@@ -81,7 +81,7 @@ describe('adFreeCard', () => {
 
   it('is there before the catalog, and leaves modified clicks to the browser', () => {
     const onOpen = vi.fn();
-    const card = adFreeCard({ count: 0, logos: [] }, onOpen);
+    const card = adFreeCard(0, [], onOpen);
     expect(card.querySelectorAll('.feat-card__cover')).toHaveLength(3);
     expect(card.textContent).not.toContain('0');
     const click = new MouseEvent('click', { metaKey: true, cancelable: true });

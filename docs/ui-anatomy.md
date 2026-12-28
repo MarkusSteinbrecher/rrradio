@@ -33,7 +33,7 @@ Screens are tabs of one page, not routes: `browse`, `fav`, `library` (`Tab` in `
 | genre rail | Section "Browse by genre": one rail of genre cards | `.disc-rail`, `genreCard()` in `src/discovery-cards.ts` |
 | country rail | Section "Browse by country": one rail of country cards | `.disc-rail`, `countryCard()` |
 | strip | A row the server composes, such as "Live sport": section title, optional mark ("Beta", `.disc-beta`), one rail of sport or station cards. Sits where the feed says (default: after the country rail); absent with no card to show. Matching events head the text-search results the same way | `appendStrip()`, `appendStrips()`, `.feat-rail`; data: `src/strips.ts`, contract `docs/spec/contracts/browse-strips.md` |
-| featured rail | Section "Featured": one rail, first the permanent "Radio without ads" card (three station logos, opens `/ad-free/`), then the highlight cards | `.feat-rail`, `adFreeCard()`, `highlightCard()` |
+| featured rail | Section "Featured": one rail, first the permanent "Radio without ads" card (album covers, "Ads" struck out on the tile, opens `/ad-free/`), then the highlight cards | `.feat-rail`, `adFreeCard()`, `highlightCard()` |
 | browse-all section | Last rail on the page: header row with the catalog count, over a rail of station logos | `browseAllSection()`, `.disc-browse-all`, `.disc-browse-all-rail` |
 | directory footer | Quiet link row below browse-all to `/genre/`, `/country/`, `/ad-free/`, `/christmas/`, `/recently-added/`, and `/ios/` | `discoveryFooter()`, `.disc-footer` |
 | sort row | Above the results: back-to-discovery button, sort button, result count, shuffle | `resultsRow()`, `.results-row`, `.results-row__back`, `.results-row__sort`, `.results-row__count` |

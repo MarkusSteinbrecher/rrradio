@@ -28,19 +28,3 @@ export function adFreeIntro(): HTMLElement {
   wrap.append(title, note);
   return wrap;
 }
-
-/** The first `max` stations with a logo, one per broadcaster where the
- *  catalog names one, so the card does not show the same brand twice. */
-export function adFreeLogoStations(ordered: Station[], max = 3): Station[] {
-  const seen = new Set<string>();
-  const out: Station[] = [];
-  for (const s of ordered) {
-    if (out.length >= max) break;
-    if (!isAdFree(s) || !s.favicon) continue;
-    const brand = s.broadcaster && s.broadcaster !== 'independent' ? s.broadcaster : s.id;
-    if (seen.has(brand)) continue;
-    seen.add(brand);
-    out.push(s);
-  }
-  return out;
-}
