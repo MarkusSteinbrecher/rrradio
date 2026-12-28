@@ -2083,7 +2083,7 @@ function renderDiscovery(): void {
 
 /** Quiet, visible directory links at the bottom of the Browse landing so
  *  visitors and crawlers alike can reach the static genre, country,
- *  ad-free, Christmas, recently-added, and iOS pages directly from `/`. */
+ *  ad-free, Christmas, recently-added, and iOS pages directly from `/`, plus Instagram. */
 function discoveryFooter(): HTMLElement {
   const footer = document.createElement('footer');
   footer.className = 'disc-footer';
@@ -2095,10 +2095,16 @@ function discoveryFooter(): HTMLElement {
     ['/christmas/', 'Christmas radio'],
     ['/recently-added/', 'Recently added'],
     ['/ios/', 'iPhone app'],
+    ['https://www.instagram.com/rrradio_org/', 'Instagram'],
   ];
   for (const [href, label] of links) {
     const a = document.createElement('a');
     a.href = href;
+    if (href.startsWith('https:')) {
+      // Leaves the site: a new tab keeps playback going.
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
     a.textContent = label;
     footer.append(a);
   }

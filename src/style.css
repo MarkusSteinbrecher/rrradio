@@ -413,6 +413,16 @@ html.theme-switching *::after {
 .topnav-ios,
 .topnav-ios:hover { border-color: transparent; background: transparent; }
 .topnav-ios svg { width: 20px; height: 20px; }
+/* Instagram link: ring-less like its neighbours, wide screens only (below
+   1200px it squeezes the search field; the Browse footer and Settings ›
+   About carry the link there). */
+.topnav-instagram { display: none; }
+.topnav-instagram,
+.topnav-instagram:hover { border-color: transparent; background: transparent; }
+.topnav-instagram svg { width: 20px; height: 20px; }
+@media (min-width: 1200px) {
+  .topnav-instagram { display: grid; }
+}
 /* Surprise me (#97) in the top nav: a labelled pill right of the search,
    desktop only (phones keep the Browse-landing button; their top row is full).
    The in-content .disc-surprise hides on desktop (see below it). */
