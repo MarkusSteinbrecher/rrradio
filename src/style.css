@@ -824,6 +824,10 @@ a.settings-row { text-decoration: none; }
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
+  /* Horizontal touches go to the tab swipe in main.ts; without this Chrome
+     cancels the pointer before the swipe ends. Card rails inside are their
+     own scrollers and keep scrolling sideways. */
+  touch-action: pan-y pinch-zoom;
   padding-bottom: 12px;
 }
 .content::-webkit-scrollbar { width: 0; }
