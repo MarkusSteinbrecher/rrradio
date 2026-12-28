@@ -587,7 +587,7 @@ function renderStationPage(s) {
 }
 
 /** `/ad-free/`: the app's page with its own head and the channel list in
- *  `#content`, where the app picks it up (src/ad-free.ts). */
+ *  `#content`, which the app replaces once the catalog has loaded. */
 function renderAdFreeHtml(channels) {
   const { url, title, description, jsonld, html: list } = renderAdFreePage(channels, { site: SITE });
   const image = `${SITE}/og-image.png`;

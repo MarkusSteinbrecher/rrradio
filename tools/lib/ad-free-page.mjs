@@ -1,8 +1,8 @@
 /**
  * Static landing page /ad-free/: every channel whose `ads` label is `none`,
  * grouped by country. tools/build-station-pages.mjs puts it into the app's own
- * page, inside `#content`; once the catalog has loaded the app shows the same
- * channels as station cards (src/ad-free.ts reads the ids from the list).
+ * page, inside `#content`; once the catalog has loaded the app shows
+ * Browse with its "Without ads" filter on (src/ad-free.ts).
  *
  * The label rests on the broadcasters' own statements, not on measured audio
  * (docs/operations.md, "Advertising"), and the page says so. `ads: sponsors`
@@ -35,7 +35,7 @@ export function selectAdFreeChannels(stations, { countryName, isStreamBad = () =
 
 function channelLi(s) {
   const tags = (Array.isArray(s.tags) ? s.tags : []).slice(0, 3).join(', ');
-  return `              <li data-station-id="${esc(s.id)}"><a href="/station/${esc(s.id)}/">${esc(s.name)}</a>${tags ? ` <span>${esc(tags)}</span>` : ''}</li>`;
+  return `              <li><a href="/station/${esc(s.id)}/">${esc(s.name)}</a>${tags ? ` <span>${esc(tags)}</span>` : ''}</li>`;
 }
 
 /** Metadata, JSON-LD and list markup of `/ad-free/`. */

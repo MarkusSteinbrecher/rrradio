@@ -3908,6 +3908,10 @@ body.is-playing .np-bottom .live-dot  {
 .bf-row__check svg { width: 18px; height: 18px; display: block; }
 .bf-row[aria-pressed='true'] .bf-row__check { opacity: 1; }
 
+.bf-switch__text { flex: 1; min-width: 0; }
+.bf-switch__note { display: block; font-size: 12px; color: var(--ink-3); }
+.bf-switch[aria-pressed='true'] .bf-row__check { opacity: 1; }
+
 .bf-meter { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
 .bf-meter__bar {
   width: 3px;
@@ -5415,7 +5419,7 @@ body.newyear .ny-hat {
 
 /* ─── /ad-free/ ───
    The intro stays above the station cards; the plain list is what the page
-   shows until the catalog has loaded (src/ad-free.ts). */
+   shows until the catalog has loaded. */
 .ad-free__intro {
   padding: 16px 20px 8px;
 }
