@@ -44,6 +44,7 @@ import {
   renderCountryIndex,
   renderCountryPage,
 } from './lib/country-pages.mjs';
+import { renderAdFreePage, selectAdFreeChannels } from './lib/ad-free-page.mjs';
 import {
   renderChristmasPage,
   selectChristmasStations,
@@ -331,6 +332,7 @@ ${lis}
           <li><a href="/recently-added/">See all recently added →</a></li>
           <li><a href="/genre/">Browse radio by genre →</a></li>
           <li><a href="/country/">Browse radio by country →</a></li>
+          <li><a href="/ad-free/">Radio without ads →</a></li>
           <li><a href="/christmas/">Christmas radio stations →</a></li>
         </ul>
       </nav>`;
@@ -415,7 +417,7 @@ function renderRecentlyAddedPage(items) {
     <ul>
 ${liHtml}
     </ul>
-    <nav><a href="/genre/">Radio by genre</a> · <a href="/country/">Radio by country</a> · <a href="/christmas/">Christmas radio</a> · <a href="/">← Back to all stations</a></nav>
+    <nav><a href="/genre/">Radio by genre</a> · <a href="/country/">Radio by country</a> · <a href="/ad-free/">Radio without ads</a> · <a href="/christmas/">Christmas radio</a> · <a href="/">← Back to all stations</a></nav>
   </body>
 </html>
 `);
@@ -707,6 +709,13 @@ if (hasChristmasHub) {
   );
 }
 
+// ─── 4e. Ad-free channels (`ads: none`) ─────────────────────────────
+// Its stations are not added to `hubStationIds`: the page lists long-tail
+// channels too, and more thin station pages in the index hurt the site (#963).
+const adFree = selectAdFreeChannels(stations, { countryName, isStreamBad });
+mkdirSync(join(DIST, 'ad-free'), { recursive: true });
+writeFileSync(join(DIST, 'ad-free', 'index.html'), renderAdFreePage(adFree, { site: SITE }), 'utf8');
+
 // ─── 5. Tiered Sitemaps (sitemapindex + core + stations) ────────────
 const today = new Date().toISOString().slice(0, 10);
 const coreEntries = [
@@ -729,6 +738,7 @@ const coreEntries = [
     changefreq: 'weekly',
     priority: '0.8',
   })),
+  { loc: `${SITE}/ad-free/`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
   { loc: `${SITE}/recently-added/`, lastmod: today, changefreq: 'daily', priority: '0.7' },
   { loc: `${SITE}/dashboard`, lastmod: today, changefreq: 'daily', priority: '0.6' },
 ];
@@ -753,5 +763,5 @@ writeFileSync(
 );
 
 console.log(
-  `build-station-pages: wrote ${written} station page(s) (${indexableIds.size} indexed), ${genreHubs.length} genre page(s), ${countryEntries.length} country page(s) + sitemap index (core=${coreEntries.length}, stations=${stationSitemapEntries.length})`,
+  `build-station-pages: wrote ${written} station page(s) (${indexableIds.size} indexed), ${genreHubs.length} genre page(s), ${countryEntries.length} country page(s), ${adFree.total} ad-free channel(s) + sitemap index (core=${coreEntries.length}, stations=${stationSitemapEntries.length})`,
 );

@@ -13,6 +13,7 @@
 - Search: `https://rrradio.org/?q=<text>` opens the app with the search filled in. Results are rendered by JavaScript, so a plain HTTP fetch of this URL returns the app shell without results. In a browser, each result is a button named "Play <station>, <country>".
 - By genre: https://rrradio.org/genre/ lists the genres; `https://rrradio.org/genre/<genre>/` (example: https://rrradio.org/genre/jazz/) is static HTML with the top stations of that genre, each linking to its station page.
 - By country: https://rrradio.org/country/ lists the countries; `https://rrradio.org/country/<cc>/` with a lowercase ISO 3166-1 alpha-2 code (example: https://rrradio.org/country/at/) is static HTML with that country's top stations.
+- Without advertising: https://rrradio.org/ad-free/ is static HTML listing the channels whose broadcasters say they carry no advertising, by country. The list is not complete.
 - Recently added stations: https://rrradio.org/recently-added/
 - All pages: https://rrradio.org/sitemap.xml
 

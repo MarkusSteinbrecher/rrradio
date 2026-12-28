@@ -16,7 +16,7 @@ import { GENRES, stationMatchesGenre } from '../../src/genre-taxonomy.data.mjs';
 
 export const GENRE_PAGE_LIMIT = 60;
 
-const esc = (s) =>
+export const esc = (s) =>
   String(s)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -95,7 +95,8 @@ const STYLE = `
       nav { margin-top: 1.75rem; font-size: 0.95rem; }
     `;
 
-function shell({ site, path, title, description, jsonld, breadcrumb, body }) {
+/** Standalone landing-page document. `style` replaces the default page CSS. */
+export function shell({ site, path, title, description, jsonld, breadcrumb, body, style = STYLE }) {
   const url = `${site}${path}`;
   const breadcrumbScript = breadcrumb
     ? `\n    <script type="application/ld+json">${JSON.stringify(breadcrumb).replace(/</g, '\\u003c')}</script>`
@@ -125,7 +126,7 @@ function shell({ site, path, title, description, jsonld, breadcrumb, body }) {
     <meta name="twitter:image" content="${site}/og-image.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>${breadcrumbScript}
-    <style>${STYLE}</style>
+    <style>${style}</style>
   </head>
   <body>
 ${body}
@@ -181,7 +182,7 @@ export function renderGenrePage(genre, items, { site, countryName, total }) {
     <ul>
 ${shown.map((s) => stationLi(s, countryName)).join('\n')}
     </ul>
-    <nav><a href="/genre/">All genres</a> · <a href="/country/">Radio by country</a> · <a href="/christmas/">Christmas radio</a> · <a href="/">Browse all stations</a> · <a href="/ios/">iPhone app</a></nav>`;
+    <nav><a href="/genre/">All genres</a> · <a href="/country/">Radio by country</a> · <a href="/ad-free/">Radio without ads</a> · <a href="/christmas/">Christmas radio</a> · <a href="/">Browse all stations</a> · <a href="/ios/">iPhone app</a></nav>`;
   return shell({ site, path, title, description, jsonld, breadcrumb, body });
 }
 
@@ -217,7 +218,7 @@ export function renderGenreIndex(entries, { site }) {
     <ul class="chips">
 ${lis}
     </ul>
-    <nav><a href="/country/">Radio by country</a> · <a href="/christmas/">Christmas radio</a> · <a href="/">← Back to all stations</a></nav>`;
+    <nav><a href="/country/">Radio by country</a> · <a href="/ad-free/">Radio without ads</a> · <a href="/christmas/">Christmas radio</a> · <a href="/">← Back to all stations</a></nav>`;
   return shell({ site, path: '/genre/', title, description, jsonld, breadcrumb, body });
 }
 

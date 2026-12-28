@@ -35,7 +35,7 @@ Screens are tabs of one page, not routes: `browse`, `fav`, `library` (`Tab` in `
 | strip | A row the server composes, such as "Live sport": section title, optional mark ("Beta", `.disc-beta`), one rail of sport or station cards. Sits where the feed says (default: after the country rail); absent with no card to show. Matching events head the text-search results the same way | `appendStrip()`, `appendStrips()`, `.feat-rail`; data: `src/strips.ts`, contract `docs/spec/contracts/browse-strips.md` |
 | featured rail | Section "Featured": one rail of highlight cards | `.feat-rail`, `highlightCard()` |
 | browse-all section | Last rail on the page: header row with the catalog count, over a rail of station logos | `browseAllSection()`, `.disc-browse-all`, `.disc-browse-all-rail` |
-| directory footer | Quiet link row below browse-all to `/genre/`, `/country/`, `/christmas/`, `/recently-added/`, and `/ios/` | `discoveryFooter()`, `.disc-footer` |
+| directory footer | Quiet link row below browse-all to `/genre/`, `/country/`, `/ad-free/`, `/christmas/`, `/recently-added/`, and `/ios/` | `discoveryFooter()`, `.disc-footer` |
 | sort row | Above the results: back-to-discovery button, sort button, result count, shuffle | `resultsRow()`, `.results-row`, `.results-row__back`, `.results-row__sort`, `.results-row__count` |
 | station list | Search or filter results as station rows | `renderRows()`, `buildRow()` |
 | filter sheet | Genre / Country / Quality sections and the news toggle; a sheet on a phone, a popover by the filter button on desktop | `#filter-sheet`, `renderFilterSheet()` |

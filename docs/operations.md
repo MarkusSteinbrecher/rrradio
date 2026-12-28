@@ -359,8 +359,9 @@ Do not set `availableIn` speculatively — it dims and labels the row for everyo
 ## Advertising (`ads`)
 
 Some stations carry no advertising at all (GDS.FM, SomaFM, Radio Paradise).
-The catalog records it so the apps can show or filter on it later; nothing
-in the UI reads it yet.
+The static page `/ad-free/` (`tools/lib/ad-free-page.mjs`) lists the
+`ads: none` channels by country, without those whose stream the health
+record marks bad. Nothing in the app itself shows or filters on the label yet.
 
 | Value | Meaning |
 |---|---|

@@ -303,7 +303,7 @@ ${world.map((s) => stationRow(s, countryName)).join('\n')}
       <a class="open" href="/?q=christmas">Open Christmas radio in the player →</a>
       ${german.length ? '<a class="jump" href="#weihnachtsradio">Weihnachtsradio (DE) ↓</a>' : ''}
     </div>
-${curatedSection}${germanSection}${worldSection}    <nav><a href="/genre/">Radio by genre</a> · <a href="/country/">Radio by country</a> · <a href="/recently-added/">Recently added</a> · <a href="/">Browse all stations</a> · <a href="/ios/">iPhone app</a></nav>
+${curatedSection}${germanSection}${worldSection}    <nav><a href="/genre/">Radio by genre</a> · <a href="/country/">Radio by country</a> · <a href="/ad-free/">Radio without ads</a> · <a href="/recently-added/">Recently added</a> · <a href="/">Browse all stations</a> · <a href="/ios/">iPhone app</a></nav>
   </body>
 </html>
 `);

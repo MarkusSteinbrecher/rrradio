@@ -2056,7 +2056,7 @@ function renderDiscovery(): void {
 
 /** Quiet, visible directory links at the bottom of the Browse landing so
  *  visitors and crawlers alike can reach the static genre, country,
- *  Christmas, recently-added, and iOS pages directly from `/`. */
+ *  ad-free, Christmas, recently-added, and iOS pages directly from `/`. */
 function discoveryFooter(): HTMLElement {
   const footer = document.createElement('footer');
   footer.className = 'disc-footer';
@@ -2064,6 +2064,7 @@ function discoveryFooter(): HTMLElement {
   const links: ReadonlyArray<readonly [string, string]> = [
     ['/genre/', 'Radio by genre'],
     ['/country/', 'Radio by country'],
+    ['/ad-free/', 'Radio without ads'],
     ['/christmas/', 'Christmas radio'],
     ['/recently-added/', 'Recently added'],
     ['/ios/', 'iPhone app'],
