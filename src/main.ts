@@ -175,6 +175,8 @@ import {
   effectiveTheme,
 } from './theme';
 import { bootstrapAccent, readAccent, setAccent, DEFAULT_ACCENT } from './accent';
+import { isAdFreePath, readAdFreePage, type AdFreePage } from './ad-free';
+import { watchOnScreen } from './on-screen';
 import { safeUrl, urlDisplay } from './url';
 import { SLEEP_FADE_MS, SleepFade } from './sleepFade';
 import { startConfetti, startFireworks } from './fireworks';
@@ -584,6 +586,14 @@ let listEditing = false;
 const filterGenres = new Set<string>();
 const filterCountries = new Set<string>();
 let filterNews = false;
+// Opened from /ad-free/: every Browse view (list, search, filter counts,
+// Surprise me) keeps to the channels without advertising, until the visitor
+// goes back to the discovery landing. Null elsewhere.
+let adFree: AdFreePage | null = isAdFreePath(window.location.pathname)
+  ? readAdFreePage(document)
+  : null;
+// Stops the on-screen watch behind the ad-free cards' cover poll.
+let stopCoverWatch: (() => void) | null = null;
 // Alphabet sort for the result list (off → A–Z → Z–A). Lives on the page
 // (the results row), not in the filter. Suppressed while a text query is
 // active (relevance order wins).
@@ -765,6 +775,8 @@ interface RowOptions {
    *  slot showing the station's current-track art (iOS parity). Browse rows
    *  don't. */
   cover?: boolean;
+  /** With `cover`: genre tags under the name as well. */
+  tags?: boolean;
   /** Playback context a tap on this row starts — becomes the active queue
    *  previous/next step through. Omitted → Favorites fallback. */
   queue?: QueueSource;
@@ -831,8 +843,9 @@ function buildRow(
   }
   // Genre tags appear on Browse rows only. Library cards (Favorites / Lists
   // / Recents) show the now-playing track under the name instead — or just
-  // the station name when nothing is playing (iOS favorites layout).
-  if (!opts.cover) {
+  // the station name when nothing is playing (iOS favorites layout). The
+  // ad-free cards show both.
+  if (!opts.cover || opts.tags) {
     const tagsText = document.createElement('span');
     tagsText.className = 'row-tags__text';
     tagsText.textContent = (station.tags ?? []).slice(0, 3).join(' · ');
@@ -991,6 +1004,14 @@ function paintFavCovers(): void {
 function armFavCovers(stations: Station[]): void {
   favCovers.setVisibleStations(stations);
   favCovers.start();
+}
+
+/** The same for a long list: only the rows on screen are polled. */
+function armCoversOnScreen(grid: HTMLElement, stations: Station[]): void {
+  const byId = new Map(stations.map((s) => [s.id, s]));
+  stopCoverWatch = watchOnScreen(grid.querySelectorAll<HTMLElement>('.row'), (rows) => {
+    armFavCovers(rows.map((r) => byId.get(r.dataset.id ?? '')).filter((s) => s !== undefined));
+  });
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -1796,7 +1817,11 @@ function attachGripDrag(
  *  quality). Drives the local-catalog match path + the funnel dot. */
 function hasActiveFilter(): boolean {
   return (
-    filterGenres.size > 0 || filterCountries.size > 0 || filterNews || activeQuality.size > 0
+    adFree !== null ||
+    filterGenres.size > 0 ||
+    filterCountries.size > 0 ||
+    filterNews ||
+    activeQuality.size > 0
   );
 }
 
@@ -1839,7 +1864,7 @@ function refine(
   list: Station[],
   opts: { textQuery: string; featuredFirst: boolean },
 ): Station[] {
-  let out = list;
+  let out = adFree ? list.filter(adFree.has) : list;
   if (activeQuality.size > 0) {
     out = out.filter((s) => activeQuality.has(stationQualityBucket(s)));
   }
@@ -1861,6 +1886,7 @@ function matchesBrowseFilter(
   news: boolean,
   quality: Set<QualityBucket>,
 ): boolean {
+  if (adFree && !adFree.has(s)) return false;
   if (countries.size > 0) {
     const code = (s.country ?? '').toUpperCase();
     if (!code || !countries.has(code)) return false;
@@ -1912,7 +1938,8 @@ function filterSummaryLabel(): string {
   }
   if (filterNews) parts.push('News');
   for (const code of filterCountries) parts.push(countryName(code));
-  return parts.length > 0 ? parts.join(' · ') : 'Results';
+  if (parts.length === 0) return adFree ? 'Ad-free' : 'Results';
+  return parts.join(' · ');
 }
 
 // ─── Discovery render ───
@@ -2240,6 +2267,8 @@ function enterBrowseAll(): void {
 
 /** Clear every Browse narrowing and return to the discovery landing. */
 function resetToDiscovery(): void {
+  if (isAdFreePath(window.location.pathname)) window.history.pushState({}, '', '/');
+  adFree = null;
   clearSearch(false);
   filterGenres.clear();
   filterCountries.clear();
@@ -2314,10 +2343,12 @@ function renderContent(): void {
   // Stop the cover poll by default; the library feeds (Favorites / Lists /
   // Recents) re-arm it with their visible rows via armFavCovers() below.
   favCovers.stop();
+  stopCoverWatch?.();
+  stopCoverWatch = null;
 
   // View-signature reset for the local-catalog cap. Same view across
   // calls = persist the user's "Show more" clicks; new view = reset.
-  const sig = `${activeTab}|${[...filterGenres].sort().join('+')}|${[...filterCountries].sort().join('+')}|${filterNews}|${$search.value.trim()}|${browseAll}|${activeSort}|${[...activeQuality].sort().join(',')}`;
+  const sig = `${activeTab}|${adFree !== null}|${[...filterGenres].sort().join('+')}|${[...filterCountries].sort().join('+')}|${filterNews}|${$search.value.trim()}|${browseAll}|${activeSort}|${[...activeQuality].sort().join(',')}`;
   if (sig !== lastViewSig) {
     homeViewLimit = HOME_VIEW_PAGE_SIZE;
     autoFillTries = 0;
@@ -2346,9 +2377,10 @@ function renderContent(): void {
       // link); show the tuning line instead of a false "No stations match".
       // loadBuiltinStations().then re-renders once it lands.
       if (BUILTIN_STATIONS.length === 0) {
-        $content.append(statusLine('Tuning in…'));
+        $content.append(adFree?.list ?? statusLine('Tuning in…'));
         return;
       }
+      if (adFree?.intro) $content.append(adFree.intro);
       const matched = BUILTIN_STATIONS.filter((s) =>
         matchesBrowseFilter(s, filterGenres, filterCountries, filterNews, activeQuality),
       );
@@ -2361,7 +2393,15 @@ function renderContent(): void {
         return;
       }
       const visible = ordered.slice(0, homeViewLimit);
-      $content.append(rowsGrid(visible, { queue: { kind: 'results', stations: ordered } }));
+      // Picking stations for a list needs the plain Browse rows.
+      const cards = adFree !== null && !selectMode;
+      const grid = rowsGrid(visible, {
+        cover: cards,
+        tags: cards,
+        queue: { kind: 'results', stations: ordered },
+      });
+      $content.append(grid);
+      if (cards) armCoversOnScreen(grid, visible);
       const remaining = ordered.length - visible.length;
       if (remaining > 0) {
         $content.append(homeShowMoreButton(remaining));
@@ -2390,7 +2430,7 @@ function renderContent(): void {
       });
       $content.append(resultsRow(myFiltered.length + results.length));
       // Games whose teams or competition match ("DFB-Pokal", "Bayern").
-      const found = searchStrips(strips, query, stationById);
+      const found = adFree ? [] : searchStrips(strips, query, stationById);
       found.forEach(appendStrip);
       const searchQueue: QueueSource = { kind: 'results', stations: [...myFiltered, ...results] };
       if (myFiltered.length > 0) {
@@ -3374,7 +3414,8 @@ async function runQuery(): Promise<void> {
   // tested; live RB rows never enter the catalog or the health record,
   // and RB's most-voted record (an http listing of BBC World Service)
   // used to be the first thing a new visitor tapped — and it failed.
-  const needsRb = !inDiscovery() && query.length > 0;
+  // Radio Browser rows carry no advertising label, so /ad-free/ skips them.
+  const needsRb = !inDiscovery() && query.length > 0 && !adFree;
   if (!needsRb) {
     if (myToken !== queryToken) return;
     lastBrowseStations = [];
@@ -3569,6 +3610,7 @@ function goHome(): void {
   const wasDiscovery = activeTab === 'browse' && inDiscovery();
   clearSearch(false);
   // Reset every Browse narrowing back to the discovery landing.
+  adFree = null;
   filterGenres.clear();
   filterCountries.clear();
   filterNews = false;
@@ -3647,7 +3689,11 @@ function setTab(tab: Tab): void {
   else if (tab !== 'playing') renderContent();
   // The player destination skips renderContent, so stop the library cover
   // poll here when leaving a feed for Now Playing.
-  else favCovers.stop();
+  else {
+    favCovers.stop();
+    stopCoverWatch?.();
+    stopCoverWatch = null;
+  }
 
   track(`tab/${tab}`);
 }
@@ -5773,6 +5819,7 @@ if (inboundCountry) {
   syncFilterDot();
   track(`deeplink/country/${inboundCountry}`);
 }
+if (adFree) track('deeplink/ad-free');
 {
   const landing = getString(LANDING_KEY);
   const hasQuery = !!inboundParams.get('q');
@@ -5780,7 +5827,7 @@ if (inboundCountry) {
   // here) opens that section; it wins over the saved landing tab.
   const inboundTab = inboundParams.get('tab');
   if (!$stationLanding && (inboundTab === 'fav' || inboundTab === 'library')) setTab(inboundTab);
-  else if (!$stationLanding && !hasQuery && !inboundGenre && !inboundCountry && (landing === 'fav' || landing === 'recent')) setTab(landing);
+  else if (!$stationLanding && !hasQuery && !inboundGenre && !inboundCountry && !adFree && (landing === 'fav' || landing === 'recent')) setTab(landing);
 }
 // Stations.json defines the built-in catalog (Featured strip + per-station
 // metadata fetcher overrides). It loads in the background so tapping Play on

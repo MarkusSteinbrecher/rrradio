@@ -38,6 +38,7 @@ Screens are tabs of one page, not routes: `browse`, `fav`, `library` (`Tab` in `
 | directory footer | Quiet link row below browse-all to `/genre/`, `/country/`, `/ad-free/`, `/christmas/`, `/recently-added/`, and `/ios/` | `discoveryFooter()`, `.disc-footer` |
 | sort row | Above the results: back-to-discovery button, sort button, result count, shuffle | `resultsRow()`, `.results-row`, `.results-row__back`, `.results-row__sort`, `.results-row__count` |
 | station list | Search or filter results as station rows | `renderRows()`, `buildRow()` |
+| ad-free page | `/ad-free/`: Browse kept to the channels without advertising. Heading and note, results row, then station rows with the tags, the current track where known and the trailing cover-art slot. The back button leaves it | `src/ad-free.ts`, `.ad-free__intro`, `armCoversOnScreen()` |
 | filter sheet | Genre / Country / Quality sections and the news toggle; a sheet on a phone, a popover by the filter button on desktop | `#filter-sheet`, `renderFilterSheet()` |
 
 Discovery components and their parts:

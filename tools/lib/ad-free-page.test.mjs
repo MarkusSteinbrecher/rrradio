@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { renderAdFreePage, selectAdFreeChannels } from './ad-free-page.mjs';
 
@@ -39,7 +38,7 @@ describe('selectAdFreeChannels', () => {
 });
 
 describe('renderAdFreePage', () => {
-  const html = renderAdFreePage(
+  const page = renderAdFreePage(
     selectAdFreeChannels(
       [st('ch-gds-fm', 'GDS.FM', 'CH', { tags: ['eclectic'] }), st('gb-x', 'Rock & <Roll>', 'GB')],
       { countryName },
@@ -47,34 +46,20 @@ describe('renderAdFreePage', () => {
     { site: 'https://rrradio.org' },
   );
 
-  it('renders metadata, anchors, station links and landing-page links', () => {
-    expect(html).toContain('<link rel="canonical" href="https://rrradio.org/ad-free/" />');
-    expect(html).toContain('<meta name="robots" content="index, follow" />');
-    expect(html).toContain('"@type":"CollectionPage"');
-    expect(html).toContain('"numberOfItems":2');
-    expect(html).toContain('"@type":"BreadcrumbList"');
-    expect(html).toContain('href="#ch"');
-    expect(html).toContain('<h2 id="ch">Switzerland');
-    expect(html).toContain('href="/station/ch-gds-fm/"');
-    expect(html).toContain('Rock &amp; &lt;Roll&gt;');
-    expect(html).toContain('href="/genre/"');
-    expect(html).toContain('href="/country/"');
+  it('returns the metadata and JSON-LD of the page', () => {
+    expect(page.url).toBe('https://rrradio.org/ad-free/');
+    expect(page.description).toContain('2 radio channels without advertising');
+    expect(page.jsonld.map((b) => b['@type'])).toEqual(['CollectionPage', 'BreadcrumbList']);
+    expect(page.jsonld[0].mainEntity.numberOfItems).toBe(2);
+  });
+
+  it('lists the channels by country with their ids and station links', () => {
+    expect(page.html).toContain('<h2>Switzerland</h2>');
+    expect(page.html).toContain('<li data-station-id="ch-gds-fm"><a href="/station/ch-gds-fm/">GDS.FM</a>');
+    expect(page.html).toContain('Rock &amp; &lt;Roll&gt;');
   });
 
   it('states what the list rests on and that it is incomplete', () => {
-    expect(html).toContain('2 ad-free channels');
-    expect(html).toContain('own statements, not on measured audio');
-    expect(html).toContain('The list is not complete.');
-  });
-
-  it('hashes its inline scripts and styles and has no unsafe-inline', () => {
-    const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
-    expect(csp).not.toContain('unsafe');
-    const bodies = [...html.matchAll(/<(?:script|style)[^>]*>([\s\S]*?)<\/(?:script|style)>/g)].map((m) => m[1]);
-    expect(bodies).toHaveLength(3);
-    for (const b of bodies) {
-      expect(csp).toContain(`'sha256-${createHash('sha256').update(b, 'utf8').digest('base64')}'`);
-    }
-    expect(html).not.toContain(' style="');
+    expect(page.html).toContain('own statements, not on measured audio. The list is not complete.');
   });
 });

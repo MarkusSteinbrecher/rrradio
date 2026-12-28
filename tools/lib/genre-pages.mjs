@@ -95,8 +95,7 @@ const STYLE = `
       nav { margin-top: 1.75rem; font-size: 0.95rem; }
     `;
 
-/** Standalone landing-page document. `style` replaces the default page CSS. */
-export function shell({ site, path, title, description, jsonld, breadcrumb, body, style = STYLE }) {
+function shell({ site, path, title, description, jsonld, breadcrumb, body }) {
   const url = `${site}${path}`;
   const breadcrumbScript = breadcrumb
     ? `\n    <script type="application/ld+json">${JSON.stringify(breadcrumb).replace(/</g, '\\u003c')}</script>`
@@ -126,7 +125,7 @@ export function shell({ site, path, title, description, jsonld, breadcrumb, body
     <meta name="twitter:image" content="${site}/og-image.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>${breadcrumbScript}
-    <style>${style}</style>
+    <style>${STYLE}</style>
   </head>
   <body>
 ${body}

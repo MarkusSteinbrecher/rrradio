@@ -5413,6 +5413,47 @@ body.newyear .ny-hat {
   }
 }
 
+/* ─── /ad-free/ ───
+   The intro stays above the station cards; the plain list is what the page
+   shows until the catalog has loaded (src/ad-free.ts). */
+.ad-free__intro {
+  padding: 16px 20px 8px;
+}
+.ad-free__intro h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.ad-free__intro p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.ad-free > h2 {
+  margin: 18px 20px 4px;
+  font-size: 15px;
+}
+.ad-free > ul {
+  margin: 0;
+  padding: 0 20px;
+  list-style: none;
+}
+.ad-free > p {
+  margin: 24px 20px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.ad-free li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.ad-free li span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.ad-free a { color: var(--ink); }
+
 /* ─── Visible station landing (/station/<id>/) ───
    Pre-rendered into static HTML inside .stage so visitors landing from
    search and crawlers see real visible station details at 0 ms before the
