@@ -53,9 +53,9 @@ describe('renderAdFreePage', () => {
     expect(page.jsonld[0].mainEntity.numberOfItems).toBe(2);
   });
 
-  it('lists the channels by country with their ids and station links', () => {
+  it('lists the channels by country with station links', () => {
     expect(page.html).toContain('<h2>Switzerland</h2>');
-    expect(page.html).toContain('<li data-station-id="ch-gds-fm"><a href="/station/ch-gds-fm/">GDS.FM</a>');
+    expect(page.html).toContain('<li><a href="/station/ch-gds-fm/">GDS.FM</a>');
     expect(page.html).toContain('Rock &amp; &lt;Roll&gt;');
   });
 

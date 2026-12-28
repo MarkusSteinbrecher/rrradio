@@ -87,7 +87,9 @@ Top to bottom:
         of three album covers edge to edge that stand for the station's music,
         with the station's logo as a tile on the panel's bottom leading
         corner; under it the badge, the station name with its flag, and a
-        two-line blurb. The whole card plays the station.
+        two-line blurb. The whole card plays the station. On the web the rail
+        always starts with the "Radio without ads" card, which opens
+        `/ad-free/`, so the section shows even with an empty feed.
      4. "Browse all", last on the page: a full-width header row with the
         catalog count into the unfiltered list, over a rail of station logos
         (iOS: a honeycomb of logo circles).
@@ -258,7 +260,9 @@ press-and-hold station-info preview.
   matches, any selected country matches, any selected quality class matches);
   across dimensions it is AND (a row must satisfy genre AND country AND news AND
   quality). News and genres compose; the news toggle is an additional AND
-  predicate.
+  predicate, and so is "Without ads" (catalog `ads: none`; `sponsors` and
+  unlabelled stations do not match). Radio Browser rows carry no label, so the
+  community search is skipped while it is on.
 - **Quality classes:** the quality filter is multi-select Low / Medium / High
   buckets mapped from the station's derived `codec`+`bitrate` level (levels 1–2 =
   Low, 3 = Medium, 4 = High; unknown codec/bitrate scores level 1 → Low). Empty
@@ -423,6 +427,7 @@ map's "<n> stations" are pluralizable.
 | Country filter | Supported. | Supported with native picker rows. | Supported. |
 | Genre/tag filter | Supported. | Supported. | Supported. |
 | News filter toggle | Supported. | Supported. | Supported. |
+| "Without ads" filter (switch in the filter popup, permanent first card of the Featured rail, `/ad-free/` page) | Supported. Cards show the current track and cover. | Not built. | Not built. |
 | Stream-quality (Low/Medium/High) filter | Not planned for current web. No quality-bucket filter exists; web filters are genre, country, and the news/curated toggles. | Supported (multi-select buckets). | Planned. |
 | Filter apply gated on live match count | Not planned for current web. Web filters apply instantly via dropdowns/toggles — there is no filter popup or apply-with-count gate. | Supported. | Planned. |
 | Searchable country picker with selected-pinned-to-top | Partial. Country selection is a plain native `<select>` populated from the catalog's codes (alphabetical); no in-picker search and no selected-pinned-to-top. | Supported. | Planned. Country selection is a plain dropdown menu populated from the catalog's codes (alphabetical by display name, capped at 90); no in-picker search and no selected-pinned-to-top. |

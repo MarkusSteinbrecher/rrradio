@@ -35,7 +35,7 @@ import {
 } from './discovery';
 import { loadDiscoverySummary, getDiscoverySummary } from './discovery-summary';
 import { coversForRail, currentCovers, getGenreArt, loadGenreArt } from './genre-art';
-import { countryCard, genreCard, highlightCard, sportCard, stripStationCard } from './discovery-cards';
+import { adFreeCard, countryCard, genreCard, highlightCard, sportCard, stripStationCard } from './discovery-cards';
 import { fetchStrips, searchStrips, stripView, stripsAt, whenLabel, type StripView } from './strips';
 import type { Strip, StripPlacement } from '../worker/src/strips/types';
 import {
@@ -175,7 +175,7 @@ import {
   effectiveTheme,
 } from './theme';
 import { bootstrapAccent, readAccent, setAccent, DEFAULT_ACCENT } from './accent';
-import { isAdFreePath, readAdFreePage, type AdFreePage } from './ad-free';
+import { adFreeIntro, isAdFree, isAdFreePath } from './ad-free';
 import { watchOnScreen } from './on-screen';
 import { safeUrl, urlDisplay } from './url';
 import { SLEEP_FADE_MS, SleepFade } from './sleepFade';
@@ -586,12 +586,13 @@ let listEditing = false;
 const filterGenres = new Set<string>();
 const filterCountries = new Set<string>();
 let filterNews = false;
-// Opened from /ad-free/: every Browse view (list, search, filter counts,
-// Surprise me) keeps to the channels without advertising, until the visitor
-// goes back to the discovery landing. Null elsewhere.
-let adFree: AdFreePage | null = isAdFreePath(window.location.pathname)
-  ? readAdFreePage(document)
-  : null;
+// "Without ads": only stations labelled as carrying no advertising. On from
+// the start on /ad-free/.
+let filterAdFree = isAdFreePath(window.location.pathname);
+// Set by opening /ad-free/, not by the filter sheet: browser Back undoes it.
+let adFreeFromPage = filterAdFree;
+// The channel list /ad-free/ carries in its HTML, shown until the catalog lands.
+const $adFreeList = document.getElementById('ad-free');
 // Stops the on-screen watch behind the ad-free cards' cover poll.
 let stopCoverWatch: (() => void) | null = null;
 // Alphabet sort for the result list (off → A–Z → Z–A). Lives on the page
@@ -615,6 +616,7 @@ let discoveryCountsForLen = -1;
 // Memoised logo stations for the country cards (and for genre cards
 // without published pictures), recomputed when the catalog size changes.
 let discoveryLogosForLen = -1;
+let discoveryAdFreeCount = 0;
 let discoveryCountryLogos = new Map<string, Station[]>();
 let discoveryGenreLogos = new Map<string, Station[]>();
 
@@ -1817,7 +1819,7 @@ function attachGripDrag(
  *  quality). Drives the local-catalog match path + the funnel dot. */
 function hasActiveFilter(): boolean {
   return (
-    adFree !== null ||
+    filterAdFree ||
     filterGenres.size > 0 ||
     filterCountries.size > 0 ||
     filterNews ||
@@ -1864,7 +1866,7 @@ function refine(
   list: Station[],
   opts: { textQuery: string; featuredFirst: boolean },
 ): Station[] {
-  let out = adFree ? list.filter(adFree.has) : list;
+  let out = filterAdFree ? list.filter(isAdFree) : list;
   if (activeQuality.size > 0) {
     out = out.filter((s) => activeQuality.has(stationQualityBucket(s)));
   }
@@ -1877,7 +1879,7 @@ function refine(
 
 /** Does a station pass the active filter? Mirrors iOS
  *  `CatalogStationSearch.matchesBrowseFilters`: countries OR within the
- *  set, genres OR within the set, news + quality as extra ANDed gates.
+ *  set, genres OR within the set, news + quality + ad-free as extra ANDed gates.
  *  An empty category doesn't constrain. */
 function matchesBrowseFilter(
   s: Station,
@@ -1885,8 +1887,9 @@ function matchesBrowseFilter(
   countries: Set<string>,
   news: boolean,
   quality: Set<QualityBucket>,
+  adFree: boolean,
 ): boolean {
-  if (adFree && !adFree.has(s)) return false;
+  if (adFree && !isAdFree(s)) return false;
   if (countries.size > 0) {
     const code = (s.country ?? '').toUpperCase();
     if (!code || !countries.has(code)) return false;
@@ -1917,13 +1920,14 @@ function filterMatchCount(
   countries: Set<string>,
   news: boolean,
   quality: Set<QualityBucket>,
+  adFree: boolean,
 ): number {
   // An empty selection constrains nothing, so it matches the whole
   // catalog — mirrors iOS, where the accept button shows the full count
   // ("Show 17k stations") rather than zero on an untouched draft.
   let n = 0;
   for (const s of BUILTIN_STATIONS) {
-    if (matchesBrowseFilter(s, genres, countries, news, quality)) n += 1;
+    if (matchesBrowseFilter(s, genres, countries, news, quality, adFree)) n += 1;
   }
   return n;
 }
@@ -1938,8 +1942,8 @@ function filterSummaryLabel(): string {
   }
   if (filterNews) parts.push('News');
   for (const code of filterCountries) parts.push(countryName(code));
-  if (parts.length === 0) return adFree ? 'Ad-free' : 'Results';
-  return parts.join(' · ');
+  if (filterAdFree) parts.push('Without ads');
+  return parts.length > 0 ? parts.join(' · ') : 'Results';
 }
 
 // ─── Discovery render ───
@@ -2026,6 +2030,7 @@ function renderDiscovery(): void {
     const ordered = orderFeaturedFirst(BUILTIN_STATIONS);
     discoveryCountryLogos = countryLogoStations(ordered, cChips.map((c) => c.id));
     discoveryGenreLogos = genreLogoStations(ordered, gChips.filter((c) => !covers.has(c.id)).map((c) => c.id));
+    discoveryAdFreeCount = BUILTIN_STATIONS.filter(isAdFree).length;
     discoveryLogosForLen = BUILTIN_STATIONS.length;
   }
 
@@ -2065,16 +2070,18 @@ function renderDiscovery(): void {
 
   appendStrips('afterCountries');
 
-  if (featured.length > 0) {
-    $content.append(discoverySection('Featured'));
-    const rail = discoveryRail('feat-rail');
-    // Chosen for the whole rail so no album shows on two cards.
-    const railCovers = coversForRail(featured.map((f) => f.station), covers);
-    for (const f of featured) {
-      rail.append(highlightCard(f, railCovers.get(f.station.id) ?? [], () => onRowPlay(f.station)));
-    }
-    $content.append(rail);
+  $content.append(discoverySection('Featured'));
+  const featRail = discoveryRail('feat-rail');
+  // Chosen for the whole rail so no album shows on two cards. The ad-free
+  // card picks last, as a station of mixed genres.
+  const adFreePick: Station = { id: 'ad-free', name: '', streamUrl: '' };
+  const railCovers = coversForRail([...featured.map((f) => f.station), adFreePick], covers);
+  // Always there, whatever the editorial feed holds.
+  featRail.append(adFreeCard(discoveryAdFreeCount, railCovers.get(adFreePick.id) ?? [], selectAdFreeCard));
+  for (const f of featured) {
+    featRail.append(highlightCard(f, railCovers.get(f.station.id) ?? [], () => onRowPlay(f.station)));
   }
+  $content.append(featRail);
 
   appendStrips('afterFeatured');
   $content.append(browseAllSection(featured));
@@ -2160,7 +2167,7 @@ async function surpriseMe(): Promise<void> {
   const recent = parseRecentPicks(getString(SURPRISE_RECENT_KEY));
   const pick = pickSurprise(list, {
     matches: filtered
-      ? (s) => matchesBrowseFilter(s, filterGenres, filterCountries, filterNews, activeQuality)
+      ? (s) => matchesBrowseFilter(s, filterGenres, filterCountries, filterNews, activeQuality, filterAdFree)
       : undefined,
     exclude: getSurpriseExclude(),
     avoid: [currentNP.station.id, ...recent],
@@ -2248,6 +2255,7 @@ function selectGenreChip(id: string): void {
   filterGenres.add(id);
   filterCountries.clear();
   filterNews = false;
+  filterAdFree = false;
   browseAll = false;
   syncFilterDot();
   track(`discovery/genre/${id}`);
@@ -2259,10 +2267,38 @@ function selectCountryChip(code: string): void {
   filterCountries.add(code.toUpperCase());
   filterGenres.clear();
   filterNews = false;
+  filterAdFree = false;
   browseAll = false;
   syncFilterDot();
   track(`discovery/country/${code}`);
   void runQuery();
+}
+
+/** The "Radio without ads" card in the Featured rail: /ad-free/ in place, so
+ *  audio keeps playing. */
+function selectAdFreeCard(): void {
+  window.history.pushState({}, '', '/ad-free/');
+  track('discovery/ad-free');
+  showAdFreePage();
+}
+
+function showAdFreePage(): void {
+  filterGenres.clear();
+  filterCountries.clear();
+  filterNews = false;
+  filterAdFree = true;
+  adFreeFromPage = true;
+  browseAll = false;
+  syncFilterDot();
+  void runQuery();
+  $content.scrollTo({ top: 0 });
+}
+
+/** Turn the filter off; the address stops naming the page it came from. */
+function leaveAdFree(): void {
+  filterAdFree = false;
+  adFreeFromPage = false;
+  if (isAdFreePath(window.location.pathname)) window.history.pushState({}, '', '/');
 }
 
 function enterBrowseAll(): void {
@@ -2273,8 +2309,7 @@ function enterBrowseAll(): void {
 
 /** Clear every Browse narrowing and return to the discovery landing. */
 function resetToDiscovery(): void {
-  if (isAdFreePath(window.location.pathname)) window.history.pushState({}, '', '/');
-  adFree = null;
+  leaveAdFree();
   clearSearch(false);
   filterGenres.clear();
   filterCountries.clear();
@@ -2354,7 +2389,7 @@ function renderContent(): void {
 
   // View-signature reset for the local-catalog cap. Same view across
   // calls = persist the user's "Show more" clicks; new view = reset.
-  const sig = `${activeTab}|${adFree !== null}|${[...filterGenres].sort().join('+')}|${[...filterCountries].sort().join('+')}|${filterNews}|${$search.value.trim()}|${browseAll}|${activeSort}|${[...activeQuality].sort().join(',')}`;
+  const sig = `${activeTab}|${filterAdFree}|${[...filterGenres].sort().join('+')}|${[...filterCountries].sort().join('+')}|${filterNews}|${$search.value.trim()}|${browseAll}|${activeSort}|${[...activeQuality].sort().join(',')}`;
   if (sig !== lastViewSig) {
     homeViewLimit = HOME_VIEW_PAGE_SIZE;
     autoFillTries = 0;
@@ -2383,12 +2418,19 @@ function renderContent(): void {
       // link); show the tuning line instead of a false "No stations match".
       // loadBuiltinStations().then re-renders once it lands.
       if (BUILTIN_STATIONS.length === 0) {
-        $content.append(adFree?.list ?? statusLine('Tuning in…'));
+        $content.append((filterAdFree && $adFreeList) || statusLine('Tuning in…'));
         return;
       }
-      if (adFree?.intro) $content.append(adFree.intro);
+      // Heading and note only while nothing else narrows the list.
+      if (
+        filterAdFree &&
+        !filterNews &&
+        filterGenres.size + filterCountries.size + activeQuality.size === 0
+      ) {
+        $content.append(adFreeIntro());
+      }
       const matched = BUILTIN_STATIONS.filter((s) =>
-        matchesBrowseFilter(s, filterGenres, filterCountries, filterNews, activeQuality),
+        matchesBrowseFilter(s, filterGenres, filterCountries, filterNews, activeQuality, filterAdFree),
       );
       const ordered = activeSort
         ? sortStations(matched, activeSort)
@@ -2400,7 +2442,7 @@ function renderContent(): void {
       }
       const visible = ordered.slice(0, homeViewLimit);
       // Picking stations for a list needs the plain Browse rows.
-      const cards = adFree !== null && !selectMode;
+      const cards = filterAdFree && !selectMode;
       const grid = rowsGrid(visible, {
         cover: cards,
         tags: cards,
@@ -2436,7 +2478,7 @@ function renderContent(): void {
       });
       $content.append(resultsRow(myFiltered.length + results.length));
       // Games whose teams or competition match ("DFB-Pokal", "Bayern").
-      const found = adFree ? [] : searchStrips(strips, query, stationById);
+      const found = filterAdFree ? [] : searchStrips(strips, query, stationById);
       found.forEach(appendStrip);
       const searchQueue: QueueSource = { kind: 'results', stations: [...myFiltered, ...results] };
       if (myFiltered.length > 0) {
@@ -3420,8 +3462,8 @@ async function runQuery(): Promise<void> {
   // tested; live RB rows never enter the catalog or the health record,
   // and RB's most-voted record (an http listing of BBC World Service)
   // used to be the first thing a new visitor tapped — and it failed.
-  // Radio Browser rows carry no advertising label, so /ad-free/ skips them.
-  const needsRb = !inDiscovery() && query.length > 0 && !adFree;
+  // Radio Browser rows carry no advertising label, so "Without ads" skips them.
+  const needsRb = !inDiscovery() && query.length > 0 && !filterAdFree;
   if (!needsRb) {
     if (myToken !== queryToken) return;
     lastBrowseStations = [];
@@ -3616,7 +3658,7 @@ function goHome(): void {
   const wasDiscovery = activeTab === 'browse' && inDiscovery();
   clearSearch(false);
   // Reset every Browse narrowing back to the discovery landing.
-  adFree = null;
+  filterAdFree = false;
   filterGenres.clear();
   filterCountries.clear();
   filterNews = false;
@@ -4007,6 +4049,7 @@ type BfSection = 'genre' | 'country' | 'quality';
 const draftGenres = new Set<string>();
 const draftCountries = new Set<string>();
 let draftNews = false;
+let draftAdFree = false;
 const draftQuality = new Set<QualityBucket>();
 const bfExpanded = new Set<BfSection>();
 let bfCountrySearch = '';
@@ -4018,7 +4061,11 @@ function copySet<T>(dst: Set<T>, src: Iterable<T>): void {
 
 function draftIsEmpty(): boolean {
   return (
-    draftGenres.size === 0 && draftCountries.size === 0 && !draftNews && draftQuality.size === 0
+    draftGenres.size === 0 &&
+    draftCountries.size === 0 &&
+    !draftNews &&
+    !draftAdFree &&
+    draftQuality.size === 0
   );
 }
 
@@ -4086,11 +4133,28 @@ function bfQualityMeter(level: number): HTMLElement {
 
 /** Repaint the footer: live "Show N stations" count + Clear visibility. */
 function bfUpdateFooter(): void {
-  const count = filterMatchCount(draftGenres, draftCountries, draftNews, draftQuality);
+  const count = filterMatchCount(draftGenres, draftCountries, draftNews, draftQuality, draftAdFree);
   $bfApply.textContent = count === 1 ? 'Show 1 station' : `Show ${bfCount(count)} stations`;
   $bfApply.disabled = count === 0;
   $bfApply.classList.toggle('is-active', count > 0);
   $bfClear.hidden = draftIsEmpty();
+}
+
+/** "Without ads": one switch, no list to open, with a line on what it means. */
+function bfAdFreeSwitch(): HTMLButtonElement {
+  const row = document.createElement('button');
+  row.type = 'button';
+  row.className = 'bf-section__head bf-switch';
+  row.setAttribute('aria-pressed', String(draftAdFree));
+  row.innerHTML =
+    `<span class="bf-section__icon${draftAdFree ? ' is-on' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg></span>` +
+    `<span class="bf-switch__text"><span class="bf-section__title">Without ads</span><span class="bf-switch__note">Only stations that say so</span></span>` +
+    `<span class="bf-row__check">${CHECK_SVG}</span>`;
+  row.addEventListener('click', () => {
+    draftAdFree = !draftAdFree;
+    renderFilterSheet();
+  });
+  return row;
 }
 
 /** Build one collapsible section (header + body) into the sheet. */
@@ -4225,6 +4289,8 @@ function renderFilterSheet(): void {
     }),
   );
 
+  $bfSections.append(bfAdFreeSwitch());
+
   bfUpdateFooter();
 }
 
@@ -4276,6 +4342,8 @@ function applyDraftFilter(): void {
   copySet(filterGenres, draftGenres);
   copySet(filterCountries, draftCountries);
   filterNews = draftNews;
+  if (draftAdFree) filterAdFree = true;
+  else leaveAdFree();
   copySet(activeQuality, draftQuality);
   // An empty filter narrows nothing — applying it means "show everything",
   // so drop into the flat browse-all list (matching the footer's "Show N
@@ -4292,6 +4360,7 @@ $bfClear.addEventListener('click', () => {
   draftGenres.clear();
   draftCountries.clear();
   draftNews = false;
+  draftAdFree = false;
   draftQuality.clear();
   renderFilterSheet();
 });
@@ -4331,6 +4400,7 @@ function openFilterSheet(open: boolean): void {
     copySet(draftGenres, filterGenres);
     copySet(draftCountries, filterCountries);
     draftNews = filterNews;
+    draftAdFree = filterAdFree;
     copySet(draftQuality, activeQuality);
     bfCountrySearch = '';
     bfExpanded.clear();
@@ -5825,7 +5895,7 @@ if (inboundCountry) {
   syncFilterDot();
   track(`deeplink/country/${inboundCountry}`);
 }
-if (adFree) track('deeplink/ad-free');
+if (filterAdFree) track('deeplink/ad-free');
 {
   const landing = getString(LANDING_KEY);
   const hasQuery = !!inboundParams.get('q');
@@ -5833,7 +5903,7 @@ if (adFree) track('deeplink/ad-free');
   // here) opens that section; it wins over the saved landing tab.
   const inboundTab = inboundParams.get('tab');
   if (!$stationLanding && (inboundTab === 'fav' || inboundTab === 'library')) setTab(inboundTab);
-  else if (!$stationLanding && !hasQuery && !inboundGenre && !inboundCountry && !adFree && (landing === 'fav' || landing === 'recent')) setTab(landing);
+  else if (!$stationLanding && !hasQuery && !inboundGenre && !inboundCountry && !filterAdFree && (landing === 'fav' || landing === 'recent')) setTab(landing);
 }
 // Stations.json defines the built-in catalog (Featured strip + per-station
 // metadata fetcher overrides). It loads in the background so tapping Play on
@@ -5968,4 +6038,10 @@ window.addEventListener('popstate', () => {
   // are long-running and a page navigation shouldn't interrupt
   // playback. If the user wants to switch they can click another
   // row. We just keep the URL state coherent.
+  // /ad-free/ is a view, so Back and Forward do close and open it.
+  if (isAdFreePath(window.location.pathname)) {
+    if (!filterAdFree) showAdFreePage();
+  } else if (window.location.pathname === '/' && filterAdFree && adFreeFromPage) {
+    resetToDiscovery();
+  }
 });

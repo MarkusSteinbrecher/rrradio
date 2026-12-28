@@ -1,38 +1,30 @@
 import type { Station } from './types';
 
 /**
- * The /ad-free/ page: the app opened on the channels without advertising.
- *
- * `tools/build-station-pages.mjs` writes the list into `#content` as plain
- * links (`#ad-free`), for search engines and for the moments before the
- * catalog loads. The app takes the page's intro and station ids from it, so
- * both show the same channels.
+ * Stations without advertising: the `ads` label of the catalog
+ * (docs/operations.md, "Advertising"), used by the "Without ads" filter and by
+ * the /ad-free/ page, which opens Browse with that filter on.
  */
 
 export function isAdFreePath(pathname: string): boolean {
   return /^\/ad-free\/?$/.test(pathname);
 }
 
-export interface AdFreePage {
-  /** The pre-rendered list, shown until the catalog has loaded. */
-  list: HTMLElement | null;
-  /** Heading and note, kept above the station cards. */
-  intro: HTMLElement | null;
-  has: (station: Station) => boolean;
+/** `sponsors` does not count: those stations may name sponsors on air. */
+export function isAdFree(station: Station): boolean {
+  return station.ads === 'none';
 }
 
-/** Read the pre-rendered page. Without one (`npm run dev`), the station's own
- *  label decides. */
-export function readAdFreePage(root: ParentNode): AdFreePage {
-  const list = root.querySelector<HTMLElement>('#ad-free');
-  if (!list) return { list: null, intro: null, has: (s) => s.ads === 'none' };
-  const ids = new Set(
-    [...list.querySelectorAll<HTMLElement>('[data-station-id]')].map((el) => el.dataset.stationId),
-  );
-  const intro = list.querySelector<HTMLElement>('.ad-free__intro');
-  return {
-    list,
-    intro: intro ? (intro.cloneNode(true) as HTMLElement) : null,
-    has: (s) => ids.has(s.id),
-  };
+/** Heading and note above the ad-free station cards. /ad-free/ carries the
+ *  same text pre-rendered (tools/lib/ad-free-page.mjs). */
+export function adFreeIntro(): HTMLElement {
+  const wrap = document.createElement('div');
+  wrap.className = 'ad-free__intro';
+  const title = document.createElement('h1');
+  title.textContent = 'Radio without ads';
+  const note = document.createElement('p');
+  note.textContent =
+    'Based on the broadcasters’ own statements, not on measured audio. The list is not complete.';
+  wrap.append(title, note);
+  return wrap;
 }

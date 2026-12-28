@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { countryCard, genreCard, highlightCard, sportCard, stripStationCard } from './discovery-cards';
+import { adFreeCard, countryCard, genreCard, highlightCard, sportCard, stripStationCard } from './discovery-cards';
 import type { ResolvedHighlight } from './highlights';
 import type { Station } from './types';
 
@@ -65,6 +65,29 @@ describe('countryCard', () => {
     const tile = card.querySelector('.disc-tile');
     expect(tile?.classList.contains('is-initials')).toBe(true);
     expect(tile?.textContent?.length).toBeGreaterThan(0);
+  });
+});
+
+describe('adFreeCard', () => {
+  it('links to the page, with three covers and the count', () => {
+    const onOpen = vi.fn();
+    const card = adFreeCard(307, [cover(0), cover(1), cover(2)], onOpen);
+    expect(card.getAttribute('href')).toBe('/ad-free/');
+    expect(card.querySelectorAll('.feat-card__cover img')).toHaveLength(3);
+    expect(card.querySelector('.feat-card__badge')?.textContent).toBe('307 stations');
+    card.click();
+    expect(onOpen).toHaveBeenCalledOnce();
+  });
+
+  it('is there before the catalog, and leaves modified clicks to the browser', () => {
+    const onOpen = vi.fn();
+    const card = adFreeCard(0, [], onOpen);
+    expect(card.querySelectorAll('.feat-card__cover')).toHaveLength(3);
+    expect(card.textContent).not.toContain('0');
+    const click = new MouseEvent('click', { metaKey: true, cancelable: true });
+    card.dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(false);
+    expect(onOpen).not.toHaveBeenCalled();
   });
 });
 

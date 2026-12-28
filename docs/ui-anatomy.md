@@ -33,13 +33,13 @@ Screens are tabs of one page, not routes: `browse`, `fav`, `library` (`Tab` in `
 | genre rail | Section "Browse by genre": one rail of genre cards | `.disc-rail`, `genreCard()` in `src/discovery-cards.ts` |
 | country rail | Section "Browse by country": one rail of country cards | `.disc-rail`, `countryCard()` |
 | strip | A row the server composes, such as "Live sport": section title, optional mark ("Beta", `.disc-beta`), one rail of sport or station cards. Sits where the feed says (default: after the country rail); absent with no card to show. Matching events head the text-search results the same way | `appendStrip()`, `appendStrips()`, `.feat-rail`; data: `src/strips.ts`, contract `docs/spec/contracts/browse-strips.md` |
-| featured rail | Section "Featured": one rail of highlight cards | `.feat-rail`, `highlightCard()` |
+| featured rail | Section "Featured": one rail, first the permanent "Radio without ads" card (album covers, "Ads" struck out on the tile, opens `/ad-free/`), then the highlight cards | `.feat-rail`, `adFreeCard()`, `highlightCard()` |
 | browse-all section | Last rail on the page: header row with the catalog count, over a rail of station logos | `browseAllSection()`, `.disc-browse-all`, `.disc-browse-all-rail` |
 | directory footer | Quiet link row below browse-all to `/genre/`, `/country/`, `/ad-free/`, `/christmas/`, `/recently-added/`, `/ios/`, and Instagram | `discoveryFooter()`, `.disc-footer` |
 | sort row | Above the results: back-to-discovery button, sort button, result count, shuffle | `resultsRow()`, `.results-row`, `.results-row__back`, `.results-row__sort`, `.results-row__count` |
 | station list | Search or filter results as station rows | `renderRows()`, `buildRow()` |
-| ad-free page | `/ad-free/`: Browse kept to the channels without advertising. Heading and note, results row, then station rows with the tags, the current track where known and the trailing cover-art slot. The back button leaves it | `src/ad-free.ts`, `.ad-free__intro`, `armCoversOnScreen()` |
-| filter sheet | Genre / Country / Quality sections and the news toggle; a sheet on a phone, a popover by the filter button on desktop | `#filter-sheet`, `renderFilterSheet()` |
+| ad-free page | Browse with only the "Without ads" filter on; `/ad-free/` opens it. Heading and note, results row, then station rows with the tags, the current track where known and the trailing cover-art slot. The back button leaves it | `adFreeIntro()`, `.ad-free__intro`, `armCoversOnScreen()` |
+| filter sheet | Genre / Country / Quality sections, the news toggle and the "Without ads" switch (`.bf-switch`); a sheet on a phone, a popover by the filter button on desktop | `#filter-sheet`, `renderFilterSheet()` |
 
 Discovery components and their parts:
 

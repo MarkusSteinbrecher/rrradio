@@ -254,7 +254,7 @@ test.describe('cold-boot UI', () => {
     const rows = page.locator('#content .rows .row');
     await expect(rows.first()).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('#content h1')).toHaveText('Radio without ads');
-    await expect(page.locator('.results-row__count')).toHaveText(/^Ad-free · \d+$/);
+    await expect(page.locator('.results-row__count')).toHaveText(/^Without ads · \d+$/);
     await expect(page.locator('#search')).toBeVisible();
 
     // Search stays inside the set: FM4 carries advertising, GDS.FM does not.
@@ -268,5 +268,38 @@ test.describe('cold-boot UI', () => {
     await expect(page.locator('.disc-genre').first()).toBeVisible();
     await expect(page).toHaveURL(/\/$/);
     await expect(page).not.toHaveURL(/ad-free/);
+  });
+
+  test('"Without ads": the card turns the filter on, the sheet combines it', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('.feat-rail .feat-card--ad-free');
+    await expect(card).toContainText(/\d+ stations/, { timeout: 15_000 });
+    await card.click();
+    const count = page.locator('.results-row__count');
+    await expect(count).toHaveText(/^Without ads · \d+$/);
+    await expect(page).toHaveURL(/\/ad-free\/$/);
+    await expect(page.getByRole('heading', { name: 'Radio without ads' })).toBeInViewport();
+
+    // Browser Back and Forward close and open it.
+    await page.goBack();
+    await expect(card).toBeAttached();
+    await page.goForward();
+    await expect(count).toHaveText(/^Without ads · \d+$/);
+
+    await page.locator('#filter-btn').click();
+    const adFree = page.locator('.bf-switch');
+    await expect(adFree).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Genre' }).click();
+    await page.locator('.bf-row', { hasText: 'Jazz' }).click();
+    await page.locator('#bf-apply').click();
+    await expect(count).toHaveText(/^Jazz · Without ads · \d+$/);
+    const both = await page.locator('#content .row').count();
+
+    // Switched off, the genre alone matches more.
+    await page.locator('#filter-btn').click();
+    await adFree.click();
+    await page.locator('#bf-apply').click();
+    await expect(count).toHaveText(/^Jazz · [\d,]+$/);
+    expect(await page.locator('#content .row').count()).toBeGreaterThan(both);
   });
 });
