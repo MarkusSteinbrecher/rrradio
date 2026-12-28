@@ -25,10 +25,16 @@ async function drag(page: Page, from: Point, to: Point): Promise<void> {
   await cdp.detach();
 }
 
+/** Middle of the element. Browse renders again while the catalog lands, so
+ *  the element can be replaced mid-measure: ask until there is a box. */
 async function centre(page: Page, selector: string): Promise<Point> {
-  const box = await page.locator(selector).first().boundingBox();
-  if (!box) throw new Error(`${selector} is not on screen`);
-  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  let point: Point = { x: 0, y: 0 };
+  await expect(async () => {
+    const box = await page.locator(selector).first().boundingBox();
+    if (!box) throw new Error(`${selector} is not on screen`);
+    point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  }).toPass({ timeout: 10_000 });
+  return point;
 }
 
 const body = (page: Page) => page.locator('body');
