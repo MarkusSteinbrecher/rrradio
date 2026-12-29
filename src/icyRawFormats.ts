@@ -21,13 +21,20 @@ function song(artist: string, track: string): ParsedTitle | null {
 
 /** Triton / iHeart cue: `Artist - text="Title" song_spot="M" length="…" …`.
  *  `song_spot` is "M" for music and "T" for everything else; older
- *  encoders leave it out, then a spot has no artist or repeats the text. */
+ *  encoders leave it out, then a spot has no artist or repeats the text.
+ *  Talk stations name the running show in a row whose "artist" is the
+ *  stream id (`zc3223 - text="Coast to Coast AM" song_spot="T"`); that is
+ *  kept as a title without an artist. */
 function parseTritonCue(t: string): ParsedTitle | null | undefined {
   const at = t.indexOf('text="');
   if (at < 0) return undefined;
   const m = /^(.*?)\s*-?\s*text="([^"]*)"(.*)$/s.exec(t);
   if (!m) return null; // cut off before the closing quote
   const [, artist, title, rest] = m;
+  if (/^zc\d+$/i.test(artist.trim())) {
+    const show = title.replace(/&amp;/g, '&').trim();
+    return show && !/^spot block/i.test(show) ? { track: show, raw: show } : null;
+  }
   const spot = /\bsong_spot="([^"]*)"/.exec(rest)?.[1];
   if (spot !== undefined && spot !== 'M') return null;
   if (spot === undefined && (artist.trim() === title.trim() || /^spot block/i.test(title))) return null;

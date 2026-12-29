@@ -16,10 +16,17 @@ describe('parseRawFormat — Triton cue', () => {
       .toEqual(song('Jay-Z', "03' Bonnie - Clyde"));
   });
 
+  it('keeps the show name a talk station sends under its stream id', () => {
+    expect(parseRawFormat('zc3223 - text="Coast to Coast AM Weekend" song_spot="T" length="01:00:00"'))
+      .toEqual({ track: 'Coast to Coast AM Weekend', raw: 'Coast to Coast AM Weekend' });
+    expect(parseRawFormat('zc301 - text="The Odd Couple w/Rob Parker &amp; Kelvin Washington" song_spot="T"'))
+      .toEqual({ track: 'The Odd Couple w/Rob Parker & Kelvin Washington', raw: 'The Odd Couple w/Rob Parker & Kelvin Washington' });
+    expect(parseRawFormat('zc301 - text="" song_spot="T"')).toBeNull();
+  });
+
   it('shows nothing for spots, liners and voice tracks', () => {
     expect(parseRawFormat('- text="Procter & Gamble" song_spot="T" spotInstanceId="123" length="00:00:30"')).toBeNull();
     expect(parseRawFormat('Best Variety of the 80s Thru Today - text="SUNNY 99.1" song_spot="T" MediaBaseId="0"')).toBeNull();
-    expect(parseRawFormat('zc3223 - text="Coast to Coast AM Weekend" song_spot="T" length="01:00:00"')).toBeNull();
   });
 
   it('handles cues without song_spot', () => {

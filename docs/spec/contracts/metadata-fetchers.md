@@ -186,6 +186,9 @@ answer 200 with an empty list.
   | `~` row | `I Got Id~Pearl Jam~~1995~~264~…` (5+ fields: title, artist, …) or `Glenn Frey~The Heat Is On~Beverly Hills Cop~1984` (4 fields ending in a year: artist, title, …) | artist and title non-empty | no title (ident, news) |
 
   A Triton cue cut off before the closing quote of `text="…` gives no title.
+  A Triton cue whose artist is the stream id (`zc` + digits, e.g.
+  `zc3223 - text="Coast to Coast AM" song_spot="T"`) names the running show:
+  it yields `title` = the text (with `&amp;` decoded) and no artist.
 
 ### HLS timed metadata (ID3)
 
