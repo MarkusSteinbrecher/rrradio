@@ -20,9 +20,19 @@ describe('station-page-facts', () => {
 
   it('maps the metadata strategy to a now-playing phrase', () => {
     expect(nowPlayingText({ metadataStrategy: 'api' })).toMatch(/broadcaster/);
-    expect(nowPlayingText({ metadataStrategy: 'icy' })).toMatch(/stream/);
     expect(nowPlayingText({ metadataStrategy: 'none' })).toMatch(/Not published/);
     expect(nowPlayingText(undefined)).toBeNull();
+  });
+
+  it('promises in-stream titles on the web only where a browser has read them', () => {
+    for (const metadataStrategy of ['icy', 'hls']) {
+      expect(nowPlayingText({ metadataStrategy }, true)).toBe('Live track titles from the stream');
+      expect(nowPlayingText({ metadataStrategy })).toBe('Live track titles in the iPhone app');
+    }
+    const rows = stationFacts({}, { metadataStrategy: 'icy' }, undefined, true);
+    expect(rows).toEqual([{ label: 'Now playing', text: 'Live track titles from the stream' }]);
+    // The flag is about in-stream titles only.
+    expect(nowPlayingText({ metadataStrategy: 'none' }, true)).toMatch(/Not published/);
   });
 
   it('only reports a schedule when one exists', () => {

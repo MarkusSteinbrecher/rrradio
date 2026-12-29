@@ -44,7 +44,7 @@ canonical publishes. The wire schema is in
 
 ## Native metadata capabilities
 
-`npm run catalog` also writes `public/station-capabilities.json`, a network-free companion to `public/stations.json`. Native clients use it to decide whether a station is worth background metadata work before opening a stream:
+`npm run catalog` also writes `public/station-capabilities.json`, a network-free companion to `public/stations.json`. `npm run build` derives the published copy again from the committed catalog (`dist/station-capabilities.json`), so every deploy matches its catalog even when the committed copy is behind; the build fails if the two disagree. Native clients use it to decide whether a station is worth background metadata work before opening a stream:
 
 | Field | Meaning |
 |---|---|
@@ -55,6 +55,10 @@ canonical publishes. The wire schema is in
 | `hasProviderCover` | The provider metadata can supply artwork beyond the station favicon. |
 
 The rules are intentionally conservative: `stream-only` becomes `metadataStrategy: none` and `backgroundPollPriority: never`; `icy-only` becomes `icy` or `hls`; stations with a known `metadata` key become `api`, as do stations the web app wires by stream URL (`URL_PATTERN_RULES` in `src/builtins.ts`, mirrored offline in `tools/lib/url-pattern-fetchers.mjs`): every `*.streamtheworld.com` stream gets `metadataKey: triton` (#233) whatever its status. Every RadioKing stream (`listen.radioking.com/radio/<id>/…`, `play.radioking.io/<slug>`, `www.radioking.com/play/<slug>`) gets `metadataKey: radioking` the same way. `npm run health` uses the same resolution for its `fetcher`/`program` facets. This lets iOS/Android avoid bulk stream probing in Favorites and other station-heavy views while still using curated broadcaster APIs.
+
+### Where in-stream titles appear
+
+Browsers cannot read titles from many streams the native apps read fine (no CORS headers, or the server refuses the `Icy-MetaData` header). Station pages therefore say "Live track titles from the stream" only for streams listed in `data/web-title-streams.json`; other `icy`/`hls` stations say "Live track titles in the iPhone app". `npm run check-web-titles` checks the streams not listed yet with the web app's own reader in the installed Chrome (`-- --all` re-checks everything). The list is keyed by stream URL, so new stations and changed streams get the app wording until the next run.
 
 For local iOS scale testing, `npm run catalog:ios-local` writes the matching local-only pair:
 

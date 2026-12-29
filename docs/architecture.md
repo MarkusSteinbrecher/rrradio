@@ -202,6 +202,12 @@ tools/
                          public/station-capabilities.json. Network-free;
                          also used by the local iOS catalog builder.
                          `npm run station-capabilities`.
+                         `npm run build` runs it with --out dist/… so the
+                         published copy always matches the catalog.
+  check-web-titles.mjs — reads in-stream titles in Chrome with the web
+                         app's own reader; writes
+                         data/web-title-streams.json, which decides the
+                         "Now playing" wording on station pages.
   backlog.mjs          — analyzed view of every played station with
                          RB lookup + verdict (auto-curate-ready,
                          needs-https, stream-broken, no-rb-match,
