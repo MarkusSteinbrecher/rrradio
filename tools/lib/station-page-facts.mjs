@@ -20,14 +20,18 @@ export function streamQualityText(s) {
 }
 
 /** Human phrase for how now-playing info arrives, from the capabilities
- *  `metadataStrategy` (api | icy | hls | none). Null when unknown. */
-export function nowPlayingText(cap) {
+ *  `metadataStrategy` (api | icy | hls | none). Null when unknown.
+ *
+ *  Browsers cannot read titles from many streams the native apps read fine,
+ *  so in-stream titles are promised for this website only when `webTitles`
+ *  says a browser has read them (data/web-title-streams.json). */
+export function nowPlayingText(cap, webTitles = false) {
   switch (cap?.metadataStrategy) {
     case 'api':
       return 'Live track and artist info from the broadcaster';
     case 'icy':
     case 'hls':
-      return 'Live track titles from the stream';
+      return webTitles ? 'Live track titles from the stream' : 'Live track titles in the iPhone app';
     case 'none':
       return 'Not published by this station';
     default:
@@ -66,12 +70,12 @@ export function logoUrl(s, site) {
 }
 
 /** The ordered fact rows: [{ label, text, href? }]. */
-export function stationFacts(s, cap, country) {
+export function stationFacts(s, cap, country, webTitles = false) {
   const rows = [];
   if (country) rows.push({ label: 'Country', text: country });
   const quality = streamQualityText(s);
   if (quality) rows.push({ label: 'Stream quality', text: quality });
-  const np = nowPlayingText(cap);
+  const np = nowPlayingText(cap, webTitles);
   if (np) rows.push({ label: 'Now playing', text: np });
   const sched = scheduleText(cap);
   if (sched) rows.push({ label: 'Schedule', text: sched });
