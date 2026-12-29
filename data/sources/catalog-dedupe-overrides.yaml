@@ -57,5 +57,8 @@ force-merge:
   # Q101 Chicago (WKQX)
   - canonical: us-q101-chicago-s-alternative
     duplicates: [us-wkqx-101-1-chicago-il]
+  # MUZ FM (Moldova): the 192 kbps feed was a row of its own.
+  - canonical: md-muz-fm-moldova
+    duplicates: [md-radio-muzfm]
 
 not-duplicate: []
