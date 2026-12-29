@@ -1,27 +1,27 @@
 {
   "$schema": "local iOS test metadata capabilities generated from public/stations-ios-local.json + src/fetchers.json",
-  "generatedAt": "2026-10-17T09:49:50.463Z",
+  "generatedAt": "2026-12-29T17:28:38.009Z",
   "sourceCatalog": "public/stations-ios-local.json",
   "sourceManifest": "src/fetchers.json",
   "counts": {
     "stations": 38427,
     "byStatus": {
-      "icy-only": 46,
-      "stream-only": 38195,
+      "icy-only": 47,
+      "stream-only": 38194,
       "working": 186
     },
     "byMetadataStrategy": {
-      "api": 2035,
-      "icy": 53,
+      "api": 2283,
+      "icy": 54,
       "hls": 1,
-      "none": 36338
+      "none": 36089
     },
     "byBackgroundPollPriority": {
-      "normal": 2035,
-      "low": 54,
-      "never": 36338
+      "normal": 2283,
+      "low": 55,
+      "never": 36089
     },
-    "knownFetcherStations": 2035,
+    "knownFetcherStations": 2283,
     "unknownFetcherStations": 0
   },
   "stations": [
@@ -1238,13 +1238,13 @@
     {
       "id": "rb-ae-dj-radio-dubai-3a8242b5",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ae-dubai-eye-103-8-f4556a0b",
@@ -5968,13 +5968,13 @@
     {
       "id": "rb-ae-radio-disney-arab-world-106-9-fm-3eda5a34",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ae-radio-mango-global-5a80c679",
@@ -7464,13 +7464,13 @@
     {
       "id": "rb-af-chalabi-cb003bc1",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-af-classic-country-6a3c2435",
@@ -29519,13 +29519,13 @@
     {
       "id": "rb-au-radio-geraldton-mp3-d8357885",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-au-radio-great-southern-am-1422-wagin-wa-2852abaf",
@@ -31422,13 +31422,13 @@
     {
       "id": "rb-au-ucfm-87-8-canberra-87-8-fm-mp3-3d6cf1b8",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-au-ugfm-radio-murrindindi-e6c78f4c",
@@ -33380,13 +33380,13 @@
     {
       "id": "rb-bb-radio-bimshire-106-1-fm-f37dd2b0",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-bb-relaxingjazz-com-df366836",
@@ -33457,13 +33457,13 @@
     {
       "id": "rb-bd-a2z-radio-4d01c3fb",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-bd-abdulbasit-abdulsamad-5a761167",
@@ -35019,35 +35019,35 @@
     {
       "id": "rb-be-onib-disco-dc9fdacf",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-be-onib-dj-radio-7c399071",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-be-onib-radio-43dffdb5",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-be-opsinjoor-volksradio-5ddd7533",
@@ -35921,13 +35921,13 @@
     {
       "id": "rb-be-radio-yujen-briag-power-station-c152c468",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-be-radio-zoe-gold-2907c326",
@@ -37956,13 +37956,13 @@
     {
       "id": "rb-bg-radio-contact-cb177161",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-bg-radio-cyberfolk-b3068222",
@@ -39111,24 +39111,24 @@
     {
       "id": "rb-bj-ortb-radio-benin-79ac5dea",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-bj-ortb-radio-parakou-ceb2178c",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-bj-radio-cotonou-94-3-666d0d87",
@@ -47856,13 +47856,13 @@
     {
       "id": "rb-br-radio-metropole-68ceb8ad",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-br-radio-metropolitana-101-9-5364f2f7",
@@ -58251,13 +58251,13 @@
     {
       "id": "rb-ca-cjpb-fm-90-7-la-voix-de-st-lo-saint-laurent--5080c9a5",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ca-cjpg-fm-mix-96-5-portage-la-prairie-mb-cafc982a",
@@ -58504,46 +58504,46 @@
     {
       "id": "rb-ca-cjsq-radio-classique-montreal-qc-web-stream--67e27262",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ca-cjsq-radio-classique-montreal-qc-web-stream--f76b8625",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ca-cjsq-fm-92-7-radio-classique-quebec-city-qc--5f651c17",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ca-cjsq-fm-92-7-radio-classique-quebec-city-qc--4dcb69d2",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ca-cjsr-88-5-university-of-alberta-edmonton-ab-961a1782",
@@ -61155,13 +61155,13 @@
     {
       "id": "rb-ca-francophonie-express-1b45b300",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ca-freecodecamp-code-radio-60ede1ca",
@@ -61232,13 +61232,13 @@
     {
       "id": "rb-ca-gritty-rock-radio-69cdf0f5",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ca-hair-band-radio-e0295c93",
@@ -61782,13 +61782,13 @@
     {
       "id": "rb-ca-kfm-edge-27dc5b44",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ca-khalsa-fm-96d381f7",
@@ -62981,13 +62981,13 @@
     {
       "id": "rb-ca-radio-classique-quebec-4cf0c172",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ca-radio-country-acadienne-953f1846",
@@ -63014,13 +63014,13 @@
     {
       "id": "rb-ca-radio-disney-country-fm-89-1-d1abcd2b",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ca-radio-emily-ca-emily-carr-university-of-art--f99d64cc",
@@ -63223,13 +63223,13 @@
     {
       "id": "rb-ca-radio-unicite-26a66154",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ca-radio-virsa-6f1a33af",
@@ -63410,13 +63410,13 @@
     {
       "id": "rb-ca-retrosouvenirs-964976ac",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ca-revolution-radio-e38a0ef4",
@@ -65126,13 +65126,13 @@
     {
       "id": "rb-ch-cm-radio-crans-montana-e31e2db4",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ch-couleur3-78ffd9e4",
@@ -65192,13 +65192,13 @@
     {
       "id": "rb-ch-dream-sequence-2c3ae89a",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ch-driftfm-613afd76",
@@ -65225,13 +65225,13 @@
     {
       "id": "rb-ch-electrons-libres-f02a2856",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ch-electroradio-fm-dac67c12",
@@ -65312,11 +65312,11 @@
     },
     {
       "id": "rb-ch-gds-fm-96147651",
-      "status": "stream-only",
+      "status": "icy-only",
       "metadataKey": null,
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "icy",
+      "backgroundPollPriority": "low",
       "hasProgram": false,
       "hasSchedule": false,
       "hasProviderCover": false
@@ -65654,13 +65654,13 @@
     {
       "id": "rb-ch-la-radio-du-bord-de-l-eau-5ff66832",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ch-lfm-52d101dc",
@@ -66391,13 +66391,13 @@
     {
       "id": "rb-ch-radio-electrons-libres-f41d60a2",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ch-radio-eviva-4d548e92",
@@ -66710,13 +66710,13 @@
     {
       "id": "rb-ch-radio-rocher-1e255d42",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ch-radio-rocket-7e0a8594",
@@ -67216,13 +67216,13 @@
     {
       "id": "rb-ch-redline-radio-b296e17e",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ch-rfj-960a893c",
@@ -68195,13 +68195,13 @@
     {
       "id": "rb-ci-afrobeat-international-1a29a057",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ci-life-radio-cote-d-ivoire-739f485a",
@@ -68217,13 +68217,13 @@
     {
       "id": "rb-ci-radio-jam-5529f18f",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ci-radio-maria-ivory-coast-196a749d",
@@ -73563,13 +73563,13 @@
     {
       "id": "rb-cn-radio-collection-4cd5e1fd",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-cn-radio-impetus-e312b524",
@@ -96663,13 +96663,13 @@
     {
       "id": "rb-cv-caboradio-83144f00",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-cv-rcv-radio-cabo-verde-81e707dc",
@@ -99072,13 +99072,13 @@
     {
       "id": "rb-cz-radio-o106-9d1ae637",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-cz-radio-ostravan-be44d41e",
@@ -103791,13 +103791,13 @@
     {
       "id": "rb-de-875-nantes-617fdbbe",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-de-89-magicblue-radio-1375a71f",
@@ -107949,13 +107949,13 @@
     {
       "id": "rb-de-bigbeat-radio-be257b2c",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-de-bigfm-2000er-5855ca57",
@@ -121369,13 +121369,13 @@
     {
       "id": "rb-de-leipzig-beatzz-a6fc3898",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-de-leipzig-international-radio-3b763e88",
@@ -129278,13 +129278,13 @@
     {
       "id": "rb-de-radio-hafenstrasse-85f669a9",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-de-radio-hagen-13d1cb8b",
@@ -130884,13 +130884,13 @@
     {
       "id": "rb-de-radio-preston-air-2dac760a",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-de-radio-primaton-865e27a9",
@@ -131599,13 +131599,13 @@
     {
       "id": "rb-de-radio-saalewelle-4bb2ddcd",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-de-radio-sailung-97bf1deb",
@@ -136956,24 +136956,24 @@
     {
       "id": "rb-de-saalewelle-c816cc59",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-de-saalewelle-schlager-be04fd02",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-de-saar-star-radio-554c0dbb",
@@ -137627,24 +137627,24 @@
     {
       "id": "rb-de-show-agentenradio-6495934c",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-de-showagenten-radio-alles-deutsch-85f4e4e3",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-de-shuffle-radio-04c80ee3",
@@ -138650,13 +138650,13 @@
     {
       "id": "rb-de-sudstadt-radio-0c6a9967",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-de-suedstadt-techno-301bcba8",
@@ -145349,13 +145349,13 @@
     {
       "id": "rb-dz-antinea-radio-defa0e5c",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-dz-beautiful-recitation-267b9ba1",
@@ -150618,13 +150618,13 @@
     {
       "id": "rb-es-camino-fm-dce2cbf0",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-es-canal-4-tenerife-d75add4e",
@@ -152895,13 +152895,13 @@
     {
       "id": "rb-es-ibiza-stardust-radio-4d98ac08",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-es-ibiza-world-club-tour-channel-c211df69",
@@ -153929,13 +153929,13 @@
     {
       "id": "rb-es-marbescop-aab3b0dd",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-es-marca-valladolid-a5bf8121",
@@ -161046,13 +161046,13 @@
     {
       "id": "rb-fr-87-5-nantes-038c8fb4",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-mohammed-ayyub-88b450d6",
@@ -161662,13 +161662,13 @@
     {
       "id": "rb-fr-abc-dance-252859a8",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-abc-lounge-jazz-9261257f",
@@ -161948,13 +161948,13 @@
     {
       "id": "rb-fr-agnes-b-radio-europe-eda837bc",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-agora-cote-d-azur-9615997e",
@@ -162058,24 +162058,24 @@
     {
       "id": "rb-fr-alefamusic-3bbba2aa",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-alencon-fm-6e92ed1b",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-algorythme-drum-bass-b5be28a3",
@@ -162839,24 +162839,24 @@
     {
       "id": "rb-fr-alternative-radio-97d830f4",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-alternative-radio-hd-9021457c",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-angel-city-fc-i-heart-radio-ce8649f2",
@@ -162971,24 +162971,24 @@
     {
       "id": "rb-fr-azur-fm-67-selestat-961a9be8",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-azur-fm-68-colmar-961a9cae",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-b2b-dance-club-9c8c278c",
@@ -163059,13 +163059,13 @@
     {
       "id": "rb-fr-beem-boom-radio-022c861c",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-behary-laul-sirder-06627153",
@@ -163246,13 +163246,13 @@
     {
       "id": "rb-fr-blt-radio-92d7dc6e",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-blues-cafe-radio-d7c359ff",
@@ -163609,13 +163609,13 @@
     {
       "id": "rb-fr-cinemusic-radio-dac522ea",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-clapas-chanson-12dde7af",
@@ -163730,13 +163730,13 @@
     {
       "id": "rb-fr-comala-radio-9643c1f3",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-comete-fm-9614a33b",
@@ -163774,13 +163774,13 @@
     {
       "id": "rb-fr-cool-radio-b4e36350",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-cote-sud-fm-4cded4cf",
@@ -163807,24 +163807,24 @@
     {
       "id": "rb-fr-couleurs-jazz-505f1686",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-couleursjazz-acf95e81",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-cpc-scene-radio-bd900c1f",
@@ -164357,13 +164357,13 @@
     {
       "id": "rb-fr-e-kwality-radio-e1c8b753",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-echo-fm-8b3a43ce",
@@ -164390,24 +164390,24 @@
     {
       "id": "rb-fr-ed92-4645352c",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-efr-12-radio-5d7ed374",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-egregore-radio-176a6a11",
@@ -164434,13 +164434,13 @@
     {
       "id": "rb-fr-eklectywaves-the-sharing-radio-058fd4fb",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-eko-des-garrigues-977df6fa",
@@ -164533,13 +164533,13 @@
     {
       "id": "rb-fr-espace-fm-0ad90f86",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-espace-hot-30-96165c8e",
@@ -165347,13 +165347,13 @@
     {
       "id": "rb-fr-fm-80-51fcb8ce",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-fm-evangile-66-961af68a",
@@ -165490,13 +165490,13 @@
     {
       "id": "rb-fr-francais-dans-le-monde-816b8c76",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-france-a6c0da00",
@@ -166623,13 +166623,13 @@
     {
       "id": "rb-fr-friendly-radio-d342f654",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-fun-radio-38cb1dcb",
@@ -166678,57 +166678,57 @@
     {
       "id": "rb-fr-galaxie-fm-95-30-16e02827",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-galaxie-lounge-9624d2d8",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-galaxie-new-wave-9624d0bb",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-galaxie-radio-96148733",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-galaxie-vintage-9624d00b",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-galaxietek-c33b8b99",
@@ -167063,35 +167063,35 @@
     {
       "id": "rb-fr-groove-cabane-d39a9f9f",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-groove-nation-e67d8329",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-gu-radio-de4ae1f8",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-gure-irratia-7d77ba3f",
@@ -167184,13 +167184,13 @@
     {
       "id": "rb-fr-heavy1-e389696c",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-helene-fm-961413ef",
@@ -167613,13 +167613,13 @@
     {
       "id": "rb-fr-i2-radio-eef605ce",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-iaradio-b6d5c725",
@@ -167844,13 +167844,13 @@
     {
       "id": "rb-fr-identite-radio-78d95e17",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-ikouala-1541e134",
@@ -167877,13 +167877,13 @@
     {
       "id": "rb-fr-in2-mix-fr-b82db9ef",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-info-rc-3b39f05a",
@@ -168526,13 +168526,13 @@
     {
       "id": "rb-fr-kolectiv-6d5f7e1e",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-kto-radio-1365b58b",
@@ -168647,24 +168647,24 @@
     {
       "id": "rb-fr-la-note-picking-radio-dde158a8",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-la-patate-douce-4d4a1c8a",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-la-pop-ulaire-flac-0b198130",
@@ -168746,13 +168746,13 @@
     {
       "id": "rb-fr-lamellotron-c88e1951",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-lars-n-c0af99dc",
@@ -168768,13 +168768,13 @@
     {
       "id": "rb-fr-latcho-flamenco-881a0f74",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-latina-work-40b678f9",
@@ -168922,13 +168922,13 @@
     {
       "id": "rb-fr-le-bouquet-granvillais-47257cb1",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-le-grand-studio-rtl-24d0357e",
@@ -168944,24 +168944,24 @@
     {
       "id": "rb-fr-le-grigri-04136062",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-le-grigri-radio-porte-bonheur-7eddd7dd",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-le-mouv-ff2f925e",
@@ -168999,13 +168999,13 @@
     {
       "id": "rb-fr-le-village-pop-4d90c38f",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-les-debats-de-gerard-58c81a39",
@@ -169032,13 +169032,13 @@
     {
       "id": "rb-fr-les-enfants-du-rhone-0397e0d7",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-les-inrocks-radio-efc58a9b",
@@ -169054,13 +169054,13 @@
     {
       "id": "rb-fr-lfm-radio-964a2fdc",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-liberte-fm-9c258e1a",
@@ -169087,13 +169087,13 @@
     {
       "id": "rb-fr-line-out-radio-819108bd",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-littoral-fm-perpignan-ba9d204c",
@@ -169153,13 +169153,13 @@
     {
       "id": "rb-fr-lradio-3b41868a",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-lyl-radio-e11c170a",
@@ -169186,13 +169186,13 @@
     {
       "id": "rb-fr-lyon-demain-e443776d",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-m-radio-annees-80-500ea7f8",
@@ -169725,13 +169725,13 @@
     {
       "id": "rb-fr-madmoizelle-com-9626880a",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-magic-radio-0662acad",
@@ -170000,24 +170000,24 @@
     {
       "id": "rb-fr-meuse-fm-bar-le-duc-commercy-550e5937",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-meuse-fm-verdun-acb2643c",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-micro-rebelles-e1045bb5",
@@ -170033,24 +170033,24 @@
     {
       "id": "rb-fr-millenium-radio-0def2073",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-milo-radio-82756524",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-mister-stuff-308842a8",
@@ -170143,13 +170143,13 @@
     {
       "id": "rb-fr-mona-fm-plus-de-fiesta-963f899d",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-montagne-fm-961748d5",
@@ -170220,13 +170220,13 @@
     {
       "id": "rb-fr-multicolore-radio-9647eee7",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-music-radio-df2ef0fb",
@@ -170297,13 +170297,13 @@
     {
       "id": "rb-fr-new-morning-radio-726f2988",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-nia-pacifique-e9d17507",
@@ -171089,13 +171089,13 @@
     {
       "id": "rb-fr-pinata-0deb7fbb",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-pistache-la-radio-2b33b33e",
@@ -171595,13 +171595,13 @@
     {
       "id": "rb-fr-radio-17bis-2596606e",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-4-f41406ed",
@@ -171727,13 +171727,13 @@
     {
       "id": "rb-fr-radio-ac-s-7f103ff9",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-activ-b8ba1fc2",
@@ -171782,13 +171782,13 @@
     {
       "id": "rb-fr-radio-alligator-80d4e7dd",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-alpa-a0913cb2",
@@ -171826,13 +171826,13 @@
     {
       "id": "rb-fr-radio-arpitania-4fc7fe67",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-atlantis-107fm-f718597c",
@@ -172057,13 +172057,13 @@
     {
       "id": "rb-fr-radio-brume-af43998d",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-cactus-54fe56e7",
@@ -172200,13 +172200,13 @@
     {
       "id": "rb-fr-radio-cap-a-cap-4b9498b8",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-capsule-3eacf7e4",
@@ -172233,13 +172233,13 @@
     {
       "id": "rb-fr-radio-choco-5c781485",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-cisba-f0b6117a",
@@ -172310,13 +172310,13 @@
     {
       "id": "rb-fr-radio-collection-47357ec6",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-contact-684561b0",
@@ -172398,13 +172398,13 @@
     {
       "id": "rb-fr-radio-coupo-santo-9621e8af",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-courtoisie-06c5506c",
@@ -172431,13 +172431,13 @@
     {
       "id": "rb-fr-radio-croco-963828d7",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-dance-annees-90-4ac0f894",
@@ -172486,13 +172486,13 @@
     {
       "id": "rb-fr-radio-deja-vu-b8d55af4",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-delta-22bac2ff",
@@ -172552,13 +172552,13 @@
     {
       "id": "rb-fr-radio-doudou-c31f994e",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-dunes-6112bd78",
@@ -172673,13 +172673,13 @@
     {
       "id": "rb-fr-radio-equinoxe-722a62ef",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-escapades-650c278c",
@@ -172948,13 +172948,13 @@
     {
       "id": "rb-fr-radio-fuori-campo-df966d38",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-fusion-6e372e6c",
@@ -173014,13 +173014,13 @@
     {
       "id": "rb-fr-radio-gandharva-gana-1131babb",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-gatine-92b6401b",
@@ -173069,13 +173069,13 @@
     {
       "id": "rb-fr-radio-grand-lieu-0e66891d",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-grenouille-544af272",
@@ -173201,13 +173201,13 @@
     {
       "id": "rb-fr-radio-italienne-de-grenoble-bcb612df",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-italopower-2e4c0f8a",
@@ -173608,13 +173608,13 @@
     {
       "id": "rb-fr-radio-nissa-pantai-9621ea45",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-nostalgie-france-88496158",
@@ -173696,13 +173696,13 @@
     {
       "id": "rb-fr-radio-of-magic-b58113e5",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-one-96168b6d",
@@ -174004,13 +174004,13 @@
     {
       "id": "rb-fr-radio-rbs-16e673e4",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-rempart-cbc85b5b",
@@ -174026,13 +174026,13 @@
     {
       "id": "rb-fr-radio-rencontre-dunkerque-1d765207",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-rennes-8692f42d",
@@ -174279,13 +174279,13 @@
     {
       "id": "rb-fr-radio-show-d5938e4f",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-sisko-fm-bd31d66b",
@@ -174301,13 +174301,13 @@
     {
       "id": "rb-fr-radio-sofa-4a72fae3",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-souvenir-1ca1ea07",
@@ -174323,13 +174323,13 @@
     {
       "id": "rb-fr-radio-star-960a00b0",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-star-franche-comte-37cf8fe7",
@@ -174345,13 +174345,13 @@
     {
       "id": "rb-fr-radio-stonewall-89707a77",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-studio-1-961ab41b",
@@ -174400,13 +174400,13 @@
     {
       "id": "rb-fr-radio-tempete-6dfa3796",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-temps-rodez-3a373e8f",
@@ -174422,13 +174422,13 @@
     {
       "id": "rb-fr-radio-titine-0f25690e",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-top-fm-9606de7c",
@@ -174444,13 +174444,13 @@
     {
       "id": "rb-fr-radio-top-side-a2785419",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-tou-caen-e498daad",
@@ -174477,13 +174477,13 @@
     {
       "id": "rb-fr-radio-troutrou-dfe8f10c",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-u-0931873a",
@@ -174510,13 +174510,13 @@
     {
       "id": "rb-fr-radio-uylenspiegel-0c889849",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-val-d-isere-961aa247",
@@ -174708,13 +174708,13 @@
     {
       "id": "rb-fr-radio-zai-zai-a7760c28",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radio-zig-zag-pays-de-romans-dfdadf43",
@@ -174807,13 +174807,13 @@
     {
       "id": "rb-fr-radionysos-4740cdb0",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radios-libres-en-perigord-rlp102-3-mp3-192-b8a41025",
@@ -174851,13 +174851,13 @@
     {
       "id": "rb-fr-radiovino-8e8d0a4f",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radium-nosystem-nosystem-giize-com-7be8f94e",
@@ -174873,13 +174873,13 @@
     {
       "id": "rb-fr-radyoga-8ecf2342",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-radyonne-c646c0f8",
@@ -175324,13 +175324,13 @@
     {
       "id": "rb-fr-rcv-45fc30ba",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-rdwa-ab30ca84",
@@ -175368,13 +175368,13 @@
     {
       "id": "rb-fr-reggae-arte-radio-086b5f7d",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-reggae-mix-station-729b0821",
@@ -175390,13 +175390,13 @@
     {
       "id": "rb-fr-reggae-fr-f48ce4f1",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-replay-news-ae76b5da",
@@ -175445,13 +175445,13 @@
     {
       "id": "rb-fr-retro-souvenirs-radio-639f5f1a",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-rfi-afrique-960c2914",
@@ -175720,13 +175720,13 @@
     {
       "id": "rb-fr-ringard-willycat-723a4a89",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-rinse-fr-3be16f68",
@@ -175775,24 +175775,24 @@
     {
       "id": "rb-fr-rjfm-4d8ac011",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-rjfm-club-80-7e5c14a7",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-rjl-radio-judaica-lyon-960e2aac",
@@ -175863,13 +175863,13 @@
     {
       "id": "rb-fr-rmf-radio-1e9819b2",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-rmn-12521ebf",
@@ -175885,24 +175885,24 @@
     {
       "id": "rb-fr-rock-attack-de7184b1",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-rock-station-8100001d",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-rock-folk-radio-928017b5",
@@ -176446,13 +176446,13 @@
     {
       "id": "rb-fr-slow-radio-e8d58e00",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-slowly-radio-e754703b",
@@ -176501,13 +176501,13 @@
     {
       "id": "rb-fr-soov-radio-0353169f",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-soul-radio-c3904d2e",
@@ -176831,13 +176831,13 @@
     {
       "id": "rb-fr-tempo-62-de1c1d52",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-tendance-ouest-6c243782",
@@ -177062,13 +177062,13 @@
     {
       "id": "rb-fr-tropiques-fm-dfc627d6",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-tsf-98-d5aa4a7b",
@@ -177095,24 +177095,24 @@
     {
       "id": "rb-fr-tst-radio-4ae3c661",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-tsugi-3c4caeb0",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-tsumugi-eb868e71",
@@ -177832,13 +177832,13 @@
     {
       "id": "rb-fr-yiddish-pour-tous-67aac61f",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-fr-yoga-chill-3098a58b",
@@ -178965,24 +178965,24 @@
     {
       "id": "rb-gb-ace-cafe-radio-866e0a53",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gb-ace-cafe-radio-1c23517c",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gb-actual-radio-d8d21c43",
@@ -179328,13 +179328,13 @@
     {
       "id": "rb-gb-atlantis-9efc1e9a",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gb-awaz-fm-8647c273",
@@ -182573,13 +182573,13 @@
     {
       "id": "rb-gb-digital-soul-radio-affb0d21",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gb-dire-straits-e5d11c60",
@@ -186885,13 +186885,13 @@
     {
       "id": "rb-gb-line-out-radio-2278ce5d",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gb-linn-classical-686a0847",
@@ -190581,13 +190581,13 @@
     {
       "id": "rb-gb-ramsgate-radio-77076065",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gb-rap-house-infinite-mixtapes-nts-4e5fc635",
@@ -191230,13 +191230,13 @@
     {
       "id": "rb-gb-sabotage-fa951073",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gb-sabras-radio-3c4f2b35",
@@ -192726,13 +192726,13 @@
     {
       "id": "rb-gb-the-ambientscape-project-c8107f2f",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gb-the-beatles-620bfdce",
@@ -192825,13 +192825,13 @@
     {
       "id": "rb-gb-the-english-909-radio-b996ea20",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gb-the-gates-radio-station-b6c8bda6",
@@ -194046,13 +194046,13 @@
     {
       "id": "rb-gb-word-central-radio-53f2d51f",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gb-worldwide-fm-1651c32f",
@@ -194409,13 +194409,13 @@
     {
       "id": "rb-ge-mutant-radio-e6966fa8",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ge-radio-2-tbilisi-fm-100-9-395ff89d",
@@ -194651,13 +194651,13 @@
     {
       "id": "rb-gf-chwitiweb-82d9eff6",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gf-guyane-1ere-2bd4cf82",
@@ -199909,13 +199909,13 @@
     {
       "id": "rb-gr-ghost12-radio-90938fb8",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gr-ghostradio-f13b191f",
@@ -206157,13 +206157,13 @@
     {
       "id": "rb-gr-radio-pirate-live-7f93ef23",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gr-radio-play-91-5-fm-stereo-gr-xanthi-f3374dce",
@@ -210117,13 +210117,13 @@
     {
       "id": "rb-gr-station-d89affc4",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-gr-103-1d557770",
@@ -213813,13 +213813,13 @@
     {
       "id": "rb-hk-la-french-radio-honk-kong-et-macao-fd88f043",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-hk-originalradio-adcae25f",
@@ -213857,13 +213857,13 @@
     {
       "id": "rb-hk-radio-disney-asia-fm-100-7-341fd2bc",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-hk-rthk-radio-1-0e495b97",
@@ -215243,13 +215243,13 @@
     {
       "id": "rb-hr-drama-radio-dubrovnik-08a81254",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-hr-dvb-digital-6153764f",
@@ -216827,13 +216827,13 @@
     {
       "id": "rb-hr-tamburaski-radio-6f47be9d",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-hr-thompson-24-7-radio-nu-7ffae44d",
@@ -218224,13 +218224,13 @@
     {
       "id": "rb-hu-ez-az-a-nap-radio-5c4fc07a",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-hu-fluxwave-radio-ad1116ab",
@@ -224527,13 +224527,13 @@
     {
       "id": "rb-ie-radio-zodiac-ireland-92d157ae",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ie-raidio-na-gaeltachta-069656f5",
@@ -225572,13 +225572,13 @@
     {
       "id": "rb-il-radio-qualita-66ddc564",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-il-radio-sahar-b5b9d7ed",
@@ -225649,13 +225649,13 @@
     {
       "id": "rb-il-rak-musica-d81cba95",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-il-star-33-radiostation-00355ea7",
@@ -225990,13 +225990,13 @@
     {
       "id": "rb-im-isle-of-man-free-radio-1cd0cfad",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-im-manx-radio-fm-a1b1993f",
@@ -234295,13 +234295,13 @@
     {
       "id": "rb-ir-radio-zza-zan-zendegi-azadi-1b1e2389",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ir-radiosimorgh-authentic-iranian-music-a1fbace9",
@@ -247583,24 +247583,24 @@
     {
       "id": "rb-jm-fyah-105-cf445b4e",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-jm-fyah105-fm-b7a77482",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-jm-ggfm-90-1-discovery-bay-96345432",
@@ -247616,13 +247616,13 @@
     {
       "id": "rb-jm-ghetto-vibes-radio-d9d78c50",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-jm-gospel-fm-jamaica-5283ecd5",
@@ -247847,13 +247847,13 @@
     {
       "id": "rb-jm-the-edge-105-fm-1ce359d0",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-jm-unityxm-1723d615",
@@ -253754,24 +253754,24 @@
     {
       "id": "rb-lu-fce-continuo-webradio-0c3bfd01",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-lu-free-radio-luxembourg-frl-971f6221",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-lu-generation-dance-radio-0f902505",
@@ -254293,13 +254293,13 @@
     {
       "id": "rb-lv-nordic-chillout-radio-fd57ae03",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-lv-radio-7-34a98692",
@@ -254843,13 +254843,13 @@
     {
       "id": "rb-ma-capradio-bd0dfbbf",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ma-chada-fm-f622d310",
@@ -255052,13 +255052,13 @@
     {
       "id": "rb-ma-radio-manarat-2c260d07",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ma-radio-mars-f437a938",
@@ -256328,13 +256328,13 @@
     {
       "id": "rb-mg-radio-hifi-995b5039",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-mg-radio-oasis-15c1f776",
@@ -256394,13 +256394,13 @@
     {
       "id": "rb-mg-top-radio-102-8-7c0a647e",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-mh-abdulbasit-abdulsamad-ab98ba01",
@@ -257219,13 +257219,13 @@
     {
       "id": "rb-mo-channel-v-international-51e8b781",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-mo-cityfm-macau-90-5-fm-5a7a719f",
@@ -278823,13 +278823,13 @@
     {
       "id": "rb-nl-perfectmoods-24-7-quality-lounge-bbae7603",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-nl-pi2nos-510f3b9f",
@@ -285423,24 +285423,24 @@
     {
       "id": "rb-nz-radio-a-9c5ec747",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-nz-radio-a-nelson-nz-e3daf602",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-nz-radio-burgerfuel-a511378d",
@@ -285775,13 +285775,13 @@
     {
       "id": "rb-nz-sayhifm-3da39960",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-nz-ski-fm-6ef99996",
@@ -288789,13 +288789,13 @@
     {
       "id": "rb-ph-87-5-republ1ka-fm1-hd-aadc8dfc",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ph-89-1-love-fm-446e64bc",
@@ -293442,13 +293442,13 @@
     {
       "id": "rb-ph-shakey-s-radio-a050121d",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ph-solid-fm-99-1-mati-ecf8f347",
@@ -296181,13 +296181,13 @@
     {
       "id": "rb-pl-kcht-0064b70d",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-pl-kiss-fm-poland-754beedb",
@@ -302902,13 +302902,13 @@
     {
       "id": "rb-pr-isla-rock-71afbc31",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-pr-la-nueva-94-woda-fm-56802a60",
@@ -303903,13 +303903,13 @@
     {
       "id": "rb-pt-la-french-radio-portugal-644f28f1",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-pt-lusophonica-06efe05f",
@@ -307027,24 +307027,24 @@
     {
       "id": "rb-re-kreolkoneksyon-radio-c0dccbae",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-re-le-passage-du-chat-blanc-4a9b42c2",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-re-louange-radio-f7b6e483",
@@ -307071,35 +307071,35 @@
     {
       "id": "rb-re-maronrfm-1278c033",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-re-music-intense-974-1a2b764a",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-re-passion-tropical-60ae9d8f",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-re-radio-kayanm-e858adae",
@@ -307115,13 +307115,13 @@
     {
       "id": "rb-re-radio-merveille-ocean-indien-4ba829cf",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-re-radio-oxygene-reunion-213dadb5",
@@ -307148,13 +307148,13 @@
     {
       "id": "rb-re-rc-radio-reconnaissance-du-coeur-2e15e691",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-re-reunion-la-1ere-879907df",
@@ -307192,24 +307192,24 @@
     {
       "id": "rb-re-sun-fm-97-8-102-94-1-cbf511c1",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-re-sunlight-fm-a3cd2ea3",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-re-top-fm-maxi-dance-a71d51fc",
@@ -307225,13 +307225,13 @@
     {
       "id": "rb-re-waho-ee90355d",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ro-abdulbasit-abdulsamad-428e3ce0",
@@ -309821,13 +309821,13 @@
     {
       "id": "rb-ro-pescobar-radio-5e063320",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ro-play-90-constanta-2510d5d2",
@@ -311251,13 +311251,13 @@
     {
       "id": "rb-ro-radio-kibut-94d0c905",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ro-radio-killer-campia-turzii-c017ec73",
@@ -312274,13 +312274,13 @@
     {
       "id": "rb-ro-radio-vocea-crestinilor-14e96c67",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ro-radio-vocea-evangheliei-suceava-rve-18a14983",
@@ -313869,13 +313869,13 @@
     {
       "id": "rb-ro-untold-radio-3129941a",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ro-urban-fm-5c6e31af",
@@ -339939,13 +339939,13 @@
     {
       "id": "rb-sa-radio-disney-ksa-1170-am-9b8cceff",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-sa-radio-maria-middle-east-76e40aad",
@@ -344174,13 +344174,13 @@
     {
       "id": "rb-sk-metalscena-netradio-f77411a2",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-sk-mirjam-radio-maria-radio-felvidek-12b9253e",
@@ -350180,13 +350180,13 @@
     {
       "id": "rb-tr-kurd1-c06ef146",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-tr-lalegul-fm-d6a8ae1d",
@@ -357517,13 +357517,13 @@
     {
       "id": "rb-ua-svoboda-fm-c6d61009",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-ua-x-on-200b6db5",
@@ -363688,13 +363688,13 @@
     {
       "id": "rb-us-247-mixing-cbd67003",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-24seven-british-tv-show-soundtrack-0f0434f1",
@@ -372323,13 +372323,13 @@
     {
       "id": "rb-us-cihan-radyo-95970f1a",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-cities-97-1-1ad5efaa",
@@ -374633,13 +374633,13 @@
     {
       "id": "rb-us-disruptive-rhythms-music-radio-16b48cfc",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-distortion-radio-absolute-alternative-e906f40e",
@@ -374974,13 +374974,13 @@
     {
       "id": "rb-us-dream-chimney-radio-3712d336",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-dreamvisions-7-radio-8a6c3d9a",
@@ -375920,13 +375920,13 @@
     {
       "id": "rb-us-explorers-emporium-radio-b0ba8aac",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-extraterrestrial-radio-6669039b",
@@ -379671,13 +379671,13 @@
     {
       "id": "rb-us-indy-dancers-a7d4856c",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-indycar-radio-network-69322f46",
@@ -379704,13 +379704,13 @@
     {
       "id": "rb-us-infinite-plane-radio-79b5c8a3",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-inforadio-c50c43ec",
@@ -390033,13 +390033,13 @@
     {
       "id": "rb-us-lucky-club-radio-d2573938",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-lumiradio-24-7-homestuck-radio-9661eb53",
@@ -390352,13 +390352,13 @@
     {
       "id": "rb-us-marshal-rock-radio-acec6b98",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-martha-kowaski-0432abeb",
@@ -391386,13 +391386,13 @@
     {
       "id": "rb-us-music-for-everyone-ac2ee663",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-music-lake-relaxation-music-meditation-focus-ce18872f",
@@ -391848,13 +391848,13 @@
     {
       "id": "rb-us-netrock101-the-animal-6cca2532",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-netroots-radio-d29dbd44",
@@ -395676,13 +395676,13 @@
     {
       "id": "rb-us-radio-disney-1110-am-b3ab264d",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-radio-dj-kidnu-3dfbf98b",
@@ -401561,13 +401561,13 @@
     {
       "id": "rb-us-sunset-chillout-lounge-cb136507",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-sunuker-radio-385df4e4",
@@ -402595,13 +402595,13 @@
     {
       "id": "rb-us-the-independent-fm-a722ad53",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-the-indie-beat-radio-ambient-0286ff04",
@@ -403332,13 +403332,13 @@
     {
       "id": "rb-us-the-river-of-calm-cfc90da8",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-the-roar-wccp-fm-5b60e39f",
@@ -404751,13 +404751,13 @@
     {
       "id": "rb-us-vinyl-online-radio-fac21d2e",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-vinyl-times-radio-d0d725fb",
@@ -412638,13 +412638,13 @@
     {
       "id": "rb-us-wrno-wotldwide-6c8c6082",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-wrnq-92-1-poughkeepsie-e671ef5e",
@@ -414695,13 +414695,13 @@
     {
       "id": "rb-us-wvro-soul-fbd547ab",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-us-wvrs-wvrx-90-1-104-9-4233be6c",
@@ -420954,13 +420954,13 @@
     {
       "id": "rb-yt-radio-dziani-e237b7c7",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-za-011-radio-3116c0ab",
@@ -422384,13 +422384,13 @@
     {
       "id": "rb-za-tambo-fm-fc25ddf3",
       "status": "stream-only",
-      "metadataKey": null,
+      "metadataKey": "radioking",
       "metadataUrl": null,
-      "metadataStrategy": "none",
-      "backgroundPollPriority": "never",
+      "metadataStrategy": "api",
+      "backgroundPollPriority": "normal",
       "hasProgram": false,
       "hasSchedule": false,
-      "hasProviderCover": false
+      "hasProviderCover": true
     },
     {
       "id": "rb-za-the-grind-radio-a0a245af",
