@@ -270558,9 +270558,9 @@
     },
     {
       "id": "md-muz-fm-moldova",
-      "name": "Muz FM Moldova",
+      "name": "MUZ FM",
       "broadcaster": "independent",
-      "streamUrl": "https://live.muzfm.md/muzfm",
+      "streamUrl": "https://live.muzfm.md//muzfmhd",
       "homepage": "https://muzfm.md/",
       "country": "MD",
       "favicon": "https://xpand.md/radiodns/logos/muzfm/600x600.png",
@@ -270571,7 +270571,21 @@
         47.0031,
         28.8538
       ],
-      "status": "icy-only"
+      "status": "icy-only",
+      "streams": [
+        {
+          "url": "https://live.muzfm.md//muzfmhd",
+          "bitrate": 192,
+          "codec": "AAC+",
+          "tier": "best"
+        },
+        {
+          "url": "https://live.muzfm.md/muzfm",
+          "bitrate": 128,
+          "codec": "AAC+",
+          "tier": "data"
+        }
+      ]
     },
     {
       "id": "md-radio-zum-2",
@@ -270926,19 +270940,6 @@
       "faviconSource": "broadcaster-site",
       "codec": "UNKNOWN",
       "status": "stream-only"
-    },
-    {
-      "id": "md-radio-muzfm",
-      "name": "RADIO MUZFM",
-      "broadcaster": "independent",
-      "streamUrl": "https://live.muzfm.md//muzfmhd",
-      "homepage": "https://muzfm.md/",
-      "country": "MD",
-      "favicon": "https://xpand.md/radiodns/logos/muzfm/600x600.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 192,
-      "codec": "AAC+",
-      "status": "icy-only"
     },
     {
       "id": "md-sex-sound-radio",
