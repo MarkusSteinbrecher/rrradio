@@ -12,6 +12,8 @@
  * give up if the server refuses.
  */
 
+import { parseRawFormat } from './icyRawFormats';
+
 export interface ParsedTitle {
   artist?: string;
   /** Current track title, when known. Empty/undefined for sources that
@@ -37,6 +39,8 @@ const STREAM_TITLE_PREFIX = Uint8Array.from(
   [0x53, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x54, 0x69, 0x74, 0x6c, 0x65, 0x3d, 0x27],
 );
 
+const STREAM_TITLE_END = Uint8Array.from([0x27, 0x3b]); // ';
+
 function indexOf(buf: Uint8Array, needle: Uint8Array, from = 0): number {
   outer: for (let i = from; i <= buf.length - needle.length; i++) {
     for (let j = 0; j < needle.length; j++) {
@@ -50,6 +54,14 @@ function indexOf(buf: Uint8Array, needle: Uint8Array, from = 0): number {
 function decodeMaybeUtf8(bytes: Uint8Array): string {
   const utf8 = new TextDecoder('utf-8').decode(bytes);
   return /�/.test(utf8) ? new TextDecoder('iso-8859-1').decode(bytes) : utf8;
+}
+
+/** Pull the `StreamTitle` value out of a decoded metadata block. The value
+ *  ends at `';` (the field terminator), not at the first quote, so titles
+ *  with an apostrophe ("Don't Stop") survive whole. */
+export function extractStreamTitle(block: string): string {
+  const m = /StreamTitle='(.*?)';/s.exec(block) ?? /StreamTitle='([^']*)'/.exec(block);
+  return m ? m[1].trim() : '';
 }
 
 /** Result of one fetch attempt:
@@ -107,8 +119,7 @@ async function readPrecise(
         if (metaLen === 0) return '';
         if (buffer.length >= metaint + 1 + metaLen) {
           const text = decodeMaybeUtf8(buffer.subarray(metaint + 1, metaint + 1 + metaLen));
-          const m = text.match(/StreamTitle='([^']*)'/);
-          return m ? m[1].trim() : '';
+          return extractStreamTitle(text);
         }
       }
     }
@@ -137,11 +148,14 @@ async function readBruteForce(body: ReadableStream<Uint8Array>): Promise<string>
       const idx = indexOf(buffer, STREAM_TITLE_PREFIX, start);
       scannedTo = buffer.length;
       if (idx >= 0) {
-        const valueStart = idx + STREAM_TITLE_PREFIX.length;
-        const closeQuote = buffer.indexOf(0x27, valueStart);
-        if (closeQuote > 0) {
-          return decodeMaybeUtf8(buffer.subarray(valueStart, closeQuote)).trim();
+        // The value ends at `';`. Wait for it (bounded by one metadata
+        // block) before settling for the first quote.
+        const end = indexOf(buffer, STREAM_TITLE_END, idx);
+        if (end > 0 || buffer.length - idx > MAX_METADATA_BYTES) {
+          const tail = end > 0 ? end + STREAM_TITLE_END.length : idx + MAX_METADATA_BYTES;
+          return extractStreamTitle(decodeMaybeUtf8(buffer.subarray(idx, tail)));
         }
+        scannedTo = idx + STREAM_TITLE_PREFIX.length; // look from the same spot again
       }
     }
   } finally {
@@ -153,6 +167,8 @@ async function readBruteForce(body: ReadableStream<Uint8Array>): Promise<string>
 export function parseStreamTitle(raw: string): ParsedTitle | null {
   const t = raw.trim();
   if (!t) return null;
+  const rawFormat = parseRawFormat(t);
+  if (rawFormat !== undefined) return rawFormat;
   const idx = t.indexOf(' - ');
   if (idx > 0 && idx < t.length - 3) {
     return { artist: t.slice(0, idx).trim(), track: t.slice(idx + 3).trim(), raw: t };

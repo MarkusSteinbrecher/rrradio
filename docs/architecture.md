@@ -31,6 +31,7 @@ src/
   fade.ts             — fadeVolume (RAF-driven volume ramp).
   metadata.ts         — generic ICY-over-fetch fetcher + types.
   icyMetadata.ts      — ICY StreamTitle parsers.
+  icyRawFormats.ts    — automation-system StreamTitle formats (Triton cue, ~ rows) → artist/title.
   radioBrowser.ts     — runtime Radio Browser client (mirror selection +
                         polite UA + dedup/cache).
   rbBindings.ts       — search prefers the curated station over the
