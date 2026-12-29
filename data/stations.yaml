@@ -269836,7 +269836,7 @@
 
 # Auto-imported from Radio Browser (2026-05-11)
 - id: md-muz-fm-moldova
-  favicon: "https://muzfm.md/images/logo3.jpg"
+  favicon: "https://xpand.md/radiodns/logos/muzfm/600x600.png"
   faviconSource: broadcaster-site
   broadcaster: independent
   name: Muz FM Moldova
@@ -270224,7 +270224,7 @@
   streamUrl: "https://live.muzfm.md//muzfmhd"
   bitrate: 192
   codec: AAC+
-  favicon: "https://www.muzfm.md/images/logo3.png"
+  favicon: "https://xpand.md/radiodns/logos/muzfm/600x600.png"
   faviconSource: broadcaster-site
   homepage: "https://muzfm.md/"
   country: MD
@@ -549851,4 +549851,24 @@
   faviconSource: broadcaster-site
   homepage: https://lapegaderadigital.com/
   country: US
+  status: icy-only
+- id: md-city-fm
+  # Added at the broadcaster's request (2026-12-29).
+  stationuuid: 7c311dae-8274-4f94-ad80-7f5392b4db2f
+  changeuuid: f0f1f934-b7a7-8de4-9a18-307411709d23
+  reviewedAt: 2026-12-29
+  geo:
+    - 47.76
+    - 27.93
+  broadcaster: independent
+  name: CITY FM
+  streamUrl: https://live.cityfm.md:8001/cityfm
+  bitrate: 128
+  codec: AAC
+  tags:
+    - pop
+  favicon: https://xpand.md/radiodns/logos/cityfm/600x600.png
+  faviconSource: broadcaster-site
+  homepage: https://cityfm.md/
+  country: MD
   status: icy-only
