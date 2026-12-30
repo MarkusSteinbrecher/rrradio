@@ -549872,3 +549872,26 @@
   homepage: https://cityfm.md/
   country: MD
   status: icy-only
+- id: ch-furka-radio
+  # Community radio in Zürich. No Radio Browser record on 2026-12-30.
+  # Not on air around the clock: between broadcasts the stream sends silence
+  # with the title "Airtime - offline".
+  # Logo is the station's own mark (furkaradio.com/flowerlogo.svg) on white.
+  reviewedAt: 2026-12-30
+  geo:
+    - 47.374
+    - 8.54
+  broadcaster: independent
+  name: Furka Radio
+  streamUrl: https://furkaradio.out.airtime.pro/furkaradio_a
+  bitrate: 128
+  codec: MP3
+  tags:
+    - community radio
+    - art
+    - architecture
+  favicon: stations/ch-furka-radio.png
+  faviconSource: broadcaster-site
+  homepage: https://www.furkaradio.com/
+  country: CH
+  status: icy-only
