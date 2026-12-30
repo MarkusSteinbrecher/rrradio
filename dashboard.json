@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T12:52:30.675Z",
+ "generatedAt": "2026-12-30T13:40:53.059Z",
  "counts": {
   "published": 28142,
   "curated": 14465,
@@ -1584,17 +1584,6 @@
  ],
  "automation": [
   {
-   "day": "2026-11-28",
-   "retired": 19,
-   "recovered": 63,
-   "urlSwapped": 0,
-   "logoCleared": 118,
-   "logoUpgraded": 0,
-   "logoFilled": 46,
-   "review": 0,
-   "held": false
-  },
-  {
    "day": "2026-11-29",
    "retired": 15,
    "recovered": 52,
@@ -1912,6 +1901,17 @@
    "logoFilled": 0,
    "review": 134,
    "held": false
+  },
+  {
+   "day": "2026-12-30",
+   "retired": 21,
+   "recovered": 49,
+   "urlSwapped": 0,
+   "logoCleared": 33,
+   "logoUpgraded": 1,
+   "logoFilled": 0,
+   "review": 137,
+   "held": false
   }
  ],
  "logoFill": {
@@ -1925,15 +1925,15 @@
  },
  "plays": {
   "days": 30,
-  "at": "2026-12-30T12:52:30.138Z",
-  "total": 3648,
-  "matched": 3530,
+  "at": "2026-12-30T13:40:52.555Z",
+  "total": 3650,
+  "matched": 3532,
   "unmatched": 118,
   "capped": true,
   "countries": [
    [
     "US",
-    3485
+    3487
    ],
    [
     "GB",
@@ -1945,7 +1945,7 @@
    ],
    [
     "ES",
-    679
+    681
    ],
    [
     "NL",
@@ -1972,12 +1972,12 @@
     416
    ],
    [
-    "TR",
+    "CA",
     397
    ],
    [
-    "CA",
-    394
+    "TR",
+    397
    ],
    [
     "RU",
@@ -2184,13 +2184,13 @@
    "pl-vox-dj-mix": [
     [
      "US",
-     59
+     60
     ]
    ],
    "builtin-br-bayern1": [
     [
      "ES",
-     8
+     9
     ],
     [
      "MK",
@@ -5610,7 +5610,7 @@
 ["builtin-bbc-radio-ulster","BBC Radio Ulster","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-28","api","ok","acceptable","ok",0,"ok"],
 ["builtin-bbc-radio-wales","BBC Radio Wales","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-28","api","ok","acceptable","ok",0,"ok"],
 ["builtin-br-bayern-3","Bayern 3","DE","curated","working","ok","audio/mpeg","2026-05-04",0,"","2026-12-30","api","ok","vector","ok",0,"ok"],
-["builtin-br-bayern1","Bayern 1","DE","curated","working","ok","audio/mpeg","2026-06-11",0,"","2026-12-30","api","warn","poor","ok",56,"ok"],
+["builtin-br-bayern1","Bayern 1","DE","curated","working","ok","audio/mpeg","2026-06-11",0,"","2026-12-30","api","warn","poor","ok",57,"ok"],
 ["builtin-catalunya-info","Catalunya Informació","ES","long-tail","stream-only","ok","audio/aac","2026-09-07",0,"","2026-12-28","silent","ok","acceptable","ok",0,"na"],
 ["builtin-catalunya-musica","Catalunya Música","ES","long-tail","stream-only","ok","audio/aac","2026-09-05",0,"","2026-12-26","silent","ok","acceptable","ok",0,"na"],
 ["builtin-catalunya-radio","Catalunya Ràdio","ES","long-tail","stream-only","ok","audio/aac","2026-09-08",0,"","2026-12-30","silent","ok","acceptable","ok",0,"na"],
@@ -22944,7 +22944,7 @@
 ["pl-u-radio-trance","U-RADIO TRANCE","PL","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-30","icy","bad","missing","bad",0,"na"],
 ["pl-ujot-fm","UJOT FM","PL","curated","icy-only","ok","audio/mpeg","2026-09-04",0,"","2026-12-30","icy","ok","acceptable","ok",0,"na"],
 ["pl-vibefm","VibeFM","PL","curated","icy-only","ok","audio/aacp","2026-06-11",0,"","2026-12-30","icy","ok","acceptable","ok",0,"na"],
-["pl-vox-dj-mix","VOX DJ Mix","PL","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-30","icy","ok","acceptable","ok",59,"na"],
+["pl-vox-dj-mix","VOX DJ Mix","PL","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-30","icy","ok","acceptable","ok",60,"na"],
 ["pl-vox-fm-128","VOX FM 128","PL","curated","icy-only","ok","audio/mpeg","2026-06-14",0,"","2026-12-30","icy","ok","acceptable","ok",0,"na"],
 ["pl-vox-fm-128kbps","VOX FM 128kbps","PL","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-30","icy","ok","good","ok",0,"na"],
 ["pl-vox-fm-best-lista","VOX FM BEST LISTA","PL","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-30","icy","ok","good","ok",0,"na"],
