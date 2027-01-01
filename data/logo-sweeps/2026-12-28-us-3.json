@@ -1,0 +1,287 @@
+{
+ "sweep": "2026-12-28-us-3",
+ "countries": [
+  "US"
+ ],
+ "scope": "The 406 US stations the 2026-12-28 sweep left without a logo (all still failing the logo check in origin/health-data).",
+ "method": [
+  "Retry of the own-website finder (tools/lib/logo-fill-fetch.mjs findLogoOptions) for the 358 with a non-aggregator homepage: 50 with candidates, 150 fetch-failed, 80 rejected by the guards, 78 none.",
+  "Wikimedia Commons file search for all 406 by call sign or name: 25 with hits, one square candidate (an outdated logo).",
+  "Judging on contact sheets on the dark background by two independent judges (same pick required), then the health probe on each pick."
+ ],
+ "counts": {
+  "US": {
+   "accepted": 2,
+   "rejected": 49,
+   "notFound": 355
+  }
+ },
+ "accepted": [
+  {
+   "id": "us-wted-goose-radio",
+   "url": "https://wtedradio.com/WL.png",
+   "source": "broadcaster-site",
+   "sourceUrl": "https://wtedradio.com/",
+   "via": "own website: header logo",
+   "license": "broadcaster-implicit",
+   "shows": "flying goose mark of Goose Radio"
+  },
+  {
+   "id": "us-wovv-90-1-ocracoke-radio-nc",
+   "url": "https://cdn.prod.website-files.com/681a45e9586989dd3021cbc4/68238914ae14a84cf739fa4f_OcracokeCommunityRadio-Circle-Full-Logo.svg",
+   "source": "broadcaster-site",
+   "sourceUrl": "https://www.wovv.org/",
+   "via": "own website: header logo",
+   "license": "broadcaster-implicit",
+   "shows": "Ocracoke Community Radio WOVV 90.1 FM emblem"
+  }
+ ],
+ "rejected": [
+  {
+   "id": "us-groovy-radio-60-s-and-70-s-oldies",
+   "url": "https://kvkvi.com/wp-content/uploads/fbrfg/android-chrome-256x256.png",
+   "reason": "KG letters, name mismatch"
+  },
+  {
+   "id": "us-vip-radio-dance",
+   "url": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6962396aef59ea2bed1bcf95/b34b2077d_CompDaysIcon.png",
+   "reason": "star graphic, no name"
+  },
+  {
+   "id": "us-phcc-gospel-radio",
+   "url": "https://c25.radioboss.fm/stationlogo/130.jpg?r=95",
+   "reason": "promo flyer with building photo"
+  },
+  {
+   "id": "us-noaa-weather-radio-dallas-texas-kec56",
+   "url": "https://www.weatherusa.net/android-chrome-192x192.png",
+   "reason": "generic weather globe icon"
+  },
+  {
+   "id": "us-radio-euforia-peruana",
+   "url": "https://euforiaperuana.com/wp-content/uploads/2026/06/cropped-fav-192x192.png",
+   "reason": "generic microphone clip art"
+  },
+  {
+   "id": "us-011-fm-cruise-control-road-trip-radio",
+   "url": "https://011fm.com/icons/icon-512x512.png",
+   "reason": "icon with text cut off"
+  },
+  {
+   "id": "us-pioneer-polkacast",
+   "url": "https://radionorthland.org/wp-content/plugins/pioneer-station-tools/assets/images/app-icon-512.png",
+   "reason": "generic hosting/platform icon"
+  },
+  {
+   "id": "us-the-bluegrass-jamboree",
+   "url": "https://www.thebluegrassjamboree.com/wp-content/uploads/2024/02/cropped-600x600-1-300x300.webp",
+   "reason": "'Streaming 24/7/365' graphic, no name"
+  },
+  {
+   "id": "us-wmna-106-3-fm",
+   "url": "https://virginiatalkradionetwork.com/wp-content/uploads/2026/03/logo-1.png",
+   "reason": "network logo, not station's own"
+  },
+  {
+   "id": "us-the-red-robot-radio",
+   "url": "https://asteroid.asgardius.company/static/uploads/browser_icon/192.1783305907.png",
+   "reason": "asteroid photo or another brand"
+  },
+  {
+   "id": "us-truth-fm",
+   "url": "https://www.truth.fm/wp-content/uploads/2025/11/cropped-truthFmFavicon-192x192.png",
+   "reason": "generic microphone icon"
+  },
+  {
+   "id": "us-music-tampa-bay",
+   "url": "https://img-fl.nccdn.net/android-chrome-512x512.png",
+   "reason": "placeholder globe"
+  },
+  {
+   "id": "us-ktal-lp",
+   "url": "https://www.lccommunityradio.org/uploads/4/7/7/6/47764219/screenshot-2025-01-02-184247_orig.png",
+   "reason": "volunteer flyer text"
+  },
+  {
+   "id": "us-the-miller-lights-radio",
+   "url": "https://themillerlights.com/favicon.svg",
+   "reason": "bulb icon, no name; unsure"
+  },
+  {
+   "id": "us-neon-90",
+   "url": "https://radionorthland.org/wp-content/plugins/pioneer-station-tools/assets/images/app-icon-512.png",
+   "reason": "generic hosting/platform icon"
+  },
+  {
+   "id": "us-big-rock-99-1-lewiston-id",
+   "url": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/2801/2026/05/19151727/favicon-240x240.png",
+   "reason": "news site logo"
+  },
+  {
+   "id": "us-kirtang-pirate-radio",
+   "url": "https://server.kirtangpirateradio.com/static/icons/production/192.png",
+   "reason": "platform icon or album art"
+  },
+  {
+   "id": "us-kglo",
+   "url": "https://kglonews.com/assets/01m4rpfjwbefc5hsvga0peg0z6.svg",
+   "reason": "generic burst icon"
+  },
+  {
+   "id": "us-ycradio",
+   "url": "https://www.york.cuny.edu/android-chrome-192x192.png",
+   "reason": "cardinal shield, no name; unsure"
+  },
+  {
+   "id": "us-kabl-960",
+   "url": "https://img1.wsimg.com/isteam/ip/static/pwa-app/logo-default.png/:/rs=w:512,h:512,m",
+   "reason": "house icon"
+  },
+  {
+   "id": "us-airstream-fm",
+   "url": "https://a7.asurahosting.com/static/icons/production/192.png",
+   "reason": "platform icon"
+  },
+  {
+   "id": "us-24-7-vapor-funk-radio-ogg",
+   "url": "https://radio.zelerk.com/static/uploads/browser_icon/192.1750203759.png",
+   "reason": "generic note icon or record label art"
+  },
+  {
+   "id": "us-kix-101-1",
+   "url": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/1330/2020/03/06124742/cropped-cropped-KIX-Vector-32x32-18-192x192.jpg",
+   "reason": "too blurry"
+  },
+  {
+   "id": "us-24-7-chiptune-radio",
+   "url": "https://radio.zelerk.com/static/uploads/browser_icon/192.1750203759.png",
+   "reason": "generic note icon or artwork"
+  },
+  {
+   "id": "us-carlos-aczel-zapata-martinez",
+   "url": "https://koolradiohd.com/wp-content/uploads/2026/10/cropped-menu_logo-192x192.png",
+   "reason": "cropped unrelated logo"
+  },
+  {
+   "id": "us-edmcolorado-com-radio",
+   "url": "https://edmco.s3.us-west-1.amazonaws.com/monthly_2025_08/android-chrome-512x512.png?v=1754952080",
+   "reason": "Colorado flag mark only"
+  },
+  {
+   "id": "us-a-m-ambient",
+   "url": "https://amambient.com/icon/192.png",
+   "reason": "abstract graphic, no legible name"
+  },
+  {
+   "id": "us-ksfo-560-am-san-francisco-ca",
+   "url": "https://media-cdn.socastsrm.com/uploads/station/3143/squareIcon.png?r=87921",
+   "reason": "wide strip, shows 810 rather than 560"
+  },
+  {
+   "id": "us-dc-naat-radio",
+   "url": "https://www.dcnaatradio.com/assets/img/logo.png",
+   "reason": "logo cut off at right edge"
+  },
+  {
+   "id": "us-altrockisdead-com",
+   "url": "https://img1.wsimg.com/isteam/ip/db2cd4ce-8b31-41a4-8b5c-82c644b078ed/favicon/be0f2a6a-00fb-4bae-97d7-4cc37c6d1b92.png/:/rs=w:512,h:512,m",
+   "reason": "bird photo"
+  },
+  {
+   "id": "us-kjbi-100-1-the-eagle",
+   "url": "https://media-cdn.socastsrm.com/uploads/station/2300/squareIcon.png?r=102076",
+   "reason": "news site logo"
+  },
+  {
+   "id": "us-freshradio-mp3",
+   "url": "https://hope1032.com.au/wp-content/uploads/sites/2/2026/11/hope-1032-logo-696x696-1.png",
+   "reason": "different station (hope 103.2)"
+  },
+  {
+   "id": "us-kmjo-duke-fm-104-7-hope-nd",
+   "url": "https://media-cdn.socastsrm.com/uploads/station/2105/squareIcon.png?r=57823",
+   "reason": "different station (KFGO), near invisible"
+  },
+  {
+   "id": "us-wesm-91-3-princess-anne-md",
+   "url": "https://wesm913.org/wp-content/uploads/2026/10/cropped-wesm913.org_-1-192x192.png",
+   "reason": "unrelated ORG leaf"
+  },
+  {
+   "id": "us-yes-fm-toledo-oh-89-7",
+   "url": "https://cdnrf.securenetsystems.net/file_radio/stations_large/YESFM/mobile/v7/icon_1024.png",
+   "reason": "thumbs-up graphic"
+  },
+  {
+   "id": "us-kala-88-5-the-stinger-st-ambrose-univ-davenport-",
+   "url": "https://sau.edu/media/content-assets/images/staff-headshots/sau-employee.webp",
+   "reason": "university crest"
+  },
+  {
+   "id": "us-70-s-classics",
+   "url": "https://www.70ps.com/resources/logo-lg.png",
+   "reason": "generic vinyl clip art"
+  },
+  {
+   "id": "us-wpgu",
+   "url": "https://cdn.sanity.io/images/58fy606a/production/90d4dc19bf6949c9c9a00f89d1f2bf06109937aa-720x504.svg",
+   "reason": "generic waveform icon"
+  },
+  {
+   "id": "us-radio-onionring",
+   "url": "https://radio.onionring.rocks/static/icons/production/192.png",
+   "reason": "platform or generic note icon"
+  },
+  {
+   "id": "us-thebest-fm",
+   "url": "https://thebest.fm/icona-512.png",
+   "reason": "generic pulse icon"
+  },
+  {
+   "id": "us-wqnr-99-9-kate-fm-auburn-tallassee",
+   "url": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/1647/2021/04/12200229/logo-tiger.svg",
+   "reason": "different station (The Tiger 93.9)"
+  },
+  {
+   "id": "us-team-shrimp-radio",
+   "url": "https://radio.teamshrimp.com/static/icons/production/android-chrome-256x256.png",
+   "reason": "platform icon"
+  },
+  {
+   "id": "us-kwon-am-1400",
+   "url": "https://bloximages.chicago2.vip.townnews.com/bartlesvilleradio.com/content/tncms/custom/image/b27351a9-2736-470f-85ac-191333646896.png?resize=600%2C605",
+   "reason": "multi-station banner"
+  },
+  {
+   "id": "us-will-am-580-urbana-il",
+   "url": "https://will.illinois.edu/touch-icon-512x512.png",
+   "reason": "university logo"
+  },
+  {
+   "id": "us-wjtq-jet-100-7-pensacola-fl",
+   "url": "https://media-cdn.socastsrm.com/uploads/station/3242/squareIcon.png?r=95337",
+   "reason": "black lettering near invisible on dark"
+  },
+  {
+   "id": "us-ksfl-lp-99-1-portland-radio-project-or",
+   "url": "https://prp.fm/wp-content/uploads/2022/09/PFP-sound-bars-favicon-192.jpg",
+   "reason": "equalizer bars, no name"
+  },
+  {
+   "id": "us-wbta-1490-100-1-batavia-ny",
+   "url": "https://wbtai.com/wp-content/uploads/2017/07/logo.png",
+   "reason": "hotlink placeholder"
+  },
+  {
+   "id": "us-wnta-sports-fan-radio-1330-rockford-il",
+   "url": "https://www.sportsfanradio1330.com/themes/custom/forest/images/logo/logo-161.svg",
+   "reason": "generic arcs icon"
+  },
+  {
+   "id": "us-wxma",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/WXMA-FM-Logo-2018_SQUARE.jpg/960px-WXMA-FM-Logo-2018_SQUARE.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reason": "Jack FM brand, no call sign visible; unsure"
+  }
+ ],
+ "notFound": "unchanged from data/logo-sweeps/2026-12-28-us.json for the 355 stations not listed above"
+}

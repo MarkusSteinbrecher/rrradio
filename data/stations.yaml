@@ -76715,8 +76715,11 @@
   streamUrl: https://s4.radio.co/s3c11c85d6/listen
   bitrate: 320
   codec: MP3
-  favicon: https://global.discourse-cdn.com/standard10/uploads/wysterialane/original/1X/59caf3d0647322357405ad3229a5cee1a0312770.png
-  faviconSource: radio-browser
+  favicon: "https://wtedradio.com/WL.png"
+  faviconSource: broadcaster-site
+  faviconSourceUrl: "https://wtedradio.com/"
+  faviconSourceType: cdn
+  faviconLicense: broadcaster-implicit
   homepage: https://www.wtedradio.com/
   country: US
   status: icy-only
@@ -508982,6 +508985,11 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-06-10, analyzer-ok)
 - id: us-wovv-90-1-ocracoke-radio-nc
+  favicon: "https://cdn.prod.website-files.com/681a45e9586989dd3021cbc4/68238914ae14a84cf739fa4f_OcracokeCommunityRadio-Circle-Full-Logo.svg"
+  faviconSource: broadcaster-site
+  faviconSourceUrl: "https://www.wovv.org/"
+  faviconSourceType: cdn
+  faviconLicense: broadcaster-implicit
   faviconBlocked: true
   faviconBlockedBy: station-probe
   faviconBlockedReason: HTTP 404 ×6 · 2026-10-23→2026-11-20
