@@ -18477,6 +18477,10 @@
   country: ID
   status: icy-only
 - id: id-cnn
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: timeout ×5 · 2026-12-28→2027-01-01 · edge agrees
   favicon: "https://cdn.cnnindonesia.com/cnnid/mobile/images/logo__cnn.png?v=12.3.4"
   faviconSource: broadcaster-site
   stationuuid: aa3cee2f-df72-11e8-a9cc-52543be04c81
@@ -18494,7 +18498,7 @@
     - indonesian
   homepage: https://www.cnnindonesia.com/
   country: ID
-  status: stream-only
+  status: broken
 - id: id-hardrock-876
   favicon: "https://assets-static.therockinlife.com/wp-content/uploads/2024/12/TRL-LOGO-2024-01.png"
   faviconSource: radio-browser
@@ -75563,10 +75567,6 @@
   changeuuid: 5707ce0e-f866-42de-9886-ad01e46c4e9f
   reviewedAt: 2026-05-04
 - id: us-retrostrange-radio1
-  brokenSince: 2026-12-07
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: tls ×5 · 2026-12-03→2026-12-07 · edge agrees
   tags: [old time radio, science fiction]
   broadcaster: independent
   name: RetroStrange Radio1
@@ -75577,7 +75577,7 @@
   faviconSource: broadcaster-site
   homepage: https://retrostrange.com/radio1/
   country: US
-  status: broken
+  status: stream-only
   stationuuid: 9abfbbee-abd5-4a50-a5db-84a419779369
   changeuuid: bf75dc17-4485-471f-a052-7083f557b805
   reviewedAt: 2026-05-04
@@ -81748,10 +81748,6 @@
   changeuuid: ce30db2e-49b7-4daa-a402-37bf7c7da585
   reviewedAt: 2026-05-04
 - id: us-retrostrange-radio2
-  brokenSince: 2026-12-13
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: tls ×5 · 2026-12-09→2026-12-13 · edge agrees
   tags: [20th century, big band, jazz, old time radio, public domain, ragtime]
   broadcaster: independent
   name: RetroStrange Radio2
@@ -81762,7 +81758,7 @@
   faviconSource: broadcaster-site
   homepage: https://retrostrange.com/radio2/
   country: US
-  status: broken
+  status: stream-only
   stationuuid: 8f2b82b0-b3d8-4828-8952-e038a012e205
   changeuuid: e2c06324-70e1-44c3-b5c9-b93a72ab1b6b
   reviewedAt: 2026-05-04
@@ -129133,14 +129129,15 @@
   changeuuid: 31fc6202-ea63-4990-bcec-7200a8ebe742
   reviewedAt: 2026-05-04
 - id: es-ibiza-sonica
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: not-image ×3 · 2026-12-18→2027-01-01
   tags: [chill, electronic]
   broadcaster: independent
   name: Ibiza Sonica
   streamUrl: https://ibizasonica.streaming-pro.com:8000/ibizasonica
   bitrate: 128
   codec: MP3
-  favicon: https://ibizasonica.com/favicon.ico
-  faviconSource: broadcaster-site
   homepage: https://ibizasonica.com/
   country: ES
   status: stream-only
@@ -142557,14 +142554,15 @@
   changeuuid: a1659592-8d74-48df-a140-fcc83e9e36e5
   reviewedAt: 2026-05-04
 - id: nl-nu-radio
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: not-image ×3 · 2026-12-18→2027-01-01
   tags: [local news, news, pop, rock]
   broadcaster: independent
   name: NU Radio
   streamUrl: https://a7.asurahosting.com:7550/radio.mp3
   bitrate: 320
   codec: AAC
-  favicon: https://nuradio.nl/wp-content/uploads/2025/07/NU.png
-  faviconSource: broadcaster-site
   homepage: https://nuradio.nl/
   country: NL
   status: stream-only
@@ -171266,11 +171264,9 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: id-joss-885-am
-  favicon: "https://swadesifm.com/logo.png"
-  faviconSource: broadcaster-site
-  faviconSourceUrl: "https://swadesifm.com/"
-  faviconSourceType: cdn
-  faviconLicense: broadcaster-implicit
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: not-image ×3 · 2026-12-18→2027-01-01
   broadcaster: independent
   name: "Joss 885 AM"
   streamUrl: https://stream.swadesifm.com/radio/8000/radio.mp3
@@ -172490,10 +172486,6 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: id-suara-gracia-fm
-  brokenSince: 2026-12-22
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 404 ×3 · 2026-12-20→2026-12-22
   favicon: "https://suaragraciafm.com/assets-radio/img/icons-radio/apple-icon-180x180.png"
   faviconSource: broadcaster-site
   broadcaster: independent
@@ -172503,7 +172495,7 @@
   codec: AAC
   homepage: https://www.suaragraciafm.com/
   country: ID
-  status: broken
+  status: stream-only
   stationuuid: 9e314a21-e7d5-4846-afde-84bf40b9c786
   changeuuid: fabfb937-d22a-4778-a2bf-7aa998b18aa4
   reviewedAt: "2026-05-04"
@@ -214580,10 +214572,6 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: br-radio-jornal-de-recife-90-3-fm
-  brokenSince: 2026-12-27
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 404 ×3 · 2026-12-25→2026-12-27
   tags: [jornalismo(all news)]
   broadcaster: independent
   name: Rádio Jornal de Recife 90.3 FM
@@ -214593,7 +214581,7 @@
   faviconSource: radio-browser
   homepage: "https://radiojornal.com.br/"
   country: BR
-  status: broken
+  status: stream-only
   stationuuid: 70d46b47-0f0e-4f37-a14a-310e5a06e23b
   changeuuid: 42d7582e-8a3a-41e1-8261-8729881848f8
   reviewedAt: "2026-05-04"
@@ -216699,10 +216687,6 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: mx-la-grupera-puebla-89-3-fm-xhnp-fm-cinco-radio-pu
-  brokenSince: 2026-12-23
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 503 ×5 · 2026-12-19→2026-12-23 · edge agrees
   tags: ["89.3", 89.3 fm, cinco radio, entretenimiento, estación, fm, grupera, grupero]
   favicon: "https://i0.wp.com/cincoradio.com.mx/wp-content/uploads/2026/01/favicon-01.png?fit=97%2C180&#038;ssl=1"
   faviconSource: broadcaster-api
@@ -216713,7 +216697,7 @@
   codec: MP3
   homepage: "http://cincoradio.com.mx/"
   country: MX
-  status: broken
+  status: stream-only
   stationuuid: 6cc8d331-aff9-4d0e-8c95-2f3e821b7aa6
   changeuuid: 8becc95a-6fc1-4174-b0d2-f69dbe3fd9d3
   reviewedAt: "2026-05-04"
@@ -217497,6 +217481,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: mx-la-bestia-grupera-leon-90-3-fm-xhml-fm-grupo-aud
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 502 ×5 · 2026-12-28→2027-01-01 · edge agrees
   favicon: stations/mx-la-bestia-grupera-leon-90-3-fm-xhml-fm-grupo-aud.png
   faviconSourceUrl: "https://audioramabajio.mx/wp-content/uploads/2023/12/Logo.svg"
   faviconSource: broadcaster-site
@@ -217508,7 +217496,7 @@
   codec: MP3
   homepage: "http://www.audioramabajio.mx/labestiagrupera/"
   country: MX
-  status: stream-only
+  status: broken
   stationuuid: fc028fd6-7e01-49d0-8c40-79f3e89ebfde
   changeuuid: 7e7ba4d8-6513-4cda-b985-0cc65cb411fa
   reviewedAt: "2026-05-04"
@@ -219351,6 +219339,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: mx-la-bestia-grupera-mexicali-92-3-fm-xh-40653893
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 502 ×5 · 2026-12-28→2027-01-01 · edge agrees
   tags: ["92.3", 92.3 fm, baja california, banda, banda norteña, banda tradicional, estación, fm]
   broadcaster: independent
   name: "La Bestia Grupera (Mexicali) - 92.3 FM - XHMMF-FM - Grupo Audiorama Comunicaciones - Mexicali, BC"
@@ -219359,7 +219351,7 @@
   codec: MP3
   homepage: "https://www.audioramabc.com/labestiamexicali/"
   country: MX
-  status: stream-only
+  status: broken
   stationuuid: 40653893-fc1d-4e6e-8b42-191d2ffc5517
   changeuuid: e479e6b0-ef75-4cf1-a4fb-e73505bb8b4f
   reviewedAt: "2026-05-04"
@@ -221666,6 +221658,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: mx-buenisiima-ciudad-de-mexico-1530-am-xeur-am-grup
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 502 ×5 · 2026-12-28→2027-01-01 · edge agrees
   tags: [1530 am, am, américa, buenisiima, cdmx, ciudad de méxico, entretenimiento, español]
   broadcaster: independent
   name: Buenisiima (Ciudad de México) - 1530 AM - XEUR-AM - Grupo Audiorama Comunicaciones / Radiorama - Ciudad de México
@@ -221674,7 +221670,7 @@
   codec: MP3
   homepage: "http://www.radioramavm.mx/buenisima/"
   country: MX
-  status: stream-only
+  status: broken
   stationuuid: 53689861-87c9-4be7-8f00-dcd7178ab83a
   changeuuid: 05f59f4c-510b-4f1a-8bbb-e1fe6f390b13
   reviewedAt: "2026-05-04"
@@ -222094,6 +222090,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: mx-los40-leon-93-1-fm-xherz-fm-grupo-audiorama-comu
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 502 ×5 · 2026-12-28→2027-01-01 · edge agrees
   faviconBlocked: true
   faviconBlockedBy: station-probe
   faviconBlockedReason: HTTP 404 ×9 · 2026-09-14→2026-11-02
@@ -222105,7 +222105,7 @@
   codec: MP3
   homepage: "http://www.audioramabajio.mx/los40/"
   country: MX
-  status: stream-only
+  status: broken
   stationuuid: a159a945-4aa9-4ed9-b6e0-610a6454e450
   changeuuid: 17d2221c-2886-4173-8fb6-59abc5402929
   reviewedAt: "2026-05-04"
@@ -223590,6 +223590,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: mx-ky-guadalajara-94-7-fm-xhdk-fm-grupo-audiorama-c
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 502 ×5 · 2026-12-28→2027-01-01 · edge agrees
   tags: [94.7 fm, américa, entretenimiento, español, estación, fm, gdl, grupo audiorama comunicaciones]
   broadcaster: independent
   name: "KY (Guadalajara) - 94.7 FM - XHDK-FM - Grupo Audiorama Comunicaciones - Guadalajara, Jalisco"
@@ -223598,7 +223602,7 @@
   codec: MP3
   homepage: "https://www.audiorama.mx/estacion/ky/guadalajara/94.7FM"
   country: MX
-  status: stream-only
+  status: broken
   stationuuid: 08a10fd1-3427-43fb-ab03-b53c93516f7c
   changeuuid: ec4ba77d-fb20-4f96-81ea-6e20e38a81f1
   reviewedAt: "2026-05-04"
@@ -223891,6 +223895,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: mx-la-bestia-grupera-cordoba-96-1-fm-xhsic-fm-radio
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 502 ×5 · 2026-12-28→2027-01-01 · edge agrees
   tags: ["96.1", 96.1 fm, banda, banda norteña, banda tradicional, córdoba, español, estación]
   favicon: "https://www.radiorama.mx/images/favicon.ico"
   faviconSource: broadcaster-site
@@ -223901,7 +223909,7 @@
   codec: MP3
   homepage: "https://www.radiorama.mx/aradios.php?id=249"
   country: MX
-  status: stream-only
+  status: broken
   stationuuid: 09b330c6-5adb-4bb4-bc1e-8d2037113599
   changeuuid: 4459d378-0b5c-48b4-9ed9-e2529906b684
   reviewedAt: "2026-05-04"
@@ -224323,6 +224331,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: mx-super-puerto-penasco-93-5-fm-xhppo-fm-grupo-audi
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 502 ×5 · 2026-12-28→2027-01-01 · edge agrees
   broadcaster: independent
   name: "SUPER (Puerto Peñasco) - 93.5 FM - XHPPO-FM - Grupo Audiorama Comunicaciones - Puerto Peñasco, SO"
   streamUrl: https://ss1.audiorama.com.mx:6662/
@@ -224330,7 +224342,7 @@
   codec: MP3
   homepage: "http://www.audioramasonora.mx/super/"
   country: MX
-  status: stream-only
+  status: broken
   stationuuid: e46fa1f3-0b28-49cb-b6db-3aab0e455e70
   changeuuid: a8252f7b-95e9-43d9-acdb-8f2b1174c14a
   reviewedAt: "2026-05-04"
@@ -227090,6 +227102,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: mx-love-fm-chihuahua-90-1-fm-xhua-fm-gru-e977faa1
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 502 ×5 · 2026-12-28→2027-01-01 · edge agrees
   tags: [90.1 fm, américa, balada pop, balada romántica, chihuahua, chihuahua city, entretenimiento, español]
   broadcaster: independent
   name: "Love FM (Chihuahua) - 90.1 FM - XHUA-FM - Grupo Audiorama Comunicaciones - Chihuahua, Chihuahua"
@@ -227098,7 +227114,7 @@
   codec: MP3
   homepage: "https://www.audiorama.mx/estacion/love-fm/chihuahua/90.1FM"
   country: MX
-  status: stream-only
+  status: broken
   stationuuid: e977faa1-6707-4e93-a538-275304c797dd
   changeuuid: dca17a5e-25f3-41e6-a450-247919af80f8
   reviewedAt: "2026-05-04"
@@ -228879,6 +228895,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: mx-la-kebuena-95-5-colima-95-5-fm-xhcmm-fm-95-5-fm-
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: refused ×3 · 2026-12-30→2027-01-01
   tags: [95.5 fm, américa, banda, coalcomán, colima, entretenimiento, español, estación]
   broadcaster: independent
   name: "LA KEBUENA 95.5 (Colima) - 95.5 FM - XHCMM-FM - 95.5 FM - Luna Medios - Coalcomán, Michoacán"
@@ -228889,7 +228909,7 @@
   faviconSource: radio-browser
   homepage: "https://www.kebuena.com.mx/"
   country: MX
-  status: stream-only
+  status: broken
   stationuuid: 277ce438-620c-4028-ae65-a90aae0fe28d
   changeuuid: 7e60ea5c-f90c-4db8-a1b0-d162c1287cc7
   reviewedAt: "2026-05-04"
@@ -230904,6 +230924,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: mx-la-bestia-grupera-puerto-penasco-93-5-fm
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: dns ×3 · 2026-12-30→2027-01-01
   faviconBlocked: true
   tags: [banda, banda norteña, cumbia, cumbias, grupera, grupero, grupo audiorama comunicaciones, la bestia grupera]
   broadcaster: independent
@@ -230913,7 +230937,7 @@
   codec: MP3
   homepage: "https://www.audiorama.mx/"
   country: MX
-  status: stream-only
+  status: broken
   stationuuid: ebb01a58-dab1-4553-9769-e635e1066b13
   changeuuid: c2a95207-b1a7-40bb-ace5-cea65f6af511
   reviewedAt: "2026-05-04"
@@ -232375,6 +232399,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: mx-radio-lobo-88-1-bajio-88-1-fm-xhre-fm-grupo-rada
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: tls ×5 · 2026-12-28→2027-01-01 · edge agrees
   tags: [88.1 fm, 920 am, am, américa, bajío, banda, celaya, combo]
   broadcaster: independent
   name: "RADIO LOBO 88.1 (Bajío) - 88.1 FM - XHRE-FM - Grupo Radar - Celaya, Guanajuato"
@@ -232386,7 +232414,7 @@
   faviconLicense: broadcaster-implicit
   homepage: "https://radiolobobajio.mx/"
   country: MX
-  status: stream-only
+  status: broken
   stationuuid: ecf71a22-b866-4122-bfc6-5a0d774bc4ea
   changeuuid: 7592e3fb-e6e5-433a-85ad-9ca074204107
   reviewedAt: "2026-05-04"
@@ -243058,10 +243086,6 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ve-circuito-dinamica-103-3-fm
-  brokenSince: 2026-12-09
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: HTTP 404 ×3 · 2026-12-07→2026-12-09
   tags: [baladas en ingles, entretenimiento, music, música variada, retro]
   broadcaster: independent
   name: CIRCUITO DINAMICA 103.3 FM
@@ -243072,7 +243096,7 @@
   faviconSource: broadcaster-site
   homepage: https://www.circuitodinamica.com/anzoategui/
   country: VE
-  status: broken
+  status: stream-only
   stationuuid: ce766907-60e0-4485-b343-ffec0fe89bd5
   changeuuid: 5c60058e-c9b7-47e8-80c6-fb24441ae68d
   reviewedAt: "2026-05-04"
@@ -243504,6 +243528,10 @@
 
 # Auto-imported from Radio Browser (2026-05-04)
 - id: ve-radio-petrolera
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: refused ×3 · 2026-12-30→2027-01-01
   faviconBlocked: true
   faviconBlockedBy: station-probe
   faviconBlockedReason: not-image ×8 · 2026-09-16→2026-11-04
@@ -243515,7 +243543,7 @@
   codec: AAC+
   homepage: https://radiopetrolera.com/
   country: VE
-  status: stream-only
+  status: broken
   stationuuid: ad49b893-2423-47e2-b8b9-bc23d02d4a45
   changeuuid: dc595e88-9fd0-474e-96dd-f0634085cb87
   reviewedAt: "2026-05-04"
@@ -287459,14 +287487,15 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: ru-sputnik-256
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: dns ×3 · 2026-12-18→2027-01-01
   source: radio-browser
   broadcaster: independent
   name: Радио Sputnik (Россия) 256 кбит/с
   streamUrl: "https://icecast-rian.cdnvideo.ru/voicerushi"
   bitrate: 256
   codec: MP3
-  favicon: "https://cdnn21.img.ria.ru/i/favicons/radiosputnik/apple-touch-icon.png"
-  faviconSource: radio-browser
   homepage: "https://ria.ru/radio"
   country: RU
   geo: [0, 0]
@@ -293510,10 +293539,9 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: ru-101-ru-enigmatic
-  favicon: "https://cdn2.101.ru/proxy/vardata/modules/channel/image/8700bf0eb42cee25219de44034753570.jpg?w=600&h=600&pos=center&q=100"
-  faviconSource: broadcaster-site
-  faviconSourceUrl: "https://101.ru/radio/channel/175"
-  faviconLicense: broadcaster-implicit
+  faviconBlocked: true
+  faviconBlockedBy: station-probe
+  faviconBlockedReason: HTTP 404 ×3 · 2026-12-18→2027-01-01
   source: radio-browser
   broadcaster: independent
   name: 101 ru enigmatic
@@ -336347,10 +336375,6 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: cn-station-d063d8b6
-  brokenSince: 2026-12-23
-  brokenFrom: stream-only
-  brokenBy: station-probe
-  brokenReason: timeout ×5 · 2026-12-19→2026-12-23 · edge agrees
   source: radio-browser
   broadcaster: independent
   name: 烟台音乐广播
@@ -336360,7 +336384,7 @@
   homepage: "http://www.yantaitv.cn/"
   country: CN
   geo: [0, 0]
-  status: broken
+  status: stream-only
   stationuuid: d063d8b6-e0cc-45e5-a94d-76a917286d88
   changeuuid: 3956b38b-8433-475b-8292-34b82dea5a12
   reviewedAt: 2026-05-21
@@ -340941,6 +340965,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: mx-love-fm-guanajuato-101-5-fm-xhvlo-fm-grupo-audio-764c1577
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: HTTP 502 ×5 · 2026-12-28→2027-01-01 · edge agrees
   source: radio-browser
   broadcaster: independent
   name: "Love FM (Guanajuato) - 101.5 FM - XHVLO-FM - Grupo Audiorama Comunicaciones - Guanajuato, GT"
@@ -340951,7 +340979,7 @@
   homepage: "https://www.radiorama.mx/aradios.php?id=129"
   country: MX
   geo: [21.0168, -101.2535]
-  status: stream-only
+  status: broken
   stationuuid: 764c1577-927b-42b9-a0d5-bfff5986ebbe
   changeuuid: 0c355b70-23a2-43ed-8b44-dd382944e0a7
   reviewedAt: 2026-05-21
@@ -365917,6 +365945,10 @@
 
 # Auto-imported from Radio Browser playable sweep (2026-05-21, analyzer-ok)
 - id: uy-radio-fm-99-1
+  brokenSince: 2027-01-01
+  brokenFrom: stream-only
+  brokenBy: station-probe
+  brokenReason: refused ×3 · 2026-12-30→2027-01-01
   source: radio-browser
   broadcaster: independent
   name: Radio Fm 99.1
@@ -365929,7 +365961,7 @@
   homepage: "https://www.radiofm991.com/"
   country: UY
   geo: [0, 0]
-  status: stream-only
+  status: broken
   stationuuid: 7384f164-b739-44b3-8533-24efc7c2c8c8
   changeuuid: a20cda5a-8f81-47cf-b140-0bdde5abf36d
   reviewedAt: 2026-05-21
