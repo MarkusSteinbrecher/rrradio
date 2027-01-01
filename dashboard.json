@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T13:44:31.205Z",
+ "generatedAt": "2027-01-01T14:30:35.019Z",
  "counts": {
   "published": 28135,
   "curated": 14465,
@@ -1584,17 +1584,6 @@
  ],
  "automation": [
   {
-   "day": "2026-11-30",
-   "retired": 15,
-   "recovered": 53,
-   "urlSwapped": 0,
-   "logoCleared": 132,
-   "logoUpgraded": 0,
-   "logoFilled": 34,
-   "review": 1,
-   "held": false
-  },
-  {
    "day": "2026-12-02",
    "retired": 11,
    "recovered": 60,
@@ -1912,6 +1901,17 @@
    "logoFilled": 0,
    "review": 137,
    "held": false
+  },
+  {
+   "day": "2027-01-01",
+   "retired": 15,
+   "recovered": 48,
+   "urlSwapped": 0,
+   "logoCleared": 26,
+   "logoUpgraded": 0,
+   "logoFilled": 0,
+   "review": 138,
+   "held": false
   }
  ],
  "logoFill": {
@@ -1925,15 +1925,15 @@
  },
  "plays": {
   "days": 30,
-  "at": "2027-01-01T13:44:30.828Z",
-  "total": 3550,
-  "matched": 3441,
+  "at": "2027-01-01T14:30:34.593Z",
+  "total": 3555,
+  "matched": 3446,
   "unmatched": 109,
   "capped": true,
   "countries": [
    [
     "US",
-    3625
+    3628
    ],
    [
     "GB",
@@ -1941,7 +1941,7 @@
    ],
    [
     "DE",
-    787
+    794
    ],
    [
     "ES",
@@ -1965,7 +1965,7 @@
    ],
    [
     "CN",
-    430
+    432
    ],
    [
     "PL",
@@ -1977,7 +1977,7 @@
    ],
    [
     "CA",
-    383
+    385
    ],
    [
     "CZ",
@@ -2183,6 +2183,28 @@
      64
     ]
    ],
+   "builtin-br-bayern1": [
+    [
+     "ES",
+     9
+    ],
+    [
+     "CN",
+     6
+    ],
+    [
+     "DE",
+     6
+    ],
+    [
+     "US",
+     5
+    ],
+    [
+     "CH",
+     4
+    ]
+   ],
    "builtin-bbc-radio-1": [
     [
      "RU",
@@ -2203,28 +2225,6 @@
     [
      "NL",
      5
-    ]
-   ],
-   "builtin-br-bayern1": [
-    [
-     "ES",
-     9
-    ],
-    [
-     "CN",
-     6
-    ],
-    [
-     "DE",
-     5
-    ],
-    [
-     "US",
-     5
-    ],
-    [
-     "CH",
-     4
     ]
    ],
    "in-bollywoodmix": [
@@ -2399,10 +2399,18 @@
      3
     ]
    ],
-   "us-1-oldies": [
+   "builtin-fip": [
     [
-     "ES",
-     22
+     "DE",
+     10
+    ],
+    [
+     "US",
+     5
+    ],
+    [
+     "RS",
+     3
     ]
    ]
   }
@@ -5580,7 +5588,7 @@
 ["builtin-bbc-radio-ulster","BBC Radio Ulster","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-28","api","ok","acceptable","ok",0,"ok"],
 ["builtin-bbc-radio-wales","BBC Radio Wales","GB","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2026-12-28","api","ok","acceptable","ok",0,"ok"],
 ["builtin-br-bayern-3","Bayern 3","DE","curated","working","ok","audio/mpeg","2026-05-04",0,"","2027-01-01","api","ok","vector","ok",0,"ok"],
-["builtin-br-bayern1","Bayern 1","DE","curated","working","ok","audio/mpeg","2026-06-11",0,"","2027-01-01","api","warn","poor","ok",52,"ok"],
+["builtin-br-bayern1","Bayern 1","DE","curated","working","ok","audio/mpeg","2026-06-11",0,"","2027-01-01","api","warn","poor","ok",53,"ok"],
 ["builtin-catalunya-info","Catalunya Informació","ES","long-tail","stream-only","ok","audio/aac","2026-09-07",0,"","2026-12-28","silent","ok","acceptable","ok",0,"na"],
 ["builtin-catalunya-musica","Catalunya Música","ES","long-tail","stream-only","ok","audio/aac","2026-09-05",0,"","2026-12-26","silent","ok","acceptable","ok",0,"na"],
 ["builtin-catalunya-radio","Catalunya Ràdio","ES","long-tail","stream-only","ok","audio/aac","2026-09-08",0,"","2026-12-30","silent","ok","acceptable","ok",0,"na"],
@@ -5595,7 +5603,7 @@
 ["builtin-dr-p5","DR P5 København","DK","long-tail","stream-only","ok","application/x-mpegurl","2026-05-04",0,"","2026-12-30","none","ok","good","ok",0,"na"],
 ["builtin-dr-p6-beat","DR P6 BEAT","DK","curated","stream-only","ok","application/x-mpegurl","2026-05-04",0,"","2027-01-01","none","ok","good","ok",0,"na"],
 ["builtin-dr-p8-jazz","DR P8 JAZZ","DK","long-tail","stream-only","ok","application/x-mpegurl","2026-05-04",0,"","2026-12-28","none","ok","good","ok",0,"na"],
-["builtin-fip","FIP","FR","curated","working","ok","audio/aac","2026-05-04",0,"","2027-01-01","api","ok","good","ok",24,"ok"],
+["builtin-fip","FIP","FR","curated","working","ok","audio/aac","2026-05-04",0,"","2027-01-01","api","ok","good","ok",25,"ok"],
 ["builtin-fip-electro","FIP Electro","FR","curated","working","ok","audio/aac","2026-05-04",0,"","2027-01-01","api","ok","good","ok",0,"ok"],
 ["builtin-fip-groove","FIP Groove","FR","curated","working","ok","audio/aac","2026-05-04",0,"","2027-01-01","api","ok","good","ok",8,"ok"],
 ["builtin-fip-jazz","FIP Jazz","FR","curated","working","ok","audio/aac","2026-05-04",0,"","2027-01-01","api","ok","good","ok",3,"ok"],
@@ -5764,7 +5772,7 @@
 ["ca-70-80-90-italia-d-autore","70 80 90 ITALIA D'AUTORE","CA","curated","icy-only","ok","audio/mpeg; charset=utf-8","2026-06-11",0,"","2027-01-01","icy","ok","good","ok",0,"na"],
 ["ca-70-80-90-vibrazioni-rock-radio","70 80 90 Vibrazioni Rock Radio","CA","curated","icy-only","ok","audio/mpeg; charset=utf-8","2026-06-11",0,"","2027-01-01","icy","ok","good","ok",0,"na"],
 ["ca-70s-80s-90s-rdmix-network","# 70s 80s 90s RdMix Network","CA","curated","icy-only","ok","audio/mpeg","2026-12-29",0,"","2027-01-01","icy","ok","acceptable","ok",0,"na"],
-["ca-80-s-new-wave-radio","80's New Wave Radio","CA","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2027-01-01","icy","ok","good","ok",3,"na"],
+["ca-80-s-new-wave-radio","80's New Wave Radio","CA","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2027-01-01","icy","ok","good","ok",0,"na"],
 ["ca-88-9-shine-fm","88.9 Shine FM","CA","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-31","icy","ok","good","ok",0,"na"],
 ["ca-92-citi-fm","92 CITI FM","CA","long-tail","stream-only","ok","audio/aac","2026-06-11",0,"","2026-12-28","icy","bad","missing","ok",0,"na"],
 ["ca-93-7-jr-country-vancouver-bc","93.7 JR Country - Vancouver, BC","CA","long-tail","stream-only","ok","audio/aacp","2026-06-11",0,"","2026-12-31","silent","ok","acceptable","ok",0,"na"],
@@ -6866,7 +6874,7 @@
 ["ch-srf1-regionaljournal-zurich-schaffhausen","SRF1 Regionaljournal Zürich-Schaffhausen","CH","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2027-01-01","icy","ok","acceptable","ok",0,"na"],
 ["ch-sunshine-radio-switzerland","Sunshine Radio (Switzerland)","CH","curated","working","ok","audio/mpeg","2026-06-14",0,"","2027-01-01","api","ok","good","ok",0,"ok"],
 ["ch-swiss-groove","SWISS GROOVE","CH","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-29","icy","ok","vector","ok",11,"na"],
-["ch-ta-radio","Ta Radio","CH","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2027-01-01","icy","ok","acceptable","ok",0,"na"],
+["ch-ta-radio","Ta Radio","CH","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2027-01-01","icy","ok","acceptable","ok",4,"na"],
 ["ch-toxic-fm","toxic.fm","CH","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-31","silent","ok","good","ok",0,"na"],
 ["ch-trasformatorio","Trasformatorio","CH","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-29","icy","ok","acceptable","ok",0,"na"],
 ["ch-traxx-fm-ambient","Traxx FM - Ambient","CH","curated","icy-only","ok","audio/mpeg","2026-06-11",0,"","2027-01-01","icy","bad","missing","ok",0,"na"],
@@ -7299,7 +7307,7 @@
 ["cn-dlr-3","DLR-3 大连体育广播","CN","long-tail","stream-only","ok","audio/mpeg","2026-12-30",0,"","2026-12-30","icy","bad","missing","bad",0,"na"],
 ["cn-dlr-5","DLR-5 大连音乐广播","CN","long-tail","stream-only","ok","audio/mpeg","2026-12-13",0,"","2026-12-31","icy","bad","missing","bad",0,"na"],
 ["cn-easy-fm","岳阳时尚广播EASY FM","CN","long-tail","stream-only","ok","audio/mpeg","2026-12-27",0,"","2027-01-01","icy","bad","missing","ok",0,"na"],
-["cn-fenghuang-zixun","凤凰卫视资讯台","CN","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2027-01-01","none","bad","timeout","ok",21,"na"],
+["cn-fenghuang-zixun","凤凰卫视资讯台","CN","long-tail","stream-only","ok","application/vnd.apple.mpegurl","2026-05-04",0,"","2027-01-01","none","bad","timeout","ok",22,"na"],
 ["cn-fm","徐州农村广播（蜻蜓FM）","CN","long-tail","stream-only","ok","audio/mpeg","2026-12-09",0,"","2026-12-29","icy","ok","good","ok",0,"na"],
 ["cn-fm-246f65be","听梦想FM","CN","long-tail","stream-only","ok","audio/mpeg","2027-01-01",0,"","2027-01-01","icy","bad","timeout","ok",0,"na"],
 ["cn-fm100-1","上海浦东FM100.1新娱乐广播","CN","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2027-01-01","icy","bad","missing","ok",0,"na"],
@@ -20180,7 +20188,7 @@
 ["mx-estrellas-de-los-80s-radio-monterrey-online-www-","Estrellas de los 80s Radio (Monterrey) - Online - www.estrellasdelos80s.com - Grupo Digital Radioland - Monterrey, Nuevo León","MX","curated","icy-only","ok","audio/aac","2026-06-11",0,"","2027-01-01","icy","ok","acceptable","ok",0,"na"],
 ["mx-euforia-98-5-parral-98-5-fm-xhjs-fm-vmedia-comun","EUFORIA 98.5 (Parral) - 98.5 FM - XHJS-FM - VMedia Comunicaciones - Parral, Chihuahua","MX","long-tail","stream-only","ok","audio/mpeg","2026-10-22",0,"","2026-12-28","icy","ok","acceptable","ok",0,"na"],
 ["mx-exa-ciudad-victoria-94-5-fm","Exa Ciudad Victoria 94.5 FM","MX","long-tail","stream-only","ok","audio/mpeg","2026-06-11",0,"","2026-12-27","silent","bad","HTTP 403","warn",0,"na"],
-["mx-exa-fm","Exa FM 104.9 CDMX","MX","long-tail","stream-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","api","warn","third-party","warn",4,"warn"],
+["mx-exa-fm","Exa FM 104.9 CDMX","MX","long-tail","stream-only","ok","audio/mpeg","2026-05-04",0,"","2026-12-28","api","warn","third-party","warn",5,"warn"],
 ["mx-exa-fm-100-3-campeche-100-3-fm-xhmi-fm-ncs-nucle","EXA FM 100.3 (Campeche) - 100.3 FM - XHMI-FM - NCS (Núcleo Comunicación del Sureste) - Campeche, Campeche","MX","long-tail","stream-only","ok","audio/aacp","2026-06-11",0,"","2026-12-29","api","warn","third-party","warn",0,"warn"],
 ["mx-exa-fm-100-9-chihuahua-100-9-fm-xhlo-fm-sistema-","EXA FM 100.9 (Chihuahua) - 100.9 FM - XHLO-FM - Sistema Radio Lobo - Chihuahua, Chihuahua","MX","long-tail","stream-only","ok","audio/aacp","2026-06-11",0,"","2026-12-29","api","warn","third-party","warn",0,"warn"],
 ["mx-exa-fm-101-1-monclova-101-1-fm-xhwgr-fm-nrt-mexi","EXA FM 101.1 (Monclova) - 101.1 FM - XHWGR-FM - NRT México - Monclova, Coahuila","MX","long-tail","stream-only","ok","application/x-mpegurl","2026-06-11",0,"","2026-12-26","none","ok","good","warn",0,"na"],
