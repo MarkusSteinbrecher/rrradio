@@ -135,6 +135,10 @@ Separate HTML pages with their own stylesheets, not part of the app shell: the s
 
 Copy on this page is plain and factual, never a slogan.
 
+### Station intake (local only)
+
+`tools/station-intake/page/`, served by `npm run intake -- serve`; never deployed. Uses the vendored SteinerDesign, not the app's tokens. Regions: top bar (title, decided count), tabs (To review, Problems, Add, Later, Skipped, In catalog), filters, station list. A row (`.station`) has the play button, logo, text block (name, place, what it plays, meta line with badges and links, note field) and the decision buttons, trailing; below 44rem the buttons go under the text.
+
 ## Token mapping
 
 The web app has its own established look, not SteinerDesign. Its tokens are the custom properties at the top of `src/style.css`; they mirror the iOS `RrradioTheme` values, and each has a dark and a light value.
