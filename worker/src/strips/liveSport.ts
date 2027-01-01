@@ -128,7 +128,6 @@ export async function liveSportStrip(previous?: Strip, now = Date.now(), sources
       ro: 'Sport în direct',
       ru: 'Спорт в прямом эфире',
     },
-    badge: 'Beta',
     placement: 'afterCountries',
     aheadHours: 24,
     limit: 12,
