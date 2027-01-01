@@ -93,6 +93,7 @@ Top to bottom:
      4. "Browse all", last on the page: a full-width header row with the
         catalog count into the unfiltered list, over a rail of station logos
         (iOS: a honeycomb of logo circles).
+     On iOS from 1.2, "Featured" comes first, before the genres.
      Rails scroll horizontally. Cards in the genre and country rails share one
      side: about 2.2 cards across a phone, 140 to 190 pt.
    - **Result list/grid** of rows, each row showing logo (favicon), name,
@@ -420,7 +421,7 @@ map's "<n> stations" are pluralizable.
 | Curated catalog | Supported. | Supported. | Supported. |
 | Large Radio Browser-backed catalog | Supported. | Supported with bundled index/cache behavior. | Supported with cache-backed loading. |
 | Discovery landing (genre cards + country cards + Featured rail + Browse all) | Supported. Same four sections and card designs as iOS, with pictures from `genre-art.json`. "Browse all" is a header row over a rail of station logos, not the iOS honeycomb. Searching, tapping a card, or tapping "Browse all" drops into the result list. | Supported. | Planned. |
-| Strips ("Live sport") and event search | Supported | Supported from the version after 1.2 | Not built |
+| Strips ("Live sport") and event search | Supported | Supported from 1.2 | Not built |
 | Surprise me (random station, filter-aware, duplicate/broken-free) | Shipped. "Surprise me" pill on the discovery genre header; shuffle icon in the results sort row respects the active filter. | Planned. | Planned. |
 | Genre deep link (`?genre=<id>`) + static `/genre/` SEO pages | Shipped. Pre-rendered `/genre/<id>/` pages (top 60 stations, curated first, stream-bad dropped) + a `/genre/` index; station pages link their genre tags. | Not applicable (web SEO surface). | Not applicable. |
 | Search normalization | Supported. | Reference native behavior. | Supported. |

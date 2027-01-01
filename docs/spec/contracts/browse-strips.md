@@ -93,8 +93,8 @@ One JSON object (types: `worker/src/strips/types.ts`):
 
 | Rule | Web | iOS | Android |
 |---|---|---|---|
-| Strips on Browse, both card types | Supported | Supported from the version after 1.2 | Not built |
-| Search over events | Supported | Supported from the version after 1.2 | Not built |
+| Strips on Browse, both card types | Supported | Supported from 1.2 | Not built |
+| Search over events | Supported | Supported from 1.2 | Not built |
 | Last good copy kept on the device | No | Yes, in Caches | — |
 | Apple TV | — | Not shown | — |
 
