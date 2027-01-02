@@ -46,8 +46,8 @@ hand-off completes:
 - **Motion ("peak hold")** — the field moves as a level meter. On a beat, bars
   across the whole width jump up from the logo's baseline, mirrored dimmer and
   shorter below it, and each bar leaves a falling peak. When the beat stops, the
-  peaks over the letters land as the hooks of the three `r`s and the other bars
-  sink back into the field. Timing is under Business rules.
+  peaks over the letters land one after the other as the hooks of the three `r`s
+  and the other bars sink back into the field. Timing is under Business rules.
 - **Status line** — "Tuning…" under the logo, `label` type role (medium),
   muted ink. Tiles behind it are left out so it stays readable.
 - There is no progress indicator; the motion is the sign of activity.
@@ -123,10 +123,11 @@ whatever surface the user was on, with the cached catalog browsable underneath.
   show/hide of the splash itself animates over ≈0.18 s.
 - **Splash motion never delays the hand-off:** the splash goes when the grace
   ends, even in the middle of a beat. So the motion starts on the finished logo:
-  still for 0.2 s, one beat of 0.42 s, the peaks land within 0.34 s, and the
-  logo holds until 3.8 s. A longer wait repeats a ~5.1 s loop of five beats, the
-  landing and a hold. A warm launch usually ends before
-  or during the first beat.
+  still for 0.2 s, one beat of 0.42 s, then the three letters land left to
+  right, 0.1 s apart. The logo is complete at ~1.3 s and holds until 3.8 s. No
+  beat starts during the landing. A longer wait repeats a ~5.1 s loop of five
+  beats, the landing and a hold. A warm launch usually ends before or during the
+  first beat.
 - **Foreground-refresh throttle:** a foregrounding triggers a refresh at most
   once per 2 s; the catalog network refresh itself is additionally skipped if a
   successful network refresh happened within the last 6 h
@@ -270,7 +271,7 @@ iOS source read for this spec:
   combined modal accessibility element, theme-background fill.
 - `rrradio/Views/PeakHoldSplashField.swift` — the tile field and its motion
   (`PeakHoldMotion`, a pure function of time and screen size drawn in a
-  `Canvas`; still under Reduce Motion). Read at `96a31c2`.
+  `Canvas`; still under Reduce Motion). Read at `976493a`.
 - `rrradio/NetworkMonitor.swift` — `NetworkSnapshot` (`isOffline`, `shortPhrase`,
   `detailPhrase`), the connectivity `Phrase` set, `NWPathMonitor` wiring.
 - `rrradio/Views/MiniPlayerView.swift`, `rrradio/Views/NowPlayingView.swift` —
