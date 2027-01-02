@@ -145,7 +145,7 @@ Scheme-aware shadows (opacity differs by mode):
 | Icon state change (heart, play/pause, alarm) | glyph replace transition, not a hard swap. |
 | Edit-mode jiggle | ±2.4° rotation, 1px translate, 280–340ms period, per-tile jitter. |
 | Dot-matrix logo | 4.4s loop, seeded animation (see Component idioms). |
-| Splash tile field | Level meter with peak hold: 0.2s still, one 0.42s beat, 0.34s landing (see [first-run-offline](features/first-run-offline.md)). |
+| Splash tile field | Level meter with peak hold: 0.2s still, one 0.42s beat, letters land left to right 0.1s apart, logo complete at ~1.3s (see [first-run-offline](features/first-run-offline.md)). |
 | Toasts | slide from bottom + fade; centered cards scale 0.96 + fade. |
 | Loading play button | 3 pulsing dots replace the glyph. |
 
