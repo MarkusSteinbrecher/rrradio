@@ -67,7 +67,7 @@ text (tags, counts, times, eyebrows).
 | `displayTitle` | 28 medium | sans | Now Playing station name; sheet headers. |
 | `paneTitle` | 20 medium | sans | Now Playing track title. |
 | `subtitle` | 13 regular | sans | Artist line; secondary sheet text. |
-| `body` | 14 regular | sans | Lyrics, copy blocks, splash status. |
+| `body` | 14 regular | sans | Lyrics, copy blocks. |
 | `caption` | 11 medium | sans | Program line, compact status. |
 | Section header | 19 heavy | sans | Discovery/browse section titles. |
 
@@ -145,11 +145,13 @@ Scheme-aware shadows (opacity differs by mode):
 | Icon state change (heart, play/pause, alarm) | glyph replace transition, not a hard swap. |
 | Edit-mode jiggle | ±2.4° rotation, 1px translate, 280–340ms period, per-tile jitter. |
 | Dot-matrix logo | 4.4s loop, seeded animation (see Component idioms). |
+| Splash tile field | Level meter with peak hold: 0.2s still, one 0.42s beat, 0.34s landing (see [first-run-offline](features/first-run-offline.md)). |
 | Toasts | slide from bottom + fade; centered cards scale 0.96 + fade. |
 | Loading play button | 3 pulsing dots replace the glyph. |
 
-**Reduce Motion / animations-off:** the dot-matrix renders static `rrr`; the
-jiggle and decorative transitions stop; functional fades may remain.
+**Reduce Motion / animations-off:** the dot-matrix and the splash field
+render static `rrr`; the jiggle and decorative transitions stop; functional
+fades may remain.
 
 **Haptics:** selection tick on drag-reorder; impact feedback on mini-player
 swipe stages (arm / rest / close). Android uses the equivalent
@@ -204,8 +206,12 @@ not fonts.
   broken-report resolution. One toast slot; newest wins.
 - **Dot-matrix `rrr` logo** — the brand mark: a 10×7 grid of accent rounded
   tiles (cell 14, gaps 8/7, radius 3) animating "signal → three r's" on a
-  seeded 4.4s loop. Serves as launch splash (150×99) and the no-cover artwork
-  fallback on Now Playing; static when paused or animations are off.
+  seeded 4.4s loop. Serves as the no-cover artwork fallback on Now Playing;
+  static when paused or animations are off.
+- **Splash tile field** — the launch splash: the `rrr` letters (9×4 tiles,
+  ~134×54) in the middle of a full-screen field of the same tiles at 12 %
+  opacity, moving as a level meter with peak hold. Tile size is the dot-matrix
+  grid scaled to 150/212.
 - **Equalizer glyph** — small accent bars marking the playing station in rows,
   cards, and grids.
 - **Initials plate** — circular fallback avatar: `bg3`-tinted fill, mono
@@ -252,7 +258,8 @@ not fonts.
 | 88pt row system + metric table | Partial | Reference | Partial |
 | Motion standards + reduce-motion | Partial | Reference | Partial |
 | Iconography mapping | Partial (own set) | Reference | Supported (Material Symbols) |
-| Dot-matrix logo (splash + artwork fallback) | Supported (web variant) | Reference | Partial (artwork fallback landed; no splash) |
+| Dot-matrix logo (artwork fallback) | Supported (web variant) | Reference | Partial (artwork fallback landed) |
+| Splash tile field (peak hold) | Not planned (no launch splash) | Reference | Planned (no launch splash) |
 | Haptics | Not applicable | Reference | Planned |
 
 ## Open questions
@@ -274,6 +281,7 @@ iOS source (the only place iOS mechanics are named):
 - `rrradio/Views/ThemeController.swift` — accent system, presets, per-appearance
   custom hex; `Resources/Assets.xcassets/AccentColor.colorset`.
 - `rrradio/Views/DotMatrixLogoView.swift` — dot-matrix grid + timeline.
+- `rrradio/Views/PeakHoldSplashField.swift` — splash tile field + motion.
 - `rrradio/Views/ScrollEdgeBlur.swift` — scroll-edge seam treatment.
 - `rrradio/Views/NowPlayingView.swift:549–573` — Now Playing type scale.
 - `rrradio/Views/MiniPlayerView.swift`, `Views/ContentView.swift` — mini-player

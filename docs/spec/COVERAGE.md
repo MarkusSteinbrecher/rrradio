@@ -48,7 +48,7 @@ a doc. See `STYLE.md` for templates and the reconciliation ritual.
 | listening-history | review | d241aa9 | `Library/ListeningHistory.swift`, `Views/DashboardView.swift`, `Views/ListeningRaceChart.swift` |
 | watch-remote | approved | d241aa9 | `rrradioWatch/*`, `WatchRemote/PhoneRemoteControlController.swift` |
 | siri-shortcuts | review | d241aa9 | `Shortcuts/*` |
-| first-run-offline | review | d241aa9 | `App.swift`, `Models/Catalog.swift`, `Views/CatalogLoadingSplash.swift` |
+| first-run-offline | review | d241aa9 | `App.swift`, `Models/Catalog.swift`, `Views/CatalogLoadingSplash.swift`, `Views/PeakHoldSplashField.swift` |
 | preferences-diagnostics | review | d241aa9 | `Views/SettingsView.swift`, `Views/ThemeController.swift`, `Player/CarModeController.swift`, `Diagnostics.swift` |
 
 ## Cross-cutting (`*.md`)
@@ -56,7 +56,7 @@ a doc. See `STYLE.md` for templates and the reconciliation ritual.
 | Doc | Status | Reconciled @ | Notes |
 |---|---|---|---|
 | platforms | review | 8fc085b | links all 9 contracts; adaptive-layout/landscape note still light (now-playing.md owns the split) |
-| design-language | draft | b36ac94 | `Views/RrradioUI.swift`, `Views/StationKit.swift` (`RrradioTheme`, `cardFill`), `Views/ThemeController.swift`, `Views/DotMatrixLogoView.swift`, `Views/ScrollEdgeBlur.swift` |
+| design-language | draft | b36ac94 | `Views/RrradioUI.swift`, `Views/StationKit.swift` (`RrradioTheme`, `cardFill`), `Views/ThemeController.swift`, `Views/DotMatrixLogoView.swift`, `Views/PeakHoldSplashField.swift`, `Views/ScrollEdgeBlur.swift` |
 | playback | review | d241aa9 | links `contracts/playback-state-machine.md` |
 | data-sync | review | 8fc085b | links `contracts/sync-merge.md` + `contracts/privacy-data-boundaries.md` |
 
