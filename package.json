@@ -39,6 +39,7 @@
     "probe:bytes": "python3 tools/audio-byte-probe.py",
     "probe:browser": "node tools/browser-audio-probe.mjs",
     "candidates": "node tools/candidates.mjs",
+    "intake": "node tools/station-intake.mjs",
     "validate-catalog": "node tools/health-probe.mjs --strict",
     "check-drift": "node tools/check-drift.mjs",
     "health": "node tools/health-probe.mjs",

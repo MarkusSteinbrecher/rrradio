@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Station intake</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/vendor/steinerdesign/dist/steiner.css">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<nav class="sd-nav">
+  <a class="sd-nav__brand" href="/">Station intake</a>
+  <div class="sd-nav__end"><span class="sd-muted" id="summary"></span></div>
+</nav>
+<main class="sd-container page">
+  <div class="sd-tabs" role="tablist" aria-label="Decision" id="tabs"></div>
+  <div class="filters">
+    <input type="search" id="search" placeholder="Name, place or genre" aria-label="Search">
+    <select id="country" aria-label="Country"></select>
+  </div>
+  <ul class="stations" role="list" id="list"></ul>
+  <p class="sd-muted" id="empty" hidden></p>
+</main>
+<div class="toast sd-notice" data-tone="bad" id="toast" role="alert" hidden></div>
+<audio id="audio"></audio>
+<script src="/hls.js"></script>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

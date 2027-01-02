@@ -70,6 +70,7 @@ Only the first three publish into the bundled catalog.
 - **UI anatomy** (names of the web app's screens, regions, components and parts, with the code for each, and the token mapping): `docs/ui-anatomy.md`. Update it in the same change when a screen is restructured.
 - **Logo extraction:** `docs/logo-extraction.md` - scraper batches, review rules, generated artifacts
 - **Decisions:** `design/decisions/decisions-log.md` — catalog format, no backend, HTTPS-only, CSP, privacy errors, wake-to-radio (web removal), render harness
+- **Station intake** (find, check, review at `rrradio-intake.localhost`, prepare; `/find-stations`): `docs/station-intake.md`
 - **Public station-adding guide:** `docs/adding-stations.md`
 - **Curation playbook:** `docs/curation-checklist.md`
 - **Live state:** `session-log.md` and GitHub issues
