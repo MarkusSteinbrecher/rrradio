@@ -63,6 +63,9 @@ force-merge:
   # Le Bon Mix: the 97.9 row is the same programme (#1066).
   - canonical: fr-le-bon-mix
     duplicates: [fr-le-bon-mix-radio-97-9]
+  # KEXP: the 64 kbps feed.
+  - canonical: builtin-kexp
+    duplicates: [us-kexp-90-3-seattle-wa-aac-160k]
 
 not-duplicate:
   # Le Bon Mix HiFi FLAC: same programme as Le Bon Mix, but folded in it would

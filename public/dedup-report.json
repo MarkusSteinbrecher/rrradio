@@ -3,10 +3,10 @@
   "generatedAt": "2026-12-20T22:03:34.279Z",
   "totals": {
     "inputRecords": 28417,
-    "logicalStations": 28141,
-    "collapsedRows": 276,
-    "multiVariantStations": 243,
-    "groups": 245
+    "logicalStations": 28140,
+    "collapsedRows": 277,
+    "multiVariantStations": 244,
+    "groups": 246
   },
   "groups": [
     {
@@ -507,6 +507,35 @@
           "url": "https://streams.kcrw.com/e24_mp3",
           "bitrate": 192,
           "codec": "MP3",
+          "tier": "data"
+        }
+      ]
+    },
+    {
+      "canonicalId": "builtin-kexp",
+      "members": [
+        {
+          "id": "builtin-kexp",
+          "streamUrl": "https://kexp.streamguys1.com/kexp160.aac",
+          "via": "canonical"
+        },
+        {
+          "id": "us-kexp-90-3-seattle-wa-aac-160k",
+          "streamUrl": "https://kexp.streamguys1.com/kexp64.aac",
+          "via": "override"
+        }
+      ],
+      "streams": [
+        {
+          "url": "https://kexp.streamguys1.com/kexp160.aac",
+          "bitrate": 160,
+          "codec": "AAC",
+          "tier": "best"
+        },
+        {
+          "url": "https://kexp.streamguys1.com/kexp64.aac",
+          "bitrate": 64,
+          "codec": "AAC",
           "tier": "data"
         }
       ]
