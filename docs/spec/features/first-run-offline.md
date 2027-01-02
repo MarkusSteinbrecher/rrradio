@@ -37,15 +37,20 @@ on the worst launch (cold install, airplane mode), not just the best one.
 ### Launch splash
 
 A full-screen overlay shown over the (already-laid-out) app until the launch
-hand-off completes, top to bottom:
+hand-off completes:
 
-- **Animated brand mark** — centered, an animated dot-matrix equalizer that
-  spells the `rrr` logo (live-signal motion on a ~4.4 s loop), accent-tinted,
-  ~150 × 99 pt. With Reduce Motion it renders the static fully-formed `rrr`
-  instead of the animation. Decorative (hidden from assistive tech as an
-  element; the group carries the label).
-- **Progress indicator** — indeterminate spinner, accent-tinted.
-- **Status line** — "Tuning…", medium-weight, muted ink.
+- **Tile field** — accent-tinted rounded tiles over the whole screen, edge to
+  edge, at 12 % opacity when at rest. Decorative (hidden from assistive tech).
+- **`rrr` logo** — the three letters at full opacity in the middle of the field,
+  on the same grid: 9 × 4 tiles, ~134 × 54 pt, the same size on every screen.
+- **Motion ("peak hold")** — the field moves as a level meter. On a beat, bars
+  across the whole width jump up from the logo's baseline, mirrored dimmer and
+  shorter below it, and each bar leaves a falling peak. When the beat stops, the
+  peaks over the letters land as the hooks of the three `r`s and the other bars
+  sink back into the field. Timing is under Business rules.
+- **Status line** — "Tuning…" under the logo, `label` type role (medium),
+  muted ink. Tiles behind it are left out so it stays readable.
+- There is no progress indicator; the motion is the sign of activity.
 - Background uses the resolved theme background; the whole group fades out as
   one element when the hand-off finishes.
 
@@ -116,6 +121,12 @@ whatever surface the user was on, with the cached catalog browsable underneath.
   ~1,500 ms when it loaded from the bundled snapshot (cold install), so the
   initial body cascade renders before the crossfade. Crossfade ≈0.28 s; the
   show/hide of the splash itself animates over ≈0.18 s.
+- **Splash motion never delays the hand-off:** the splash goes when the grace
+  ends, even in the middle of a beat. So the motion starts on the finished logo:
+  still for 0.2 s, one beat of 0.42 s, the peaks land within 0.34 s, and the
+  logo holds until 3.8 s. A longer wait repeats a ~5.1 s loop of five beats, the
+  landing and a hold. A warm launch usually ends before
+  or during the first beat.
 - **Foreground-refresh throttle:** a foregrounding triggers a refresh at most
   once per 2 s; the catalog network refresh itself is additionally skipped if a
   successful network refresh happened within the last 6 h
@@ -173,16 +184,17 @@ whatever surface the user was on, with the cached catalog browsable underneath.
 
 ## Accessibility
 
-- **Splash:** the brand mark/spinner/text are combined into a single
-  accessibility element labeled "Tuning…"; the animated brand mark is
-  individually hidden so assistive tech announces one concise label, not three.
-  The animation honors Reduce Motion (static `rrr`, no timeline).
+- **Splash:** the tile field and text are combined into a single accessibility
+  element labeled "Tuning…"; the field is individually hidden so assistive tech
+  announces one concise label. The splash is modal: controls behind it are not
+  reachable. With Reduce Motion the finished logo and the resting field stay
+  still.
 - **Offline indicator:** the `wifi.slash` glyph is paired with a text phrase
   ("No internet connection" / "Connection required") so the state is not
   color/icon-only; assistive tech reads the phrase.
 - **Dynamic Type:** the "Tuning…" line and offline phrases use the type system
-  and scale with the user's text size; the splash logo/spinner are fixed-size
-  brand elements.
+  and scale with the user's text size; the splash logo and tiles are fixed-size
+  brand elements, and the gap in the field grows with the status line.
 - **Contrast:** offline-tinted chrome keeps text on theme-aware ink colors;
   status lines use muted-but-legible ink tokens.
 - **Focus order:** the splash blocks interaction until dismissed; on dismissal,
@@ -255,10 +267,10 @@ iOS source read for this spec:
   `lastRefreshError`, `loadedFromBundle`, `lastSync` (persisted last successful
   sync), atomic decode, no-op-refresh skip, search-index validation scheduling.
 - `rrradio/Views/CatalogLoadingSplash.swift` — splash layout, "Tuning…" label,
-  combined accessibility element, theme-background fill.
-- `rrradio/Views/DotMatrixLogoView.swift` — the animated dot-matrix `rrr` brand
-  mark on the splash (30 Hz `Canvas`, ~4.4 s seeded loop; static `rrr` under
-  Reduce Motion).
+  combined modal accessibility element, theme-background fill.
+- `rrradio/Views/PeakHoldSplashField.swift` — the tile field and its motion
+  (`PeakHoldMotion`, a pure function of time and screen size drawn in a
+  `Canvas`; still under Reduce Motion). Read at `96a31c2`.
 - `rrradio/NetworkMonitor.swift` — `NetworkSnapshot` (`isOffline`, `shortPhrase`,
   `detailPhrase`), the connectivity `Phrase` set, `NWPathMonitor` wiring.
 - `rrradio/Views/MiniPlayerView.swift`, `rrradio/Views/NowPlayingView.swift` —
