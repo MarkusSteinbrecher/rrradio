@@ -116495,10 +116495,10 @@
     },
     {
       "id": "fr-le-bon-mix-hifi-flac-1411-kbps",
-      "name": "Le Bon Mix HiFi Flac 1411 Kbps",
-      "shortName": "HiFi Flac 1411 Kbps",
+      "name": "Le Bon Mix HiFi FLAC",
+      "shortName": "HiFi FLAC",
       "broadcaster": "independent",
-      "streamUrl": "https://stream10.xdevel.com/audio17s976748-2218/stream/icecast.audio",
+      "streamUrl": "https://stream.lebonmix.radio/lebonmix-flac",
       "homepage": "https://www.lebonmix.radio/hifi",
       "country": "FR",
       "tags": [
@@ -116516,7 +116516,7 @@
         43.6074,
         1.4404
       ],
-      "status": "icy-only",
+      "status": "stream-only",
       "ads": "none"
     },
     {
@@ -117681,11 +117681,10 @@
       ]
     },
     {
-      "id": "fr-le-bon-mix-radio-97-9",
-      "name": "Le Bon Mix Radio 97.9",
-      "shortName": "Radio 97.9",
+      "id": "fr-le-bon-mix",
+      "name": "Le Bon Mix",
       "broadcaster": "independent",
-      "streamUrl": "https://stream10.xdevel.com/audio13s976748-2017/stream/icecast.audio",
+      "streamUrl": "https://stream.lebonmix.radio/lebonmix-aac",
       "homepage": "https://www.lebonmix.radio/",
       "country": "FR",
       "tags": [
@@ -117693,20 +117692,32 @@
         "electro",
         "funk",
         "jazz",
-        "music",
         "pop",
-        "raggae",
         "rock"
       ],
       "favicon": "https://static.wixstatic.com/media/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png",
       "faviconSource": "radio-browser",
-      "bitrate": 320,
+      "bitrate": 256,
       "codec": "AAC+",
       "geo": [
         43.613,
         1.4392
       ],
-      "status": "icy-only"
+      "status": "icy-only",
+      "streams": [
+        {
+          "url": "https://stream.lebonmix.radio/lebonmix-aac",
+          "bitrate": 256,
+          "codec": "AAC+",
+          "tier": "best"
+        },
+        {
+          "url": "https://stream.lebonmix.radio/lebonmix-agre",
+          "bitrate": 128,
+          "codec": "AAC+",
+          "tier": "data"
+        }
+      ]
     },
     {
       "id": "fr-france-bleu-alsace",
@@ -120616,10 +120627,10 @@
     },
     {
       "id": "fr-le-bon-mix-dynamic-aac192lc",
-      "name": "Le Bon Mix Dynamic - AAC192LC",
-      "shortName": "Dynamic - AAC192LC",
+      "name": "Le Bon Mix Dynamic",
+      "shortName": "Dynamic",
       "broadcaster": "independent",
-      "streamUrl": "https://stream10.xdevel.com/audio15s976748-2112/stream/icecast.audio",
+      "streamUrl": "https://stream.lebonmix.radio/dynamic-aac",
       "homepage": "https://www.lebonmix.radio/",
       "country": "FR",
       "tags": [
@@ -120629,7 +120640,7 @@
       ],
       "favicon": "https://static.wixstatic.com/media/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png",
       "faviconSource": "radio-browser",
-      "bitrate": 192,
+      "bitrate": 256,
       "codec": "AAC+",
       "geo": [
         43.6003,
@@ -123816,19 +123827,6 @@
         48.7642,
         0.629
       ],
-      "status": "icy-only"
-    },
-    {
-      "id": "fr-le-bon-mix",
-      "name": "LE BON MIX",
-      "broadcaster": "independent",
-      "streamUrl": "https://stream10.xdevel.com/audio11s976748-2015/stream/icecast.audio",
-      "homepage": "https://www.lebonmix.radio/",
-      "country": "FR",
-      "favicon": "https://static.wixstatic.com/media/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png",
-      "faviconSource": "radio-browser",
-      "bitrate": 192,
-      "codec": "AAC+",
       "status": "icy-only"
     },
     {
@@ -141475,7 +141473,7 @@
       "id": "es-radio-radio-network-espana",
       "name": "Radio Radio Network España",
       "broadcaster": "independent",
-      "streamUrl": "https://cast5.magicstreams.gr/sc/rrn/stream.mp3",
+      "streamUrl": "https://stream.radioradio.es/stream",
       "homepage": "https://radioradio.es/",
       "country": "ES",
       "bitrate": 128,

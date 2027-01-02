@@ -3,10 +3,10 @@
   "generatedAt": "2026-12-20T22:03:34.279Z",
   "totals": {
     "inputRecords": 28417,
-    "logicalStations": 28142,
-    "collapsedRows": 275,
-    "multiVariantStations": 242,
-    "groups": 244
+    "logicalStations": 28141,
+    "collapsedRows": 276,
+    "multiVariantStations": 243,
+    "groups": 245
   },
   "groups": [
     {
@@ -3129,6 +3129,35 @@
         {
           "url": "https://jazzblues.ice.infomaniak.ch/jazzblues-high.aac?i=77905",
           "bitrate": 64,
+          "codec": "AAC+",
+          "tier": "data"
+        }
+      ]
+    },
+    {
+      "canonicalId": "fr-le-bon-mix",
+      "members": [
+        {
+          "id": "fr-le-bon-mix",
+          "streamUrl": "https://stream.lebonmix.radio/lebonmix-aac",
+          "via": "canonical"
+        },
+        {
+          "id": "fr-le-bon-mix-radio-97-9",
+          "streamUrl": "https://stream.lebonmix.radio/lebonmix-agre",
+          "via": "override"
+        }
+      ],
+      "streams": [
+        {
+          "url": "https://stream.lebonmix.radio/lebonmix-aac",
+          "bitrate": 256,
+          "codec": "AAC+",
+          "tier": "best"
+        },
+        {
+          "url": "https://stream.lebonmix.radio/lebonmix-agre",
+          "bitrate": 128,
           "codec": "AAC+",
           "tier": "data"
         }
