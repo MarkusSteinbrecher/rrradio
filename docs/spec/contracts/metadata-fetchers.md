@@ -165,12 +165,30 @@ answer 200 with an empty list.
   the metadata block; extract `StreamTitle='…'` from it.
   - Accepted `metaint`: `> 0` and `<= 98304` (96 KiB).
   - Max metadata block: `255 × 16 = 4080` bytes; a zero-length block → `""`.
-- If no `metaint`: scan the byte stream for the literal `StreamTitle='`, capture
-  up to the closing `'`, capping the scan at **98304 bytes (96 KiB)**.
+- If no `metaint`: scan the byte stream for the literal `StreamTitle='`, capping
+  the scan at **98304 bytes (96 KiB)**.
+- The value ends at the field terminator `';`, not at the first `'`, so a title
+  with an apostrophe (`Don't Stop`) is kept whole. Only when no `';` follows
+  does the first `'` end it.
 - Decode bytes as UTF-8; if it contains U+FFFD, fall back to ISO-8859-1.
 - `StreamTitle` parse: split on the first ` - ` with non-empty sides →
   `artist`/`title`; otherwise the whole string is `title`. `raw` = trimmed
   original.
+- Before that split, four automation-system formats are recognised. Each
+  yields `artist`/`title` with `raw` = `artist - title`, or **no title** (show
+  nothing) when the row is not a song:
+
+  | Format | Example | Song when | Otherwise |
+  |---|---|---|---|
+  | Triton cue | `John Parr - text="St. Elmo's Fire" song_spot="M" length="…" …` | `song_spot="M"`; without `song_spot`: artist present, differs from the text, text does not start with `Spot Block` | no title (spots, liners, talk: `song_spot="T"`) |
+  | Keyed pairs | `title="Liar",artist="JELLY ROLL",url="…"` | both non-empty | no title |
+  | AdsWizz row | `adw_ad:LITTLE MIX;durationMilliseconds:180000;artist:LITTLE MIX;title:BLACK MAGIC;album:` | `adw_ad` is not `true`, artist and title non-empty | no title (advert) |
+  | `~` row | `I Got Id~Pearl Jam~~1995~~264~…` (5+ fields: title, artist, …) or `Glenn Frey~The Heat Is On~Beverly Hills Cop~1984` (4 fields ending in a year: artist, title, …) | artist and title non-empty | no title (ident, news) |
+
+  A Triton cue cut off before the closing quote of `text="…` gives no title.
+  A Triton cue whose artist is the stream id (`zc` + digits, e.g.
+  `zc3223 - text="Coast to Coast AM" song_spot="T"`) names the running show:
+  it yields `title` = the text (with `&amp;` decoded) and no artist.
 
 ### HLS timed metadata (ID3)
 
