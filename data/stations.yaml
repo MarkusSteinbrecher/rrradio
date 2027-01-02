@@ -11013,8 +11013,10 @@
     - -122.332
   broadcaster: kexp
   name: KEXP 90.3 Seattle
-  streamUrl: https://kexp.streamguys1.com/kexp128.mp3
-  codec: MP3
+  # kexp128.mp3 returns 502 since December 2026 (#1020).
+  streamUrl: https://kexp.streamguys1.com/kexp160.aac
+  bitrate: 160
+  codec: AAC
   tags:
     - alternative
     - indie
@@ -48481,9 +48483,11 @@
   adsSource: https://www.kexp.org/
   adsCheckedAt: 2026-12-20
   broadcaster: independent
-  name: KEXP 90.3 Seattle, WA (AAC 160K)
-  streamUrl: https://kexp.streamguys1.com/kexp160.aac
-  bitrate: 162
+  name: KEXP 90.3 Seattle, WA (AAC 64K)
+  # 64 kbps feed of builtin-kexp, folded into it via
+  # catalog-dedupe-overrides.yaml (#1020).
+  streamUrl: https://kexp.streamguys1.com/kexp64.aac
+  bitrate: 64
   codec: AAC
   favicon: "https://www.kexp.org/static/assets/img/KEXP_ios_safari_152px.png"
   faviconSource: broadcaster-site

@@ -11607,9 +11607,8 @@
     {
       "id": "builtin-kexp",
       "name": "KEXP 90.3 Seattle",
-      "shortName": "Seattle",
       "broadcaster": "kexp",
-      "streamUrl": "https://kexp.streamguys1.com/kexp128.mp3",
+      "streamUrl": "https://kexp.streamguys1.com/kexp160.aac",
       "homepage": "https://www.kexp.org/",
       "country": "US",
       "tags": [
@@ -11620,8 +11619,8 @@
       ],
       "favicon": "https://www.kexp.org/static/assets/img/KEXP_ios_safari_152px.png",
       "faviconSource": "broadcaster-site",
-      "bitrate": 128,
-      "codec": "MP3",
+      "bitrate": 160,
+      "codec": "AAC",
       "metadata": "kexp",
       "metadataUrl": "https://api.kexp.org/v2/plays/?limit=5",
       "geo": [
@@ -11630,7 +11629,21 @@
       ],
       "featured": true,
       "status": "working",
-      "ads": "sponsors"
+      "ads": "sponsors",
+      "streams": [
+        {
+          "url": "https://kexp.streamguys1.com/kexp160.aac",
+          "bitrate": 160,
+          "codec": "AAC",
+          "tier": "best"
+        },
+        {
+          "url": "https://kexp.streamguys1.com/kexp64.aac",
+          "bitrate": 64,
+          "codec": "AAC",
+          "tier": "data"
+        }
+      ]
     },
     {
       "id": "builtin-kcrw-live",
@@ -54968,21 +54981,6 @@
       "bitrate": 128,
       "codec": "MP3",
       "status": "stream-only"
-    },
-    {
-      "id": "us-kexp-90-3-seattle-wa-aac-160k",
-      "name": "KEXP 90.3 Seattle, WA (AAC 160K)",
-      "shortName": "Seattle, WA (AAC 160K)",
-      "broadcaster": "independent",
-      "streamUrl": "https://kexp.streamguys1.com/kexp160.aac",
-      "homepage": "https://www.kexp.org/",
-      "country": "US",
-      "favicon": "https://www.kexp.org/static/assets/img/KEXP_ios_safari_152px.png",
-      "faviconSource": "broadcaster-site",
-      "bitrate": 162,
-      "codec": "AAC",
-      "status": "stream-only",
-      "ads": "sponsors"
     },
     {
       "id": "us-cbn-cross-country-christmas",
