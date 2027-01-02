@@ -109725,14 +109725,16 @@
   adsCheckedAt: 2026-12-23
   tags: [eclectic, electro, jazz, pop, rock, world]
   broadcaster: independent
-  name: Le Bon Mix HiFi Flac 1411 Kbps
-  streamUrl: https://stream10.xdevel.com/audio17s976748-2218/stream/icecast.audio
+  name: Le Bon Mix HiFi FLAC
+  # Same programme as fr-le-bon-mix, kept as its own station via
+  # catalog-dedupe-overrides.yaml (not-duplicate).
+  streamUrl: https://stream.lebonmix.radio/lebonmix-flac
   codec: OGG
   favicon: "https://static.wixstatic.com/media/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png"
   faviconSource: radio-browser
   homepage: https://www.lebonmix.radio/hifi
   country: FR
-  status: icy-only
+  status: stream-only
   stationuuid: ee24e264-06fd-46cb-8f92-798aadde0aef
   changeuuid: de3e980d-7588-42e3-b78f-df8dd054b8bb
   reviewedAt: 2026-05-04
@@ -110759,8 +110761,10 @@
   tags: [disco, electro, funk, jazz, music, pop, raggae, rock]
   broadcaster: independent
   name: Le Bon Mix Radio 97.9
-  streamUrl: https://stream10.xdevel.com/audio13s976748-2017/stream/icecast.audio
-  bitrate: 320
+  # 128 kbps feed of fr-le-bon-mix, folded into it via
+  # catalog-dedupe-overrides.yaml (#1066).
+  streamUrl: https://stream.lebonmix.radio/lebonmix-agre
+  bitrate: 128
   codec: AAC+
   favicon: "https://static.wixstatic.com/media/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png"
   faviconSource: radio-browser
@@ -113308,9 +113312,9 @@
 - id: fr-le-bon-mix-dynamic-aac192lc
   tags: [electro, house music, techno]
   broadcaster: independent
-  name: Le Bon Mix Dynamic - AAC192LC
-  streamUrl: https://stream10.xdevel.com/audio15s976748-2112/stream/icecast.audio
-  bitrate: 192
+  name: Le Bon Mix Dynamic
+  streamUrl: https://stream.lebonmix.radio/dynamic-aac
+  bitrate: 256
   codec: AAC+
   favicon: "https://static.wixstatic.com/media/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png"
   faviconSource: radio-browser
@@ -116378,15 +116382,17 @@
   changeuuid: 430d83e9-bbb8-475d-a9fe-4f9fa98a34c2
   reviewedAt: 2026-05-04
 - id: fr-le-bon-mix
+  tags: [disco, electro, funk, jazz, pop, rock]
   broadcaster: independent
-  name: LE BON MIX
-  streamUrl: https://stream10.xdevel.com/audio11s976748-2015/stream/icecast.audio
-  bitrate: 192
+  name: Le Bon Mix
+  streamUrl: https://stream.lebonmix.radio/lebonmix-aac
+  bitrate: 256
   codec: AAC+
   favicon: "https://static.wixstatic.com/media/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/8f2aad_327a53df665344e48190d5851b82bcce%7Emv2.png"
   faviconSource: radio-browser
   homepage: https://www.lebonmix.radio/
   country: FR
+  geo: [43.613, 1.4392]
   status: icy-only
   stationuuid: f4a1ce19-b1b4-4233-98e9-637ab3becec0
   changeuuid: ac631e13-9058-4b2d-a4ef-aa296c7d3dbd
@@ -132617,7 +132623,7 @@
 - id: es-radio-radio-network-espana
   broadcaster: independent
   name: Radio Radio Network España
-  streamUrl: https://cast5.magicstreams.gr/sc/rrn/stream.mp3
+  streamUrl: https://stream.radioradio.es/stream
   bitrate: 128
   codec: MP3
   homepage: https://radioradio.es/

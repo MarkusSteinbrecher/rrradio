@@ -60,5 +60,12 @@ force-merge:
   # MUZ FM (Moldova): the 192 kbps feed was a row of its own.
   - canonical: md-muz-fm-moldova
     duplicates: [md-radio-muzfm]
+  # Le Bon Mix: the 97.9 row is the same programme (#1066).
+  - canonical: fr-le-bon-mix
+    duplicates: [fr-le-bon-mix-radio-97-9]
 
-not-duplicate: []
+not-duplicate:
+  # Le Bon Mix HiFi FLAC: same programme as Le Bon Mix, but folded in it would
+  # be the "data" variant (lossless, about 1 Mbit/s) and has no in-stream titles.
+  # (A listed id always publishes on its own, so only the FLAC row is listed.)
+  - ids: [fr-le-bon-mix-hifi-flac-1411-kbps]
