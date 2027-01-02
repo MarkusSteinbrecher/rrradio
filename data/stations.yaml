@@ -550007,3 +550007,62 @@
   homepage: https://cityfm.md/
   country: MD
   status: icy-only
+- id: fr-le-bon-mix-soft
+  stationuuid: 7610b52e-11a9-44d5-ab89-0cc31a4f6280
+  changeuuid: 717e2268-2e13-4a9e-8309-cfe1a2f5af90
+  reviewedAt: 2027-01-02
+  geo:
+    - 43.5986
+    - 1.4492
+  broadcaster: independent
+  name: Le Bon Mix Soft
+  streamUrl: https://stream.lebonmix.radio/softradio-aac
+  bitrate: 256
+  codec: AAC
+  tags:
+    - chill out
+    - lounge
+    - slow
+    - soundtracks
+  favicon: https://api.radiosolution.fr/data/img/2fcfb53b93f2a53e461a48c502d56f28.png
+  faviconSource: radio-browser
+  homepage: https://www.lebonmix.radio/
+  country: FR
+  status: icy-only
+- id: es-rrn-jazz
+  # Sister channel of es-radio-radio-network-espana.
+  stationuuid: 01a2d4c3-2ccd-719e-b0d2-4615d3d1f45f
+  changeuuid: 4d2a7510-67dd-4276-8f21-b0c272bd84e9
+  reviewedAt: 2027-01-02
+  geo:
+    - 36.5073
+    - -4.9199
+  broadcaster: independent
+  name: RRN Jazz
+  streamUrl: https://jazz.radioradio.es/stream
+  bitrate: 128
+  codec: MP3
+  tags:
+    - jazz
+  favicon: https://radioradio.es/assets/icon-jazz-circular.png
+  faviconSource: broadcaster-site
+  homepage: https://radioradio.es/
+  country: ES
+  status: icy-only
+- id: es-rrn-flamenco
+  # Sister channel of es-radio-radio-network-espana. No Radio Browser record.
+  geo:
+    - 36.5073
+    - -4.9199
+  broadcaster: independent
+  name: RRN Flamenco
+  streamUrl: https://flamenco.radioradio.es/stream
+  bitrate: 128
+  codec: MP3
+  tags:
+    - flamenco
+  favicon: https://radioradio.es/assets/icon-flamenco-circular.png
+  faviconSource: broadcaster-site
+  homepage: https://radioradio.es/
+  country: ES
+  status: icy-only
